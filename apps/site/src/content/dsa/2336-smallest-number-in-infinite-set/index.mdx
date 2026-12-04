@@ -1,0 +1,84 @@
+---
+title: Smallest Number in Infinite Set
+leetcode: { number: 2336, url: "https://leetcode.com/problems/smallest-number-in-infinite-set/" }
+difficulty: Medium
+topics: [Heap, Design, Hash map]
+added: 2026-12-04
+summary: "Design a set that starts with every positive number, can give up its smallest, and can take numbers back. Goes from counting up past taken numbers to a counter for the untouched part plus a heap for numbers that came back."
+insight: "Everything from some number next upward has never been touched, so one counter describes it. Numbers below next that are added back go into a min-heap; the smallest in the set is the heap's top if there is one, otherwise next."
+reads: [heaps]
+best: { time: "O(log m) per operation", space: "O(m)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Design a set that starts with every positive whole number 1, 2, 3, …. `popSmallest()` removes and returns the smallest number in the set. `addBack(x)` puts x back if it isn't in the set.
+
+In the animation, write operations as `pop` and `add x`. For `pop, pop, pop, add 2, add 1, pop, add 5, pop, pop` the pops return 1, 2, 3, 1, 2, 4.
+
+## The key question
+
+> **How can an infinite set be stored?**
+
+Most of it never changes: from some point next onward, every number is still there. Only the numbers below next that came back need storing, and they're few, so a min-heap of them plus the counter describes the whole set.
+
+## Approach 1: Remember what's taken; count up from 1
+
+Keep a set of the numbers taken out. A pop counts up from 1 until it finds one that isn't taken; addBack removes the number from the taken set.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(taken) per pop" space="O(taken)">
+**Time.** Each pop may count past every taken number: **O(taken)**.
+
+**Space.** The taken set: **O(taken)**.
+
+**What it wastes:** re-counting the same long run of taken numbers on every pop.
+</Complexity>
+
+## Approach 2: A counter for the untouched part, a heap for returns (optimal)
+
+Keep next, below which numbers may have been taken, and a min-heap (with a set to avoid duplicates) of numbers added back below next. A pop returns the heap's top if it has one, otherwise next (and moves next on). addBack pushes x only if x < next and it isn't already in the heap.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(log m) per operation" space="O(m)">
+**Time.** Each operation is one heap step, for m numbers added back: **O(log m)**.
+
+**Space.** The heap and its set: **O(m)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Remember what's taken; count up from 1 | O(taken) per pop | O(taken) | Count past the gaps |
+| A counter for the untouched part, a heap for returns | **O(log m) per operation** | O(m) | Untouched tail + returned numbers |
+
+<GrowthChart client:visible series={growth} caption="Operations for n pops, then an add and two more pops." />
+
+## Common mistakes
+
+- **Adding a number that was never taken.** If x ≥ next, it's already in the set; ignore it.
+- **Pushing the same number twice.** The set beside the heap prevents duplicates.
+- **Returning next when the heap has numbers.** Anything in the heap is smaller than next.
+
+## Check yourself
+
+<Quiz client:visible title="Smallest Number in Infinite Set" questions={questions} />
+
+## Related problems
+
+- [Kth Largest Element in a Stream](/dsa/kth-largest-element-in-a-stream/). Another design built on a heap.
+- [Find Median from Data Stream](/dsa/find-median-from-data-stream/). Heaps behind a class's methods.
+- [Heaps: how push and pop stay O(log n)](/concepts/heaps/). The operations used here.

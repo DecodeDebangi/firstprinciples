@@ -1,0 +1,84 @@
+---
+title: Remove Stones to Minimize the Total
+leetcode: { number: 1962, url: "https://leetcode.com/problems/remove-stones-to-minimize-the-total/" }
+difficulty: Medium
+topics: [Heap, Greedy, Array]
+added: 2026-12-04
+summary: "Make k moves, each removing half of one pile, to leave as few stones as possible. Goes from scanning for the largest pile every move to a max-heap of piles."
+insight: "Halving the largest pile removes the most stones, and that's the best move whatever comes after. A max-heap keeps the largest pile on top: pop it, halve it, push it back."
+reads: [heaps, heap-greedy]
+best: { time: "O(n + k log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get piles of stones and a number of moves k. Each move picks one pile and removes half of it, rounded down (so a pile of 9 keeps 5). You may pick the same pile more than once. Return the fewest stones that can be left after k moves.
+
+For piles `9, 4, 7` and k = 3, the answer is 11: halve 9 (to 5), then 7 (to 4), then 5 (to 3), leaving 3 + 4 + 4.
+
+## The key question
+
+> **Which pile should each move halve?**
+
+The largest: halving it removes the most stones, and since every move can only remove up to half of the current largest pile, no other choice can do better.
+
+## Approach 1: Each move, scan for the largest pile
+
+For each of the k moves, look through every pile for the largest and halve it.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(k · n)" space="O(1)">
+**Time.** Each move scans all n piles: **O(k · n)**.
+
+**Space.** In place: **O(1)**.
+
+**What it wastes:** rescanning every pile when only one changed.
+</Complexity>
+
+## Approach 2: A max-heap of piles (optimal)
+
+Build a max-heap of the piles. For each move, pop the largest, remove half of it, and push the rest back. Add up the heap at the end.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n + k log n)" space="O(n)">
+**Time.** Building the heap is O(n); each move is O(log n): **O(n + k log n)**.
+
+**Space.** The heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Each move, scan for the largest pile | O(k · n) | O(1) | Scan every move |
+| A max-heap of piles | **O(n + k log n)** | O(n) | Largest on top |
+
+<GrowthChart client:visible series={growth} caption="Operations for n piles and n moves." />
+
+## Common mistakes
+
+- **Removing half rounded up.** The pile loses floor(p / 2), so 9 keeps 5.
+- **Halving each pile at most once.** The same pile may be the largest again.
+- **Pushing nothing back.** The halved pile stays in play.
+
+## Check yourself
+
+<Quiz client:visible title="Remove Stones to Minimize the Total" questions={questions} />
+
+## Related problems
+
+- [Last Stone Weight](/dsa/last-stone-weight/). Another max-heap of stones.
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). The largest values with a heap.
+- [Greedy with a heap](/concepts/heap-greedy/). The best option, every step.

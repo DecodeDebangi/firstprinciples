@@ -1,0 +1,84 @@
+---
+title: IPO
+leetcode: { number: 502, url: "https://leetcode.com/problems/ipo/" }
+difficulty: Hard
+topics: [Heap, Greedy, Sorting]
+added: 2026-12-04
+summary: "Choose up to k projects, each needing some capital and adding a profit, to end with the most capital. Goes from scanning for the best affordable project every round to sorting by cost and keeping the affordable profits in a max-heap."
+insight: "Capital only grows, so once a project is affordable it stays affordable. Sort projects by the capital they need and move them into a max-heap of profits as your capital reaches them; each round, take the heap's top."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You start with capital `w` and may complete at most `k` projects. Project i can start only if your capital is at least `capital[i]`; finishing it adds `profits[i]` to your capital (nothing is spent). Return the most capital you can end with.
+
+For k = 2, w = 1, profits `3, 1, 4, 2` and capital needed `2, 0, 3, 1`, the answer is 7: first the +2 project (needs 1), then with 3 capital the +4 project (needs 3).
+
+## The key question
+
+> **Is it ever worth taking a smaller profit now?**
+
+No. A bigger profit leaves you with more capital, which can only make more projects affordable. So each round, take the most profitable project you can afford; the question is just how to find it quickly.
+
+## Approach 1: Each round, scan for the best affordable project
+
+For each of the k rounds, look through every unused project for the largest profit among those you can afford, and add it.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(k · n)" space="O(n)">
+**Time.** Each round scans all n projects: **O(k · n)**.
+
+**Space.** The used marks: **O(n)**.
+
+**What it wastes:** rechecking projects that were already affordable, or still far out of reach, every round.
+</Complexity>
+
+## Approach 2: Sort by cost; a heap of affordable profits (optimal)
+
+Sort projects by the capital they need. Before each round, move every project now affordable into a max-heap of profits. Pop the top and add it to your capital; if the heap is empty, stop.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Sorting, then each project is pushed and popped at most once: **O(n log n + k log n)**.
+
+**Space.** The heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Each round, scan for the best affordable project | O(k · n) | O(n) | Scan every round |
+| Sort by cost; a heap of affordable profits | **O(n log n)** | O(n) | Affordable profits in a heap |
+
+<GrowthChart client:visible series={growth} caption="Operations for n projects with k = n." />
+
+## Common mistakes
+
+- **Taking the cheapest project.** Profit is what matters; cost only decides what's allowed.
+- **Re-adding projects to the heap each round.** Once affordable, a project stays in the heap until taken.
+- **Not stopping when nothing is affordable.** If the heap is empty, more rounds can't help.
+
+## Check yourself
+
+<Quiz client:visible title="IPO" questions={questions} />
+
+## Related problems
+
+- [Furthest Building You Can Reach](/dsa/furthest-building-you-can-reach/). Another greedy with a heap.
+- [Single-Threaded CPU](/dsa/single-threaded-cpu/). A sorted pointer feeding a heap.
+- [Greedy with a heap](/concepts/heap-greedy/). The best option, every step.
