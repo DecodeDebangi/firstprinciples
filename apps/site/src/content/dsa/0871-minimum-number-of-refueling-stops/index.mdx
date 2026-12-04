@@ -1,0 +1,84 @@
+---
+title: Minimum Number of Refueling Stops
+leetcode: { number: 871, url: "https://leetcode.com/problems/minimum-number-of-refueling-stops/" }
+difficulty: Hard
+topics: [Heap, Greedy, Dynamic programming]
+added: 2026-12-04
+summary: "Find the fewest fuel stops needed to reach a target. Goes from a table of the furthest reach with each number of stops to driving without stopping and, when the fuel runs out, refuelling in hindsight from the biggest station passed."
+insight: "Drive as far as the fuel allows, pushing every station passed into a max-heap. When the fuel runs out, count a stop at the biggest station passed: it extends the reach the most. Repeat until the target is reached or no station is left."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A car starts at position 0 with `startFuel` and must reach `target`; one unit of fuel moves it one unit. Gas `stations` lie along the way, each at a position with some amount of fuel; stopping at one adds all its fuel. Return the fewest stops needed, or −1 if the target can't be reached.
+
+For target 50, start fuel 15 and stations `10 10, 20 25, 35 5, 40 10` (position, fuel), the answer is 2: stop at 10 and at 20.
+
+## The key question
+
+> **Do you need to decide at each station whether to stop?**
+
+No. Any station you've driven past could have been a stop, and what matters is only which stations you used. So decide only when the fuel runs out, and pick the biggest one passed.
+
+## Approach 1: A table: the furthest reach with t stops
+
+far[t] is the furthest you can get with exactly t stops. For each station in order, every plan that reaches it may stop there: far[t + 1] = max(far[t + 1], far[t] + fuel), going t downwards. The answer is the smallest t whose reach is the target.
+
+<Viz client:visible approach="dp" />
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each station updates up to n stop counts: **O(n²)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** tracking every possible number of stops, when the greedy choice settles them one at a time.
+</Complexity>
+
+## Approach 2: Drive, and refuel in hindsight from the biggest station passed (optimal)
+
+Keep a reach (how far the fuel gets you) and a max-heap of passed stations. Push every station within reach. If the reach is short of the target, pop the biggest and add its fuel, counting one stop. If the heap is empty first, return −1.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Each station is pushed and popped at most once: **O(n log n)**.
+
+**Space.** The heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| A table: the furthest reach with t stops | O(n²) | O(n) | Reach per stop count |
+| Drive, and refuel in hindsight from the biggest station passed | **O(n log n)** | O(n) | Stop in hindsight |
+
+<GrowthChart client:visible series={growth} caption="Operations for n stations along the way." />
+
+## Common mistakes
+
+- **Stopping at every station you can.** Fewer, bigger stops are better; decide only when you must.
+- **Picking the nearest passed station.** The biggest one extends the reach most.
+- **Forgetting stations at exactly the reach.** A station at the very position the fuel runs out is still reachable.
+
+## Check yourself
+
+<Quiz client:visible title="Minimum Number of Refueling Stops" questions={questions} />
+
+## Related problems
+
+- [Furthest Building You Can Reach](/dsa/furthest-building-you-can-reach/). Another limited resource assigned in hindsight.
+- [Gas Station](/dsa/gas-station/). Another trip where running out of fuel decides the answer.
+- [Greedy with a heap](/concepts/heap-greedy/). Deciding in hindsight.

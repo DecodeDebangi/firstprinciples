@@ -1,0 +1,84 @@
+---
+title: Furthest Building You Can Reach
+leetcode: { number: 1642, url: "https://leetcode.com/problems/furthest-building-you-can-reach/" }
+difficulty: Medium
+topics: [Heap, Greedy, Array]
+added: 2026-12-04
+summary: "Walk along buildings using bricks or ladders for each climb, and find the furthest you can get. Goes from binary searching the answer to giving every climb a ladder provisionally and paying for the smallest in bricks when they run out."
+insight: "Ladders are worth most on the biggest climbs, but you don't know them in advance. Give every climb a ladder for now, keeping the laddered climbs in a min-heap; when there are more climbs than ladders, pay for the smallest one in bricks instead."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log L)", space: "O(L)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get building `heights`, a number of `bricks` and a number of `ladders`. Walking from building i to i + 1 is free if the next one is no taller; otherwise it's a climb of the difference, paid for with that many bricks or with one ladder. Return the furthest building (by position) you can reach.
+
+For heights `3, 8, 6, 11, 12, 20, 18, 21` with 7 bricks and 2 ladders, the answer is 6. Ladders go on the climbs of 8 and 5, and the other climbs before building 6 (5 and 1) take 6 bricks; the last climb, of 3, needs more than the 1 brick left.
+
+## The key question
+
+> **Which climbs should get the ladders?**
+
+The biggest ones, since a ladder saves as many bricks as the climb is tall. You can't know the biggest ones in advance, but you can give ladders out provisionally and move one whenever a bigger climb comes along.
+
+## Approach 1: Binary search the answer, sorting climbs each time
+
+Guess a building; it's reachable if, after putting the ladders on the biggest climbs before it, the remaining climbs fit in the bricks. Binary search for the furthest reachable guess.
+
+<Viz client:visible approach="binary" />
+
+<Complexity time="O(n log² n)" space="O(n)">
+**Time.** log n guesses, each sorting up to n climbs: **O(n log² n)**.
+
+**Space.** The sorted climbs: **O(n)**.
+
+**What it wastes:** re-sorting the same early climbs for every guess.
+</Complexity>
+
+## Approach 2: Ladders on the biggest climbs so far, in a heap (optimal)
+
+Walk forward. Push every climb into a min-heap (it gets a ladder for now). If the heap holds more climbs than ladders, pop the smallest and pay for it in bricks. Stop when the bricks go negative.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log L)" space="O(L)">
+**Time.** Each climb is pushed and popped at most once, on a heap of at most L + 1: **O(n log L)**.
+
+**Space.** The heap: **O(L)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Binary search the answer, sorting climbs each time | O(n log² n) | O(n) | Guess and check |
+| Ladders on the biggest climbs so far, in a heap | **O(n log L)** | O(L) | Ladders in hindsight |
+
+<GrowthChart client:visible series={growth} caption="Operations for n buildings, 3 ladders." />
+
+## Common mistakes
+
+- **Using ladders on the first climbs that come.** A bigger climb later would waste bricks; the heap moves ladders to the biggest ones.
+- **Spending bricks on the newest climb.** Spend them on the smallest laddered climb, which may be an older one.
+- **Counting downhill steps.** Going down or level costs nothing.
+
+## Check yourself
+
+<Quiz client:visible title="Furthest Building You Can Reach" questions={questions} />
+
+## Related problems
+
+- [Minimum Number of Refueling Stops](/dsa/minimum-number-of-refueling-stops/). Another decision made in hindsight with a heap.
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). Keeping the largest few in a min-heap.
+- [Greedy with a heap](/concepts/heap-greedy/). Choosing now and taking it back.

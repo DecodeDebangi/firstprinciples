@@ -1,0 +1,72 @@
+---
+title: "Greedy with a heap: choose the best, or choose in hindsight"
+topic: Heaps
+kind: Explainer
+order: 3
+summary: Many greedy algorithms keep asking one question, which available option is best right now, while the options keep changing. A heap answers it in O(log n). A powerful twist is to commit to choices provisionally and, when a limit is hit, take back the least valuable one, which the heap also finds.
+added: 2026-12-04
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+A [greedy](/concepts/greedy-intervals/) algorithm makes the best-looking choice at each step and never revisits it. Often the
+best choice is "the biggest" or "the smallest" of whatever is available right now, and what's available keeps
+changing as you go. That's exactly what a [heap](/concepts/heaps/) maintains: add options as they appear, and the best
+is always on top.
+
+## Pattern 1: the best available option, every step
+
+Some problems just need the top of the heap at each step:
+
+- **Run the task with the most copies left.** It's the one most likely to force idle time later. That's [Task
+  Scheduler](/dsa/task-scheduler/).
+- **Place the letter with the most copies left**, unless it matches the last one placed. That's [Reorganize
+  String](/dsa/reorganize-string/).
+
+Both also have a counting shortcut that skips the heap, and their pages show it. The heap version is the one that
+carries over to problems without a neat formula.
+
+## Pattern 2: choose now, take it back later
+
+Here the twist is that you don't know the best choice yet when you have to move on. So **commit provisionally**, and
+when a limit is hit, **take back the least valuable commitment** so far. The heap keeps those commitments ordered, so
+the one to undo is on top.
+
+In [Furthest Building You Can Reach](/dsa/furthest-building-you-can-reach/), every climb gets a ladder for now. When
+there are more climbs than ladders, the smallest of them gets bricks instead: a min-heap of the laddered climbs puts it
+on top.
+
+<Viz client:visible approach="ladders" />
+
+In [Minimum Number of Refueling Stops](/dsa/minimum-number-of-refueling-stops/), you drive without stopping, pushing
+every station you pass into a max-heap. Only when the fuel runs out do you decide that you *did* stop somewhere, and
+you pick the biggest station passed.
+
+<Viz client:visible approach="refuel" />
+
+## Why taking it back is safe
+
+Both work because only **which** choices you make matters, not when you made them. A ladder can go on any climb so
+far; the fuel from any station passed would have been in the tank by now. So delaying the decision loses nothing,
+and it means each decision is made with everything you've seen, which is why it can be the best one.
+
+When a problem has that shape (a limited number of special choices, and the order doesn't change their value), try
+pattern 2: commit to everything, and fix the worst commitment whenever the limit is crossed.
+
+## Interview theory
+
+<QA q="How do you know a heap will help a greedy algorithm?">
+When each step needs the best of a set of options that changes as you go: new options appear and chosen ones leave. A
+heap gives that best option in O(log n) per change, instead of re-scanning every time.
+</QA>
+
+<QA q="What is the 'regret' or 'take it back' greedy?">
+Make every choice provisionally, keeping the choices in a heap. When a limit is exceeded, undo the least valuable
+choice, which is on top of the heap. It works when only the set of choices matters, not the order they were made in.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

@@ -1,0 +1,83 @@
+---
+title: Reorganize String
+leetcode: { number: 767, url: "https://leetcode.com/problems/reorganize-string/" }
+difficulty: Medium
+topics: [Heap, Greedy, String, Counting]
+added: 2026-12-04
+summary: "Rearrange a string so no two neighbouring letters are equal, or report that it can't be done. Compares always placing the most frequent letter that differs from the last with filling every other position, most frequent first."
+insight: "It's possible exactly when no letter appears more than ceil(n / 2) times. Then fill positions 0, 2, 4, … and afterwards 1, 3, 5, …, starting with the most frequent letter: copies of one letter always land two apart."
+reads: [heaps, heap-greedy]
+best: { time: "O(n)", space: "O(1)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { questions } from "./quiz";
+import { Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a string `s`. Rearrange its letters so that no two neighbouring letters are the same, and return any such arrangement, or an empty string if none exists.
+
+For `aaabbcd` one answer is `abacabd`. For `aaab` there is none: a appears 3 times in 4 places.
+
+## The key question
+
+> **When is it impossible, and when it isn't, how can you be sure the spacing works?**
+
+If one letter fills more than half the positions (rounded up), two of its copies must touch. Otherwise, putting the most frequent letter on every other position from the start keeps its copies apart, and the rest fill in after it.
+
+## Approach 1: Always place the most frequent letter that differs
+
+Keep a max-heap of letter counts. At each step take the letter with the most left; if it's the same as the last one written, take the next one instead and put the first back. If only the same letter is left, it's impossible.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log 26)" space="O(26)">
+**Time.** Each letter written costs heap work over at most 26 letters: **O(n log 26)**.
+
+**Space.** The heap: **O(1)**.
+
+**What it wastes:** a heap where one count and a fixed placement order are enough.
+</Complexity>
+
+## Approach 2: Fill every other position, most frequent first (optimal)
+
+Count the letters. If the most frequent appears more than ceil(n / 2) times, return "". Otherwise go through the letters from most to least frequent, writing them at positions 0, 2, 4, … and then 1, 3, 5, ….
+
+<Viz client:visible approach="evens" />
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass to count and one to place: **O(n)**.
+
+**Space.** 26 counts, besides the answer: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Always place the most frequent letter that differs | O(n log 26) | O(26) | Most frequent first |
+| Fill every other position, most frequent first | **O(n)** | O(1) | Even positions, then odd |
+
+Both approaches are O(n) for a fixed alphabet, so there's no growth chart. The second simply needs no heap.
+
+## Common mistakes
+
+- **Not starting with the most frequent letter.** If it doesn't take the first even positions, it can run out of room.
+- **Using n / 2 instead of ceil(n / 2).** For odd lengths one letter can take the extra position: "aba" is fine.
+- **Writing the same letter twice in a row in the heap version.** Check the last letter written before placing the top one.
+
+## Check yourself
+
+<Quiz client:visible title="Reorganize String" questions={questions} />
+
+## Related problems
+
+- [Task Scheduler](/dsa/task-scheduler/). The same greedy with a longer gap.
+- [Sort Characters By Frequency](/dsa/sort-characters-by-frequency/). Counting and ordering letters.
+- [Greedy with a heap](/concepts/heap-greedy/). The best option, every step.

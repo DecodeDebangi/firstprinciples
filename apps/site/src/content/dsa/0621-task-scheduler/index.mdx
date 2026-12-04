@@ -1,0 +1,84 @@
+---
+title: Task Scheduler
+leetcode: { number: 621, url: "https://leetcode.com/problems/task-scheduler/" }
+difficulty: Medium
+topics: [Heap, Greedy, Hash map, Counting]
+added: 2026-12-04
+summary: "Schedule tasks with a cooldown between copies of the same task, using the fewest time units. Goes from running the clock with a heap of remaining counts to counting the frames the most frequent task forces."
+insight: "The most frequent task decides the shape: its copies, n units apart, mark out (top − 1) frames of n + 1 units plus a last row for the tasks tied for most. Everything else fills the gaps; if it overflows them, no time is idle at all."
+reads: [heaps, heap-greedy]
+best: { time: "O(n)", space: "O(1)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of tasks, each a letter, and a cooldown `n`. Each time unit runs one task or stays idle, and two copies of the same task must have at least `n` units between them. Return the fewest time units to run every task.
+
+For `AAAABBC` and `n = 2` the answer is 10, for example A B C A B idle A idle idle A.
+
+## The key question
+
+> **Which task decides how long the schedule must be?**
+
+The one with the most copies. Its copies need n units between each, so it alone forces (top − 1) × (n + 1) + 1 units. Other tasks only add time if there are too many to fit in the gaps.
+
+## Approach 1: Run the clock: always the task with the most left
+
+Keep a max-heap of remaining counts and a queue of tasks cooling down. Each time unit, run the task with the most copies left (or stay idle), move it to the queue until its cooldown ends, then put it back.
+
+<Viz client:visible approach="simulate" />
+
+<Complexity time="O(answer · log 26)" space="O(26)">
+**Time.** One loop pass per time unit, idle or not, with heap work over at most 26 tasks: **O(answer · log 26)**.
+
+**Space.** The heap and queue hold at most 26 tasks: **O(1)**.
+
+**What it wastes:** ticking through idle units one by one, when their number can be counted directly.
+</Complexity>
+
+## Approach 2: Count the frames around the most frequent task (optimal)
+
+Find the largest count, top, and how many tasks share it, ties. The answer is max((top − 1) × (n + 1) + ties, number of tasks).
+
+<Viz client:visible approach="formula" />
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass to count: **O(n)**.
+
+**Space.** 26 counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Run the clock: always the task with the most left | O(answer · log 26) | O(26) | Simulate greedily |
+| Count the frames around the most frequent task | **O(n)** | O(1) | Frames around the top task |
+
+<GrowthChart client:visible series={growth} caption="Operations for 2n tasks, half of them A, with n = 3." />
+
+## Common mistakes
+
+- **Forgetting the ties.** Every task with the top count adds one unit to the last row.
+- **Forgetting the max with the number of tasks.** With many different tasks, no idles are needed and the answer is just their number.
+- **Running a task as soon as it's ready.** The greedy choice is the one with the most copies left, not the first available.
+
+## Check yourself
+
+<Quiz client:visible title="Task Scheduler" questions={questions} />
+
+## Related problems
+
+- [Reorganize String](/dsa/reorganize-string/). The same greedy with a gap of one.
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). Counting first.
+- [Greedy with a heap](/concepts/heap-greedy/). The best option, every step.
