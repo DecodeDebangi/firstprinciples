@@ -1,0 +1,76 @@
+---
+title: "Lazy deletion: removing from the middle of a heap"
+topic: Heaps
+kind: Explainer
+order: 4
+summary: A heap can remove its top quickly but not a value buried inside it. Lazy deletion sidesteps that, by marking values as gone and throwing them away only when they reach the top. It's what makes heaps work for sliding windows, with the cost of a heap that holds some stale values.
+added: 2026-12-04
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+A [heap](/concepts/heaps/) is quick at two things: adding a value, and removing the top. It's slow at a third:
+removing some other value. The heap only keeps parents above their children, so a value that isn't on top could be
+anywhere, and finding it takes O(n).
+
+That's a problem whenever values must leave for reasons of their own, like a sliding window where the oldest value
+drops out each step, whatever its size.
+
+## The trick: remove it later
+
+Notice that a heap is only ever **read at the top**. A value that should be gone does no harm while it's buried; it only
+matters if it reaches the top and gets used. So:
+
+1. When a value should leave, don't search for it. **Mark it as gone**: keep its position, or a count of gone values.
+2. Before reading the top, **pop every gone value** sitting there.
+
+## Sliding window maximum
+
+A max-heap of (value, position) gives the biggest value seen so far. When the top's position has slipped out of the
+window, pop it; values that left the window further down stay until they surface (shown faded).
+
+<Viz client:visible approach="max" />
+
+This problem also has an O(n) answer with a deque, shown on [Sliding Window
+Maximum](/dsa/sliding-window-maximum/). Lazy deletion is the one that generalises to the next problem.
+
+## Sliding window median
+
+Two heaps keep the window split into a low half and a high half, so the median sits on their tops, as in [Find Median
+from Data Stream](/dsa/find-median-from-data-stream/). When a value leaves, it might be deep in either heap. Count it as
+gone, adjust that half's count of live values, and pop it when it reaches a top.
+
+<Viz client:visible approach="median" />
+
+The one subtlety: balancing the halves must use the counts of **live** values, not the heaps' sizes, since stale values
+are still inside them.
+
+## What it costs, and the alternatives
+
+Each value is pushed once and popped once, so the total work stays O(n log n). The price is memory and size: the heap
+can hold stale values, up to O(n) of them, which also makes each operation O(log n) instead of O(log k).
+
+When that's a problem:
+
+- A **balanced BST** ([ordered set](/concepts/ordered-sets/)) removes any value in O(log k) directly, and finds the
+  smallest, largest or middle.
+- An **indexed heap** remembers where each value sits so it can be removed in O(log n), at the cost of more bookkeeping.
+- For maximum or minimum only, a **monotonic deque** does it in O(n) overall.
+
+## Interview theory
+
+<QA q="How do you remove an arbitrary element from a heap?">
+Either keep an index of positions so it can be found and sifted out in O(log n), or use lazy deletion: mark it as
+removed and discard it when it reaches the top. Lazy deletion is simpler and usually enough.
+</QA>
+
+<QA q="What's the catch with lazy deletion?">
+The heap holds stale entries, so it can grow larger than the live data, and every count that matters (like how many
+values each half holds) must count live values only.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

@@ -1,0 +1,84 @@
+---
+title: Sliding Window Median
+leetcode: { number: 480, url: "https://leetcode.com/problems/sliding-window-median/" }
+difficulty: Hard
+topics: [Heap, Sliding window, Hash map]
+added: 2026-12-04
+summary: "Report the median of every window of k consecutive numbers. Goes from sorting each window to two heaps, a low half and a high half, with values that leave removed lazily."
+insight: "Split the window into a low half in a max-heap and a high half in a min-heap; the median sits on their tops. A leaving value may be deep inside a heap, so count it as gone and pop it only when it reaches a top, balancing the halves by live values."
+reads: [heaps-in-practice, lazy-deletion]
+best: { time: "O(n log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list `nums` and a window size `k`. For every window of k consecutive numbers, return its median: the middle value when the window is sorted, or the mean of the two middle values when k is even.
+
+For `5, 2, 8, 1, 9, 3, 7, 4` and `k = 4`, the first window `5, 2, 8, 1` sorted is 1, 2, 5, 8, so its median is (2 + 5) / 2 = 3.5.
+
+## The key question
+
+> **What makes a running median easy, and what's different in a window?**
+
+Two heaps holding the low and high halves give the median from their tops, as in Find Median from Data Stream. The window adds removals from the middle of a heap, which lazy deletion handles.
+
+## Approach 1: Sort every window
+
+For each window, copy its k values, sort them, and take the middle (or the mean of the two middle values).
+
+<Viz client:visible approach="sort" />
+
+<Complexity time="O(n · k log k)" space="O(k)">
+**Time.** Sorting each of the n − k + 1 windows: **O(n · k log k)**.
+
+**Space.** One sorted copy: **O(k)**.
+
+**What it wastes:** re-sorting k − 1 values that were already in order in the last window.
+</Complexity>
+
+## Approach 2: Two heaps, with removals done lazily (optimal)
+
+Add each new value to the low half if it's no bigger than low's top, otherwise to the high half. Mark the leaving value as gone and take 1 off its half's live count. Rebalance so low holds ceil(k / 2) live values, pop gone values off both tops, and read the median from the tops.
+
+<Viz client:visible approach="heaps" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Each value is pushed, moved and popped a few times at O(log n) each: **O(n log n)**.
+
+**Space.** The heaps can hold stale values, plus the gone counts: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort every window | O(n · k log k) | O(k) | Sort each window |
+| Two heaps, with removals done lazily | **O(n log n)** | O(n) | Two halves, lazy removals |
+
+<GrowthChart client:visible series={growth} caption="Operations for 4n numbers with a window of n." />
+
+## Common mistakes
+
+- **Balancing by heap size.** Stale values are still inside; balance by live counts.
+- **Deciding which half a leaving value is in after popping.** Compare it with low's top before marking it gone.
+- **Integer division for the even median.** The mean of the two middle values can end in .5.
+
+## Check yourself
+
+<Quiz client:visible title="Sliding Window Median" questions={questions} />
+
+## Related problems
+
+- [Find Median from Data Stream](/dsa/find-median-from-data-stream/). Two heaps without removals.
+- [Sliding Window Maximum](/dsa/sliding-window-maximum/). A window over a heap, removing lazily.
+- [Lazy deletion](/concepts/lazy-deletion/). Removing from the middle of a heap.

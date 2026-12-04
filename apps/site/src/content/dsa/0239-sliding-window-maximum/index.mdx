@@ -1,0 +1,84 @@
+---
+title: Sliding Window Maximum
+leetcode: { number: 239, url: "https://leetcode.com/problems/sliding-window-maximum/" }
+difficulty: Hard
+topics: [Sliding window, Heap, Monotonic stack]
+added: 2026-12-04
+summary: "Report the largest value in every window of k consecutive numbers. Goes from a max-heap that drops old tops lazily to a deque that keeps only values that could still be a maximum."
+insight: "A value with a bigger one after it in the window can never be the maximum again. Drop it, and what's left (kept in a deque) decreases from front to back, so the front is the window's maximum."
+reads: [heaps, lazy-deletion, monotonic-stack-patterns]
+best: { time: "O(n)", space: "O(k)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list `nums` and a window size `k`. Slide a window of k consecutive numbers from the start to the end, one step at a time, and return the largest number in each window.
+
+For `4, 2, 12, 3, 8, 6, 1, 7` and `k = 3`, the answer is `12, 12, 12, 8, 8, 7`. (Checking each window separately costs O(n · k).)
+
+## The key question
+
+> **Which values can still become a window's maximum?**
+
+Only those with no bigger value after them in the window: once a bigger value arrives, the smaller one before it leaves the window first and is never the largest again. Those survivors are in decreasing order.
+
+## Approach 1: A max-heap, dropping old tops lazily
+
+Push (value, position) into a max-heap. Before reading the top, pop it while its position has left the window. Values that left further down stay until they surface.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Each value is pushed and popped at most once, on a heap that can hold up to n values: **O(n log n)**.
+
+**Space.** The heap, stale values included: **O(n)**.
+
+**What it wastes:** keeping values that can never be the maximum again, and paying log n to order them.
+</Complexity>
+
+## Approach 2: A deque of positions, values decreasing (optimal)
+
+Keep positions in a deque whose values decrease from front to back. A new value first removes every value at the back that's no bigger, then joins. If the front has left the window, remove it. The front is the maximum.
+
+<Viz client:visible approach="deque" />
+
+<Complexity time="O(n)" space="O(k)">
+**Time.** Each position enters and leaves the deque once: **O(n)**.
+
+**Space.** At most k positions: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| A max-heap, dropping old tops lazily | O(n log n) | O(n) | Lazy deletion |
+| A deque of positions, values decreasing | **O(n)** | O(k) | Only possible maxima |
+
+<GrowthChart client:visible series={growth} caption="Operations for n numbers with a window of 8." />
+
+## Common mistakes
+
+- **Storing values instead of positions.** The position is what says whether the front has left the window.
+- **Removing values that are bigger than the new one.** Only smaller or equal ones are hopeless; bigger ones may still be a maximum.
+- **Checking the window's left edge before adding.** Add the new position first, then drop the front if it's out.
+
+## Check yourself
+
+<Quiz client:visible title="Sliding Window Maximum" questions={questions} />
+
+## Related problems
+
+- [Sliding Window Median](/dsa/sliding-window-median/). Lazy deletion with two heaps.
+- [Daily Temperatures](/dsa/daily-temperatures/). The same "drop what's beaten" stack, without a window.
+- [Lazy deletion](/concepts/lazy-deletion/). Removing from the middle of a heap.
