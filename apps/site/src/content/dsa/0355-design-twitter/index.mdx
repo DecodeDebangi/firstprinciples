@@ -1,0 +1,84 @@
+---
+title: Design Twitter
+leetcode: { number: 355, url: "https://leetcode.com/problems/design-twitter/" }
+difficulty: Medium
+topics: [Heap, Design, Hash map, Linked list]
+added: 2026-12-04
+summary: "Design a tiny social network: post, follow, unfollow, and show the 10 newest tweets from you and everyone you follow. Goes from gathering and sorting every relevant tweet to merging the users' tweet lists newest first with a heap."
+insight: "Each user's tweets are already in time order, so a feed is a merge of a few sorted lists, newest first. A max-heap of each followed user's newest tweet gives the next one in the feed, and popping it brings in that user's next newest. Stop after 10."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(F + 10 log F) per feed", space: "O(users + tweets)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Design a class with four operations: `postTweet(user, tweetId)`, `follow(a, b)` (a starts following b), `unfollow(a, b)`, and `getNewsFeed(user)`, which returns up to 10 of the newest tweets posted by the user or anyone they follow, newest first.
+
+In the animation, write operations like `post 1 11, follow 1 2, feed 1`. In the example, user 1's first feed shows 12, 22, 31, 21, 11; after unfollowing user 3, it shows 12, 22, 21, 11.
+
+## The key question
+
+> **What's already in order, and how much of it does a feed need?**
+
+Each user's own tweets are in time order, and a feed needs only the 10 newest across a few users. Merging those few sorted lists newest first, and stopping at 10, never touches the older tweets.
+
+## Approach 1: Gather every tweet, sort by time
+
+For a feed, collect every tweet by the user and everyone they follow, sort them newest first, and keep 10.
+
+<Viz client:visible approach="sort" />
+
+<Complexity time="O(T log T) per feed" space="O(T)">
+**Time.** Sorting all T tweets from those users: **O(T log T)** per feed.
+
+**Space.** The gathered tweets: **O(T)**.
+
+**What it wastes:** sorting every old tweet when only the newest 10 are shown.
+</Complexity>
+
+## Approach 2: Merge the newest tweets with a heap (optimal)
+
+For a feed, push each followed user's newest tweet (with its time and its place in their list) into a max-heap. Pop the newest, add it to the feed, and push that user's next older tweet. Stop after 10 or when the heap is empty.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(F + 10 log F) per feed" space="O(F)">
+**Time.** Building the heap is O(F) for F users; at most 10 pops and pushes: **O(F + 10 log F)**.
+
+**Space.** The heap holds one tweet per user: **O(F)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Gather every tweet, sort by time | O(T log T) per feed | O(T) | Sort everything |
+| Merge the newest tweets with a heap | **O(F + 10 log F) per feed** | O(F) | A k-way merge, stopped early |
+
+<GrowthChart client:visible series={growth} caption="Operations for one feed over 3 followed users who posted n tweets in all." />
+
+## Common mistakes
+
+- **Leaving out the user's own tweets.** A feed includes them.
+- **Letting a user follow themselves twice.** Following yourself changes nothing; skip it.
+- **Merging all tweets before taking 10.** Stop the merge as soon as 10 are found.
+
+## Check yourself
+
+<Quiz client:visible title="Design Twitter" questions={questions} />
+
+## Related problems
+
+- [Merge k Sorted Lists](/dsa/merge-k-sorted-lists/). The merge behind the feed.
+- [Find Median from Data Stream](/dsa/find-median-from-data-stream/). Another class built on heaps.
+- [Heaps in practice](/concepts/heaps-in-practice/). Merging sorted lists with a heap.

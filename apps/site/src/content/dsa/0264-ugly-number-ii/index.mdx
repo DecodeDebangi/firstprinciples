@@ -1,0 +1,84 @@
+---
+title: Ugly Number II
+leetcode: { number: 264, url: "https://leetcode.com/problems/ugly-number-ii/" }
+difficulty: Medium
+topics: [Heap, Dynamic programming, Math]
+added: 2026-12-04
+summary: "Find the n-th number whose only prime factors are 2, 3 and 5. Goes from a min-heap that generates them in order to merging three sorted lists with three pointers."
+insight: "Every such number after 1 is 2, 3 or 5 times a smaller one. So the sequence is the merge of three lists: itself times 2, times 3 and times 5. Three pointers into the sequence produce the next number each step, skipping repeats."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+An ugly number is a positive whole number whose only prime factors are 2, 3 and 5 (1 counts). Given n, return the n-th ugly number.
+
+They begin 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, …, so for n = 10 the answer is 12. (7 and 11 aren't ugly.)
+
+## The key question
+
+> **How can the numbers be generated in order instead of tested one by one?**
+
+Each one is a smaller one times 2, 3 or 5. Taking the smallest not yet used and multiplying it out produces them all; a min-heap does that, and since there are only three multipliers, three pointers can replace the heap.
+
+## Approach 1: A min-heap of numbers still to come
+
+Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2, 3 and 5 that haven't been seen.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** n pops and up to 3n pushes: **O(n log n)**.
+
+**Space.** The heap and the seen set: **O(n)**.
+
+**What it wastes:** a heap to merge just three lists, plus a set to avoid repeats.
+</Complexity>
+
+## Approach 2: Three pointers, merging three lists (optimal)
+
+Keep the list so far and three pointers. The candidates are list[i2] × 2, list[i3] × 3 and list[i5] × 5; append the smallest and advance every pointer whose candidate equals it.
+
+<Viz client:visible approach="pointers" />
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One step per number: **O(n)**.
+
+**Space.** The list: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| A min-heap of numbers still to come | O(n log n) | O(n) | Generate with a heap |
+| Three pointers, merging three lists | **O(n)** | O(n) | A three-way merge |
+
+<GrowthChart client:visible series={growth} caption="Operations for the n-th ugly number." />
+
+## Common mistakes
+
+- **Testing every number for factors.** Ugly numbers thin out fast; generating them is far quicker.
+- **Advancing only one pointer on a tie.** 6 is 2 × 3 and 3 × 2; advance both, or 6 is added twice.
+- **Forgetting 1.** It's the first ugly number.
+
+## Check yourself
+
+<Quiz client:visible title="Ugly Number II" questions={questions} />
+
+## Related problems
+
+- [Merge k Sorted Lists](/dsa/merge-k-sorted-lists/). The same merge with a heap of heads.
+- [Kth Smallest Element in a Sorted Matrix](/dsa/kth-smallest-element-in-a-sorted-matrix/). Generating values in order.
+- [Heaps in practice](/concepts/heaps-in-practice/). Merging sorted lists.

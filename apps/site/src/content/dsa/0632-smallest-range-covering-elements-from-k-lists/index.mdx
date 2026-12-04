@@ -1,0 +1,84 @@
+---
+title: Smallest Range Covering Elements from K Lists
+leetcode: { number: 632, url: "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/" }
+difficulty: Hard
+topics: [Heap, Sliding window, Sorting]
+added: 2026-12-04
+summary: "Find the smallest range that contains at least one number from each of k sorted lists. Compares merging everything and sliding a window with holding one value per list in a heap and always advancing the smallest."
+insight: "Hold one value from each list; they span a range that covers every list. The only change that can make it tighter is replacing the smallest held value with the next from its list. A min-heap gives the smallest, a variable tracks the largest, and you stop when a list runs out."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(N log k)", space: "O(k)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get k lists of numbers, each in increasing order. Find the smallest range [a, b] that includes at least one number from every list. A range is smaller if it's narrower, or equally narrow and starts lower.
+
+In the animation, separate the lists with commas. For `3 10 15, 2 7 14, 5 9 20` the answer is [2, 5] (2 from the second list, 3 from the first, 5 from the third). [7, 10] is just as narrow, but starts later.
+
+## The key question
+
+> **Holding one value from each list, which one should change to tighten the range?**
+
+The smallest. Replacing the largest with a later value only makes the range wider, and replacing a middle value doesn't move either end. Moving the smallest up is the only way the start can rise.
+
+## Approach 1: Merge everything, then slide a window
+
+Merge all the numbers into one sorted list, each tagged with its list. Slide a window over it: grow on the right, and whenever it holds every list, record it and shrink from the left.
+
+<Viz client:visible approach="window" />
+
+<Complexity time="O(N log N)" space="O(N)">
+**Time.** Sorting all N numbers dominates: **O(N log N)**; the window itself is O(N).
+
+**Space.** The merged list: **O(N)**.
+
+**What it wastes:** sorting everything up front, when the lists are already sorted.
+</Complexity>
+
+## Approach 2: A heap of one value per list, tracking the max (optimal)
+
+Start a min-heap with each list's first value, and note the largest. Repeatedly: the range [smallest, largest] is a candidate; pop the smallest and push the next value from its list, updating the largest. Stop when the popped value was the last of its list.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(N log k)" space="O(k)">
+**Time.** Each of the N values enters the heap at most once, at O(log k): **O(N log k)**.
+
+**Space.** One value per list: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Merge everything, then slide a window | O(N log N) | O(N) | Window over a merge |
+| A heap of one value per list, tracking the max | **O(N log k)** | O(k) | Advance the smallest |
+
+<GrowthChart client:visible series={growth} caption="Operations for three lists of n numbers each." />
+
+## Common mistakes
+
+- **Advancing the largest value.** That only widens the range.
+- **Forgetting to update the largest.** The new value from a list may be the new maximum.
+- **Continuing after a list runs out.** Without a value from that list nothing can cover every list.
+
+## Check yourself
+
+<Quiz client:visible title="Smallest Range Covering Elements from K Lists" questions={questions} />
+
+## Related problems
+
+- [Merge k Sorted Lists](/dsa/merge-k-sorted-lists/). The same heap of heads.
+- [Sliding Window Maximum](/dsa/sliding-window-maximum/). Another window over sorted positions.
+- [Heaps in practice](/concepts/heaps-in-practice/). Merging sorted lists.
