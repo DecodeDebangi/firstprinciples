@@ -1,0 +1,84 @@
+---
+title: Top K Frequent Words
+leetcode: { number: 692, url: "https://leetcode.com/problems/top-k-frequent-words/" }
+difficulty: Medium
+topics: [Heap, Hash map, Sorting, String]
+added: 2026-12-04
+summary: "Return the k most frequent words, ties broken alphabetically. Goes from sorting every distinct word to keeping only the best k in a small min-heap, the weakest of them on top."
+insight: "Keep a min-heap of at most k words, ordered so the weakest kept word is on top. Each new word goes in, and if that makes k + 1, the weakest leaves. The heap never grows past k + 1, so each step is O(log k)."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n + m log k)", space: "O(m)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of words and a number k. Return the k words that appear most often, most frequent first. Words that appear equally often are ordered alphabetically.
+
+For `go, at, go, to, at, go, up, to, at, be` and `k = 2`, the answer is `at, go`: both appear three times, and at comes first alphabetically.
+
+## The key question
+
+> **Do you need every word in order, or only the top k?**
+
+Only the top k. A heap that holds just k words, with the weakest of them on top, can decide in O(log k) whether a new word belongs, without ordering the rest.
+
+## Approach 1: Count, then sort every word
+
+Count each word, then sort all the different words: most frequent first, alphabetical on ties. Take the first k.
+
+<Viz client:visible approach="sort" />
+
+<Complexity time="O(n + m log m)" space="O(m)">
+**Time.** Counting is O(n); sorting the m different words is **O(m log m)**.
+
+**Space.** The counts: **O(m)**.
+
+**What it wastes:** ordering words that are nowhere near the top k.
+</Complexity>
+
+## Approach 2: Count, then keep the best k in a small heap (optimal)
+
+Count each word. Push each distinct word into a min-heap where weaker means a smaller count, or the same count and later in the alphabet. Whenever the heap holds k + 1 words, pop the weakest. At the end, pop them all and reverse.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n + m log k)" space="O(m)">
+**Time.** Counting is O(n); each of the m words costs O(log k) heap work: **O(n + m log k)**.
+
+**Space.** The counts, plus a heap of k + 1: **O(m)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count, then sort every word | O(n + m log m) | O(m) | Sort everything |
+| Count, then keep the best k in a small heap | **O(n + m log k)** | O(m) | A heap of size k |
+
+<GrowthChart client:visible series={growth} caption="Operations for m different words, k = 3. Counting the words is the same in both, so the gap comes from sorting all m against a heap of 4." />
+
+## Common mistakes
+
+- **Using a max-heap of everything.** It works, but it holds all m words; the size-k min-heap is the point.
+- **Getting the tie order backwards.** In the min-heap, the weaker word on a tie is the one later in the alphabet.
+- **Forgetting to reverse.** Popping the min-heap gives weakest first.
+
+## Check yourself
+
+<Quiz client:visible title="Top K Frequent Words" questions={questions} />
+
+## Related problems
+
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). The same with numbers, without the tie rule.
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). A size-k heap for one value.
+- [Heaps in practice](/concepts/heaps-in-practice/). The size-k heap pattern.

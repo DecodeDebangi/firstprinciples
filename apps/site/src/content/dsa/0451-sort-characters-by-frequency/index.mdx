@@ -1,0 +1,84 @@
+---
+title: Sort Characters By Frequency
+leetcode: { number: 451, url: "https://leetcode.com/problems/sort-characters-by-frequency/" }
+difficulty: Medium
+topics: [Heap, Hash map, Sorting, String]
+added: 2026-12-04
+summary: "Rearrange a string so the most frequent characters come first. Goes from sorting every character by its count to ordering only the different characters with a heap."
+insight: "Only the different characters need ordering, not every character. Count them, put one (count, character) item each in a max-heap, and pop them in order, writing each character as many times as it appears."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n + d log d)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a string `s`. Return it rearranged so that characters appearing more often come first, with all copies of a character together. Characters with equal counts can come in any order.
+
+For `bananas` the answer is `aaannbs` (or `aaannsb`): a appears 3 times, n twice, b and s once.
+
+## The key question
+
+> **How many things actually need to be put in order?**
+
+Only the different characters, d of them, which is at most the alphabet's size. Sorting all n characters orders each copy separately; a heap of the d different ones orders each character once.
+
+## Approach 1: Sort every character by its count
+
+Count each character, then sort all of s's characters by their counts, highest first, keeping equal characters together.
+
+<Viz client:visible approach="sort" />
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Sorting all n characters: **O(n log n)**.
+
+**Space.** The sorted copy: **O(n)**.
+
+**What it wastes:** ordering each copy of a character separately, when they all go together.
+</Complexity>
+
+## Approach 2: Count, then a heap of the different characters (optimal)
+
+Count each character. Build a max-heap of (count, character) for each different character, then pop them in order, writing each character count times.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n + d log d)" space="O(n)">
+**Time.** Counting is O(n); ordering the d different characters is O(d log d): **O(n + d log d)**.
+
+**Space.** The counts and the answer: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort every character by its count | O(n log n) | O(n) | Sort all n |
+| Count, then a heap of the different characters | **O(n + d log d)** | O(n) | Order the d different characters |
+
+<GrowthChart client:visible series={growth} caption="Operations for a string of n characters from a 10-letter alphabet." />
+
+## Common mistakes
+
+- **Splitting a character's copies.** All of them must be together, so write each one count times in one go.
+- **Sorting the characters alphabetically.** The order is by count; ties may go either way.
+- **Using a min-heap without reversing.** Pop order must be most frequent first.
+
+## Check yourself
+
+<Quiz client:visible title="Sort Characters By Frequency" questions={questions} />
+
+## Related problems
+
+- [Top K Frequent Words](/dsa/top-k-frequent-words/). Counting, then ordering only what's needed.
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). Counts, a heap, and buckets.
+- [Heaps: how push and pop stay O(log n)](/concepts/heaps/). Building a heap in O(n).

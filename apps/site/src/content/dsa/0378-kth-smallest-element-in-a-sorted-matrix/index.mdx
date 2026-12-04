@@ -1,0 +1,84 @@
+---
+title: Kth Smallest Element in a Sorted Matrix
+leetcode: { number: 378, url: "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/" }
+difficulty: Medium
+topics: [Heap, Matrix, Sorting, Binary search]
+added: 2026-12-04
+summary: "Find the k-th smallest value in a square matrix whose rows and columns are sorted. Goes from sorting every value to merging the rows with a heap of row heads, popped k − 1 times."
+insight: "Each row is a sorted list, so this is merging n sorted lists. A min-heap holds one candidate per row (its smallest value not yet taken). Pop the smallest, push the next value from its row, and after k − 1 pops the top is the answer."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n + k log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get an n × n matrix whose every row and every column is in increasing order, and a number k. Return the k-th smallest value in the whole matrix (counting repeats).
+
+For the matrix `2 4 9, 3 8 10, 7 11 14` and `k = 5`, the answer is 8: in order the values are 2, 3, 4, 7, 8, ….
+
+## The key question
+
+> **Which values could be the next smallest, at any moment?**
+
+Only the smallest untaken value of each row, since every row is sorted. That's n candidates, and a min-heap of them gives the next smallest in O(log n).
+
+## Approach 1: Put every value in one list and sort it
+
+Copy all n² values into one list, sort it, and take position k.
+
+<Viz client:visible approach="sort" />
+
+<Complexity time="O(n² log n)" space="O(n²)">
+**Time.** Sorting n² values: **O(n² log n)**.
+
+**Space.** The copy: **O(n²)**.
+
+**What it wastes:** ignoring that each row is already sorted, and ordering values far past position k.
+</Complexity>
+
+## Approach 2: A heap of row heads, popped k − 1 times (optimal)
+
+Push each row's first value into a min-heap. Then k − 1 times: pop the smallest, and push the next value in its row. The value on top is the k-th smallest.
+
+<Viz client:visible approach="heap" />
+
+<Complexity time="O(n + k log n)" space="O(n)">
+**Time.** Building the heap is O(n); each of the k − 1 pops and pushes is O(log n): **O(n + k log n)**.
+
+**Space.** The heap holds at most one value per row: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Put every value in one list and sort it | O(n² log n) | O(n²) | Sort everything |
+| A heap of row heads, popped k − 1 times | **O(n + k log n)** | O(n) | Merge the rows |
+
+<GrowthChart client:visible series={growth} caption="Operations for an n × n matrix with k = n." />
+
+## Common mistakes
+
+- **Pushing every value at once.** That's just sorting with extra steps; only one candidate per row is needed.
+- **Forgetting the row's next value.** After a pop, its right neighbour becomes that row's candidate.
+- **Popping k times.** After k − 1 pops, the k-th smallest is the one on top.
+
+## Check yourself
+
+<Quiz client:visible title="Kth Smallest Element in a Sorted Matrix" questions={questions} />
+
+## Related problems
+
+- [Merge k Sorted Lists](/dsa/merge-k-sorted-lists/). The same merge with a heap of heads.
+- [Find K Pairs with Smallest Sums](/dsa/find-k-pairs-with-smallest-sums/). A table whose rows are sorted, merged the same way.
+- [Binary search beyond sorted arrays](/concepts/binary-search-on-answers/). The other way: binary search on the value.
