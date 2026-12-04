@@ -1,0 +1,84 @@
+---
+title: Meeting Rooms III
+leetcode: { number: 2402, url: "https://leetcode.com/problems/meeting-rooms-iii/" }
+difficulty: Hard
+topics: [Heap, Sorting, Simulation]
+added: 2026-12-04
+summary: "Assign meetings to rooms, delaying them when every room is busy, and find the room that hosts the most. Goes from scanning every room for every meeting to two heaps: free rooms by number and busy rooms by when they free up."
+insight: "Keep free rooms in a min-heap by number and busy rooms in a min-heap by end time. Before each meeting, move every room that has freed up back to the free heap. Take the lowest free room, or, if none, the busy room that frees up first, delaying the meeting."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(m log n)", space: "O(n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are n rooms, numbered from 0, and a list of meetings with different start times. In order of start, each meeting takes the lowest-numbered free room. If every room is busy, it waits for the room that frees up first (the lowest number if several free up together) and keeps its length. Return the room that hosted the most meetings, the lowest number on a tie.
+
+For 3 rooms and meetings `1 20, 2 10, 3 5, 4 9, 6 8` the answer is 1: rooms 1 and 2 each host two meetings, and room 1 has the lower number.
+
+## The key question
+
+> **What two questions does each meeting ask?**
+
+Which free room has the lowest number, and if none is free, which busy room frees up first. Each is the top of a heap: one of free rooms by number, one of busy rooms by end time.
+
+## Approach 1: For each meeting, scan every room
+
+Track when each room frees up. For each meeting, scan for the lowest room that's free at its start; if none, scan for the room that frees up earliest and push the meeting back.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(m · n)" space="O(n)">
+**Time.** Every meeting scans all n rooms: **O(m · n)** after sorting.
+
+**Space.** One end time per room: **O(n)**.
+
+**What it wastes:** checking every room when only the best free one, or the first to free up, matters.
+</Complexity>
+
+## Approach 2: Two heaps: free rooms and busy rooms (optimal)
+
+Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, room). For each meeting, move every busy room that ends by its start into the free heap. Pop the lowest free room, or else the first busy room to free up, delaying the meeting to start when it does.
+
+<Viz client:visible approach="heaps" />
+
+<Complexity time="O(m log n)" space="O(n)">
+**Time.** Each meeting moves rooms between heaps a few times, at O(log n) each: **O(m log n)** after sorting.
+
+**Space.** The two heaps: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| For each meeting, scan every room | O(m · n) | O(n) | Scan the rooms |
+| Two heaps: free rooms and busy rooms | **O(m log n)** | O(n) | Two heaps of rooms |
+
+<GrowthChart client:visible series={growth} caption="Operations for n rooms and 4n meetings." />
+
+## Common mistakes
+
+- **Delaying the meeting to the wrong end.** A delayed meeting keeps its length: it ends at (when the room frees) + (end − start).
+- **Freeing only one room per meeting.** Every room that has ended by the start goes back to the free heap.
+- **Breaking ties by end time alone.** Rooms that free up together go by lowest number.
+
+## Check yourself
+
+<Quiz client:visible title="Meeting Rooms III" questions={questions} />
+
+## Related problems
+
+- [Single-Threaded CPU](/dsa/single-threaded-cpu/). A simulation with a heap of what's waiting.
+- [Merge Intervals](/dsa/merge-intervals/). Meetings as intervals, sorted by start.
+- [Heaps in practice](/concepts/heaps-in-practice/). Heaps for what's best right now.

@@ -1,0 +1,84 @@
+---
+title: Total Cost to Hire K Workers
+leetcode: { number: 2462, url: "https://leetcode.com/problems/total-cost-to-hire-k-workers/" }
+difficulty: Medium
+topics: [Heap, Two pointers, Simulation]
+added: 2026-12-04
+summary: "Hire k workers one session at a time, each time picking the cheapest among the first and last few still available. Goes from scanning both ends every session to two heaps that refill from the middle."
+insight: "The candidates are a block at each end. Keep each block in its own min-heap, compare the two tops, hire the cheaper (the front one on a tie), and refill that side from the middle with a pointer."
+reads: [heaps, heaps-in-practice]
+best: { time: "O((k + c) log c)", space: "O(c)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get the `costs` of workers in a line, a number of hiring sessions `k`, and a number `candidates`. In each session, only the first `candidates` and the last `candidates` workers still available are considered (everyone, if that covers them all). Hire the cheapest of them, the lower position on a tie. Return the total cost of the k hires.
+
+For costs `10, 2, 7, 4, 9, 3, 8, 6`, k = 3 and candidates = 2, the hires cost 2, 6 and 3: total 11.
+
+## The key question
+
+> **What changes from one session to the next?**
+
+Only one worker leaves, from one end's block, and the next worker in from the middle takes their place. Two heaps, one per end, keep each block's cheapest on top as that happens.
+
+## Approach 1: Each session, scan both ends
+
+In every session, gather the candidates from both ends of those still available and scan them for the cheapest.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(k · c)" space="O(n)">
+**Time.** Each of the k sessions scans up to 2c candidates: **O(k · c)**.
+
+**Space.** The list of available workers: **O(n)**.
+
+**What it wastes:** rescanning the same candidates every session.
+</Complexity>
+
+## Approach 2: Two heaps, one for each end (optimal)
+
+Keep a left heap and a right heap, and two pointers lo and hi to the next workers in from each end. Before each session, top each heap up to c workers without the pointers crossing. Hire the cheaper top (the left on a tie) and add its cost.
+
+<Viz client:visible approach="heaps" />
+
+<Complexity time="O((k + c) log c)" space="O(c)">
+**Time.** Each worker enters a heap at most once and each hire is one pop: **O((k + c) log c)**.
+
+**Space.** The two heaps: **O(c)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Each session, scan both ends | O(k · c) | O(n) | Scan the candidates |
+| Two heaps, one for each end | **O((k + c) log c)** | O(c) | One heap per end |
+
+<GrowthChart client:visible series={growth} caption="Operations for 4n workers, k = n, candidates = n." />
+
+## Common mistakes
+
+- **Letting the pointers cross.** A worker must not be in both heaps; stop refilling when lo passes hi.
+- **Breaking ties toward the right.** On equal costs the front worker has the lower position, so the left heap wins.
+- **Refilling both sides after each hire.** Only the side that lost a worker needs one more.
+
+## Check yourself
+
+<Quiz client:visible title="Total Cost to Hire K Workers" questions={questions} />
+
+## Related problems
+
+- [Kth Largest Element in a Stream](/dsa/kth-largest-element-in-a-stream/). A heap that changes as items arrive.
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). Two pointers closing in from the ends.
+- [Heaps in practice](/concepts/heaps-in-practice/). Heaps for what's best right now.
