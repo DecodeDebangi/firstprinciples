@@ -1,0 +1,83 @@
+---
+title: Find Eventual Safe States
+leetcode: { number: 802, url: "https://leetcode.com/problems/find-eventual-safe-states/" }
+difficulty: Medium
+topics: [Topological sort, Graph, DFS]
+added: 2026-12-05
+summary: "In a directed graph, find every node from which every path ends at a dead end, never in a loop. Compares a depth-first search with three states and peeling nodes off backwards from the dead ends, Kahn style."
+insight: "A node is safe when every arrow out of it leads to a safe node; dead ends are safe to start with. So walk the arrows backwards from the dead ends, marking a node safe once all its ways out are safe. Whatever is never marked can reach a loop."
+reads: [topological-sort, graphs]
+best: { time: "O(V + E)", space: "O(V + E)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { questions } from "./quiz";
+import { Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a directed graph with `n` nodes, numbered `0` to `n − 1`. A node with no arrows out is a **dead end**. A node is **safe** if every path starting from it eventually stops at a dead end. Return all safe nodes in increasing order.
+
+In the animation, arrows are pairs `u, v` for an arrow u → v. In the example, 1 → 3 → 4 → 1 is a loop, so 1, 3 and 4 are unsafe, and so is 0, which can walk into it. 2, 5 and 6 are safe: every path from them ends at 6.
+
+## The key question
+
+> **What makes a node unsafe, and how can safety spread from the dead ends?**
+
+A node is unsafe exactly when some path from it reaches a loop. Safety spreads backwards: a node is safe once **all** of its arrows lead to safe nodes. Counting each node's arrows that aren't known safe yet, and lowering the counts from the dead ends backwards, is Kahn's algorithm on the reversed graph.
+
+## Approach 1: Depth-first with three states
+
+Search from each node. A node is **open** while its paths are being explored and **safe** once every arrow from it led somewhere safe. Meeting an open node again means a loop, so every node on the way is unsafe and simply stays open, which later visits read as unsafe.
+
+<Viz client:visible approach="dfs" />
+
+<Complexity time="O(V + E)" space="O(V + E)">
+**Time.** Each node is explored once, since later visits read its state, and each arrow is followed once: **O(V + E)**.
+
+**Space.** The lists, the states and a call stack up to V deep: **O(V + E)**.
+
+</Complexity>
+
+## Approach 2: Reverse the arrows and peel from the dead ends
+
+Count each node's arrows out. Dead ends have zero: put them in a queue. Take a node, mark it safe, and for each node pointing to it, lower its count; one that reaches zero has only safe ways out, so it joins the queue.
+
+<Viz client:visible approach="peel" />
+
+<Complexity time="O(V + E)" space="O(V + E)">
+**Time.** Each node joins the queue at most once, and each arrow is followed backwards once: **O(V + E)**.
+
+**Space.** The reversed lists, counts and queue: **O(V + E)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race the two on the same graph. Both share one clock that ticks once per operation; each handles every node and arrow once, so they finish close together.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Depth-first with three states | O(V + E) | O(V + E) | Three states, loops stay open |
+| Reverse the arrows and peel from the dead ends | O(V + E) | O(V + E) | Kahn's algorithm, backwards |
+
+Both approaches handle each node and each arrow once, so there's no growth chart: they both grow as O(V + E).
+
+## Common mistakes
+
+- **Calling a node unsafe because it's in a cycle only.** A node that can *reach* a cycle is unsafe too, like 0 in the example.
+- **Using two states.** With only seen and unseen, a node finished safely through another path looks like a loop.
+- **Peeling along the original arrows.** Safety flows from dead ends to the nodes that point at them, so the arrows must be reversed.
+- **Forgetting to sort.** The answer lists safe nodes in increasing order; the queue finds them in a different order.
+
+## Check yourself
+
+<Quiz client:visible title="Find Eventual Safe States" questions={questions} />
+
+## Related problems
+
+- [Course Schedule](/dsa/course-schedule/). The same three-state cycle check.
+- [Course Schedule II](/dsa/course-schedule-ii/). Kahn's algorithm in the forward direction.
+- [Topological sort](/concepts/topological-sort/). Kahn's algorithm and depth-first finish order.

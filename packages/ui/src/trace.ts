@@ -40,7 +40,8 @@ export interface TreeNodeData {
 /** One graph for GraphView. */
 export interface GraphData {
   nodes: { id: string; label: number | string }[];
-  edges: { a: string; b: string }[];
+  /** `label`: a short tag drawn beside the edge, e.g. its weight. */
+  edges: { a: string; b: string; label?: string | number }[];
   /** Draw an arrow from a to b on each edge. */
   directed?: boolean;
   /** Fixed positions, 0..1 across and down. Without them, nodes sit evenly on a circle in the order given. */

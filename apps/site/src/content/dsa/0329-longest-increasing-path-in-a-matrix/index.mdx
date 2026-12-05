@@ -1,0 +1,85 @@
+---
+title: Longest Increasing Path in a Matrix
+leetcode: { number: 329, url: "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" }
+difficulty: Hard
+topics: [Topological sort, Dynamic programming, DFS, Matrix]
+added: 2026-12-05
+summary: "Find the length of the longest path in a grid that moves up, down, left or right to a strictly bigger number each step. Goes from a depth-first search from every cell, which walks the same paths again and again, to remembering each cell's answer."
+insight: "The longest increasing path starting at a cell depends only on that cell, and the bigger neighbours never lead back (numbers only rise), so there are no loops. Work each cell's answer out once, from its bigger neighbours' answers, and remember it."
+reads: [topological-sort, searching-grids]
+best: { time: "O(m × n)", space: "O(m × n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a grid of numbers with `m` rows and `n` columns. A path moves from a cell to a neighbour above, below, left or right, and every step must go to a strictly bigger number. Return the number of cells in the longest such path.
+
+In the animation, rows are separated by commas. For `2 6 3, 1 5 4` the answer is 4: 3 → 4 → 5 → 6.
+
+## The key question
+
+> **What does the longest path from a cell depend on, and can it ever loop?**
+
+Only on the cell itself: it's 1 plus the longest path from its best bigger neighbour. Since every step goes to a bigger number, a path can never come back, so the arrows from smaller to bigger form a graph with no cycles. Each cell's answer can be computed once and reused.
+
+## Approach 1: Depth-first from every cell
+
+From each cell, try every bigger neighbour recursively and keep the longest. Nothing is remembered between calls.
+
+<Viz client:visible approach="plain" />
+
+<Complexity time="exponential" space="O(m × n)">
+**Time.** Every increasing path is walked again from every cell before it. A grid that rises to the right and down has a number of paths that grows exponentially with its size: **exponential** time.
+
+**Space.** The call stack is as deep as the longest path: **O(m × n)**.
+
+**What it wastes:** the longest path from a cell is worked out again every time any path reaches it.
+</Complexity>
+
+## Approach 2: Remember each cell's answer (optimal)
+
+Keep a table best, 0 meaning not known yet. longest(r, c) returns best[r][c] if it's known; otherwise it works it out from the bigger neighbours and stores it. No loops means no cell waits on itself.
+
+<Viz client:visible approach="memo" />
+
+<Complexity time="O(m × n)" space="O(m × n)">
+**Time.** Each cell is worked out once, checking its 4 neighbours; every later call is one lookup: **O(m × n)**.
+
+**Space.** The table and the call stack: **O(m × n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Depth-first from every cell | exponential | O(m × n) | Explore every path |
+| Remember each cell's answer | **O(m × n)** | O(m × n) | Memoised DFS on a graph with no cycles |
+
+<GrowthChart client:visible series={growth} caption="Operations on an n × n grid where values grow to the right and down." />
+
+## Common mistakes
+
+- **Keeping a visited set to avoid loops.** Strictly increasing steps can't loop, so there's nothing to guard against, and a shared visited set would wrongly block other paths.
+- **Allowing equal neighbours.** Steps must go to a strictly bigger number; equal values would allow loops.
+- **Storing the answer by path instead of by cell.** The longest path from a cell doesn't depend on how you got there, which is why one number per cell is enough.
+- **Starting only from the smallest number.** The longest path can start anywhere; try every cell.
+
+## Check yourself
+
+<Quiz client:visible title="Longest Increasing Path in a Matrix" questions={questions} />
+
+## Related problems
+
+- [Topological sort](/concepts/topological-sort/). Longest paths in a graph with no cycles.
+- [Number of Islands](/dsa/number-of-islands/). Depth-first search on a grid.
+- [Course Schedule II](/dsa/course-schedule-ii/). Ordering a graph with no cycles.

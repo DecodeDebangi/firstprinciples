@@ -1,0 +1,102 @@
+---
+title: Course Schedule II
+leetcode: { number: 210, url: "https://leetcode.com/problems/course-schedule-ii/" }
+difficulty: Medium
+topics: [Topological sort, Graph, BFS, DFS]
+added: 2026-12-05
+summary: "Given courses and their prerequisites, return an order to take them all in, or an empty list if none exists. Goes from rescanning for a ready course every round to Kahn's queue of ready courses and a depth-first search whose finish order, reversed, is the answer."
+insight: "Keep taking a course that has nothing left to wait for. Counting each course's unfinished prerequisites, and lowering the counts as courses are taken, finds the next ready course without rescanning."
+reads: [topological-sort, graphs]
+best: { time: "O(V + E)", space: "O(V + E)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` courses, numbered `0` to `n − 1`, and a list of prerequisite pairs `(a, b)`: course `b` must be taken before course `a`. Return any order that takes every course and respects every pair. If no such order exists, return an empty list.
+
+With 6 courses and pairs (1, 0), (3, 0), (3, 1), (2, 4), (5, 3), (5, 2), one valid order is 0, 4, 1, 2, 3, 5. With pairs (0, 1) and (1, 0), the two courses wait on each other and the answer is empty.
+
+## The key question
+
+> **Which course can go next, and how do you find it without searching every time?**
+
+Any course whose prerequisites are all taken. Keep a count of unfinished prerequisites per course (its **in-degree**). Taking a course lowers the counts of the courses that need it, and a count that hits zero is the next ready course. An order like this is a **topological order**; it exists exactly when the prerequisites have no cycle.
+
+## Approach 1: Scan for a ready course, again and again
+
+Each round, scan the courses from 0 and take the first one not yet taken whose prerequisites are all taken. If a whole scan finds nothing, the remaining courses wait on each other: return an empty list.
+
+<Viz client:visible approach="scan" />
+
+<Complexity time="O(V × (V + E))" space="O(V + E)">
+**Time.** Each of up to V rounds may scan every course and every prerequisite list: **O(V × (V + E))**.
+
+**Space.** The prerequisite lists and the taken flags: **O(V + E)**.
+
+**What it wastes:** every round rechecks courses that were blocked last round and are still blocked.
+</Complexity>
+
+## Approach 2: Take what's ready, from a queue (Kahn's algorithm) (optimal)
+
+Count each course's prerequisites. Put every course with count zero in a queue. Take the front course, add it to the order, and lower the count of each course that needs it; a count reaching zero joins the queue. If fewer than `n` courses come out, there's a cycle.
+
+<Viz client:visible approach="kahn" />
+
+<Complexity time="O(V + E)" space="O(V + E)">
+**Time.** Building the lists touches each pair once. Each course leaves the queue at most once, and each arrow is followed once when its course leaves: **O(V + E)**.
+
+**Space.** The lists are O(V + E); the counts, the queue and the order are O(V).
+</Complexity>
+
+## Approach 3: Depth-first, finish order reversed
+
+Search forward along the arrows from each course. A course **finishes** only after every course that comes after it
+has finished, so the finish order lists later courses first; reversed, it's a valid order. A course that's still
+**open** when the search meets it again means the arrows loop back: there's no order. This is the three-state search
+from [Course Schedule](/dsa/course-schedule/), plus one list.
+
+<Viz client:visible approach="dfs" />
+
+<Complexity time="O(V + E)" space="O(V + E)">
+**Time.** Each course is explored once (finished courses return straight away) and each arrow is followed once:
+**O(V + E)**.
+
+**Space.** The lists, the states, the finished list and a call stack up to V deep: **O(V + E)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race any two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan for a ready course, again and again | O(V × (V + E)) | O(V + E) | Rescan each round |
+| Take what's ready, from a queue (Kahn's algorithm) | **O(V + E)** | O(V + E) | Counts + queue of ready courses |
+| Depth-first, finish order reversed | **O(V + E)** | O(V + E) | Finish order, backwards |
+
+<GrowthChart client:visible series={growth} caption="Operations when each course needs the next one, so the scan always finds the ready course last." />
+
+## Common mistakes
+
+- **Returning a partial order on a cycle.** If fewer than `n` courses came out, the answer is an empty list, not the courses found so far.
+- **Drawing the arrow the wrong way.** `(a, b)` means b first, so the arrow is b → a. Backwards arrows give the order reversed.
+- **Forgetting the reverse in the DFS version.** A course finishes after everything that depends on it, so the finish order is backwards.
+- **Starting from course 0 only.** Courses with no prerequisites can be anywhere; start from all of them.
+
+## Check yourself
+
+<Quiz client:visible title="Course Schedule II" questions={questions} />
+
+## Related problems
+
+- [Course Schedule](/dsa/course-schedule/). The same graph, only asking whether an order exists.
+- [Find All Possible Recipes from Given Supplies](/dsa/find-all-possible-recipes-from-given-supplies/). Kahn's algorithm with names and starting supplies.
+- [Topological sort](/concepts/topological-sort/). Both methods, and why they work.

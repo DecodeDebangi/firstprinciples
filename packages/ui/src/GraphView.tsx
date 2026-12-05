@@ -55,6 +55,15 @@ function Graph({ g }: { g: GraphData }) {
           );
         })}
       </svg>
+      {g.edges.filter((e) => e.label !== undefined).map((e) => {
+        const a = at.get(e.a), b = at.get(e.b);
+        if (!a || !b) return null;
+        // Beside the midpoint, pushed off the line (and off a directed edge's arrow) along its normal.
+        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+        const x = (a.x + b.x) / 2 - (dy / len) * 5, y = (a.y + b.y) / 2 + (dx / len) * 5;
+        const tone = g.edgeTones?.[`${e.a}>${e.b}`];
+        return <div key={`l${e.a}>${e.b}`} className={`fp-gedge__label${tone ? ` fp-gedge__label--${tone}` : ""}`} style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }}>{e.label}</div>;
+      })}
       {g.nodes.map((node) => {
         const p = at.get(node.id)!;
         const tone = g.tones?.[node.id];
@@ -62,7 +71,7 @@ function Graph({ g }: { g: GraphData }) {
         const ptr = labels.get(node.id);
         return (
           <div className="fp-tnode" key={node.id} style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` }}>
-            <div className={`fp-cell fp-tnode__circle${tone ? ` fp-cell--${tone}` : ""}`}><span className="fp-val">{node.label}</span></div>
+            <div className={`fp-cell fp-tnode__circle${String(node.label).length > 3 ? " fp-tnode__circle--wide" : ""}${tone ? ` fp-cell--${tone}` : ""}`}><span className="fp-val">{node.label}</span></div>
             {(note || ptr) && (
               <div className="fp-tnode__note">
                 {ptr && <span className="fp-tnode__ptr">{ptr.join(" · ")}</span>}

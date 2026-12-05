@@ -1,0 +1,106 @@
+---
+title: "Topological sort: ordering things that depend on each other"
+topic: Graphs
+kind: Explainer
+order: 3
+summary: When tasks depend on other tasks, a topological order lists them so that everything comes after what it depends on. It exists exactly when the dependencies have no cycle. Two ways to find one, taking whatever is ready (Kahn's algorithm) and reversing a depth-first search's finish order, and the problems that are secretly the same thing.
+added: 2026-12-05
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## The idea
+
+Lots of things have to happen in an order: a course after its prerequisites, a recipe after its ingredients, a file
+after the files it imports. Draw an arrow **a → b** for "a must come before b". A **topological order** is a list of
+every node where every arrow points forward: each node appears after everything that points to it.
+
+A directed graph with no cycle is called a **DAG** (directed acyclic graph). The one fact everything rests on:
+
+> **A topological order exists exactly when the graph has no cycle.**
+
+A cycle is a group of nodes that each wait on another, so none of them can go first. Without a cycle, some node
+always has no arrows coming in (follow arrows backwards from any node and you must stop somewhere, since you can't
+loop). Put that node first, remove it, and repeat.
+
+There are usually many valid orders. Problems that ask for "any order" accept all of them.
+
+## Method 1: take whatever is ready (Kahn's algorithm)
+
+That repeat-the-argument idea is an algorithm:
+
+1. Count each node's arrows coming in: its **in-degree**, the number of things it still waits for.
+2. Put every node with in-degree 0 in a queue. They're ready.
+3. Take a node from the queue and append it to the order. For each arrow out of it, lower the in-degree of the node
+   it points to; a node reaching 0 joins the queue.
+4. If every node came out, the order is done. If the queue empties early, the nodes left over are on a cycle or
+   wait on one.
+
+Here it is on [Course Schedule II](/dsa/course-schedule-ii/). The note under each course is its in-degree ("needs 2"),
+and the ready courses are listed beside the graph:
+
+<Viz client:visible approach="kahn" />
+
+Each node joins the queue once and each arrow is followed once: **O(V + E)** for V nodes and E arrows.
+
+## Method 2: depth-first search, finish order reversed
+
+Search forward along the arrows. A node **finishes** when every node it points to has finished. So a node always
+finishes after everything that must come after it, and the finish order is a valid order backwards. Reverse it.
+
+Cycles show up the same way as in [Course Schedule](/dsa/course-schedule/): a node is **open** from when the search
+reaches it until it finishes. Meeting an open node again means the arrows loop back to the current path.
+
+<Viz client:visible approach="dfs" />
+
+Also **O(V + E)**. Kahn's algorithm is easier to get right without recursion and detects a cycle by counting; the
+depth-first version is shorter when you already have a three-state search written.
+
+## The same idea in disguise
+
+Many problems are a topological sort once you see the arrows:
+
+- **Unlock when the last dependency is done.** [Find All Possible Recipes from Given
+  Supplies](/dsa/find-all-possible-recipes-from-given-supplies/) is Kahn's algorithm with names: ingredients point
+  to recipes, and the queue starts with the supplies.
+- **Reverse the arrows.** In [Find Eventual Safe States](/dsa/find-eventual-safe-states/), a node is safe when every
+  arrow *out* of it leads somewhere safe. Reverse the arrows and run Kahn's algorithm from the dead ends, counting
+  arrows out instead of in:
+
+<Viz client:visible approach="peel" />
+
+- **Best value along a DAG.** In a graph with no cycles, a longest or cheapest path can be computed node by node in
+  topological order, since every node pointing in is already final. [Longest Increasing Path in a
+  Matrix](/dsa/longest-increasing-path-in-a-matrix/) does this: steps go only to bigger numbers, so there's no cycle,
+  and remembering each cell's answer visits the cells in exactly such an order.
+
+## When to reach for it
+
+- The problem talks about **prerequisites, dependencies, build order, or "must happen before"**.
+- You're asked whether something is **possible at all** given such rules: that's "is there a cycle?".
+- You need a **best path in a graph that can't loop**: process nodes in topological order.
+
+## Interview theory
+
+<QA q="What's the difference between Kahn's algorithm and the DFS method?">
+Kahn's algorithm repeatedly takes a node with no remaining incoming arrows, using in-degree counts and a queue; it
+detects a cycle when fewer than V nodes come out. The DFS method records nodes as they finish and reverses that list;
+it detects a cycle by meeting a node still on the current path. Both are O(V + E).
+</QA>
+
+<QA q="Why do you need three states in the DFS cycle check?">
+New, open (on the current path) and finished. Reaching a finished node is fine: it was fully explored through another
+route. Only reaching an open node means a cycle. With just "visited", the two cases look the same and you'd report
+cycles that aren't there.
+</QA>
+
+<QA q="How would you get the smallest topological order, in dictionary order?">
+Use Kahn's algorithm with a min-heap instead of a queue, so the smallest ready node is always taken next. That costs
+O(V log V + E).
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

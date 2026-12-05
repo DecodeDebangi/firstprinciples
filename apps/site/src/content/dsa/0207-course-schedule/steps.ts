@@ -25,10 +25,10 @@ export function prepare(raw: Input): Prepared<Input> {
   return { input: raw };
 }
 
-const pairs = (flat: number[]) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]] as const);
+export const pairs = (flat: number[]) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]] as const);
 
 /** Edges b → a ("b before a"), adjacency lists and a drawing helper. */
-function setup({ n, prereqs }: Input) {
+export function setup({ n, prereqs }: Input) {
   const after: number[][] = Array.from({ length: n }, () => []);
   for (const [a, b] of pairs(prereqs)) after[b].push(a);
   const nodes = Array.from({ length: n }, (_, i) => ({ id: String(i), label: i }));
