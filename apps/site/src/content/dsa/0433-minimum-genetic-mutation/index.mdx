@@ -1,0 +1,85 @@
+---
+title: Minimum Genetic Mutation
+leetcode: { number: 433, url: "https://leetcode.com/problems/minimum-genetic-mutation/" }
+difficulty: Medium
+topics: [BFS, Graph, Hash map, String]
+added: 2026-12-05
+summary: "Change a gene into another one letter at a time, where every gene along the way must be in a bank. Find the fewest mutations. The same breadth-first search as Word Ladder, with genes of 8 letters from A, C, G and T."
+insight: "Each gene is a node and each single-letter mutation is an edge, so the fewest mutations is a shortest path: breadth-first search. With only 4 letters and 8 positions, each gene has just 24 possible mutations to look up."
+reads: [bfs-over-states, graphs]
+best: { time: "O(N × 8 × 4)", space: "O(N)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A gene is a string of 8 letters, each A, C, G or T. One **mutation** changes a single letter. You get a start gene, an end gene and a bank of genes; every gene after the start must be in the bank. Return the fewest mutations to turn the start into the end, or -1 if it can't be done.
+
+In the example, AACGTACG becomes GACTTACC in 3 mutations: AACGTACG → GACGTACG → GACTTACG → GACTTACC.
+
+## The key question
+
+> **What are the nodes and edges, and how many neighbours can a gene have?**
+
+Genes are nodes; two are joined when they differ in exactly one letter. Breadth-first search from the start finds the fewest mutations. A gene has at most 8 × 3 = 24 single mutations, so generate them and check the bank.
+
+## Approach 1: Breadth-first, comparing against every gene in the bank
+
+Search breadth-first. For each gene taken from the queue, compare it with every gene in the bank and queue the unseen ones that differ in exactly one letter.
+
+<Viz client:visible approach="compare" />
+
+<Complexity time="O(N² × 8)" space="O(N)">
+**Time.** Each of the N genes is compared with all N at 8 letters each: **O(N² × 8)**.
+
+**Space.** The queue and the seen set: **O(N)** genes.
+
+**What it wastes:** comparing with every gene in the bank, when only a few are one mutation away.
+</Complexity>
+
+## Approach 2: Breadth-first, trying each single mutation (optimal)
+
+Put the bank in a set. For each gene taken from the queue, change each of its 8 letters to each of A, C, G, T and look the result up; queue the ones in the bank and unseen.
+
+<Viz client:visible approach="letters" />
+
+<Complexity time="O(N × 8 × 4)" space="O(N)">
+**Time.** Each of the N genes generates 32 candidates (24 real mutations): **O(N × 8 × 4)**.
+
+**Space.** The set, the queue and the seen set: **O(N)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Breadth-first, comparing against every gene in the bank | O(N² × 8) | O(N) | Compare with the whole bank |
+| Breadth-first, trying each single mutation | **O(N × 8 × 4)** | O(N) | Generate, then look up |
+
+<GrowthChart client:visible series={growth} caption="Operations on a bank of n genes in a chain." />
+
+## Common mistakes
+
+- **Returning 0 when the end gene isn't in the bank.** The end must be in the bank; otherwise the answer is -1.
+- **Counting genes instead of mutations.** The start alone is 0 mutations.
+- **Requiring the start gene to be in the bank.** It doesn't have to be; only the genes after it do.
+- **Forgetting the seen set.** Mutations can be undone, so without it the search goes back and forth forever.
+
+## Check yourself
+
+<Quiz client:visible title="Minimum Genetic Mutation" questions={questions} />
+
+## Related problems
+
+- [Word Ladder](/dsa/word-ladder/). The same search over words, counting words instead of changes.
+- [Open the Lock](/dsa/open-the-lock/). Another fewest-moves search over states.
+- [Breadth-first search over states](/concepts/bfs-over-states/). Why breadth-first search gives the fewest moves.

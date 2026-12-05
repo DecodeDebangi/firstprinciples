@@ -39,6 +39,8 @@ export interface TreeNodeData {
 
 /** One graph for GraphView. */
 export interface GraphData {
+  /** A caption in the corner, e.g. "original" and "copy" when two graphs are drawn side by side. */
+  label?: string;
   nodes: { id: string; label: number | string }[];
   /** `label`: a short tag drawn beside the edge, e.g. its weight. */
   edges: { a: string; b: string; label?: string | number }[];

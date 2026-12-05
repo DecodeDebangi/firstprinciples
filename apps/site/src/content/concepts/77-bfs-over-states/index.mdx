@@ -1,0 +1,93 @@
+---
+title: "Breadth-first search over states: graphs you're never given"
+topic: Graphs
+kind: Explainer
+order: 6
+summary: Many puzzles are shortest-path problems on a graph that's never written down. Each situation is a node, each allowed move is an edge, and you generate the neighbours as you go. How to set that up, when to mark states as seen, how to find neighbours cheaply, and how searching from both ends cuts the work.
+added: 2026-12-05
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## Puzzles are graphs
+
+"Fewest moves to open a lock." "Shortest chain of one-letter changes from one word to another." Neither comes with
+a graph, but both are one:
+
+- a **node** is a complete situation, a **state**: the lock's combination, or the current word;
+- an **edge** is one allowed move: turn one wheel one step, or change one letter to make another word in the list.
+
+The graph is never built. You start from the first state and **generate** its neighbours when you need them. The
+fewest moves is a shortest path, and with every move costing the same, that's exactly what [breadth-first
+search](/concepts/graphs/) finds: it takes out every state 1 move away, then every state 2 moves away, and so on, so the
+first time it reaches the goal is by a shortest route.
+
+## The template
+
+1. Put the start in a queue and in a **seen** set.
+2. Take a state from the front. If it's the goal, return its number of moves.
+3. Generate its neighbours. Skip any that are forbidden or already seen; mark the rest seen **now**, and queue them.
+
+Marking a state when it's **queued**, not when it's taken out, matters: otherwise one state can enter the queue once
+for every neighbour that reaches it.
+
+Here's [Open the Lock](/dsa/open-the-lock/) with two wheels, so all 100 combinations fit on one board. Each ring of
+light cells is one more turn:
+
+<Viz client:visible approach="bfs" />
+
+## Finding neighbours: compare, or generate?
+
+In [Word Ladder](/dsa/word-ladder/), a word's neighbours are the list's words that differ in one letter. You can
+compare against every word in the list, but with N words that's N comparisons per word, O(N²) in all. Instead,
+**generate** every one-letter change (for a word of length L, that's 25 × L candidates) and look each up in a set.
+When the list is large, that's far fewer:
+
+<Viz client:visible approach="letters" />
+
+Generating is also how the lock works: 2 neighbours per wheel, whatever the number of combinations.
+
+## Search from both ends
+
+A breadth-first search's rings grow quickly: on a 4-wheel lock there are 8 combinations 1 turn from 0000, 88 at
+3 turns and 356 at 5. If the moves can be undone (a wheel turned up can be turned back down), you can also search **backwards from
+the goal**, and grow whichever side is smaller. The two meet in the middle, each having gone only about half the
+depth, which is far fewer states in all:
+
+<Viz client:visible approach="both" />
+
+On this lock, the one-sided search visits 71 combinations and the two-sided one 20. The answer is the same; only the
+work changes.
+
+## When to reach for it
+
+- "**Minimum number of moves / steps / changes**" to turn one situation into another.
+- Each situation can be written as a value you can put in a set (a string, a tuple, a number).
+- Every move costs the same. (If moves have different costs, use [Dijkstra's algorithm](/concepts/dijkstra/) on the
+  states instead.)
+
+Count the states before coding: 4 wheels make 10⁴ combinations, which is fine; a 3 × 3 sliding puzzle has 9!/2 =
+181,440 reachable states, still fine; anything in the billions needs a better idea.
+
+## Interview theory
+
+<QA q="How do you return the number of moves, not just whether the goal is reachable?">
+Either store each state's number of moves with it in the queue, or process the queue one level at a time (everything
+currently in it is the same distance) and count the levels.
+</QA>
+
+<QA q="Why not depth-first search for fewest moves?">
+It follows one line of moves as far as it goes, so it may find the goal by a long route first, and nothing tells it a
+shorter one exists without exploring everything. Breadth-first search finds the shortest the first time.
+</QA>
+
+<QA q="When does searching from both ends not apply?">
+When moves can't be undone (the backward search would follow moves that don't exist forwards), or when the goal isn't
+a single known state, such as "any state where all lights are off".
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

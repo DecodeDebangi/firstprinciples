@@ -1,0 +1,83 @@
+---
+title: Clone Graph
+leetcode: { number: 133, url: "https://leetcode.com/problems/clone-graph/" }
+difficulty: Medium
+topics: [Graph, DFS, BFS, Hash map]
+added: 2026-12-05
+summary: "Make a complete copy of a connected undirected graph: new nodes with the same values, linked the same way, sharing nothing with the original. A depth-first and a breadth-first walk, both built around a map from each original node to its copy."
+insight: "Walk the graph once, and keep a map from each original node to its copy. The map tells you whether a node has been copied, which stops the walk going round cycles, and it gives you the copy to link to."
+reads: [graphs, bfs-over-states]
+best: { time: "O(V + E)", space: "O(V)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { questions } from "./quiz";
+import { Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get one node of a connected undirected graph. Each node has a value and a list of neighbours. Return a **deep copy**: a new node for every node, with the same values and the same links, and no node shared with the original.
+
+In the animation, the graph is given as edges between nodes `1` to `n`, and the copy starts from node 1. The example is a triangle 1, 2, 3 with node 4 hanging off node 3.
+
+## The key question
+
+> **How do you avoid copying a node twice, and find its copy when a neighbour needs it?**
+
+Keep a map from each original node to its copy. Before making a copy, check the map: if it's there, use it. Recording the copy **before** visiting its neighbours matters: a neighbour that leads back finds it in the map instead of copying again and looping forever.
+
+## Approach 1: Depth-first, copying on the way down
+
+clone(u): if u is in the map, return its copy. Otherwise make a copy, record it in the map, then clone each neighbour and add the result to the copy's neighbours.
+
+<Viz client:visible approach="dfs" />
+
+<Complexity time="O(V + E)" space="O(V)">
+**Time.** Each node is copied once; each edge is followed once from each end: **O(V + E)**.
+
+**Space.** The map and a call stack up to V deep: **O(V)**.
+
+</Complexity>
+
+## Approach 2: Breadth-first, with a queue
+
+Copy the start node, record it and queue it. For each node taken from the queue, look at each neighbour: if it has no copy yet, make one, record it and queue it; then link the node's copy to the neighbour's copy.
+
+<Viz client:visible approach="bfs" />
+
+<Complexity time="O(V + E)" space="O(V)">
+**Time.** Each node is queued once and each edge handled from both ends: **O(V + E)**.
+
+**Space.** The map and the queue: **O(V)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race the two on the same input. Both share one clock that ticks once per operation.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Depth-first, copying on the way down | O(V + E) | O(V) | Recursion + map |
+| Breadth-first, with a queue | O(V + E) | O(V) | Queue + map |
+
+Both visit each node once and each edge from both ends, so there's no growth chart: both are O(V + E). Depth-first is shorter to write; breadth-first avoids deep recursion on long chains.
+
+## Common mistakes
+
+- **Recording the copy after visiting the neighbours.** In a cycle, the walk comes back to the node before it's in the map, copies it again, and never stops.
+- **Linking to the original neighbours.** The copy's neighbours must be copies too, or the two graphs share nodes.
+- **Using a plain visited set without a map.** You'd know a node was copied but not where its copy is.
+- **Forgetting the empty graph.** With no start node, return nothing.
+
+## Check yourself
+
+<Quiz client:visible title="Clone Graph" questions={questions} />
+
+## Related problems
+
+- [Copy List with Random Pointer](/dsa/copy-list-with-random-pointer/). The same map from original to copy, on a linked list.
+- [Number of Provinces](/dsa/number-of-provinces/). Walking a graph with a visited set.
+- [Graphs: adjacency lists, BFS, DFS](/concepts/graphs/). The walks this builds on.

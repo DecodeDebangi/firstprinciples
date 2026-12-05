@@ -25,7 +25,8 @@ function place(g: GraphData) {
  * so arrowheads never hide under a node. Node tones, notes and pointer labels work like TreeView's.
  */
 export function GraphView({ step }: { step: ArrayStep }) {
-  return <div className="fp-graphs">{(step.graphs ?? []).map((g, k) => <Graph key={k} g={g} />)}</div>;
+  const gs = step.graphs ?? [];
+  return <div className={`fp-graphs${gs.length === 2 ? " fp-graphs--pair" : ""}`}>{gs.map((g, k) => <Graph key={k} g={g} />)}</div>;
 }
 
 function Graph({ g }: { g: GraphData }) {
@@ -35,7 +36,8 @@ function Graph({ g }: { g: GraphData }) {
   for (const [name, id] of Object.entries(g.pointers ?? {})) if (id && at.has(id)) labels.set(id, [...(labels.get(id) ?? []), name]);
   const describe = g.edges.map((e) => `${g.nodes.find((n) => n.id === e.a)?.label}${g.directed ? "→" : "–"}${g.nodes.find((n) => n.id === e.b)?.label}`).join(", ");
   return (
-    <div className="fp-graph" role="img" aria-label={`Graph with ${g.nodes.length} nodes and edges ${describe || "none"}`}>
+    <div className="fp-graph" role="img" aria-label={`${g.label ? `${g.label}: graph` : "Graph"} with ${g.nodes.length} nodes and edges ${describe || "none"}`}>
+      {g.label && <div className="fp-graph__label" aria-hidden="true">{g.label}</div>}
       <svg className="fp-graph__edges" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         {g.directed && (
           <defs>

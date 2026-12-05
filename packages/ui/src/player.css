@@ -378,6 +378,9 @@
 
 /* Graphs */
 .fp-graphs { display: grid; gap: 12px; padding: 8px 0 22px; }
+@media (min-width: 640px) { .fp-graphs--pair { grid-template-columns: 1fr 1fr; } }
+.fp-graph__label { position: absolute; top: -4px; left: 0; font: 600 11px/1 var(--font-mono); color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; }
 .fp-graph { position: relative; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 16 / 10; }
 .fp-graph__edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .fp-gedge__label { position: absolute; translate: -50% -50%; z-index: 1; padding: 0 3px; border-radius: 4px; background: var(--surface);

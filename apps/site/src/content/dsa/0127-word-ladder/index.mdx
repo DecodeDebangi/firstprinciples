@@ -1,0 +1,85 @@
+---
+title: Word Ladder
+leetcode: { number: 127, url: "https://leetcode.com/problems/word-ladder/" }
+difficulty: Hard
+topics: [BFS, Graph, Hash map, String]
+added: 2026-12-05
+summary: "Turn one word into another by changing one letter at a time, where every word along the way must be in a given list. Find the length of the shortest such sequence. Goes from breadth-first search that compares each word against the whole list to generating every one-letter change and looking it up in a set."
+insight: "Words are nodes and one-letter changes are edges, so the shortest sequence is a shortest path: breadth-first search. Finding a word's neighbours by trying every letter in every position, and checking a set, beats comparing it with every word in the list."
+reads: [bfs-over-states, graphs]
+best: { time: "O(N × L × 26)", space: "O(N × L)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a start word, an end word and a list of words, all the same length. A sequence starts at the start word, changes exactly one letter per step, and every word after the start must be in the list. Return the number of words in the shortest sequence that ends at the end word (counting the start), or 0 if there's none.
+
+In the example, with the list cord, card, ward, warm, corm, worm, word, one shortest sequence from cold to warm is cold → cord → card → ward → warm: 5 words.
+
+## The key question
+
+> **What are the nodes and edges, and how do you find a word's neighbours quickly?**
+
+Each word is a node; two words are joined when they differ in exactly one letter. The shortest sequence is a shortest path, so search breadth-first. To find neighbours, change each letter to each of the 26 letters and look the result up in a set of the list's words.
+
+## Approach 1: Breadth-first, comparing against every word
+
+Search breadth-first from the start word. For each word taken from the queue, compare it with every word in the list, letter by letter, and queue the unseen ones that differ in exactly one place.
+
+<Viz client:visible approach="compare" />
+
+<Complexity time="O(N² × L)" space="O(N × L)">
+**Time.** Each of the N words, when taken from the queue, is compared with all N words at O(L) each: **O(N² × L)**.
+
+**Space.** The queue and the seen set hold up to N words of length L: **O(N × L)**.
+
+**What it wastes:** almost every comparison fails; a word has only a handful of neighbours among thousands of words.
+</Complexity>
+
+## Approach 2: Breadth-first, changing one letter at a time (optimal)
+
+Put the list in a set. For each word taken from the queue, change each position to each letter a to z and look the result up; queue the ones that are in the set and unseen.
+
+<Viz client:visible approach="letters" />
+
+<Complexity time="O(N × L × 26)" space="O(N × L)">
+**Time.** Each of the N words generates 26 × L candidates, and each lookup hashes a word of length L: **O(N × 26 × L²)**, usually written **O(N × L × 26)** treating the lookup as O(L).
+
+**Space.** The set, the queue and the seen set: **O(N × L)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Breadth-first, comparing against every word | O(N² × L) | O(N × L) | Compare with the whole list |
+| Breadth-first, changing one letter at a time | **O(N × L × 26)** | O(N × L) | Generate, then look up |
+
+<GrowthChart client:visible series={growth} caption="Operations on n four-letter words in a chain. Comparing grows with n², generating with n." />
+
+## Common mistakes
+
+- **Forgetting to check that the end word is in the list.** If it isn't, no sequence can finish there: return 0.
+- **Marking words seen when they're taken out instead of when they're queued.** The same word is then queued many times.
+- **Counting changes instead of words.** The answer counts words, so the start alone is 1.
+- **Using depth-first search.** It can find a long sequence first and can't tell it isn't the shortest.
+
+## Check yourself
+
+<Quiz client:visible title="Word Ladder" questions={questions} />
+
+## Related problems
+
+- [Minimum Genetic Mutation](/dsa/minimum-genetic-mutation/). The same search with 4 letters and 8-letter genes.
+- [Open the Lock](/dsa/open-the-lock/). Fewest moves between combinations, searched from both ends.
+- [Breadth-first search over states](/concepts/bfs-over-states/). Turning puzzles into graphs.
