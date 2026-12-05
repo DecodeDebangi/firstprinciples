@@ -8,12 +8,15 @@ summary: "Given courses and their prerequisites, return an order to take them al
 insight: "Keep taking a course that has nothing left to wait for. Counting each course's unfinished prerequisites, and lowering the counts as courses are taken, finds the next ready course without rescanning."
 reads: [topological-sort, graphs]
 best: { time: "O(V + E)", space: "O(V + E)" }
-study: true
+view: focus
+brief: "There are n courses, and each pair (a, b) says course b must come before course a. Return an order that takes every course, or an empty list if the prerequisites go round in a loop."
+tabs:
+  - { id: scan, name: "Rescan each round", time: "O(V × (V + E))", space: "O(V + E)" }
+  - { id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }
+  - { id: dfs, name: "DFS finish order", time: "O(V + E)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +35,6 @@ Any course whose prerequisites are all taken. Keep a count of unfinished prerequ
 
 Each round, scan the courses from 0 and take the first one not yet taken whose prerequisites are all taken. If a whole scan finds nothing, the remaining courses wait on each other: return an empty list.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(V × (V + E))" space="O(V + E)">
 **Time.** Each of up to V rounds may scan every course and every prerequisite list: **O(V × (V + E))**.
 
@@ -45,8 +46,6 @@ Each round, scan the courses from 0 and take the first one not yet taken whose p
 ## Approach 2: Take what's ready, from a queue (Kahn's algorithm) (optimal)
 
 Count each course's prerequisites. Put every course with count zero in a queue. Take the front course, add it to the order, and lower the count of each course that needs it; a count reaching zero joins the queue. If fewer than `n` courses come out, there's a cycle.
-
-<Viz client:visible approach="kahn" />
 
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Building the lists touches each pair once. Each course leaves the queue at most once, and each arrow is followed once when its course leaves: **O(V + E)**.
@@ -61,8 +60,6 @@ has finished, so the finish order lists later courses first; reversed, it's a va
 **open** when the search meets it again means the arrows loop back: there's no order. This is the three-state search
 from [Course Schedule](/dsa/course-schedule/), plus one list.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Each course is explored once (finished courses return straight away) and each arrow is followed once:
 **O(V + E)**.
@@ -71,10 +68,6 @@ from [Course Schedule](/dsa/course-schedule/), plus one list.
 </Complexity>
 
 ## Comparing the approaches
-
-Race any two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -90,10 +83,6 @@ Race any two approaches on the same input. Both share one clock that ticks once 
 - **Drawing the arrow the wrong way.** `(a, b)` means b first, so the arrow is b → a. Backwards arrows give the order reversed.
 - **Forgetting the reverse in the DFS version.** A course finishes after everything that depends on it, so the finish order is backwards.
 - **Starting from course 0 only.** Courses with no prerequisites can be anywhere; start from all of them.
-
-## Check yourself
-
-<Quiz client:visible title="Course Schedule II" questions={questions} />
 
 ## Related problems
 

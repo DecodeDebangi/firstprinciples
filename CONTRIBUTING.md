@@ -120,6 +120,15 @@ have a `## Check yourself` section with `<Quiz client:visible … />` and a `qui
 A new data structure needs a new renderer in `packages/ui` alongside `ArrayPlayer`, with its own step type in
 `trace.ts`.
 
+**Focus view (pilot, Course Schedule II):** `view: focus` in a problem's frontmatter switches it to the
+animation-first page (`components/FocusPage.astro` + `FocusLesson.tsx`): the topic's problems in a rail on the left,
+a short `brief:` (one or two sentences; defaults to the summary's first sentence), one tab per approach plus a race,
+the player with guess-first on and the code behind "Show code", the key idea and complexity cards, the `quiz.ts`
+questions, "Your turn" and "Next on your path". The MDX body is folded into "Notes", so it carries no `<Viz>`,
+`<Compare>` or `<Quiz>`. List the tabs in the frontmatter, in order:
+`tabs: [{ id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }]` (ids as in `steps.ts`).
+(The key is `view`, not `layout`: MDX reserves `layout`.)
+
 ## Adding a concept (theory)
 Create `apps/site/src/content/concepts/<order>-<slug>/index.mdx`. Frontmatter: `title`, `topic` (must be a roadmap
 topic name; add a topic to `roadmap.ts` if needed), `kind` (`Explainer`, `Comparison guide` or `Interview theory`),

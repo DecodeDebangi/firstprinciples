@@ -1,0 +1,237 @@
+---
+/**
+ * Animation-first problem page (pilot, `view: focus`): the topic's roadmap on the left; the animation, quiz and
+ * next step in the middle; the full write-up folded into "Notes" at the bottom.
+ */
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Quiz, type QuizQuestion } from "@firstprinciples/ui";
+import { allTopics, homeTopic, topicSlug } from "../data/roadmap";
+import FocusLesson from "./FocusLesson.tsx";
+import ProgressToggle from "./ProgressToggle.tsx";
+
+interface Props { p: CollectionEntry<"dsa">; background: CollectionEntry<"concepts">[] }
+const { p, background } = Astro.props;
+const folder = p.filePath!.split("/").at(-2)!;
+const quizzes = import.meta.glob<{ questions: QuizQuestion[] }>("../content/dsa/*/quiz.ts", { eager: true });
+const questions = quizzes[`../content/dsa/${folder}/quiz.ts`]?.questions;
+
+const home = homeTopic(p.data.topics);
+const rank = { Easy: 0, Medium: 1, Hard: 2 };
+const problems = await getCollection("dsa");
+const path = problems.filter((q) => homeTopic(q.data.topics) === home)
+  .sort((a, b) => rank[a.data.difficulty] - rank[b.data.difficulty] || a.data.leetcode.number - b.data.leetcode.number);
+const at = path.findIndex((q) => q.id === p.id);
+const next = path[at + 1];
+// The other topics, in roadmap order, that have at least one problem.
+const others = allTopics.filter((t) => t !== home && problems.some((q) => homeTopic(q.data.topics) === t));
+const brief = p.data.brief ?? p.data.summary.split(/(?<=[.?!])\s/)[0];
+const tabs = p.data.tabs ?? [];
+if (!tabs.length) throw new Error(`${p.id}: view "focus" needs tabs in its frontmatter`);
+---
+<div class="fp-focus">
+  <aside class="rail" aria-label={`Your path through ${home?.name}`}>
+    <details class="rail__box" open>
+      <summary>
+        <span class="rail__kicker">Your path</span>
+        <span class="rail__topic">{home?.name}</span>
+        <span class="rail__count" data-path-count data-total={path.length}>{path.length} problems</span>
+      </summary>
+      <div class="rail__bar" aria-hidden="true"><span data-path-bar></span></div>
+      <ol class="rail__list">
+        {path.map((q) => (
+          <li>
+            <a href={`/dsa/${q.id}/`} data-pslug={q.id} aria-current={q.id === p.id ? "page" : undefined}
+              class:list={[{ "is-here": q.id === p.id }]}>
+              <span class="rail__dot" aria-hidden="true"></span>
+              <span class="rail__name">{q.data.title}</span>
+              <span class:list={["rail__diff", `rail__diff--${q.data.difficulty}`]}>{q.data.difficulty[0]}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="rail__all" href={`/topics/${topicSlug(home!.name)}/`}>{home?.name} topic page →</a>
+      <p class="rail__kicker rail__kicker--sub">Other topics</p>
+      <ul class="rail__others">
+        {others.map((t) => <li><a href={`/topics/${topicSlug(t.name)}/`}>{t.name}</a></li>)}
+      </ul>
+    </details>
+  </aside>
+
+  <article class="main">
+    <a class="back" href="/problems/">← All problems</a>
+    <header class="head">
+      <div>
+        <h1 data-pslug={p.id}>{p.data.title}</h1>
+        <div class="meta">
+          <span class={`pill pill--${p.data.difficulty}`}>{p.data.difficulty}</span>
+          {p.data.topics.map((t) => <span class="pill">{t}</span>)}
+        </div>
+      </div>
+      <a class="act act--primary" href={p.data.leetcode.url} target="_blank" rel="noopener">
+        Solve on LeetCode #{p.data.leetcode.number} <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <p class="brief">{brief}</p>
+    {background.length > 0 && (
+      <p class="reads">New to this? Read first: {background.map((c, k) => <>{k > 0 && " · "}<a href={`/concepts/${c.id}/`}>{c.data.title}</a></>)}</p>
+    )}
+
+    <h2 class="sr">Watch it run</h2>
+    <FocusLesson client:load folder={folder} tabs={tabs} insight={p.data.insight} best={p.data.best.time} />
+
+    {questions && (
+      <section class="check" aria-labelledby="check-yourself">
+        <h2 id="check-yourself" class="sr">Check yourself</h2>
+        <Quiz client:visible questions={questions} />
+      </section>
+    )}
+
+    <div class="end">
+      <section class="end__card">
+        <h2 class="end__label">Your turn</h2>
+        <p>Write the fastest approach yourself, without looking, and run it against LeetCode's tests.</p>
+        <ProgressToggle client:visible slug={p.id} />
+      </section>
+      {next ? (
+        <a class="end__card end__next" href={`/dsa/${next.id}/`}>
+          <span class="end__label">Next on your path</span>
+          <span class="end__title">{next.data.title} →</span>
+          <span class="end__sub">{next.data.difficulty} · {home?.name}</span>
+        </a>
+      ) : (
+        <a class="end__card end__next" href={`/topics/${topicSlug(home!.name)}/`}>
+          <span class="end__label">End of this path</span>
+          <span class="end__title">Back to {home?.name} →</span>
+        </a>
+      )}
+    </div>
+
+    <details class="notes">
+      <summary>
+        <span class="notes__title">Notes: the full write-up</span>
+        <span class="notes__sub">The problem in full, why each approach costs what it does, common mistakes and related problems.</span>
+      </summary>
+      <div class="prose notes__body">
+        <slot />
+      </div>
+    </details>
+  </article>
+</div>
+
+<script>
+  import { load, onChange } from "../lib/progress";
+  // Tick off solved problems on the path, and fill the progress bar.
+  function paint() {
+    const done = load().problems;
+    let n = 0;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".rail__list a[data-pslug]")) {
+      const s = done[a.dataset.pslug!]?.status;
+      a.classList.toggle("is-done", s === "solved");
+      a.classList.toggle("is-shaky", s === "shaky");
+      if (s === "solved") n++;
+    }
+    const count = document.querySelector<HTMLElement>("[data-path-count]");
+    const total = Number(count?.dataset.total ?? 0);
+    if (count) count.textContent = `${n} of ${total} solved`;
+    const bar = document.querySelector<HTMLElement>("[data-path-bar]");
+    if (bar) bar.style.width = `${total ? (100 * n) / total : 0}%`;
+  }
+  paint();
+  onChange(paint);
+  // On a phone the path starts folded, so the animation comes first.
+  if (matchMedia("(max-width: 1000px)").matches) document.querySelector(".rail__box")?.removeAttribute("open");
+</script>
+
+<style>
+  .fp-focus { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
+  @media (max-width: 1000px) { .fp-focus { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+  /* Roadmap rail */
+  .rail { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
+  @media (max-width: 1000px) { .rail { position: static; max-height: none; } }
+  .rail__box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 14px; }
+  .rail__box summary { list-style: none; cursor: pointer; display: grid; gap: 2px; }
+  .rail__box summary::-webkit-details-marker { display: none; }
+  @media (min-width: 1001px) { .rail__box summary { cursor: default; pointer-events: none; } }
+  .rail__kicker { font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .rail__kicker--sub { margin: 18px 0 6px; }
+  .rail__topic { font-weight: 700; font-size: 17px; }
+  .rail__count { font-size: 13px; color: var(--muted); }
+  .rail__bar { height: 5px; border-radius: 99px; background: var(--surface-2); margin: 10px 0 12px; overflow: hidden; }
+  .rail__bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .rail__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .rail__list a { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; text-decoration: none; color: var(--text-2); font-size: 13.5px; line-height: 1.3; }
+  .rail__list a:hover { background: var(--surface-2); color: var(--text); }
+  .rail__list a.is-here { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .rail__dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); box-sizing: border-box; }
+  .is-here .rail__dot { border-color: var(--accent); background: var(--accent); }
+  .is-done .rail__dot { border-color: var(--tone-found-border); background: var(--tone-found-border); }
+  .is-shaky .rail__dot { border-color: var(--tone-compare-border); }
+  .rail__diff { font: 600 11px var(--font-mono); color: var(--muted); }
+  .rail__all { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .rail__others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+  .rail__others a { color: var(--text-2); text-decoration: none; }
+  .rail__others a:hover { color: var(--accent); }
+
+  /* Main column */
+  .main { min-width: 0; }
+  .back { font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 10px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; }
+  .head h1 { margin: 0 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
+  .act { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .act--primary { background: var(--accent); color: var(--on-accent); }
+  .act--primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .brief { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 70ch; }
+  .reads { margin: 6px 0 18px; font-size: 14px; color: var(--muted); }
+  .reads a { font-weight: 600; }
+  .check { margin-top: 28px; }
+
+  .end { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 28px; }
+  .end__card { display: grid; gap: 6px; align-content: start; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .end__card p { margin: 0 0 6px; color: var(--text-2); font-size: 15px; }
+  .end__label { margin: 0; font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .end__next { text-decoration: none; color: var(--text); transition: border-color .15s, box-shadow .15s; }
+  .end__next:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .end__title { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .end__sub { font-size: 13.5px; color: var(--muted); }
+
+  .notes { margin-top: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .notes > summary { cursor: pointer; padding: 14px 18px; display: grid; gap: 2px; }
+  .notes__title { font-weight: 700; }
+  .notes__sub { font-size: 14px; color: var(--muted); }
+  .notes__body { padding: 0 18px 18px; border-top: 1px solid var(--border); }
+</style>
+
+<style is:global>
+  /* The tabbed lesson (FocusLesson.tsx) */
+  .fl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .fl-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
+  .fl-tabs button:hover { border-color: var(--accent); color: var(--text); }
+  .fl-tabs button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .fl-tabs__n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); font-size: 12px; font-weight: 700; }
+  .is-on .fl-tabs__n { background: var(--accent); color: var(--on-accent); }
+  .fl-tabs code { font-size: 12px; color: var(--muted); background: none; padding: 0; }
+  .fl-tabs code.is-best { color: var(--accent); }
+  .fl-tabs__race { border-style: dashed !important; }
+  @media (max-width: 640px) {
+    .fl-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .fl-tabs button { padding: 8px 10px; font-size: 13.5px; }
+    .fl-tabs code { display: none; }
+  }
+  /* With the code shown, give it room for a full 52-character line. */
+  .fl .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  @media (max-width: 860px) { .fl .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 1fr); } }
+  .fl-stage { min-height: 420px; }
+  .fl-wait { color: var(--muted); padding: 40px 0; text-align: center; }
+  .fl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+  .fl-card { display: grid; gap: 6px; align-content: start; text-align: left; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+  button.fl-card { cursor: pointer; }
+  button.fl-card:hover { border-color: var(--accent); }
+  .fl-card__label { font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .fl-card__body { font-size: 15.5px; line-height: 1.5; }
+  .fl-card--idea:not(.is-open) .fl-card__body { color: var(--muted); }
+  .fl-card--idea.is-open { border-left: 4px solid var(--accent); }
+  .fl-best { color: var(--accent); font-weight: 600; }
+  .fl-slow { color: var(--muted); }
+</style>

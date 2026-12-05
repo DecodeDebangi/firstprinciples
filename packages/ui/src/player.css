@@ -471,3 +471,9 @@
 /* Study mode gives the stage more of the width than the code. */
 .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 @media (max-width: 860px) { .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 1fr); } }
+
+/* Code hidden behind "Show code": the animation takes the full width. */
+.fp-player.is-nocode .fp-player__top,
+.fp-player.is-study.is-nocode .fp-player__top { grid-template-columns: minmax(0, 1fr); }
+.fp-player .fp-codebtn { margin-left: auto; font-family: var(--font-mono); font-size: 13px; }
+.fp-player .fp-codebtn.is-on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }

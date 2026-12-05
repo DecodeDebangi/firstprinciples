@@ -31,6 +31,12 @@ const dsa = defineCollection({
     /** Clean Instagram reel URL for this problem (no ?share-tracking query). */
     /** Study mode (pilot): lesson path beside the article, and predict-first players. */
     study: z.boolean().optional(),
+    /** Animation-first layout (pilot, `view: focus`): roadmap rail, approach tabs, quiz, and the write-up folded into "Notes". */
+    view: z.literal("focus").optional(),
+    /** Focus layout: the problem in one or two short sentences. Defaults to the summary's first sentence. */
+    brief: z.string().optional(),
+    /** Focus layout: one tab per approach, in order (id as in steps.ts). */
+    tabs: z.array(z.object({ id: z.string(), name: z.string(), time: z.string(), space: z.string() })).optional(),
     reel: z.url().regex(/^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/, "Use the clean form https://www.instagram.com/reel/<id>/ with no query string").optional(),
   }),
 });

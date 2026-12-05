@@ -36,6 +36,8 @@ export interface ArrayPlayerProps<I extends InputValues> {
    * slider, and the less-used controls move to a second row.
    */
   study?: boolean;
+  /** Hide the code panel until the reader asks for it (a "Show code" button in the controls). */
+  codeToggle?: boolean;
 }
 
 export const SPEEDS = [
@@ -46,7 +48,8 @@ export const SPEEDS = [
 
 const show = (v: unknown) => (v === null || v === undefined ? "—" : String(v));
 
-export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fields, prepare, maxLength = 14, study = false }: ArrayPlayerProps<I>) {
+export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fields, prepare, maxLength = 14, study = false, codeToggle = false }: ArrayPlayerProps<I>) {
+  const [showCode, setShowCode] = useState(!codeToggle);
   const [input, setInput] = useState<I>(initialInput);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -204,7 +207,7 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
   const opsChanged = prev !== undefined && prev.ops !== step.ops;
 
   return (
-    <div className={`fp-player${linked ? " is-linked" : ""}${study ? " is-study" : ""}`} id={`viz-${approach.id}`} ref={rootRef} tabIndex={0} onKeyDown={onKey}
+    <div className={`fp-player${linked ? " is-linked" : ""}${study ? " is-study" : ""}${showCode ? "" : " is-nocode"}`} id={`viz-${approach.id}`} ref={rootRef} tabIndex={0} onKeyDown={onKey}
       aria-label={`Animation: ${approach.name}. Use left and right arrow keys to step, space to play.`}>
       <div className="fp-player__top">
         <div className="fp-stage">
@@ -320,7 +323,7 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
           </div>
         </div>
 
-        <pre className="fp-code" aria-label="Code, current line highlighted">
+        {showCode && <pre className="fp-code" aria-label="Code, current line highlighted">
           {codeLines.map((l, i) => (
             <div key={i} className={`fp-line${step.line === i + 1 && !question ? " is-current" : ""}`}>
               <span className="fp-ln">{i + 1}</span>
@@ -328,7 +331,7 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
             </div>
           ))}
           <a className="fp-code-help" href="/concepts/how-to-read-the-code/">How to read this code</a>
-        </pre>
+        </pre>}
       </div>
 
       {study ? (
@@ -350,6 +353,11 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
               </span>
             </span>
             <span className="fp-count">Step {idx + 1} / {steps.length}</span>
+            {codeToggle && (
+              <button type="button" className={`fp-codebtn${showCode ? " is-on" : ""}`} aria-pressed={showCode} onClick={() => setShowCode(!showCode)}>
+                {showCode ? "Hide code" : "Show code"}
+              </button>
+            )}
           </div>
           <div className="fp-controls fp-controls--more">
             <button type="button" onClick={() => go(0)} disabled={idx === 0 && asking === null} aria-label="First step">⏮</button>
