@@ -1,0 +1,95 @@
+---
+title: "Dijkstra's algorithm: shortest paths when edges have weights"
+topic: Graphs
+kind: Explainer
+order: 4
+summary: Breadth-first search finds the fewest edges, but when each edge has a cost, the cheapest path can use more of them. Dijkstra's algorithm always continues from the closest node not yet finished, using a min-heap, and why that is safe exactly when no edge is negative. Also the slower check-every-edge method, and the problems that are Dijkstra in disguise.
+added: 2026-12-05
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## When counting edges isn't enough
+
+In a **weighted** graph each edge carries a number: a distance, a time, a price. The shortest path is the one with the
+smallest **total**, and it may use more edges than another: two 1-minute hops beat one 10-minute hop. Breadth-first
+search counts edges, so it can't see that. Dijkstra's algorithm can, as long as no weight is negative.
+
+## The idea: finish the closest node first
+
+Keep `dist[v]`, the best total found so far to each node: 0 for the start, ∞ for the rest. Then repeat:
+
+1. Take the **unfinished node with the smallest dist**. Its dist is now final.
+2. For each edge out of it, see whether going through it gives a neighbour a smaller total. If so, record it.
+
+Why is step 1 safe? Every other route to that node has to leave the finished part of the graph through some other
+unfinished node, which is already at least as far away. With no negative edges, the rest of that route can only add
+to the total. So nothing can ever beat the node's current dist.
+
+A **min-heap** finds the smallest dist quickly. When a node's dist improves, push the new (dist, node) pair. The older,
+larger entry stays in the heap; when it comes out later, its dist is bigger than the recorded best, so it's skipped.
+That's [lazy deletion](/concepts/lazy-deletion/).
+
+Here it is on [Network Delay Time](/dsa/network-delay-time/), where each number on an arrow is a signal's travel time:
+
+<Viz client:visible approach="dijkstra" />
+
+Each edge is tried once, when its node is finished, and may push one entry: **O(E log V)** with a binary heap.
+
+## The slow but sturdy alternative: check every edge, again and again
+
+Without a heap there's a simpler method, **Bellman-Ford**: go over every edge and improve any neighbour you can,
+then do it again, until a whole round changes nothing. After round k, every shortest path that uses at most k edges
+is known, so V − 1 rounds always suffice:
+
+<Viz client:visible approach="bellman" />
+
+That's **O(V × E)**, much slower. But it doesn't rely on the closest node being final, so it still works when some
+edges are negative, and it's the base of the "at most k edges" problems.
+
+## Dijkstra in disguise
+
+The algorithm only needs one thing: **extending a path never makes it better**. Sums of non-negative weights have
+that property, but so do other ways of scoring a path:
+
+- **Multiplying chances.** In [Path with Maximum Probability](/dsa/path-with-maximum-probability/), a path's chance
+  is the product along it, and multiplying by a number at most 1 never increases it. Use a max-heap and take the
+  likeliest node first.
+- **The worst single step.** In [Path With Minimum Effort](/dsa/path-with-minimum-effort/) a path costs its biggest
+  climb, and in [Swim in Rising Water](/dsa/swim-in-rising-water/) its highest cell. Going further never lowers the
+  worst so far, so replace "dist + w" with "max(worst so far, this step)":
+
+<Viz client:visible approach="effort" />
+
+When the target comes out of the heap, its cost is final, so you can stop right there instead of finishing every node.
+
+## When to reach for it
+
+- **Cheapest, fastest, or likeliest route** in a graph whose edges have different costs.
+- A grid where moving between cells has a **cost**, not just a step count.
+- If every edge costs the same, plain breadth-first search is simpler and faster.
+- If some edges are **negative**, or the number of edges is limited, use Bellman-Ford's rounds instead.
+
+## Interview theory
+
+<QA q="Why does Dijkstra's algorithm fail with negative edges?">
+It declares the closest unfinished node final. A negative edge found later could lead back to that node more cheaply,
+but by then it's already finished. Bellman-Ford doesn't finish nodes early, so it handles negative edges (as long as
+there's no negative cycle).
+</QA>
+
+<QA q="What do you do about a node that's in the heap several times?">
+Nothing special. When an entry comes out and its distance is larger than the recorded best, it's out of date: skip it.
+The heap may hold up to E entries, which keeps the time at O(E log V).
+</QA>
+
+<QA q="How does Dijkstra's algorithm relate to breadth-first search?">
+With every weight equal to 1, the heap hands out nodes layer by layer, by number of edges, just as a breadth-first search's queue does. Dijkstra is
+breadth-first search generalised to weights, with a heap in place of the queue.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

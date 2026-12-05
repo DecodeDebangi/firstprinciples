@@ -1,0 +1,85 @@
+---
+title: Network Delay Time
+leetcode: { number: 743, url: "https://leetcode.com/problems/network-delay-time/" }
+difficulty: Medium
+topics: [Shortest path, Graph, Heap]
+added: 2026-12-05
+summary: "A signal starts at one node of a network of one-way links, each with a travel time. How long until every node has heard it? Goes from checking every link round after round (Bellman-Ford) to always continuing from the closest node with a min-heap (Dijkstra)."
+insight: "The answer is the shortest travel time to the farthest node. Dijkstra's algorithm finds every shortest time: always finish the closest node not yet finished, since with no negative times nothing can reach it faster later."
+reads: [dijkstra, graphs]
+best: { time: "O(E log V)", space: "O(V + E)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A network has `n` nodes, numbered `1` to `n`, and one-way links `(u, v, w)`: a signal sent from `u` reaches `v` after `w` time units. A signal starts at node `k`. Return how long it takes until every node has received it, or `-1` if some node never does.
+
+In the example, the links are 1 → 2 (4), 3 → 2 (2), 2 → 4 (1), 1 → 3 (1), 3 → 4 (6) and 4 → 5 (3), starting at 1. Node 5 hears last, at time 7, along 1 → 3 → 2 → 4 → 5 (1 + 2 + 1 + 3).
+
+## The key question
+
+> **Which node's shortest time can you be sure of next?**
+
+The closest one not yet finished. Any other route to it passes through a node that's at least as far already, and no link takes negative time, so it can't arrive sooner. A min-heap hands you that node each time. That's **Dijkstra's algorithm**; the answer is the largest of the shortest times.
+
+## Approach 1: Check every link, round after round (Bellman-Ford)
+
+Start with time 0 at `k` and ∞ elsewhere. Go over every link and improve the far end's time if going through the near end is faster. Repeat whole rounds until one changes nothing (at most `n − 1` are ever needed).
+
+<Viz client:visible approach="bellman" />
+
+<Complexity time="O(V × E)" space="O(V)">
+**Time.** Each round checks all E links, and up to V − 1 rounds may be needed when the links are listed in an unlucky order: **O(V × E)**.
+
+**Space.** Just the times: **O(V)**.
+
+**What it wastes:** every round rechecks every link, including links from nodes whose time hasn't changed since the last round.
+</Complexity>
+
+## Approach 2: Closest node first, from a min-heap (Dijkstra) (optimal)
+
+Keep a min-heap of (time, node), starting with (0, k). Pop the smallest: if it's out of date, skip it; otherwise its time is final, so try each of its links and push any neighbour whose time improves.
+
+<Viz client:visible approach="dijkstra" />
+
+<Complexity time="O(E log V)" space="O(V + E)">
+**Time.** Each link is tried once, when its node is finished, and may push one heap entry at O(log E) = O(log V): **O(E log V)**.
+
+**Space.** The lists of links and up to E heap entries: **O(V + E)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check every link, round after round (Bellman-Ford) | O(V × E) | O(V) | Repeat until nothing improves |
+| Closest node first, from a min-heap (Dijkstra) | **O(E log V)** | O(V + E) | Finish the closest node first |
+
+<GrowthChart client:visible series={growth} caption="Operations on a chain of n nodes whose links are listed last to first." />
+
+## Common mistakes
+
+- **Using breadth-first search.** It counts links, not their times; with different times the fewest links isn't the fastest route.
+- **Returning the time of the last node popped without checking reachability.** If any node is still ∞, the answer is -1.
+- **Not skipping old heap entries.** Processing them again gives the right answer but wastes work; skip an entry whose time is larger than the recorded best.
+- **Numbering from 0.** The nodes here are 1 to `n`, so size the arrays `n + 1`.
+
+## Check yourself
+
+<Quiz client:visible title="Network Delay Time" questions={questions} />
+
+## Related problems
+
+- [Path with Maximum Probability](/dsa/path-with-maximum-probability/). The same algorithm, multiplying chances.
+- [Path With Minimum Effort](/dsa/path-with-minimum-effort/). Dijkstra where a path costs its worst step.
+- [Dijkstra's algorithm](/concepts/dijkstra/). Why finishing the closest node first is safe.

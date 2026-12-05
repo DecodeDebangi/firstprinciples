@@ -1,0 +1,85 @@
+---
+title: Path with Maximum Probability
+leetcode: { number: 1514, url: "https://leetcode.com/problems/path-with-maximum-probability/" }
+difficulty: Medium
+topics: [Shortest path, Graph, Heap]
+added: 2026-12-05
+summary: "In an undirected graph where each edge has a chance of success, find the likeliest way from start to end. Goes from improving along every edge until nothing changes to Dijkstra's algorithm with a max-heap, taking the likeliest node first."
+insight: "A path's chance is the product of its edges' chances, and multiplying by a number at most 1 never makes it bigger. So the likeliest unfinished node can't be improved later: Dijkstra's algorithm, with a max-heap and products instead of sums."
+reads: [dijkstra, graphs]
+best: { time: "O(E log V)", space: "O(V + E)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+An undirected graph has `n` nodes, numbered `0` to `n − 1`, and edges with a chance of getting across each, between 0 and 1. The chance of a whole path is the product of its edges' chances. Return the highest chance of getting from `start` to `end`, or 0 if there's no path.
+
+In the example, the edges are 3 – 4 (0.9), 1 – 3 (0.8), 2 – 3 (0.4), 2 – 1 (0.5), 0 – 1 (0.5) and 0 – 2 (0.9), from 0 to 4. The best is 0 – 1 – 3 – 4: 0.5 × 0.8 × 0.9 = 0.36. Starting with the likelier edge, 0 – 2 – 1 – 3 – 4, gives only 0.324.
+
+## The key question
+
+> **Which node's best chance can you be sure of next?**
+
+The likeliest one not yet finished. Every other route to it passes through a node that's no likelier, and multiplying by more chances can only lower the number. So a max-heap of (chance, node) hands out final answers, exactly like Dijkstra's algorithm with sums.
+
+## Approach 1: Improve along every edge until nothing changes
+
+Start with chance 1 at `start` and 0 elsewhere. Sweep every edge in both directions, improving the far end whenever going through the near end is likelier. Repeat sweeps until one changes nothing.
+
+<Viz client:visible approach="rounds" />
+
+<Complexity time="O(V × E)" space="O(V)">
+**Time.** Each sweep checks all E edges both ways, and up to V − 1 sweeps can be needed: **O(V × E)**.
+
+**Space.** The best chances: **O(V)**.
+
+**What it wastes:** each sweep rechecks every edge, even where nothing changed.
+</Complexity>
+
+## Approach 2: Likeliest node first, from a max-heap (Dijkstra) (optimal)
+
+Keep a max-heap of (chance, node), starting with (1, start). Pop the likeliest. If it's `end`, return its chance. If it's out of date, skip it. Otherwise push each neighbour whose chance improves through it.
+
+<Viz client:visible approach="dijkstra" />
+
+<Complexity time="O(E log V)" space="O(V + E)">
+**Time.** Each edge is tried at most twice, once from each end, and may push one entry at O(log V): **O(E log V)**.
+
+**Space.** The lists of neighbours and the heap: **O(V + E)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Improve along every edge until nothing changes | O(V × E) | O(V) | Repeat until stable |
+| Likeliest node first, from a max-heap (Dijkstra) | **O(E log V)** | O(V + E) | Dijkstra with products |
+
+<GrowthChart client:visible series={growth} caption="Operations on a chain of n nodes whose edges are listed last to first." />
+
+## Common mistakes
+
+- **Taking the likeliest edge first and stopping.** 0 – 2 has the best first edge in the example, but the route through it loses later.
+- **Using a min-heap.** Here bigger is better: the likeliest node must come out first.
+- **Adding the chances.** Independent chances multiply along a path.
+- **Forgetting the edges go both ways.** Add each edge to both nodes' lists.
+
+## Check yourself
+
+<Quiz client:visible title="Path with Maximum Probability" questions={questions} />
+
+## Related problems
+
+- [Network Delay Time](/dsa/network-delay-time/). The classic version, with sums and a min-heap.
+- [Path With Minimum Effort](/dsa/path-with-minimum-effort/). Another way of scoring paths that Dijkstra handles.
+- [Dijkstra's algorithm](/concepts/dijkstra/). Why it works for products too.

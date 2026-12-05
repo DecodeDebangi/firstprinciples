@@ -1,0 +1,85 @@
+---
+title: Swim in Rising Water
+leetcode: { number: 778, url: "https://leetcode.com/problems/swim-in-rising-water/" }
+difficulty: Hard
+topics: [Shortest path, Matrix, Binary search, Heap]
+added: 2026-12-05
+summary: "Water rises one level per unit of time over an n × n grid of elevations, and you can swim between neighbouring cells once both are under water. Find the earliest time you can get from the top-left to the bottom-right. Goes from binary searching the time to Dijkstra's algorithm on the highest cell of each route."
+insight: "A route becomes swimmable at the moment the water covers its highest cell, so the answer is the route whose highest cell is lowest. Take cells from a min-heap by the highest elevation on the way to them; when the corner comes out, that's the answer."
+reads: [dijkstra, graphs, searching-grids]
+best: { time: "O(n² log n)", space: "O(n²)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get an `n × n` grid where each cell holds a different elevation from `0` to `n² − 1`. At time `t` the water is at level `t`, and you can swim from a cell to a neighbour (up, down, left or right) if both have elevation at most `t`. Swimming itself takes no time. Return the earliest time at which you can get from the top-left cell to the bottom-right one.
+
+In the animation, rows are separated by commas. For `0 1 3, 5 4 8, 2 7 6` the answer is 7: the route 0, 1, 4, 7, 6 is swimmable once the water reaches 7, and every route has to cross a cell of 7 or 8.
+
+## The key question
+
+> **When does a route become swimmable, and which cell can you be sure of next?**
+
+When the water covers the highest cell on it, so a route's time is its highest elevation. Taking more steps never lowers the highest so far, so Dijkstra's algorithm applies: finish the cell reachable with the lowest highest-so-far first.
+
+## Approach 1: Binary search the time, flood to check
+
+For a guess t, flood out from the start through cells of elevation at most t, and see whether the corner is reached. If t works, any later time works too, so binary search t between the larger of the two corners and n² − 1.
+
+<Viz client:visible approach="search" />
+
+<Complexity time="O(n² log n)" space="O(n²)">
+**Time.** Each guess floods up to n² cells, and binary search over n² possible times needs O(log n²) = O(log n) guesses: **O(n² log n)**.
+
+**Space.** The seen table and the stack: **O(n²)**.
+
+**What it wastes:** each guess floods again from scratch; it's the same order of time as the heap here, but repeats work.
+</Complexity>
+
+## Approach 2: Lowest cell first, from a min-heap (Dijkstra) (optimal)
+
+Keep the best time found so far for each cell and a min-heap of (time, cell), starting with the top-left's elevation. Pop the smallest; when it's the corner, return it. For each neighbour, the time through this cell is max(time, its elevation); push it if that's better than its best.
+
+<Viz client:visible approach="dijkstra" />
+
+<Complexity time="O(n² log n)" space="O(n²)">
+**Time.** n² cells, each pushed and popped a few times at O(log n²) = O(log n): **O(n² log n)**.
+
+**Space.** The best table and the heap: **O(n²)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Binary search the time, flood to check | O(n² log n) | O(n²) | Guess, check, halve |
+| Lowest cell first, from a min-heap (Dijkstra) | **O(n² log n)** | O(n²) | Dijkstra with the highest cell |
+
+<GrowthChart client:visible series={growth} caption="Operations on an n × n grid numbered in a snake. Both grow as n² log n, so the lines stay close; the heap version stops as soon as the corner comes out." />
+
+## Common mistakes
+
+- **Forgetting the start cell's own elevation.** You can't even begin before the water covers it, so the time starts at grid[0][0], not 0.
+- **Adding elevations along the route.** Only the highest one matters.
+- **Using breadth-first search by steps.** The fewest moves isn't the earliest time; a longer route through lower cells can be faster.
+- **Stopping when the corner is first pushed.** Return when it's popped.
+
+## Check yourself
+
+<Quiz client:visible title="Swim in Rising Water" questions={questions} />
+
+## Related problems
+
+- [Path With Minimum Effort](/dsa/path-with-minimum-effort/). The same pattern, where a step costs its climb.
+- [Number of Islands](/dsa/number-of-islands/). Flooding a grid, the check in approach 1.
+- [Dijkstra's algorithm](/concepts/dijkstra/). Why the worst step works like a distance.

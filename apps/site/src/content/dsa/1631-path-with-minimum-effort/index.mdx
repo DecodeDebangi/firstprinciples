@@ -1,0 +1,85 @@
+---
+title: Path With Minimum Effort
+leetcode: { number: 1631, url: "https://leetcode.com/problems/path-with-minimum-effort/" }
+difficulty: Medium
+topics: [Shortest path, Matrix, Binary search, Heap]
+added: 2026-12-05
+summary: "Walk across a grid of heights from the top-left to the bottom-right cell, where a route's effort is its single biggest climb up or down. Find the least effort possible. Goes from binary searching the effort and flooding to check it, to Dijkstra's algorithm with the worst step in place of a sum."
+insight: "A route's effort is its worst step, and walking further never makes the worst step smaller. That's all Dijkstra's algorithm needs: always finish the cell with the smallest effort so far, using max(effort so far, this climb) for each step."
+reads: [dijkstra, graphs, searching-grids]
+best: { time: "O(m × n × log(m × n))", space: "O(m × n)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a grid of heights with `m` rows and `n` columns. You start at the top-left cell and want to reach the bottom-right one, moving up, down, left or right. A route's **effort** is the largest difference in height between two neighbouring cells along it. Return the smallest effort of any route.
+
+In the animation, rows are separated by commas. For `3 4 8, 5 7 5, 1 6 1` the answer is 4: the route 3, 5, 7, 5, 1 climbs 2, 2, 2 and then drops 4. Every route has to make a change of at least 4 somewhere.
+
+## The key question
+
+> **Which cell's least effort can you be sure of next?**
+
+The cell with the smallest effort so far that isn't finished yet. Any other route to it goes through a cell whose effort is at least as big, and later steps can only keep or raise the worst step. So Dijkstra's algorithm works, with max(effort so far, this step) in place of distance plus weight.
+
+## Approach 1: Binary search the effort, flood to check
+
+For a guess L, flood out from the start using only steps that change height by at most L, and see whether the corner is reached. If L works, any bigger L works too, so binary search on L between 0 and the tallest minus the shortest height.
+
+<Viz client:visible approach="search" />
+
+<Complexity time="O(m × n × log H)" space="O(m × n)">
+**Time.** Each guess floods the grid once, O(m × n), and binary search over answers up to H needs O(log H) guesses: **O(m × n × log H)**.
+
+**Space.** The seen table and the flood's stack: **O(m × n)**.
+
+**What it wastes:** each guess floods the whole grid again from scratch, forgetting what the last flood found.
+</Complexity>
+
+## Approach 2: Lowest effort first, from a min-heap (Dijkstra) (optimal)
+
+Keep the best effort found so far for each cell and a min-heap of (effort, cell), starting with (0, top-left). Pop the smallest; when it's the corner, return it. Otherwise, for each neighbour, the effort through this cell is max(effort, climb); push it if it beats the neighbour's best.
+
+<Viz client:visible approach="dijkstra" />
+
+<Complexity time="O(m × n × log(m × n))" space="O(m × n)">
+**Time.** Each of the m × n cells has up to 4 neighbours, so there are O(m × n) pushes and pops, each O(log(m × n)): **O(m × n × log(m × n))**.
+
+**Space.** The best table and the heap: **O(m × n)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Binary search the effort, flood to check | O(m × n × log H) | O(m × n) | Guess, check, halve |
+| Lowest effort first, from a min-heap (Dijkstra) | **O(m × n × log(m × n))** | O(m × n) | Dijkstra with max instead of + |
+
+<GrowthChart client:visible series={growth} caption="Operations on an n × n grid of heights up to a million." />
+
+## Common mistakes
+
+- **Adding the climbs.** The effort is the biggest single climb, not the total; use max, not +.
+- **Using a plain visited set with depth-first search.** The first route that reaches a cell isn't the best one; the heap is what makes the first finish final.
+- **Counting only climbs upward.** A drop counts too: the difference is taken in absolute value.
+- **Returning when the corner is pushed.** A later route may still improve it; return when it's popped.
+
+## Check yourself
+
+<Quiz client:visible title="Path With Minimum Effort" questions={questions} />
+
+## Related problems
+
+- [Swim in Rising Water](/dsa/swim-in-rising-water/). The same search, where a route costs its highest cell.
+- [Network Delay Time](/dsa/network-delay-time/). Dijkstra's algorithm with ordinary sums.
+- [Dijkstra's algorithm](/concepts/dijkstra/). Other ways of scoring a path that still work.
