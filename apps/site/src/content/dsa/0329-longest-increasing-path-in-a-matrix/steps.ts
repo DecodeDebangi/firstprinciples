@@ -42,7 +42,7 @@ function make(withMemo: boolean): Approach<Input>["run"] {
       ...(withMemo ? { grid: { title: "best (0 = not known yet)", rows: best.map((row) => [...row]) } } : {}),
     });
     const vars = (extra = {}) => ({ answer, calls, ...extra });
-    t.step({ line: withMemo ? 2 : 1, array: [], board: board(), ...panels(), vars: vars(),
+    t.step({ title: withMemo ? "Remember answers" : "The plan", line: withMemo ? 2 : 1, array: [], board: board(), ...panels(), vars: vars(),
       message: withMemo
         ? "longest(r, c) is the longest path that starts at (r, c) and keeps stepping to a bigger neighbour. It only depends on the cell, so work it out once and keep it in best."
         : "longest(r, c) is the longest path that starts at (r, c) and keeps stepping to a bigger neighbour. Try it from every cell, recomputing it from scratch each time it's needed." });
@@ -51,14 +51,14 @@ function make(withMemo: boolean): Approach<Input>["run"] {
       t.op();
       calls++;
       if (withMemo && best[r][c] > 0) {
-        t.step({ line: L.hit, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars(),
+        t.step({ title: `(${r}, ${c}) already known`, line: L.hit, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars(),
           ask: { q: `longest(${r}, ${c}) is asked for again${from ? ` by (${from[0]}, ${from[1]})` : ""}. What happens?`, options: [`Read ${best[r][c]} from best`, "Explore from it again"], answer: 0 },
           message: `(${r}, ${c}) is already worked out: best = ${best[r][c]}. Return it without exploring again.` });
         return best[r][c];
       }
       path.push([r, c]);
       const nb = up(r, c);
-      t.step({ line: L.enter, array: [], board: board({ [key(r, c)]: "active" }), ...panels(), vars: vars(),
+      t.step({ title: `Enter (${r}, ${c})`, line: L.enter, array: [], board: board({ [key(r, c)]: "active" }), ...panels(), vars: vars(),
         message: `longest(${r}, ${c}), value ${g[r][c]}: ${nb.length ? `bigger neighbours ${nb.map(([a, b]) => g[a][b]).join(", ")}. Explore each, starting with ${g[nb[0][0]][nb[0][1]]}.` : "no bigger neighbour, so the path is just this cell: length 1."}` });
       let len = 1;
       for (const [a, b] of nb) {
@@ -68,7 +68,7 @@ function make(withMemo: boolean): Approach<Input>["run"] {
       }
       if (withMemo) best[r][c] = len;
       path.pop();
-      t.step({ line: nb.length ? L.finish : L.ret, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars({ [`longest(${r},${c})`]: len }),
+      t.step({ title: `(${r}, ${c}) gives ${len}`, line: nb.length ? L.finish : L.ret, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars({ [`longest(${r},${c})`]: len }),
         message: nb.length ? `Back in (${r}, ${c}): the best neighbour path is ${len - 1} long, so from ${g[r][c]} it's ${len}.${withMemo ? " Store it in best." : ""}` : `Return 1 from (${r}, ${c}).${withMemo ? " Store it in best." : ""}` });
       return len;
     };
@@ -77,16 +77,16 @@ function make(withMemo: boolean): Approach<Input>["run"] {
       const before = answer;
       if (withMemo && best[r][c] > 0) {
         answer = Math.max(answer, best[r][c]);
-        t.step({ line: 14, array: [], board: board({ [key(r, c)]: "compare" }), ...panels(), vars: vars(),
+        t.step({ title: `Start (${r}, ${c})`, line: 14, array: [], board: board({ [key(r, c)]: "compare" }), ...panels(), vars: vars(),
           message: `Start (${r}, ${c}): already in best, ${best[r][c]}. ${best[r][c] > before ? `New longest: ${answer}.` : `Not longer than ${answer}.`}` });
         continue;
       }
       const v = go(r, c);
       answer = Math.max(answer, v);
-      if (v > before) t.step({ line: withMemo ? 14 : 10, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars(),
+      if (v > before) t.step({ title: `New best: ${v}`, line: withMemo ? 14 : 10, array: [], board: board({ [key(r, c)]: "found" }), ...panels(), vars: vars(),
         message: `A path of ${v} starts at (${r}, ${c}): the longest so far.` });
     }
-    t.step({ line: withMemo ? 15 : 11, array: [], board: board(), ...panels(), vars: vars(), done: "found",
+    t.step({ title: "Done", line: withMemo ? 15 : 11, array: [], board: board(), ...panels(), vars: vars(), done: "found",
       message: withMemo
         ? `The longest increasing path has ${answer} cells. Each cell was worked out once (${calls} calls for ${R * C} cells): O(m × n).`
         : `The longest increasing path has ${answer} cells, but it took ${calls} calls for ${R * C} cells: every path was walked again from every start.` });

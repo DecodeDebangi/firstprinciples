@@ -537,7 +537,7 @@
 .fp-stepcard__nav { display: flex; gap: 8px; margin-top: 4px; }
 .fp-player .fp-stepcard__nav button { min-height: 44px; }
 .fp-player .fp-stepcard__nav .fp-next { flex: 1; min-width: 0; }
-.is-lesson .fp-code { font-size: 12px; flex: 1 1 0; min-height: 150px; overflow: auto; }
+.is-lesson .fp-code { width: 100%; box-sizing: border-box; font-size: 12px; flex: 1 1 0; min-height: 150px; overflow: auto; }
 .is-lesson .fp-stepcard, .is-lesson .fp-panels { flex: none; }
 .is-lesson .fp-panels { gap: 8px; }
 .is-lesson .fp-panel { flex: 1 1 110px; min-width: 0; }

@@ -8,12 +8,14 @@ summary: "Change a gene into another one letter at a time, where every gene alon
 insight: "Each gene is a node and each single-letter mutation is an edge, so the fewest mutations is a shortest path: breadth-first search. With only 4 letters and 8 positions, each gene has just 24 possible mutations to look up."
 reads: [bfs-over-states, graphs]
 best: { time: "O(N × 8 × 4)", space: "O(N)" }
-study: true
+view: focus
+brief: "Change one letter of an 8-letter gene at a time, using only genes from the bank, to reach the end gene. Return the fewest changes, or -1."
+tabs:
+  - { id: compare, name: "Compare every gene", time: "O(N² × 8)", space: "O(N)" }
+  - { id: letters, name: "Try each mutation", time: "O(N × 8 × 4)", space: "O(N)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ Genes are nodes; two are joined when they differ in exactly one letter. Breadth-
 
 Search breadth-first. For each gene taken from the queue, compare it with every gene in the bank and queue the unseen ones that differ in exactly one letter.
 
-<Viz client:visible approach="compare" />
-
 <Complexity time="O(N² × 8)" space="O(N)">
 **Time.** Each of the N genes is compared with all N at 8 letters each: **O(N² × 8)**.
 
@@ -46,8 +46,6 @@ Search breadth-first. For each gene taken from the queue, compare it with every 
 
 Put the bank in a set. For each gene taken from the queue, change each of its 8 letters to each of A, C, G, T and look the result up; queue the ones in the bank and unseen.
 
-<Viz client:visible approach="letters" />
-
 <Complexity time="O(N × 8 × 4)" space="O(N)">
 **Time.** Each of the N genes generates 32 candidates (24 real mutations): **O(N × 8 × 4)**.
 
@@ -55,10 +53,6 @@ Put the bank in a set. For each gene taken from the queue, change each of its 8 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting genes instead of mutations.** The start alone is 0 mutations.
 - **Requiring the start gene to be in the bank.** It doesn't have to be; only the genes after it do.
 - **Forgetting the seen set.** Mutations can be undone, so without it the search goes back and forth forever.
-
-## Check yourself
-
-<Quiz client:visible title="Minimum Genetic Mutation" questions={questions} />
 
 ## Related problems
 

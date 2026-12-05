@@ -77,7 +77,7 @@ const floyd: Approach<Input> = {
     for (const [a, b, w] of triples(input.roads)) { t.op(); d[a][b] = w; d[b][a] = w; }
     const labels = Array.from({ length: n }, (_, i) => i);
     const table = (tones: Record<string, Tone> = {}) => ({ grid: { title: "d[i][j]: shortest known distance", rows: d.map((r) => r.map(fmt)), rowLabels: labels, colLabels: labels, tones } });
-    t.step({ line: 6, array: [], graphs: G.draw({}, {}), ...table(), vars: { via: "none" },
+    t.step({ title: "Road table", line: 6, array: [], graphs: G.draw({}, {}), ...table(), vars: { via: "none" },
       message: "The table starts with each road's length (∞ where there's no direct road). Then, for each city in turn, check whether going through it shortens the route between any two cities." });
     for (let via = 0; via < n; via++) {
       const better: [number, number, number][] = [];
@@ -90,7 +90,7 @@ const floyd: Approach<Input> = {
       for (const [i, j] of better) tones[`${i},${j}`] = "found";
       const pairs = better.filter(([i, j]) => i < j);
       const first = pairs[0];
-      t.step({ ...(first ? { ask: { q: `Through city ${via}: what's the shortest known distance from ${first[0]} to ${first[1]} now? It was ${fmt(first[2])}.`, options: [`${d[first[0]][via]} + ${d[via][first[1]]} = ${d[first[0]][first[1]]}`, `Still ${fmt(first[2])}`], answer: 0 } } : {}),
+      t.step({ title: `Through ${via}`, ...(first ? { ask: { q: `Through city ${via}: what's the shortest known distance from ${first[0]} to ${first[1]} now? It was ${fmt(first[2])}.`, options: [`${d[first[0]][via]} + ${d[via][first[1]]} = ${d[first[0]][first[1]]}`, `Still ${fmt(first[2])}`], answer: 0 } } : {}),
         line: pairs.length ? 11 : 10, array: [], graphs: G.draw({ [via]: "active" }, {}, {}, via), ...table(tones), vars: { via },
         message: pairs.length ? `Through ${via} (its row and column are lit): ${pairs.map(([i, j, was]) => `${i} – ${j} drops from ${fmt(was)} to ${d[i][j]}`).join("; ")}. The table now holds the shortest routes that only stop at cities 0 to ${via}.` : `Going through ${via} shortens nothing.` });
     }
@@ -99,7 +99,7 @@ const floyd: Approach<Input> = {
     const tones: Record<string, Tone> = {};
     d.forEach((row, i) => row.forEach((x, j) => { if (i !== j) tones[`${i},${j}`] = x <= limit ? "settled" : "discard"; }));
     const fewest = Math.min(...counts);
-    t.step({ ask: { q: `Within ${limit}, the cities can reach ${counts.map((c, i) => `${i}: ${c}`).join(", ")} others. Which city is the answer?`, options: [String(answer), String(counts.indexOf(fewest) === answer ? (answer + 1) % n : counts.indexOf(fewest))], answer: 0 },
+    t.step({ title: "Count neighbours", ask: { q: `Within ${limit}, the cities can reach ${counts.map((c, i) => `${i}: ${c}`).join(", ")} others. Which city is the answer?`, options: [String(answer), String(counts.indexOf(fewest) === answer ? (answer + 1) % n : counts.indexOf(fewest))], answer: 0 },
       line: 17, array: [], graphs: G.draw(Object.fromEntries(labels.map((i) => [i, (i === answer ? "found" : "visited") as Tone])), Object.fromEntries(counts.map((c, i) => [i, `${c} near`]))), ...table(tones), vars: { answer }, done: "found",
       message: `Count each row's entries within ${limit} (lit): ${counts.join(", ")}. The fewest is ${fewest}${counts.filter((c) => c === fewest).length > 1 ? `, shared by ${and(counts.flatMap((c, i) => (c === fewest ? [i] : [])))}; ties go to the larger number` : ""}. Return ${answer}. Three nested loops over the cities: O(V³).` });
   },
@@ -134,7 +134,7 @@ const dijkstra: Approach<Input> = {
     for (const [a, b, w] of triples(input.roads)) { t.op(); adj[a].push([b, w]); adj[b].push([a, w]); }
     const counts: number[] = [];
     let answer = -1, fewest = n;
-    t.step({ line: 3, array: [], graphs: G.draw({}, {}), vars: {},
+    t.step({ title: "Dijkstra per city", line: 3, array: [], graphs: G.draw({}, {}), vars: {},
       message: `The number on each road is its length. Run Dijkstra's algorithm from each city in turn to get its distance to every other, and count the cities within ${limit}.` });
     for (let s = 0; s < n; s++) {
       const dist = Array(n).fill(Infinity);
@@ -152,11 +152,11 @@ const dijkstra: Approach<Input> = {
       const wins = near.length <= fewest;
       const was = fewest;
       if (wins) { fewest = near.length; answer = s; }
-      t.step({ ...(s > 0 ? { ask: { q: `From ${s}, ${near.length} cit${near.length === 1 ? "y is" : "ies are"} within ${limit}. The fewest so far is ${was}. Does ${s} become the answer?`, options: wins ? ["Yes", "No"] : ["No", "Yes"], answer: 0 } } : {}),
+      t.step({ title: `From ${s}`, ...(s > 0 ? { ask: { q: `From ${s}, ${near.length} cit${near.length === 1 ? "y is" : "ies are"} within ${limit}. The fewest so far is ${was}. Does ${s} become the answer?`, options: wins ? ["Yes", "No"] : ["No", "Yes"], answer: 0 } } : {}),
         line: wins ? 17 : 15, array: [], graphs: G.draw({ ...Object.fromEntries(dist.map((x, v) => [v, (x <= limit ? "settled" : "discard") as Tone])), [s]: "active" }, Object.fromEntries(dist.map((x, v) => [v, String(fmt(x))])), {}, s), vars: { city: s, near: near.length, answer },
         message: `Distances from ${s} are under each city. Within ${limit}: ${near.length ? near.join(", ") : "none"}, so ${near.length}. ${wins ? (ties ? `That ties with ${was}, and ties go to the larger number: ${s} is the answer for now.` : `Fewer than ${was === n ? "any so far" : was}: ${s} is the answer for now.`) : `More than ${was}: keep ${answer}.`}` });
     }
-    t.step({ line: 18, array: [], graphs: G.draw({ [answer]: "found" }, Object.fromEntries(counts.map((c, i) => [i, `${c} near`]))), vars: { answer }, done: "found",
+    t.step({ title: "Done", line: 18, array: [], graphs: G.draw({ [answer]: "found" }, Object.fromEntries(counts.map((c, i) => [i, `${c} near`]))), vars: { answer }, done: "found",
       message: `Return ${answer}. V runs of Dijkstra, each O(E log V): O(V × E log V). On a sparse map that beats O(V³); on a dense one it doesn't.` });
   },
 };

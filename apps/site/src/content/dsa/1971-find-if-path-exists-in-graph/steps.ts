@@ -100,7 +100,7 @@ function validPath(n, edges, source, dest)
       // Queue: front first. Stack: shown so the top (next out) is first.
       const panel = () => ({ stack: (bfs ? [...box].reverse() : [...box]).map(String), stackTitle: bfs ? "Queue, front first" : "Stack, top first" });
       for (let i = 0; i < input.edges.length; i += 2) t.op();
-      t.step({ line: bfs ? 5 : 4, array: [], graphs: G.draw(tones({ [s]: "active" }), notes), map: G.adjMap(), ...panel(), vars: { source: s, destination: d },
+      t.step({ title: "Build the lists", line: bfs ? 5 : 4, array: [], graphs: G.draw(tones({ [s]: "active" }), notes), map: G.adjMap(), ...panel(), vars: { source: s, destination: d },
         message: `First turn the edge list into an adjacency list: for each node, its neighbours. Then search outward from ${s}, keeping a set of nodes already seen so nothing is visited twice. Goal: ${d}.` });
       while (box.length) {
         const front = bfs ? box[0] : box[box.length - 1];
@@ -111,7 +111,7 @@ function validPath(n, edges, source, dest)
         done.add(node);
         notes[node] = `#${++order}`;
         if (node === d) {
-          t.step({ ...(ask && ask.options.length > 1 ? { ask } : {}), line: L.found, array: [], graphs: G.draw(tones({ [node]: "found" }), notes, {}, node), map: G.adjMap(node), ...panel(), vars: { node, visited: order }, done: "found",
+          t.step({ title: `Reach ${node}`, ...(ask && ask.options.length > 1 ? { ask } : {}), line: L.found, array: [], graphs: G.draw(tones({ [node]: "found" }), notes, {}, node), map: G.adjMap(node), ...panel(), vars: { node, visited: order }, done: "found",
             message: `${node} is the destination: a path exists. Return true after visiting ${order} node${order === 1 ? "" : "s"}. The green edges show how each node was first reached.` });
           return;
         }
@@ -121,10 +121,10 @@ function validPath(n, edges, source, dest)
           t.op();
           if (!seen.has(nxt)) { seen.add(nxt); box.push(nxt); fresh.push(nxt); G.used.add(G.keyOf(node, nxt)); extra[G.keyOf(node, nxt)] = "active"; }
         }
-        t.step({ ...(ask && ask.options.length > 1 ? { ask } : {}), line: L.loop, array: [], graphs: G.draw(tones({ [node]: "active" }), notes, extra, node), map: G.adjMap(node), ...panel(), vars: { node, visited: order },
+        t.step({ title: `Visit ${node}`, ...(ask && ask.options.length > 1 ? { ask } : {}), line: L.loop, array: [], graphs: G.draw(tones({ [node]: "active" }), notes, extra, node), map: G.adjMap(node), ...panel(), vars: { node, visited: order },
           message: `Visit ${node}. ${G.adj[node].length ? `Its neighbours: ${G.adj[node].join(", ")}.` : "It has no neighbours."} ${fresh.length ? `New: ${fresh.join(", ")} → ${bfs ? "back of the queue" : "top of the stack"}.` : "All already seen."}` });
       }
-      t.step({ line: L.none, array: [], graphs: G.draw(tones({ [d]: "miss" }), notes), map: G.adjMap(), ...panel(), vars: { visited: order }, done: "notfound",
+      t.step({ title: "Not reachable", line: L.none, array: [], graphs: G.draw(tones({ [d]: "miss" }), notes), map: G.adjMap(), ...panel(), vars: { visited: order }, done: "notfound",
         message: `The ${bfs ? "queue" : "stack"} is empty: every node reachable from ${s} has been visited, and ${d} isn't one of them. Return false.` });
     },
   };

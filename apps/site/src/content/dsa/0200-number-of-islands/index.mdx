@@ -7,8 +7,12 @@ added: 2026-11-13
 summary: Count the islands on a map of land and water. A grid is a graph in disguise. Scan for land nobody has claimed, then flood the whole island with DFS or BFS so it's counted once.
 insight: "Scan the grid. Each time you find land nobody has claimed, count a new island and flood all of it, so it's never counted again."
 best: { time: "O(rows × cols)", space: "O(rows × cols)" }
+view: focus
+brief: "A grid of 1s (land) and 0s (water). Count the islands: groups of land joined up, down, left or right."
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(rows × cols)", space: "O(rows × cols)" }
+  - { id: bfs, name: "Breadth-first", time: "O(rows × cols)", space: "O(rows × cols) worst case" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -39,8 +43,6 @@ graph. So: scan the cells, and the first time you meet unclaimed land, count a n
 land on water, a marked cell or off the map return immediately. When the first `sink` returns, the whole island is
 gone.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(rows × cols)" space="O(rows × cols)">
 **Time.** The scan visits each cell once; each land cell is sunk once and tries 4 neighbours: **O(rows × cols)**.
 
@@ -55,8 +57,6 @@ mark-and-queue its unmarked land neighbours. The island fills outward ring by ri
 
 [Searching grids](/concepts/searching-grids/) takes this further: measuring each island's area, spreading from many starting cells at once, and searching backwards from the targets.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(rows × cols)" space="O(rows × cols) worst case">
 **Time.** Each cell is scanned once and queued at most once: **O(rows × cols)**.
 
@@ -65,10 +65,6 @@ no recursion to overflow. In the worst case it's still O(rows × cols).
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same map. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Fills an island… |
 |---|---|---|---|

@@ -73,7 +73,7 @@ const dfs: Approach<Input> = {
     const tones = (extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(path.map(([u]) => [u, "side-a" as Tone])), [dst]: "side-b" as Tone, ...extra });
     const edgeT = () => Object.fromEntries(path.slice(1).map(([u], i) => [`${path[i][0]}>${u}`, "active" as Tone]));
     const panel = () => ({ stack: path.map(([u, c], i) => `fly(${u}, ${c}, ${k + 1 - i})`) });
-    t.step({ line: 5, array: [], graphs: G.draw(tones({ [src]: "found" }), {}), ...panel(), vars: { best: fmt(best) },
+    t.step({ title: "Every route", line: 5, array: [], graphs: G.draw(tones({ [src]: "found" }), {}), ...panel(), vars: { best: fmt(best) },
       message: `The number on each arrow is the flight's price. At most ${k} stop${k === 1 ? "" : "s"} means at most ${k + 1} flight${k ? "s" : ""}. Try every route from ${src} that uses up to ${k + 1} flights, and keep the cheapest that lands at ${dst}.` });
     const fly = (u: number, cost: number, left: number) => {
       t.op();
@@ -84,14 +84,14 @@ const dfs: Approach<Input> = {
         const better = cost < best;
         const was = best;
         best = Math.min(best, cost);
-        t.step({ ask: { q: `Route ${route} lands at ${dst} for ${cost}. The best so far is ${fmt(was)}. Keep it?`, options: better ? [`Yes: ${cost} is cheaper`, "No"] : ["No", `Yes: ${cost} is cheaper`], answer: 0 },
+        t.step({ title: `Reach ${dst} for ${cost}`, ask: { q: `Route ${route} lands at ${dst} for ${cost}. The best so far is ${fmt(was)}. Keep it?`, options: better ? [`Yes: ${cost} is cheaper`, "No"] : ["No", `Yes: ${cost} is cheaper`], answer: 0 },
           line: 8, array: [], graphs: G.draw(tones({ [u]: better ? "found" : "miss" }), {}, edgeT(), u), ...panel(), vars: { best: fmt(best) },
           message: better ? `${route} reaches ${dst} for ${cost}: the cheapest so far.` : `${route} reaches ${dst} for ${cost}, not cheaper than ${was}.` });
       } else if (left === 0) {
-        t.step({ line: 11, array: [], graphs: G.draw(tones({ [u]: "miss" }), {}, edgeT(), u), ...panel(), vars: { best: fmt(best) },
+        t.step({ title: "Dead end", line: 11, array: [], graphs: G.draw(tones({ [u]: "miss" }), {}, edgeT(), u), ...panel(), vars: { best: fmt(best) },
           message: `${route}: no flights left, and ${u} isn't ${dst}. Dead end.` });
       } else {
-        t.step({ line: 12, array: [], graphs: G.draw(tones({ [u]: "active" }), {}, edgeT(), u), ...panel(), vars: { best: fmt(best) },
+        t.step({ title: `Fly from ${u}`, line: 12, array: [], graphs: G.draw(tones({ [u]: "active" }), {}, edgeT(), u), ...panel(), vars: { best: fmt(best) },
           message: `fly(${u}): ${cost} spent so far, ${left} flight${left === 1 ? "" : "s"} left.${out[u].length ? ` Try each flight out: to ${out[u].map(([v]) => v).join(", ")}.` : " No flights leave here."}` });
         for (const [v, p] of out[u]) { t.op(); fly(v, cost + p, left - 1); }
       }
@@ -99,7 +99,7 @@ const dfs: Approach<Input> = {
     };
     fly(src, 0, k + 1);
     const ans = best === Infinity ? -1 : best;
-    t.step({ line: 15, array: [], graphs: G.draw(tones(), {}), ...panel(), vars: { best: fmt(best), answer: ans }, done: ans < 0 ? "notfound" : "found",
+    t.step({ title: "Done", line: 15, array: [], graphs: G.draw(tones(), {}), ...panel(), vars: { best: fmt(best), answer: ans }, done: ans < 0 ? "notfound" : "found",
       message: ans < 0 ? `No route reaches ${dst} within ${k} stops: return -1.` : `Every route was tried: return ${ans}. But the number of routes can grow exponentially with k, and routes sharing a beginning were walked again each time.` });
   },
 };
@@ -126,19 +126,19 @@ const rounds: Approach<Input> = {
     const notes = (arr: number[]) => Object.fromEntries(arr.map((c, i) => [i, fmt(c)]));
     const tones = (arr: number[], extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(arr.map((c, i) => [i, (c < Infinity ? "visited" : "discard") as Tone])), [dst]: "side-b" as Tone, ...extra });
     const table = (next?: number[]) => ({ grid: { title: "cheapest fare to each city", rows: next ? [cost.map(fmt), next.map(fmt)] : [cost.map(fmt)], rowLabels: next ? ["cost", "next"] : ["cost"], colLabels: Array.from({ length: n }, (_, i) => i) } });
-    t.step({ line: 3, array: [], graphs: G.draw(tones(cost, { [src]: "found" }), notes(cost)), ...table(), vars: { round: 0 },
+    t.step({ title: "Round 0", line: 3, array: [], graphs: G.draw(tones(cost, { [src]: "found" }), notes(cost)), ...table(), vars: { round: 0 },
       message: `After round r, cost[c] is the cheapest fare to c using at most r flights. Round 0: only ${src}, at 0. At most ${k} stop${k === 1 ? "" : "s"} means ${k + 1} round${k ? "s" : ""}.` });
     for (let round = 1; round <= k + 1; round++) {
       const next = [...cost];
       t.op(n);
-      t.step({ line: 5, array: [], graphs: G.draw(tones(cost), notes(cost)), ...table(next), vars: { round },
+      t.step({ title: `Round ${round}`, line: 5, array: [], graphs: G.draw(tones(cost), notes(cost)), ...table(next), vars: { round },
         message: `Round ${round}: copy the fares into next. Every flight is judged from cost, the fares at the start of this round, so each round adds at most one flight to any route.` });
       for (const [u, v, p] of triples(input.flights)) {
         t.op();
         const key = `${u}>${v}`;
         if (cost[u] === Infinity) {
           const tricky = next[u] < Infinity;
-          t.step({ ...(tricky ? { ask: { q: `Flight ${u} → ${v}: next[${u}] is ${next[u]} already, but cost[${u}] is still ∞. Can this flight improve ${v} in round ${round}?`, options: ["No: cost[u] is what counts", `Yes: ${next[u]} + ${p} = ${next[u] + p}`], answer: 0 } } : {}),
+          t.step({ title: `${u} → ${v}: skip`, ...(tricky ? { ask: { q: `Flight ${u} → ${v}: next[${u}] is ${next[u]} already, but cost[${u}] is still ∞. Can this flight improve ${v} in round ${round}?`, options: ["No: cost[u] is what counts", `Yes: ${next[u]} + ${p} = ${next[u] + p}`], answer: 0 } } : {}),
             line: 7, array: [], graphs: G.draw(tones(cost, { [u]: "compare" }), notes(next), { [key]: "discard" }, u), ...table(next), vars: { round, flight: `${u} → ${v}` },
             message: tricky ? `${u} was only just reached in this round. Using next[${u}] here would chain two flights into one round and break the stop limit, so the flight waits for the next round.` : `Flight ${u} → ${v}: ${u} isn't reachable yet with the flights so far. Skip.` });
           continue;
@@ -147,16 +147,16 @@ const rounds: Approach<Input> = {
         const better = cand < next[v];
         const was = next[v];
         if (better) next[v] = cand;
-        t.step({ ask: { q: `Round ${round}, flight ${u} → ${v}: cost[${u}] + ${p} = ${cand}. next[${v}] is ${fmt(was)}. Update it?`, options: better ? [`Yes: ${cand} is cheaper`, "No"] : ["No", `Yes: ${cand} is cheaper`], answer: 0 },
+        t.step({ title: `${u} → ${v}`, ask: { q: `Round ${round}, flight ${u} → ${v}: cost[${u}] + ${p} = ${cand}. next[${v}] is ${fmt(was)}. Update it?`, options: better ? [`Yes: ${cand} is cheaper`, "No"] : ["No", `Yes: ${cand} is cheaper`], answer: 0 },
           line: better ? 8 : 7, array: [], graphs: G.draw(tones(cost, { [u]: "compare", [v]: better ? "found" : "miss" }), notes(next), { [key]: better ? "found" : "miss" }, v), ...table(next), vars: { round, flight: `${u} → ${v}` },
           message: better ? `${cost[u]} + ${p} = ${cand} < ${fmt(was)}: a cheaper fare to ${v} with at most ${round} flight${round === 1 ? "" : "s"}.` : `${cost[u]} + ${p} = ${cand}, not cheaper than ${was}.` });
       }
       cost = next;
-      t.step({ line: 9, array: [], graphs: G.draw(tones(cost), notes(cost)), ...table(), vars: { round },
+      t.step({ title: `End of round ${round}`, line: 9, array: [], graphs: G.draw(tones(cost), notes(cost)), ...table(), vars: { round },
         message: `End of round ${round}: these are the cheapest fares using at most ${round} flight${round === 1 ? "" : "s"}.` });
     }
     const ans = cost[dst] === Infinity ? -1 : cost[dst];
-    t.step({ line: 10, array: [], graphs: G.draw(tones(cost, { [dst]: ans < 0 ? "miss" : "found" }), notes(cost)), ...table(), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
+    t.step({ title: "Done", line: 10, array: [], graphs: G.draw(tones(cost, { [dst]: ans < 0 ? "miss" : "found" }), notes(cost)), ...table(), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
       message: ans < 0 ? `${dst} can't be reached within ${k + 1} flights: return -1.` : `After ${k + 1} rounds, the cheapest fare to ${dst} is ${ans}: return it. Each round checks every flight once: O(k × E).` });
   },
 };

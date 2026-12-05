@@ -8,12 +8,14 @@ summary: "Find the length of the longest path in a grid that moves up, down, lef
 insight: "The longest increasing path starting at a cell depends only on that cell, and the bigger neighbours never lead back (numbers only rise), so there are no loops. Work each cell's answer out once, from its bigger neighbours' answers, and remember it."
 reads: [topological-sort, searching-grids]
 best: { time: "O(m × n)", space: "O(m × n)" }
-study: true
+view: focus
+brief: "From any cell, step up, down, left or right to a strictly bigger number. Return the length of the longest such path."
+tabs:
+  - { id: plain, name: "Plain DFS", time: "exponential", space: "O(m × n)" }
+  - { id: memo, name: "DFS + memo", time: "O(m × n)", space: "O(m × n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ Only on the cell itself: it's 1 plus the longest path from its best bigger neigh
 
 From each cell, try every bigger neighbour recursively and keep the longest. Nothing is remembered between calls.
 
-<Viz client:visible approach="plain" />
-
 <Complexity time="exponential" space="O(m × n)">
 **Time.** Every increasing path is walked again from every cell before it. A grid that rises to the right and down has a number of paths that grows exponentially with its size: **exponential** time.
 
@@ -46,8 +46,6 @@ From each cell, try every bigger neighbour recursively and keep the longest. Not
 
 Keep a table best, 0 meaning not known yet. longest(r, c) returns best[r][c] if it's known; otherwise it works it out from the bigger neighbours and stores it. No loops means no cell waits on itself.
 
-<Viz client:visible approach="memo" />
-
 <Complexity time="O(m × n)" space="O(m × n)">
 **Time.** Each cell is worked out once, checking its 4 neighbours; every later call is one lookup: **O(m × n)**.
 
@@ -55,10 +53,6 @@ Keep a table best, 0 meaning not known yet. longest(r, c) returns best[r][c] if 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Allowing equal neighbours.** Steps must go to a strictly bigger number; equal values would allow loops.
 - **Storing the answer by path instead of by cell.** The longest path from a cell doesn't depend on how you got there, which is why one number per cell is enough.
 - **Starting only from the smallest number.** The longest path can start anywhere; try every cell.
-
-## Check yourself
-
-<Quiz client:visible title="Longest Increasing Path in a Matrix" questions={questions} />
 
 ## Related problems
 

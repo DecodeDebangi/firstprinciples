@@ -98,7 +98,7 @@ const rounds: Approach<Input> = {
       return { ...o, ...extra };
     };
     const notes = () => Object.fromEntries(G.all.map((x) => [x, have.has(x) ? (made.includes(x) ? "made" : "have") : p.names.includes(x) ? "recipe" : "missing"]));
-    t.step({ line: 4, array: [], graphs: G.draw(tones(), notes()), vars: { made: list(made) },
+    t.step({ title: "Start with supplies", line: 4, array: [], graphs: G.draw(tones(), notes()), vars: { made: list(made) },
       message: `An arrow x → r means "x goes into r". Start with the supplies: ${p.supplies.join(", ")}. Then pass over the recipes again and again, making any whose ingredients are all at hand, until a whole pass makes nothing.` });
     let progress = true;
     let pass = 0;
@@ -113,12 +113,12 @@ const rounds: Approach<Input> = {
         const ok = lacking.length === 0;
         if (ok) { have.add(r); made.push(r); progress = true; }
         const et = Object.fromEntries(p.needs[i].map((x) => [`${x}>${r}`, (lacking.includes(x) ? "miss" : "active") as Tone]));
-        t.step({ ask: { q: `Pass ${pass}: ${r} needs ${p.needs[i].join(", ")}. Can it be made now?`, options: ok ? ["Yes, all at hand", `No, ${p.needs[i][0]} is missing`] : [`No, ${lacking[0]} is missing`, "Yes, all at hand"], answer: 0 },
+        t.step({ title: `Pass ${pass}: ${r}`, ask: { q: `Pass ${pass}: ${r} needs ${p.needs[i].join(", ")}. Can it be made now?`, options: ok ? ["Yes, all at hand", `No, ${p.needs[i][0]} is missing`] : [`No, ${lacking[0]} is missing`, "Yes, all at hand"], answer: 0 },
           line: ok ? 11 : 10, array: [], graphs: G.draw(tones({ [r]: ok ? "found" : "miss" }), notes(), et, r), vars: { pass, made: list(made) },
           message: ok ? `Pass ${pass}: everything ${r} needs is at hand. Make it; it can now go into other recipes.` : `Pass ${pass}: ${r} still lacks ${lacking.join(", ")}. Skip it for now${pass > 1 ? "; this recheck is the repeated work" : ""}.` });
       }
       if (!progress) {
-        t.step({ line: 13, array: [], graphs: G.draw(tones(), notes()), vars: { pass, made: list(made) }, done: "found",
+        t.step({ title: "Done", line: 13, array: [], graphs: G.draw(tones(), notes()), vars: { pass, made: list(made) }, done: "found",
           message: `Pass ${pass} made nothing new, so nothing more ever will. Return ${list(made)}. Up to R passes, each rechecking every ingredient: O(R × (R + I)).` });
       }
     }
@@ -166,7 +166,7 @@ function findAllRecipes(recipes, needs, supplies)
     };
     const notes = () => Object.fromEntries(G.all.map((x) => [x, missing.has(x) ? (made.includes(x) ? "made" : `needs ${missing.get(x)}`) : p.supplies.includes(x) ? "have" : "missing"]));
     const panel = () => ({ stack: [...ready].reverse(), stackTitle: "Ready, front first" });
-    t.step({ line: 9, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { made: list(made) },
+    t.step({ title: "Count what's missing", line: 9, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { made: list(made) },
       message: `An arrow x → r means "x goes into r". Under each recipe: how many ingredients it still waits for. Every supply is ready to use, so they start the queue.` });
     while (ready.length) {
       const x = ready.shift()!;
@@ -185,11 +185,11 @@ function findAllRecipes(recipes, needs, supplies)
       }
       const r0 = users[0];
       const ask = r0 ? { q: `${x} is ready, and ${r0} was waiting for ${before[r0]} ingredient${before[r0] === 1 ? "" : "s"}. Can ${r0} be made now?`, options: before[r0] === 1 ? ["Yes: that was the last one", "Not yet"] : [`Not yet: ${before[r0] - 1} more to come`, "Yes: that was the last one"], answer: 0 } : undefined;
-      t.step({ ...(ask ? { ask } : {}), line: users.length ? 14 : 12, array: [], graphs: G.draw(tones({ [x]: "found" }), notes(), { ...used, ...fresh }, x), ...panel(), vars: { made: list(made) },
+      t.step({ title: `Use ${x}`, ...(ask ? { ask } : {}), line: users.length ? 14 : 12, array: [], graphs: G.draw(tones({ [x]: "found" }), notes(), { ...used, ...fresh }, x), ...panel(), vars: { made: list(made) },
         message: `Use ${x}. ${users.length ? `It goes into ${users.join(", ")}: one fewer to wait for each.` : "No recipe uses it."}${freed.length ? ` ${freed.join(", ")} now has everything: make it and add it to the queue.` : ""}` });
     }
     const never = p.names.filter((r) => !made.includes(r));
-    t.step({ line: 17, array: [], graphs: G.draw(tones(Object.fromEntries(never.map((r) => [r, "miss" as Tone]))), notes(), used), ...panel(), vars: { made: list(made) }, done: "found",
+    t.step({ title: "Done", line: 17, array: [], graphs: G.draw(tones(Object.fromEntries(never.map((r) => [r, "miss" as Tone]))), notes(), used), ...panel(), vars: { made: list(made) }, done: "found",
       message: `The queue is empty. Return ${list(made)}.${never.length ? ` ${never.join(", ")} never got everything: a missing supply, or recipes waiting on each other.` : ""} Each item and each ingredient link was handled once: O(R + I + S).` });
   },
 };

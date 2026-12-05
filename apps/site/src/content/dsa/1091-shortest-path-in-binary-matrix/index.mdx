@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: Find the length of the shortest clear path from the top-left to the bottom-right of a grid of open and blocked cells, moving in any of 8 directions. Goes from repeatedly improving every cell's distance until nothing changes, to one breadth-first search that reaches cells in order of distance.
 insight: "Every move costs the same, so BFS from the start reaches cells in order of path length, and the first time it reaches the bottom-right corner is the shortest path. Diagonal moves just mean 8 neighbours instead of 4."
 best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "Move through 0 cells in any of 8 directions from the top-left to the bottom-right. Return the cells on the shortest path, or -1."
+tabs:
+  - { id: relax, name: "Sweep until stable", time: "O(n⁴)", space: "O(n²)" }
+  - { id: bfs, name: "BFS", time: "O(n²)", space: "O(n²)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ Breadth-first search. See [Searching grids](/concepts/searching-grids/) and [Gra
 Start every open cell at `∞` and the start at 1. Sweep the grid, setting each cell to one more than its smallest
 neighbour, and repeat until a sweep changes nothing.
 
-<Viz client:visible approach="relax" />
-
 <Complexity time="O(n⁴)" space="O(n²)">
 **Time.** Each sweep looks at all `n²` cells, and a winding path can need up to `n²` sweeps before its far end settles:
 **O(n⁴)**.
@@ -49,8 +51,6 @@ of distance.
 Queue the start with length 1. Take cells out in order; add each unseen open neighbour (all 8 directions) with length
 one more. The first time the bottom-right cell comes out, its length is the answer.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n²)" space="O(n²)">
 **Time.** Each cell is queued at most once and checks 8 neighbours: **O(n²)**.
 
@@ -58,10 +58,6 @@ one more. The first time the bottom-right cell comes out, its length is the answ
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

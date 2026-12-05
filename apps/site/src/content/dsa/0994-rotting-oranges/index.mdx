@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: Every minute, each rotten orange in a grid rots the fresh oranges next to it. Find how many minutes until none are fresh, or -1 if some never rot. Goes from rescanning the whole grid every minute to one breadth-first search spreading from all the rotten oranges at once.
 insight: "The rot spreads one step per minute from every rotten orange at the same time: a BFS that starts with all of them in the queue. The minute an orange rots is its distance from the nearest rotten one."
 best: { time: "O(m · n)", space: "O(m · n)" }
+view: focus
+brief: "Each minute, fresh oranges next to a rotten one go rotten. Return the minutes until none are fresh, or -1 if some never rot."
+tabs:
+  - { id: simulate, name: "Rescan each minute", time: "O((m · n)²)", space: "O(m · n)" }
+  - { id: bfs, name: "BFS from all rotten", time: "O(m · n)", space: "O(m · n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +37,6 @@ many starts at once.
 
 Each minute, scan every cell for fresh oranges with a rotten neighbour, and rot them all at once.
 
-<Viz client:visible approach="simulate" />
-
 <Complexity time="O((m · n)²)" space="O(m · n)">
 **Time.** Each minute scans all `m · n` cells, and there can be up to `m · n` minutes (a long winding line of oranges):
 **O((m · n)²)**.
@@ -50,8 +52,6 @@ new.
 Put every rotten orange in a queue at minute 0. Take them out in order; each rots its fresh neighbours at one minute
 later and adds them to the queue. At the end, if a fresh orange remains, return -1; otherwise return the latest minute.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(m · n)" space="O(m · n)">
 **Time.** Each cell is queued at most once and checks four neighbours: **O(m · n)**.
 
@@ -59,10 +59,6 @@ later and adds them to the queue. At the end, if a fresh orange remains, return 
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

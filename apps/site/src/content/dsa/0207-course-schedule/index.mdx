@@ -7,8 +7,12 @@ added: 2026-11-13
 summary: Given courses and their prerequisites, can you finish them all? Yes exactly when the prerequisite arrows have no cycle. Two ways to check, taking whatever is ready (Kahn's topological sort) or a depth-first search that spots a path looping back on itself.
 insight: "You can finish everything unless the prerequisites form a loop. Keep taking courses that have nothing left to wait for, and see if you get stuck."
 best: { time: "O(V + E)", space: "O(V + E)" }
+view: focus
+brief: "Each pair (a, b) says course b must come before course a. Return whether all n courses can be taken."
+tabs:
+  - { id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }
+  - { id: dfs, name: "DFS cycle check", time: "O(V + E)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +37,6 @@ Count each course's unfinished prerequisites (its **in-degree**). Courses with z
 Take a ready course, and for every course that depended on it, subtract one; any that reach zero become ready. If you
 manage to take all `n`, there's no cycle. If you get stuck, the courses left over are waiting on each other.
 
-<Viz client:visible approach="kahn" />
-
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Building the lists touches each prerequisite once. Each course is taken at most once, and each arrow is
 followed once when its course is taken: **O(V + E)**.
@@ -50,8 +52,6 @@ Walk forward along the arrows from each course. Each course is in one of three s
 path** (being explored), or **done** (everything after it is known to be cycle-free). Reaching a course that's still
 on the path means the arrows looped back: a cycle. Reaching a done course is fine; skip it.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Each course is explored once (done courses return immediately), and each arrow is followed once:
 **O(V + E)**.
@@ -60,11 +60,6 @@ on the path means the arrows looped back: a cycle. Reaching a done course is fin
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same courses. Both share one clock that ticks once per operation. To see a cycle, try
-prerequisites `1, 0, 2, 1, 0, 2` with 3 courses.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Detects a cycle by… |
 |---|---|---|---|

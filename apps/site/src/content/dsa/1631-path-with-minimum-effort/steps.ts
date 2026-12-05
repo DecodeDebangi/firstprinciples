@@ -48,7 +48,7 @@ export function makeSearch(spec: Spec): Approach<Input>["run"] {
     const R = g.length, C = g[0].length;
     let [lo, hi] = spec.range(g);
     const vars = (extra = {}) => ({ lo, hi, ...extra });
-    t.step({ line: 16, array: [], board: { rows: g, tones: { [key(0, 0)]: "found", [key(R - 1, C - 1)]: "side-a" }, labels: true }, vars: vars(),
+    t.step({ title: "Binary search", line: 16, array: [], board: { rows: g, tones: { [key(0, 0)]: "found", [key(R - 1, C - 1)]: "side-a" }, labels: true }, vars: vars(),
       message: `The answer is somewhere from ${lo} to ${hi}. If the corner can be reached with ${spec.word} at most L, it can with any bigger L too. So binary search on L, and for each guess flood out from the start using only steps within L.` });
     while (lo < hi) {
       const mid = Math.floor((lo + hi) / 2);
@@ -76,11 +76,11 @@ export function makeSearch(spec: Spec): Approach<Input>["run"] {
       tones[key(R - 1, C - 1)] = reached ? "found" : "miss";
       const [l0, h0] = [lo, hi];
       if (reached) hi = mid; else lo = mid + 1;
-      t.step({ ask: { q: `Range ${l0} to ${h0}: try L = ${mid}. Can the bottom-right corner be reached using only steps with ${spec.word} at most ${mid}?`, options: reached ? ["Yes", "No"] : ["No", "Yes"], answer: 0 },
+      t.step({ title: `Try L = ${mid}`, ask: { q: `Range ${l0} to ${h0}: try L = ${mid}. Can the bottom-right corner be reached using only steps with ${spec.word} at most ${mid}?`, options: reached ? ["Yes", "No"] : ["No", "Yes"], answer: 0 },
         line: reached ? 20 : 22, array: [], board: { rows: g, tones, labels: true }, vars: vars({ L: mid }),
         message: reached ? `With L = ${mid} the flood (light cells) reaches the corner. ${mid} works, so the answer is at most ${mid}: hi = ${mid}.` : `With L = ${mid} the flood stops before the corner. Too small: lo = ${mid + 1}.` });
     }
-    t.step({ line: 23, array: [], board: { rows: g, tones: { [key(R - 1, C - 1)]: "found" }, labels: true }, vars: vars({ answer: lo }), done: "found",
+    t.step({ title: "Done", line: 23, array: [], board: { rows: g, tones: { [key(R - 1, C - 1)]: "found" }, labels: true }, vars: vars({ answer: lo }), done: "found",
       message: `lo = hi = ${lo}: the smallest L that works. Return ${lo}. Each guess floods the whole grid again: O(m × n × log H) for answers up to H.` });
   };
 }
@@ -107,7 +107,7 @@ export function makeDijkstra(spec: Spec): Approach<Input>["run"] {
       stack: [...heap.items].sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2]).map(([e, r, c]) => `(${r}, ${c}) · ${e}`),
       stackTitle: "Min-heap, smallest on top",
     });
-    t.step({ line: 4, array: [], board: board({ [key(0, 0)]: "found", [key(R - 1, C - 1)]: "side-a" }), ...panels(), vars: {},
+    t.step({ title: "Start", line: 4, array: [], board: board({ [key(0, 0)]: "found", [key(R - 1, C - 1)]: "side-a" }), ...panels(), vars: {},
       message: `${spec.why} Start at (0, 0) with ${spec.word} ${best[0][0]}; the heap always hands back the cheapest cell not yet finished.` });
     while (heap.size) {
       const top = heap.peek()!;
@@ -119,12 +119,12 @@ export function makeDijkstra(spec: Spec): Approach<Input>["run"] {
         done.add(k);
         const path: string[] = [k];
         while (from.has(path[0])) path.unshift(from.get(path[0])!);
-        t.step({ ...(ask ? { ask } : {}), line: 8, array: [], board: board(Object.fromEntries(path.map((p) => [p, "found" as Tone]))), ...panels(), vars: { answer: e }, done: "found",
+        t.step({ title: "Reach the corner", ...(ask ? { ask } : {}), line: 8, array: [], board: board(Object.fromEntries(path.map((p) => [p, "found" as Tone]))), ...panels(), vars: { answer: e }, done: "found",
           message: `Out comes the corner at ${e}. Everything left costs at least ${e}, so no path can do better: return ${e}. The path found is lit. Each cell is pushed a few times at O(log(m × n)) each: O(m × n × log(m × n)).` });
         return;
       }
       if (e > best[r][c]) {
-        t.step({ ...(ask ? { ask } : {}), line: 10, array: [], board: board({ [k]: "compare" }), ...panels(), vars: { [spec.word]: e },
+        t.step({ title: `(${r}, ${c}) again: skip`, ...(ask ? { ask } : {}), line: 10, array: [], board: board({ [k]: "compare" }), ...panels(), vars: { [spec.word]: e },
           message: `Out comes (${r}, ${c}) at ${e}, but it was already finished at ${best[r][c]}. An old entry: skip it.` });
         continue;
       }
@@ -144,7 +144,7 @@ export function makeDijkstra(spec: Spec): Approach<Input>["run"] {
           fresh[key(x, y)] = "active";
         }
       }
-      t.step({ ...(ask ? { ask } : {}), line: news.length ? 15 : 14, array: [], board: board({ ...fresh, [k]: "found" }), ...panels(), vars: { [spec.word]: e },
+      t.step({ title: `Finish (${r}, ${c})`, ...(ask ? { ask } : {}), line: news.length ? 15 : 14, array: [], board: board({ ...fresh, [k]: "found" }), ...panels(), vars: { [spec.word]: e },
         message: `Out comes (${r}, ${c}) at ${e}, the cheapest unfinished cell, so ${e} is final for it. ${news.length ? `Better ways to: ${news.join("; ")}.` : "No neighbour improves."}` });
     }
   };

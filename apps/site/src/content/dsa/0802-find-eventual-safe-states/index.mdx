@@ -8,10 +8,12 @@ summary: "In a directed graph, find every node from which every path ends at a d
 insight: "A node is safe when every arrow out of it leads to a safe node; dead ends are safe to start with. So walk the arrows backwards from the dead ends, marking a node safe once all its ways out are safe. Whatever is never marked can reach a loop."
 reads: [topological-sort, graphs]
 best: { time: "O(V + E)", space: "O(V + E)" }
-study: true
+view: focus
+brief: "A node is safe if every path from it ends at a node with no arrows out. Return all safe nodes in order."
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(V + E)", space: "O(V + E)" }
+  - { id: peel, name: "Peel from dead ends", time: "O(V + E)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
 import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -31,8 +33,6 @@ A node is unsafe exactly when some path from it reaches a loop. Safety spreads b
 
 Search from each node. A node is **open** while its paths are being explored and **safe** once every arrow from it led somewhere safe. Meeting an open node again means a loop, so every node on the way is unsafe and simply stays open, which later visits read as unsafe.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Each node is explored once, since later visits read its state, and each arrow is followed once: **O(V + E)**.
 
@@ -44,8 +44,6 @@ Search from each node. A node is **open** while its paths are being explored and
 
 Count each node's arrows out. Dead ends have zero: put them in a queue. Take a node, mark it safe, and for each node pointing to it, lower its count; one that reaches zero has only safe ways out, so it joins the queue.
 
-<Viz client:visible approach="peel" />
-
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Each node joins the queue at most once, and each arrow is followed backwards once: **O(V + E)**.
 
@@ -53,10 +51,6 @@ Count each node's arrows out. Dead ends have zero: put them in a queue. Take a n
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same graph. Both share one clock that ticks once per operation; each handles every node and arrow once, so they finish close together.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +65,6 @@ Both approaches handle each node and each arrow once, so there's no growth chart
 - **Using two states.** With only seen and unseen, a node finished safely through another path looks like a loop.
 - **Peeling along the original arrows.** Safety flows from dead ends to the nodes that point at them, so the arrows must be reversed.
 - **Forgetting to sort.** The answer lists safe nodes in increasing order; the queue finds them in a different order.
-
-## Check yourself
-
-<Quiz client:visible title="Find Eventual Safe States" questions={questions} />
 
 ## Related problems
 

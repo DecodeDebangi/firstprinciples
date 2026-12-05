@@ -29,16 +29,16 @@ const fromEveryCell: Approach<Input> = {
   run({ grid }, t) {
     const g = parseCharGrid(grid);
     let best = 0;
-    t.step({ line: 2, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, message: `For every land cell, flood-fill its island from scratch and measure it. Simple, but a cell in a big island gets its island measured once for every cell in it.` });
+    t.step({ title: "The plan", line: 2, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, message: `For every land cell, flood-fill its island from scratch and measure it. Simple, but a cell in a big island gets its island measured once for every cell in it.` });
     g.forEach((row, r) => row.forEach((ch, c) => {
       t.op();
       if (ch !== "1") return;
       const cells = islandOf(g, r, c, (k) => t.op(k));
       best = Math.max(best, cells.length);
-      t.step({ line: 5, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...Object.fromEntries(cells.map(([a, b]) => [key(a, b), "compare" as Tone])), [key(r, c)]: "active" } }, vars: { r, c, size: cells.length, best },
+      t.step({ title: `From (${r}, ${c})`, line: 5, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...Object.fromEntries(cells.map(([a, b]) => [key(a, b), "compare" as Tone])), [key(r, c)]: "active" } }, vars: { r, c, size: cells.length, best },
         message: `From (${r}, ${c}): its island has ${cells.length} cell${cells.length === 1 ? "" : "s"}${cells.length > 1 ? ", measured again even if a neighbour already measured it" : ""}.` });
     }));
-    t.step({ line: 6, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, done: "found",
+    t.step({ title: "Done", line: 6, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, done: "found",
       message: `The biggest island has ${best} cells. Each land cell re-measures its whole island: up to O((rows · columns)²) when one island covers the grid.` });
   },
 };
@@ -57,7 +57,7 @@ const once: Approach<Input> = {
   run({ grid }, t) {
     const g = parseCharGrid(grid), seen = new Set<string>(), done: Record<string, Tone> = {};
     let best = 0, islands = 0;
-    t.step({ line: 2, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, message: `Keep one "seen" set for the whole grid. Each new land cell starts a flood fill that measures its whole island and marks every cell of it seen, so no island is measured twice.` });
+    t.step({ title: "One seen set", line: 2, array: [], board: { rows: g, labels: true, tones: water(g) }, vars: { best }, message: `Keep one "seen" set for the whole grid. Each new land cell starts a flood fill that measures its whole island and marks every cell of it seen, so no island is measured twice.` });
     g.forEach((row, r) => row.forEach((ch, c) => {
       t.op();
       if (ch !== "1" || seen.has(key(r, c))) return;
@@ -65,10 +65,10 @@ const once: Approach<Input> = {
       const cells = floodSteps({ t, rows: g, start: [r, c], open: (a, b) => g[a][b] === "1", seen, base: { ...water(g), ...done }, line: 5, label: "size" });
       cells.forEach(([a, b]) => (done[key(a, b)] = cells.length > best ? "found" : "visited"));
       if (cells.length > best) { Object.keys(done).forEach((k) => { if (done[k] === "found" && !cells.some(([a, b]) => key(a, b) === k)) done[k] = "visited"; }); best = cells.length; }
-      t.step({ line: 6, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...done } }, vars: { islands, best },
+      t.step({ title: `Island ${islands}`, line: 6, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...done } }, vars: { islands, best },
         message: `Island ${islands} has ${cells.length} cell${cells.length === 1 ? "" : "s"}. The biggest so far: ${best}.` });
     }));
-    t.step({ line: 7, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...done } }, vars: { islands, best }, done: "found",
+    t.step({ title: "Done", line: 7, array: [], board: { rows: g, labels: true, tones: { ...water(g), ...done } }, vars: { islands, best }, done: "found",
       message: `${islands} island${islands === 1 ? "" : "s"}; the biggest has ${best} cells (green). Every cell is visited once: O(rows · columns).` });
   },
 };

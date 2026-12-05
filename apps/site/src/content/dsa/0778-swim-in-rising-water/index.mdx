@@ -8,12 +8,14 @@ summary: "Water rises one level per unit of time over an n × n grid of elevatio
 insight: "A route becomes swimmable at the moment the water covers its highest cell, so the answer is the route whose highest cell is lowest. Take cells from a min-heap by the highest elevation on the way to them; when the corner comes out, that's the answer."
 reads: [dijkstra, graphs, searching-grids]
 best: { time: "O(n² log n)", space: "O(n²)" }
-study: true
+view: focus
+brief: "At time t you can swim through cells no higher than t. Return the earliest time you can get from the top-left to the bottom-right."
+tabs:
+  - { id: search, name: "Binary search", time: "O(n² log n)", space: "O(n²)" }
+  - { id: dijkstra, name: "Dijkstra", time: "O(n² log n)", space: "O(n²)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ When the water covers the highest cell on it, so a route's time is its highest e
 
 For a guess t, flood out from the start through cells of elevation at most t, and see whether the corner is reached. If t works, any later time works too, so binary search t between the larger of the two corners and n² − 1.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** Each guess floods up to n² cells, and binary search over n² possible times needs O(log n²) = O(log n) guesses: **O(n² log n)**.
 
@@ -46,8 +46,6 @@ For a guess t, flood out from the start through cells of elevation at most t, an
 
 Keep the best time found so far for each cell and a min-heap of (time, cell), starting with the top-left's elevation. Pop the smallest; when it's the corner, return it. For each neighbour, the time through this cell is max(time, its elevation); push it if that's better than its best.
 
-<Viz client:visible approach="dijkstra" />
-
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** n² cells, each pushed and popped a few times at O(log n²) = O(log n): **O(n² log n)**.
 
@@ -55,10 +53,6 @@ Keep the best time found so far for each cell and a min-heap of (time, cell), st
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Adding elevations along the route.** Only the highest one matters.
 - **Using breadth-first search by steps.** The fewest moves isn't the earliest time; a longer route through lower cells can be faster.
 - **Stopping when the corner is first pushed.** Return when it's popped.
-
-## Check yourself
-
-<Quiz client:visible title="Swim in Rising Water" questions={questions} />
 
 ## Related problems
 

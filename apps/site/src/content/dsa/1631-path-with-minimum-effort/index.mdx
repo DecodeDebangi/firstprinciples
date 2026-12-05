@@ -8,12 +8,14 @@ summary: "Walk across a grid of heights from the top-left to the bottom-right ce
 insight: "A route's effort is its worst step, and walking further never makes the worst step smaller. That's all Dijkstra's algorithm needs: always finish the cell with the smallest effort so far, using max(effort so far, this climb) for each step."
 reads: [dijkstra, graphs, searching-grids]
 best: { time: "O(m × n × log(m × n))", space: "O(m × n)" }
-study: true
+view: focus
+brief: "A route's effort is its biggest height change between neighbours. Return the smallest effort to get from the top-left to the bottom-right."
+tabs:
+  - { id: search, name: "Binary search", time: "O(m × n × log H)", space: "O(m × n)" }
+  - { id: dijkstra, name: "Dijkstra", time: "O(m × n × log(m × n))", space: "O(m × n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ The cell with the smallest effort so far that isn't finished yet. Any other rout
 
 For a guess L, flood out from the start using only steps that change height by at most L, and see whether the corner is reached. If L works, any bigger L works too, so binary search on L between 0 and the tallest minus the shortest height.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(m × n × log H)" space="O(m × n)">
 **Time.** Each guess floods the grid once, O(m × n), and binary search over answers up to H needs O(log H) guesses: **O(m × n × log H)**.
 
@@ -46,8 +46,6 @@ For a guess L, flood out from the start using only steps that change height by a
 
 Keep the best effort found so far for each cell and a min-heap of (effort, cell), starting with (0, top-left). Pop the smallest; when it's the corner, return it. Otherwise, for each neighbour, the effort through this cell is max(effort, climb); push it if it beats the neighbour's best.
 
-<Viz client:visible approach="dijkstra" />
-
 <Complexity time="O(m × n × log(m × n))" space="O(m × n)">
 **Time.** Each of the m × n cells has up to 4 neighbours, so there are O(m × n) pushes and pops, each O(log(m × n)): **O(m × n × log(m × n))**.
 
@@ -55,10 +53,6 @@ Keep the best effort found so far for each cell and a min-heap of (effort, cell)
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Using a plain visited set with depth-first search.** The first route that reaches a cell isn't the best one; the heap is what makes the first finish final.
 - **Counting only climbs upward.** A drop counts too: the difference is taken in absolute value.
 - **Returning when the corner is pushed.** A later route may still improve it; return when it's popped.
-
-## Check yourself
-
-<Quiz client:visible title="Path With Minimum Effort" questions={questions} />
 
 ## Related problems
 

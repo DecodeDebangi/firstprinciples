@@ -8,10 +8,12 @@ summary: "For each city, count the other cities within a distance limit along th
 insight: "This needs the distance between every pair of cities. Floyd-Warshall gets them all by letting each city in turn be a stop in the middle: if going through it shortens a route, record the shorter one."
 reads: [bellman-ford-and-floyd-warshall, dijkstra]
 best: { time: "O(V³)", space: "O(V²)" }
-study: true
+view: focus
+brief: "Count the cities each city can reach within the distance limit. Return the city with the fewest, the larger number on a tie."
+tabs:
+  - { id: floyd, name: "Floyd-Warshall", time: "O(V³)", space: "O(V²)" }
+  - { id: dijkstra, name: "Dijkstra per city", time: "O(V × E log V)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
 import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -31,8 +33,6 @@ The shortest distance between every pair of cities. **Floyd-Warshall** builds th
 
 Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road). For each city `via`, for every pair (i, j), replace d[i][j] with d[i][via] + d[via][j] if that's shorter. Then count each row's entries within the limit.
 
-<Viz client:visible approach="floyd" />
-
 <Complexity time="O(V³)" space="O(V²)">
 **Time.** Three nested loops over the V cities: **O(V³)**. Counting is O(V²).
 
@@ -44,8 +44,6 @@ Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road
 
 Run Dijkstra's algorithm from each city to get its distances to all the others, and count those within the limit as you go.
 
-<Viz client:visible approach="dijkstra" />
-
 <Complexity time="O(V × E log V)" space="O(V + E)">
 **Time.** V runs, each O(E log V): **O(V × E log V)**.
 
@@ -53,10 +51,6 @@ Run Dijkstra's algorithm from each city to get its distances to all the others, 
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same map. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +65,6 @@ Neither always wins, so there's no growth chart. Floyd-Warshall costs O(V³) wha
 - **Breaking ties toward the smaller number.** The problem asks for the largest: use ≤ when comparing counts while going up through the cities.
 - **Putting the via loop inside.** The loop over `via` must be the outermost one, or pairs are combined before their parts are final.
 - **Forgetting roads go both ways.** Fill both d[a][b] and d[b][a].
-
-## Check yourself
-
-<Quiz client:visible title="Find the City With the Smallest Number of Neighbors at a Threshold Distance" questions={questions} />
 
 ## Related problems
 

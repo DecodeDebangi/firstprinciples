@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: In a grid of land and water, find the size of the biggest island - a group of land cells joined up, down, left or right. Goes from flood-filling the island of every land cell from scratch, to measuring each island once with a shared set of visited cells.
 insight: "Every land cell belongs to exactly one island. Flood-fill an island the first time you meet one of its cells, marking all of them seen, and every cell is visited once."
 best: { time: "O(m · n)", space: "O(m · n)" }
+view: focus
+brief: "A grid of 1s (land) and 0s (water). Return the number of cells in the biggest island, or 0 if there is no land."
+tabs:
+  - { id: everyCell, name: "From every cell", time: "O((m · n)²)", space: "O(m · n)" }
+  - { id: once, name: "Each island once", time: "O(m · n)", space: "O(m · n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ Islands](/dsa/number-of-islands/).
 
 For every land cell, run a fresh flood fill from it and record the size of its island.
 
-<Viz client:visible approach="everyCell" />
-
 <Complexity time="O((m · n)²)" space="O(m · n)">
 **Time.** Each land cell re-measures its whole island. If one island covers the grid, that's `m · n` flood fills of
 `m · n` cells each: **O((m · n)²)**.
@@ -48,8 +50,6 @@ For every land cell, run a fresh flood fill from it and record the size of its i
 Keep a single seen set for the whole grid. Scan the cells; when a land cell isn't seen yet, flood-fill its island,
 marking every cell seen and counting them, and keep the biggest count.
 
-<Viz client:visible approach="once" />
-
 <Complexity time="O(m · n)" space="O(m · n)">
 **Time.** Every cell is visited once in the scan and at most once in a flood fill: **O(m · n)**.
 
@@ -58,10 +58,6 @@ changing the grid is allowed.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

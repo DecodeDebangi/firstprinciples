@@ -8,10 +8,12 @@ summary: "A lock has wheels of digits 0 to 9 and starts at all zeros. Each move 
 insight: "Each combination is a node and each single turn is an edge, so the fewest moves is a shortest path: breadth-first search, skipping the dead ends. Searching from the target too, and growing the smaller side, meets in the middle after visiting far fewer combinations."
 reads: [bfs-over-states, graphs]
 best: { time: "O(10ʷ × w)", space: "O(10ʷ)" }
-study: true
+view: focus
+brief: "Turn one wheel one step at a time, never landing on a dead end, to get from 0000 to the target. Return the fewest turns, or -1."
+tabs:
+  - { id: bfs, name: "BFS from the start", time: "O(10ʷ × w)", space: "O(10ʷ)" }
+  - { id: both, name: "BFS from both ends", time: "O(10ʷ × w)", space: "O(10ʷ)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
 import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -31,8 +33,6 @@ Each combination is a node, joined to the 2 × w combinations one turn away (w w
 
 Start from all zeros (unless it's a dead end). Keep the current ring of combinations; the next ring is every combination one turn from it that isn't a dead end or seen before. Count the rings until the target appears.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(10ʷ × w)" space="O(10ʷ)">
 **Time.** Each of the 10ʷ combinations is visited at most once and has 2 × w neighbours, each built in O(w): **O(10ʷ × w²)**, usually written O(10ʷ × w).
 
@@ -44,8 +44,6 @@ Start from all zeros (unless it's a dead end). Keep the current ring of combinat
 
 Keep two sets, one growing from the start and one from the target, and always grow the smaller by one ring. As soon as a new combination is in the other set, the two searches have met: the answer is the number of rings grown in all.
 
-<Viz client:visible approach="both" />
-
 <Complexity time="O(10ʷ × w)" space="O(10ʷ)">
 **Time.** The worst case is the same as one-sided search, **O(10ʷ × w)**. But each side only goes about half the depth, so in practice it visits far fewer combinations.
 
@@ -53,10 +51,6 @@ Keep two sets, one growing from the start and one from the target, and always gr
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same input. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +65,6 @@ Both have the same worst case, so there's no growth chart. The difference is how
 - **Not wrapping around.** Turning 0 down gives 9, and 9 up gives 0.
 - **Marking combinations seen when they're taken out.** The same combination is then queued many times.
 - **Checking the other side after adding to seen.** In the two-sided search, look for the meeting before skipping seen combinations, since the other side's combinations are in seen too.
-
-## Check yourself
-
-<Quiz client:visible title="Open the Lock" questions={questions} />
 
 ## Related problems
 

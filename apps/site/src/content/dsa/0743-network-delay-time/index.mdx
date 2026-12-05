@@ -8,12 +8,14 @@ summary: "A signal starts at one node of a network of one-way links, each with a
 insight: "The answer is the shortest travel time to the farthest node. Dijkstra's algorithm finds every shortest time: always finish the closest node not yet finished, since with no negative times nothing can reach it faster later."
 reads: [dijkstra, graphs]
 best: { time: "O(E log V)", space: "O(V + E)" }
-study: true
+view: focus
+brief: "A signal starts at node k and travels one-way links that each take some time. Return when the last node hears it, or -1 if one never does."
+tabs:
+  - { id: bellman, name: "Bellman-Ford", time: "O(V × E)", space: "O(V)" }
+  - { id: dijkstra, name: "Dijkstra", time: "O(E log V)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ The closest one not yet finished. Any other route to it passes through a node th
 
 Start with time 0 at `k` and ∞ elsewhere. Go over every link and improve the far end's time if going through the near end is faster. Repeat whole rounds until one changes nothing (at most `n − 1` are ever needed).
 
-<Viz client:visible approach="bellman" />
-
 <Complexity time="O(V × E)" space="O(V)">
 **Time.** Each round checks all E links, and up to V − 1 rounds may be needed when the links are listed in an unlucky order: **O(V × E)**.
 
@@ -46,8 +46,6 @@ Start with time 0 at `k` and ∞ elsewhere. Go over every link and improve the f
 
 Keep a min-heap of (time, node), starting with (0, k). Pop the smallest: if it's out of date, skip it; otherwise its time is final, so try each of its links and push any neighbour whose time improves.
 
-<Viz client:visible approach="dijkstra" />
-
 <Complexity time="O(E log V)" space="O(V + E)">
 **Time.** Each link is tried once, when its node is finished, and may push one heap entry at O(log E) = O(log V): **O(E log V)**.
 
@@ -55,10 +53,6 @@ Keep a min-heap of (time, node), starting with (0, k). Pop the smallest: if it's
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Returning the time of the last node popped without checking reachability.** If any node is still ∞, the answer is -1.
 - **Not skipping old heap entries.** Processing them again gives the right answer but wastes work; skip an entry whose time is larger than the recorded best.
 - **Numbering from 0.** The nodes here are 1 to `n`, so size the arrays `n + 1`.
-
-## Check yourself
-
-<Quiz client:visible title="Network Delay Time" questions={questions} />
 
 ## Related problems
 

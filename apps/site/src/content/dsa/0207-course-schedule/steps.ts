@@ -75,7 +75,7 @@ function canFinish(n, prereqs)
       return { ...out, ...extra };
     };
     const panel = () => ({ stack: [...ready].reverse().map((r) => `course ${r}`), stackTitle: "Ready, front first" });
-    t.step({ line: 7, array: [], graphs: G.draw(tones(), notes(), usedEdges), ...panel(), vars: { taken: 0, of: n },
+    t.step({ title: "Count prerequisites", line: 7, array: [], graphs: G.draw(tones(), notes(), usedEdges), ...panel(), vars: { taken: 0, of: n },
       message: `An arrow b → a means "take b before a". Count each course's prerequisites (under each node). Courses that need nothing, ${ready.length ? ready.join(", ") : "none"}, are ready to take now.` });
     while (ready.length) {
       const ask = ready.length > 1 ? { q: `Ready: ${ready.join(", ")}. Which course is taken next?`, options: [`${ready[0]}, the first one ready`, `${ready[ready.length - 1]}, the last one ready`], answer: 0 } : undefined;
@@ -91,12 +91,12 @@ function canFinish(n, prereqs)
         usedEdges[`${b}>${a}`] = "settled";
         if (indeg[a] === 0) { ready.push(a); unlocked.push(a); }
       }
-      t.step({ ...(ask ? { ask } : {}), line: G.after[b].length ? 13 : 11, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), { ...usedEdges, ...fresh }, b), ...panel(), vars: { taken: taken.length, of: n },
+      t.step({ title: `Take ${b}`, ...(ask ? { ask } : {}), line: G.after[b].length ? 13 : 11, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), { ...usedEdges, ...fresh }, b), ...panel(), vars: { taken: taken.length, of: n },
         message: `Take course ${b} (#${taken.length}). ${G.after[b].length ? `It was a prerequisite of ${G.after[b].join(", ")}: one fewer each.` : "Nothing depends on it."}${unlocked.length ? ` Now ready: ${unlocked.join(", ")}.` : ""}` });
     }
     const ok = taken.length === n;
     const stuck = Array.from({ length: n }, (_, i) => i).filter((i) => !taken.includes(i));
-    t.step({ line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "miss" as Tone]))), notes(), usedEdges), ...panel(), vars: { taken: taken.length, of: n }, done: ok ? "found" : "notfound",
+    t.step({ title: ok ? "Done" : "Stuck: a cycle", line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "miss" as Tone]))), notes(), usedEdges), ...panel(), vars: { taken: taken.length, of: n }, done: ok ? "found" : "notfound",
       message: ok ? `All ${n} courses taken, in the order shown: a valid plan exists. Return true. Each course and each prerequisite is handled once: O(V + E).`
         : `Stuck after ${taken.length}: courses ${stuck.join(", ")} still wait on each other. They form a cycle, so they can never be taken. Return false.` });
   },
@@ -136,14 +136,14 @@ const dfs: Approach<Input> = {
     };
     const notes = () => Object.fromEntries(state.map((s, i) => [i, s === 0 ? "" : s === 1 ? "on path" : "done"]).filter(([, v]) => v));
     const panel = () => ({ stack: path.map((p) => `has_cycle(${p})`) });
-    t.step({ line: 5, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { },
+    t.step({ title: "Depth-first", line: 5, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { },
       message: "A plan exists exactly when the arrows have no cycle. Walk forward from each course depth-first. Mark a course \"on path\" while exploring after it, and \"done\" once everything after it is cycle-free. Reaching an \"on path\" course again means a cycle." });
     let cycle = false;
     const go = (b: number, from?: number): boolean => {
       t.op();
       if (state[b] === 1) {
         if (from !== undefined) edgeT[`${from}>${b}`] = "miss";
-        t.step({ ask: { q: `From ${from}, the arrow leads to ${b}, which is still on the current path. What does that mean?`, options: ["A cycle: return true", "Already checked: skip it"], answer: 0 },
+        t.step({ title: `${b} on the path: a cycle`, ask: { q: `From ${from}, the arrow leads to ${b}, which is still on the current path. What does that mean?`, options: ["A cycle: return true", "Already checked: skip it"], answer: 0 },
           line: 8, array: [], graphs: G.draw(tones({ [b]: "miss" }), notes(), edgeT, b), ...panel(), vars: { course: b },
           message: `${b} is already on the current path (${[...path, b].join(" → ")}): the arrows loop back. A cycle, so these courses can never all be taken.` });
         return true;
@@ -151,7 +151,7 @@ const dfs: Approach<Input> = {
       if (state[b] === 2) {
         if (from !== undefined) {
           edgeT[`${from}>${b}`] = "visited";
-          t.step({ ask: { q: `From ${from}, the arrow leads to ${b}, which is already done. What does that mean?`, options: ["Already checked: skip it", "A cycle: return true"], answer: 0 },
+          t.step({ title: `${b} already done`, ask: { q: `From ${from}, the arrow leads to ${b}, which is already done. What does that mean?`, options: ["Already checked: skip it", "A cycle: return true"], answer: 0 },
             line: 10, array: [], graphs: G.draw(tones({ [b]: "compare" }), notes(), edgeT, b), ...panel(), vars: { course: b },
             message: `${b} is done: everything after it was already checked and has no cycle. Skip it.` });
         }
@@ -160,18 +160,18 @@ const dfs: Approach<Input> = {
       state[b] = 1;
       path.push(b);
       if (from !== undefined) edgeT[`${from}>${b}`] = "active";
-      t.step({ line: 11, array: [], graphs: G.draw(tones({ [b]: "active" }), notes(), edgeT, b), ...panel(), vars: { course: b },
+      t.step({ title: `Visit ${b}`, line: 11, array: [], graphs: G.draw(tones({ [b]: "active" }), notes(), edgeT, b), ...panel(), vars: { course: b },
         message: `Visit ${b}: mark it on the path.${G.after[b].length ? ` Courses after it: ${G.after[b].join(", ")}.` : " Nothing comes after it."}` });
       for (const a of G.after[b]) if (go(a, b)) return true;
       state[b] = 2;
       path.pop();
       if (from !== undefined) edgeT[`${from}>${b}`] = "settled";
-      t.step({ line: 15, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), edgeT, b), ...panel(), vars: { course: b },
+      t.step({ title: `${b} done`, line: 15, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), edgeT, b), ...panel(), vars: { course: b },
         message: `Everything after ${b} is cycle-free: mark ${b} done.` });
       return false;
     };
     for (let i = 0; i < n && !cycle; i++) { if (state[i] === 2) { t.op(); continue; } cycle = go(i); }
-    t.step({ line: 17, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: {}, done: cycle ? "notfound" : "found",
+    t.step({ title: cycle ? "Cycle found" : "Done", line: 17, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: {}, done: cycle ? "notfound" : "found",
       message: cycle ? "A cycle was found: return false." : `Every course is done and no cycle was found: return true. Each course is visited once and each arrow followed once: O(V + E).` });
   },
 };

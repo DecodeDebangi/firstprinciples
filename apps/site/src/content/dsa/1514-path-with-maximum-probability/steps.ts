@@ -69,7 +69,7 @@ const rounds: Approach<Input> = {
     best[start] = 1;
     const notes = () => Object.fromEntries(best.map((b, i) => [i, fmt(b)]));
     const tones = (extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(best.map((b, i) => [i, (b > 0 ? "visited" : "discard") as Tone])), [end]: "side-a" as Tone, ...extra });
-    t.step({ line: 4, array: [], graphs: G.draw(tones({ [start]: "found" }), notes()), vars: { round: 0 },
+    t.step({ title: "Start", line: 4, array: [], graphs: G.draw(tones({ [start]: "found" }), notes()), vars: { round: 0 },
       message: `The number on each edge is the chance of getting across it; a path's chance is the product along it. Under each node: the best chance of reaching it found so far. Start ${start} has chance 1. Sweep every edge, both ways, until a sweep changes nothing.` });
     let changed = true;
     let round = 0;
@@ -89,15 +89,15 @@ const rounds: Approach<Input> = {
         const hit = ups.length > 0;
         const [hi, lo] = before[0] >= before[1] ? [a, b] : [b, a];
         const cand = Math.max(...before) * p;
-        t.step({ ask: { q: `Sweep ${round}, edge ${a} – ${b} (chance ${p}): ${hi} has ${fmt(Math.max(...before))}, ${lo} has ${fmt(Math.min(...before))}. Does ${lo} improve?`, options: hit ? [`Yes: ${fmt(cand)} is higher`, "No"] : ["No", `Yes: ${fmt(cand)} is higher`], answer: 0 },
+        t.step({ title: `Sweep ${round}: ${a} – ${b}`, ask: { q: `Sweep ${round}, edge ${a} – ${b} (chance ${p}): ${hi} has ${fmt(Math.max(...before))}, ${lo} has ${fmt(Math.min(...before))}. Does ${lo} improve?`, options: hit ? [`Yes: ${fmt(cand)} is higher`, "No"] : ["No", `Yes: ${fmt(cand)} is higher`], answer: 0 },
           line: hit ? 10 : 9, array: [], graphs: G.draw(tones({ [hi]: "compare", [lo]: hit ? "found" : "miss" }), notes(), { [G.ek(a, b)]: hit ? "found" : "miss" }, lo), vars: { round },
           message: hit ? `${ups.join("; ")}: a likelier way.` : `${fmt(Math.max(...before))} × ${p} = ${fmt(cand)}, no better than ${fmt(Math.min(...before))} at ${lo}, and the other way can only be worse. Nothing changes.` });
       });
-      if (!changed) t.step({ line: 5, array: [], graphs: G.draw(tones(), notes()), vars: { round },
+      if (!changed) t.step({ title: `Sweep ${round}: no change`, line: 5, array: [], graphs: G.draw(tones(), notes()), vars: { round },
         message: `Sweep ${round} changed nothing, so the chances are final.` });
     }
     const ans = Number(best[end].toFixed(5));
-    t.step({ line: 12, array: [], graphs: G.draw(tones({ [end]: ans ? "found" : "miss" }), notes()), vars: { answer: ans }, done: ans ? "found" : "notfound",
+    t.step({ title: "Done", line: 12, array: [], graphs: G.draw(tones({ [end]: ans ? "found" : "miss" }), notes()), vars: { answer: ans }, done: ans ? "found" : "notfound",
       message: ans ? `The best chance of reaching ${end} is ${fmt(best[end])}. But each sweep rechecked every edge: up to V sweeps of E edges, O(V × E).` : `${end} can't be reached from ${start}: return 0.` });
   },
 };
@@ -141,7 +141,7 @@ const dijkstra: Approach<Input> = {
     };
     const panel = () => ({ stack: [...heap.items].sort((a, b) => a[0] - b[0] || b[1] - a[1]).map(([c, u]) => `node ${u} · ${fmt(c)}`), stackTitle: "Max-heap, likeliest on top" });
     const used: Record<string, Tone> = {};
-    t.step({ line: 5, array: [], graphs: G.draw(tones({ [start]: "found" }), notes()), ...panel(), vars: {},
+    t.step({ title: "Start", line: 5, array: [], graphs: G.draw(tones({ [start]: "found" }), notes()), ...panel(), vars: {},
       message: `The number on each edge is the chance of getting across it. Multiplying by a chance never makes a number bigger, so the likeliest unfinished node can't be improved later: always continue from it. Start ${start} has chance 1.` });
     while (heap.size) {
       const top = heap.peek()!;
@@ -151,17 +151,17 @@ const dijkstra: Approach<Input> = {
       if (u === end) {
         done.add(u);
         const ans = Number(c.toFixed(5));
-        t.step({ ...(ask ? { ask } : {}), line: 9, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { answer: ans }, done: "found",
+        t.step({ title: `Reach ${end}`, ...(ask ? { ask } : {}), line: 9, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { answer: ans }, done: "found",
           message: `Out comes ${end}, the end, at ${fmt(c)}. Nothing left in the heap is likelier, so no other path can beat it: return ${fmt(c)}. Each edge is tried at most twice, with O(log E) heap steps: O(E log V).` });
         return;
       }
       if (c < best[u]) {
-        t.step({ ...(ask ? { ask } : {}), line: 11, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), used, u), ...panel(), vars: { c: fmt(c), u },
+        t.step({ title: `${u} again: skip`, ...(ask ? { ask } : {}), line: 11, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), used, u), ...panel(), vars: { c: fmt(c), u },
           message: `Out comes ${u} at ${fmt(c)}, but it was already finished at ${fmt(best[u])}. An old entry: skip it.` });
         continue;
       }
       done.add(u);
-      t.step({ ...(ask ? { ask } : {}), line: 7, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { c: fmt(c), u },
+      t.step({ title: `Finish ${u}`, ...(ask ? { ask } : {}), line: 7, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { c: fmt(c), u },
         message: `Out comes ${u} at ${fmt(c)}: the likeliest unfinished node, so its chance is final. Try its neighbours ${adj[u].map(([v]) => v).join(", ")}.` });
       for (const [v, p] of adj[u]) {
         t.op();
@@ -169,11 +169,11 @@ const dijkstra: Approach<Input> = {
         const was = best[v];
         const better = c * p > best[v] + 1e-12;
         if (better) { best[v] = c * p; heap.push([best[v], v]); used[key] = "settled"; }
-        t.step({ line: better ? 15 : 13, array: [], graphs: G.draw(tones({ [u]: "found", [v]: better ? "active" : "miss" }), notes(), { ...used, [key]: better ? "found" : "miss" }, v), ...panel(), vars: { c: fmt(c), u },
+        t.step({ title: `Try ${v}`, line: better ? 15 : 13, array: [], graphs: G.draw(tones({ [u]: "found", [v]: better ? "active" : "miss" }), notes(), { ...used, [key]: better ? "found" : "miss" }, v), ...panel(), vars: { c: fmt(c), u },
           message: better ? `${fmt(c)} × ${p} = ${fmt(c * p)} beats ${fmt(was)}: push (${fmt(c * p)}, ${v}).` : `${fmt(c)} × ${p} = ${fmt(c * p)}, no better than ${fmt(was)}.` });
       }
     }
-    t.step({ line: 16, array: [], graphs: G.draw(tones({ [end]: "miss" }), notes(), used), ...panel(), vars: { answer: 0 }, done: "notfound",
+    t.step({ title: "No path", line: 16, array: [], graphs: G.draw(tones({ [end]: "miss" }), notes(), used), ...panel(), vars: { answer: 0 }, done: "notfound",
       message: `The heap ran out before reaching ${end}: there's no path. Return 0.` });
   },
 };

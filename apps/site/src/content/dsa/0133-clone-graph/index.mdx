@@ -8,10 +8,12 @@ summary: "Make a complete copy of a connected undirected graph: new nodes with t
 insight: "Walk the graph once, and keep a map from each original node to its copy. The map tells you whether a node has been copied, which stops the walk going round cycles, and it gives you the copy to link to."
 reads: [graphs, bfs-over-states]
 best: { time: "O(V + E)", space: "O(V)" }
-study: true
+view: focus
+brief: "You get one node of a connected graph. Return a deep copy: a new node for every node, linked the same way, sharing nothing with the original."
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(V + E)", space: "O(V)" }
+  - { id: bfs, name: "Breadth-first", time: "O(V + E)", space: "O(V)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
 import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -31,8 +33,6 @@ Keep a map from each original node to its copy. Before making a copy, check the 
 
 clone(u): if u is in the map, return its copy. Otherwise make a copy, record it in the map, then clone each neighbour and add the result to the copy's neighbours.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(V + E)" space="O(V)">
 **Time.** Each node is copied once; each edge is followed once from each end: **O(V + E)**.
 
@@ -44,8 +44,6 @@ clone(u): if u is in the map, return its copy. Otherwise make a copy, record it 
 
 Copy the start node, record it and queue it. For each node taken from the queue, look at each neighbour: if it has no copy yet, make one, record it and queue it; then link the node's copy to the neighbour's copy.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(V + E)" space="O(V)">
 **Time.** Each node is queued once and each edge handled from both ends: **O(V + E)**.
 
@@ -53,10 +51,6 @@ Copy the start node, record it and queue it. For each node taken from the queue,
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same input. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +65,6 @@ Both visit each node once and each edge from both ends, so there's no growth cha
 - **Linking to the original neighbours.** The copy's neighbours must be copies too, or the two graphs share nodes.
 - **Using a plain visited set without a map.** You'd know a node was copied but not where its copy is.
 - **Forgetting the empty graph.** With no start node, return nothing.
-
-## Check yourself
-
-<Quiz client:visible title="Clone Graph" questions={questions} />
 
 ## Related problems
 

@@ -27,7 +27,7 @@ const simulate: Approach<Input> = {
   run({ grid }, t) {
     const g = parseCharGrid(grid), R = g.length, C = g[0].length;
     let minutes = 0;
-    t.step({ line: 2, array: [], board: { rows: g.map((r) => [...r]), labels: true, tones: tonesFor(g) }, vars: { minutes },
+    t.step({ title: "Simulate", line: 2, array: [], board: { rows: g.map((r) => [...r]), labels: true, tones: tonesFor(g) }, vars: { minutes },
       message: `Each minute, every fresh orange (1) next to a rotten one (2) goes rotten. Simulate it directly: scan the whole grid for fresh oranges with a rotten neighbour, rot them all, and repeat.` });
     for (;;) {
       const newly: Cell[] = [];
@@ -38,11 +38,11 @@ const simulate: Approach<Input> = {
       if (!newly.length) break;
       newly.forEach(([r, c]) => (g[r][c] = "2"));
       minutes++;
-      t.step({ line: 7, array: [], board: { rows: g.map((r) => [...r]), labels: true, tones: { ...tonesFor(g), ...Object.fromEntries(newly.map(([r, c]) => [key(r, c), "found" as Tone])) } }, vars: { minutes },
+      t.step({ title: `Minute ${minutes}`, line: 7, array: [], board: { rows: g.map((r) => [...r]), labels: true, tones: { ...tonesFor(g), ...Object.fromEntries(newly.map(([r, c]) => [key(r, c), "found" as Tone])) } }, vars: { minutes },
         message: `Minute ${minutes}: a full scan of all ${R * C} cells finds ${newly.length} fresh orange${newly.length === 1 ? "" : "s"} next to rotten ones. They rot.` });
     }
     const fresh = g.flat().includes("1");
-    t.step({ line: 9, array: [], board: { rows: g, labels: true, tones: tonesFor(g) }, vars: { minutes, answer: fresh ? -1 : minutes }, done: fresh ? "notfound" : "found",
+    t.step({ title: "Done", line: 9, array: [], board: { rows: g, labels: true, tones: tonesFor(g) }, vars: { minutes, answer: fresh ? -1 : minutes }, done: fresh ? "notfound" : "found",
       message: fresh ? `Nothing more rots, but fresh oranges are left that no rotten one can reach: return -1.` : `Everything is rotten after ${minutes} minute${minutes === 1 ? "" : "s"}. Each minute rescanned the whole grid: up to O((rows · columns)²).` });
   },
 };
@@ -66,13 +66,13 @@ const bfs: Approach<Input> = {
     const g = parseCharGrid(grid), sources: Cell[] = [];
     g.forEach((row, r) => row.forEach((ch, c) => { if (ch === "2") sources.push([r, c]); }));
     const base = g.map((row) => row.map((ch) => (ch === "0" ? "" : ch)));
-    t.step({ line: 2, array: [], board: { rows: base, labels: true, tones: tonesFor(g) }, vars: {},
+    t.step({ title: "Spread from all", line: 2, array: [], board: { rows: base, labels: true, tones: tonesFor(g) }, vars: {},
       message: `The rot spreads from every rotten orange at once, one step per minute: that's BFS from all of them together. Each fresh orange then shows the minute it rots.` });
-    const { dist } = bfsLayers({ t, rows: base, sources, open: (r, c) => g[r][c] === "1", line: 7, ask: true, mark: (d) => d,
+    const { dist } = bfsLayers({ t, title: (d) => (d ? `Minute ${d}` : "Minute 0"), rows: base, sources, open: (r, c) => g[r][c] === "1", line: 7, ask: true, mark: (d) => d,
       layerMsg: (d, cells) => d === 0 ? `Minute 0: the ${cells.length} rotten orange${cells.length === 1 ? "" : "s"} start the spread.` : `Minute ${d}: ${cells.length} fresh orange${cells.length === 1 ? "" : "s"} next to minute-${d - 1} rot go rotten.` });
     const fresh = g.flat().filter((ch) => ch === "1").length, reachedFresh = [...dist.values()].filter((d) => d > 0).length;
     const left = fresh - reachedFresh, maxD = Math.max(0, ...dist.values());
-    t.step({ line: left ? 10 : 11, array: [], board: { rows: g.map((row, r) => row.map((ch, c) => (ch === "1" && !dist.has(key(r, c)) ? "1" : ch === "0" ? "" : dist.get(key(r, c)) ?? ch))), labels: true, tones: Object.fromEntries(g.flatMap((row, r) => row.map((ch, c) => [key(r, c), (ch === "0" ? "discard" : ch === "1" && !dist.has(key(r, c)) ? "miss" : "settled") as Tone]))) }, vars: { answer: left ? -1 : maxD }, done: left ? "notfound" : "found",
+    t.step({ title: "Done", line: left ? 10 : 11, array: [], board: { rows: g.map((row, r) => row.map((ch, c) => (ch === "1" && !dist.has(key(r, c)) ? "1" : ch === "0" ? "" : dist.get(key(r, c)) ?? ch))), labels: true, tones: Object.fromEntries(g.flatMap((row, r) => row.map((ch, c) => [key(r, c), (ch === "0" ? "discard" : ch === "1" && !dist.has(key(r, c)) ? "miss" : "settled") as Tone]))) }, vars: { answer: left ? -1 : maxD }, done: left ? "notfound" : "found",
       message: left ? `${left} fresh orange${left === 1 ? " is" : "s are"} never reached: return -1.` : `Every orange is rotten by minute ${maxD}. One BFS: each cell is handled once, O(rows · columns).` });
   },
 };

@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: Rooms are locked except room 0, and each room may hold keys to other rooms. Decide whether every room can be opened. Goes from sweeping the open rooms again and again until nothing changes, to one depth-first search from room 0 that enters each room once.
 insight: "Rooms are nodes and each key is an arrow to the room it opens. The question is whether every node can be reached from room 0: one graph search, entering each room once."
 best: { time: "O(n + k)", space: "O(n)" }
+view: focus
+brief: "Room 0 is open, and each room holds keys to other rooms. Return whether you can get into every room."
+tabs:
+  - { id: passes, name: "Sweep until stuck", time: "O(n · (n + k))", space: "O(n)" }
+  - { id: dfs, name: "Depth-first", time: "O(n + k)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +39,6 @@ grids](/concepts/searching-grids/) for "visit everything reachable".
 Keep the set of open rooms. Repeatedly go through every open room, collecting keys and opening their rooms, until a
 whole sweep opens nothing new.
 
-<Viz client:visible approach="passes" />
-
 <Complexity time="O(n · (n + k))" space="O(n)">
 **Time.** Each sweep re-reads every key in every open room, O(n + k), and a long chain of rooms needs up to `n` sweeps:
 **O(n · (n + k))**.
@@ -51,8 +53,6 @@ whole sweep opens nothing new.
 Start with room 0 on a stack. Pop a room, and for each key it holds, push that room if it hasn't been seen. When the
 stack is empty, compare the number of rooms seen with `n`.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n + k)" space="O(n)">
 **Time.** Each room is entered once and each key read once: **O(n + k)**.
 
@@ -60,10 +60,6 @@ stack is empty, compare the number of rooms seen with `n`.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same rooms:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

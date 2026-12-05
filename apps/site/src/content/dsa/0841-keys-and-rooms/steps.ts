@@ -38,16 +38,16 @@ const passes: Approach<Input> = {
     const rs = parseRooms(rooms), open = new Set([0]);
     let sweeps = 0, changed = true;
     const tones = () => Object.fromEntries(rs.map((_, i) => [i, (open.has(i) ? "settled" : "discard") as Tone]));
-    t.step({ line: 2, array: [], graphs: graph(rs, tones()), vars: { open: 1 }, message: `An arrow from room a to room b means room a holds the key to b. Room 0 is open. Sweep over every open room, collecting keys, and repeat until a sweep opens nothing new.` });
+    t.step({ title: "Sweep the rooms", line: 2, array: [], graphs: graph(rs, tones()), vars: { open: 1 }, message: `An arrow from room a to room b means room a holds the key to b. Room 0 is open. Sweep over every open room, collecting keys, and repeat until a sweep opens nothing new.` });
     while (changed) {
       changed = false; sweeps++;
       const fresh: number[] = [];
       for (const r of [...open]) for (const k of rs[r]) { t.op(); if (!open.has(k)) { open.add(k); fresh.push(k); changed = true; } }
-      t.step({ line: changed ? 8 : 10, array: [], graphs: graph(rs, { ...tones(), ...Object.fromEntries(fresh.map((k) => [k, "found" as Tone])) }), vars: { sweep: sweeps, open: open.size },
+      t.step({ title: `Sweep ${sweeps}`, line: changed ? 8 : 10, array: [], graphs: graph(rs, { ...tones(), ...Object.fromEntries(fresh.map((k) => [k, "found" as Tone])) }), vars: { sweep: sweeps, open: open.size },
         message: changed ? `Sweep ${sweeps} reads every key in the ${open.size - fresh.length} open room${open.size - fresh.length === 1 ? "" : "s"} again, and opens ${fresh.join(", ")}.` : `Sweep ${sweeps} opens nothing new: stop.` });
     }
     const ok = open.size === rs.length;
-    t.step({ line: 11, array: [], graphs: graph(rs, tones()), vars: { open: open.size, rooms: rs.length }, done: ok ? "found" : "notfound",
+    t.step({ title: "Done", line: 11, array: [], graphs: graph(rs, tones()), vars: { open: open.size, rooms: rs.length }, done: ok ? "found" : "notfound",
       message: `${ok ? "Every room is open: return true." : `Only ${open.size} of ${rs.length} rooms open: return false.`} Each sweep rereads every key in every open room, and there can be up to n sweeps: O(n · (n + k)) for n rooms and k keys.` });
   },
 };
@@ -70,18 +70,18 @@ const dfs: Approach<Input> = {
     const rs = parseRooms(rooms), seen = new Set([0]), stack = [0];
     let asked = false;
     const tones = (cur?: number) => ({ ...Object.fromEntries(rs.map((_, i) => [i, (seen.has(i) ? "settled" : "discard") as Tone])), ...(cur !== undefined ? { [cur]: "active" as Tone } : {}) });
-    t.step({ line: 3, array: [], graphs: graph(rs, tones()), stack: ["0"], stackTitle: "rooms to enter", vars: {}, message: `Rooms are nodes and keys are arrows: the question is whether every room can be reached from room 0. Search from it, entering each room once and pushing every new key's room.` });
+    t.step({ title: "Search from room 0", line: 3, array: [], graphs: graph(rs, tones()), stack: ["0"], stackTitle: "rooms to enter", vars: {}, message: `Rooms are nodes and keys are arrows: the question is whether every room can be reached from room 0. Search from it, entering each room once and pushing every new key's room.` });
     while (stack.length) {
       const r = stack.pop()!;
       const fresh: number[] = [];
       for (const k of rs[r]) { t.op(); if (!seen.has(k)) { seen.add(k); stack.push(k); fresh.push(k); } }
       const opts = [fresh.length ? fresh.join(", ") : "None: they're all seen", rs[r].join(", ")].filter((o, i, a) => a.indexOf(o) === i);
       const q = !asked && opts.length > 1 ? (asked = true, { ask: { q: `Room ${r} holds keys ${rs[r].join(", ")}. Which rooms get pushed?`, options: opts, answer: 0 } }) : {};
-      t.step({ ...q, line: 9, array: [], graphs: graph(rs, { ...tones(r), ...Object.fromEntries(fresh.map((k) => [k, "found" as Tone])) }), stack: stack.map(String), stackTitle: "rooms to enter", vars: { room: r, seen: seen.size },
+      t.step({ title: `Enter room ${r}`, ...q, line: 9, array: [], graphs: graph(rs, { ...tones(r), ...Object.fromEntries(fresh.map((k) => [k, "found" as Tone])) }), stack: stack.map(String), stackTitle: "rooms to enter", vars: { room: r, seen: seen.size },
         message: rs[r].length ? `Enter room ${r}: keys ${rs[r].join(", ")}. ${fresh.length ? `New rooms ${fresh.join(", ")} go on the stack.` : "Every one is a room already seen."}` : `Enter room ${r}: it holds no keys.` });
     }
     const ok = seen.size === rs.length;
-    t.step({ line: 10, array: [], graphs: graph(rs, tones()), stack: [], vars: { seen: seen.size, rooms: rs.length }, done: ok ? "found" : "notfound",
+    t.step({ title: "Done", line: 10, array: [], graphs: graph(rs, tones()), stack: [], vars: { seen: seen.size, rooms: rs.length }, done: ok ? "found" : "notfound",
       message: `${ok ? "Every room was reached: return true." : `${rs.length - seen.size} room${rs.length - seen.size === 1 ? " was" : "s were"} never reached: return false.`} Each room is entered once and each key read once: O(n + k).` });
   },
 };

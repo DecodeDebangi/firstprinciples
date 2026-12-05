@@ -62,19 +62,19 @@ const bfs: Approach<Input> = {
     const dist = new Map<string, number>();
     const tones = (level: string[], extra: Record<string, Tone> = {}) => ({ ...Object.fromEntries([...dist.keys()].map((s) => [cell(s), "settled" as Tone])), ...Object.fromEntries(level.map((s) => [cell(s), "active" as Tone])), [cell(target)]: "side-a" as Tone, ...extra });
     if (dead.has("00")) {
-      t.step({ line: 5, array: [], board: board(dist, dead, { "0,0": "miss" }), vars: { answer: -1 }, done: "notfound",
+      t.step({ title: "Start is a dead end", line: 5, array: [], board: board(dist, dead, { "0,0": "miss" }), vars: { answer: -1 }, done: "notfound",
         message: "The lock starts at 00, which is a dead end: it jams before the first turn. Return -1." });
       return;
     }
     dist.set("00", 0);
     let level = ["00"];
     let turnsSoFar = 0;
-    t.step({ line: 7, array: [], board: board(dist, dead, tones(level)), vars: { turns: 0, seen: 1 },
+    t.step({ title: "Rings of turns", line: 7, array: [], board: board(dist, dead, tones(level)), vars: { turns: 0, seen: 1 },
       message: `Rows are the first wheel, columns the second; ✕ marks a dead end. One turn moves to a neighbouring cell (wrapping round from 9 to 0). The fewest turns is a shortest path, so search breadth-first: the ring of cells reached after 1 turn, then 2, and so on.` });
     while (level.length) {
       t.op();
       if (level.includes(target)) {
-        t.step({ line: 10, array: [], board: board(dist, dead, tones([], { [cell(target)]: "found" })), vars: { turns: turnsSoFar, seen: dist.size, answer: turnsSoFar }, done: "found",
+        t.step({ title: `Found at ${turnsSoFar}`, line: 10, array: [], board: board(dist, dead, tones([], { [cell(target)]: "found" })), vars: { turns: turnsSoFar, seen: dist.size, answer: turnsSoFar }, done: "found",
           message: `${target} is in the ring at ${turnsSoFar} turns: return ${turnsSoFar}. The search visited ${dist.size} of the 100 combinations; with 4 wheels it can visit most of 10,000, each with 8 neighbours.` });
         return;
       }
@@ -86,11 +86,11 @@ const bfs: Approach<Input> = {
       const hit = next.includes(target);
       level = next;
       turnsSoFar++;
-      t.step({ ask: { q: `${turnsSoFar - 1} turns done. Will the ring at ${turnsSoFar} turns contain ${target}?`, options: hit ? ["Yes", "No"] : ["No", "Yes"], answer: 0 },
+      t.step({ title: `Ring ${turnsSoFar}`, ask: { q: `${turnsSoFar - 1} turns done. Will the ring at ${turnsSoFar} turns contain ${target}?`, options: hit ? ["Yes", "No"] : ["No", "Yes"], answer: 0 },
         line: 17, array: [], board: board(dist, dead, tones(level)), vars: { turns: turnsSoFar, seen: dist.size },
         message: level.length ? `Turn every wheel of every combination in the last ring one step: ${level.length} new combination${level.length === 1 ? "" : "s"} at ${turnsSoFar} turns${hit ? `, including ${target}` : ""}. Dead ends and anything seen before are skipped.` : "No new combinations: everything reachable has been seen." });
     }
-    t.step({ line: 18, array: [], board: board(dist, dead, tones([], { [cell(target)]: "miss" })), vars: { answer: -1 }, done: "notfound",
+    t.step({ title: "Walled off", line: 18, array: [], board: board(dist, dead, tones([], { [cell(target)]: "miss" })), vars: { answer: -1 }, done: "notfound",
       message: `Every reachable combination was visited and ${target} wasn't among them: the dead ends wall it off. Return -1.` });
   },
 };
@@ -129,11 +129,11 @@ const both: Approach<Input> = {
     const dist = new Map<string, number | string>();
     const tones = (extra: Record<string, Tone> = {}) => ({ ...Object.fromEntries([...side].map(([s, w]) => [cell(s), (w === "a" ? "side-a" : "side-b") as Tone])), ...extra });
     if (target === "00") {
-      t.step({ line: 5, array: [], board: board(dist, dead, { "0,0": "found" }), vars: { answer: 0 }, done: "found", message: "The lock already shows the target: 0 turns." });
+      t.step({ title: "Already open", line: 5, array: [], board: board(dist, dead, { "0,0": "found" }), vars: { answer: 0 }, done: "found", message: "The lock already shows the target: 0 turns." });
       return;
     }
     if (dead.has("00") || dead.has(target)) {
-      t.step({ line: 7, array: [], board: board(dist, dead, { [cell(dead.has("00") ? "00" : target)]: "miss" }), vars: { answer: -1 }, done: "notfound",
+      t.step({ title: "A dead end", line: 7, array: [], board: board(dist, dead, { [cell(dead.has("00") ? "00" : target)]: "miss" }), vars: { answer: -1 }, done: "notfound",
         message: `${dead.has("00") ? "The start, 00," : `The target, ${target},`} is a dead end, so it can never be stood on. Return -1.` });
       return;
     }
@@ -143,7 +143,7 @@ const both: Approach<Input> = {
     const steps = { a: 0, b: 0 };
     dist.set("00", "0"); dist.set(target, "0");
     let turnsSoFar = 0;
-    t.step({ line: 10, array: [], board: board(dist, dead, tones()), vars: { turns: 0, seen: 2 },
+    t.step({ title: "From both ends", line: 10, array: [], board: board(dist, dead, tones()), vars: { turns: 0, seen: 2 },
       message: `Search from both ends at once: one side from 00, the other from ${target}, backwards (a turn can be undone, so it's the same moves). Each round, grow whichever side has fewer cells by one ring. When a new cell is already on the other side, the two searches have met.` });
     while (front.size && back.size) {
       t.op();
@@ -155,7 +155,7 @@ const both: Approach<Input> = {
         t.op();
         if (back.has(x)) {
           turnsSoFar++;
-          t.step({ ask: { q: `Growing the ${from} side, the combination ${s} turns into ${x}, which the other side already reached. How many turns in all?`, options: [String(turnsSoFar), String(turnsSoFar + 1)], answer: 0 },
+          t.step({ title: "They meet", ask: { q: `Growing the ${from} side, the combination ${s} turns into ${x}, which the other side already reached. How many turns in all?`, options: [String(turnsSoFar), String(turnsSoFar + 1)], answer: 0 },
             line: 19, array: [], board: board(dist, dead, tones({ [cell(s)]: "found", [cell(x)]: "found" })), vars: { turns: turnsSoFar, seen: side.size, answer: turnsSoFar }, done: "found",
             message: `${s} → ${x} joins the two searches: ${steps.a} ring${steps.a === 1 ? "" : "s"} from 00 and ${steps.b} from ${target}. Return ${turnsSoFar}. Only ${side.size} combinations were visited.` });
           return;
@@ -164,10 +164,10 @@ const both: Approach<Input> = {
       }
       front = next;
       turnsSoFar++;
-      t.step({ line: 22, array: [], board: board(dist, dead, tones(Object.fromEntries([...next].map((x) => [cell(x), "active" as Tone])))), vars: { turns: turnsSoFar, seen: side.size },
+      t.step({ title: `Grow the ${from} side`, line: 22, array: [], board: board(dist, dead, tones(Object.fromEntries([...next].map((x) => [cell(x), "active" as Tone])))), vars: { turns: turnsSoFar, seen: side.size },
         message: next.size ? `The ${from} side was smaller, so grow it by one ring: ${next.size} new (lit). ${turnsSoFar} turns are covered between the two sides.` : `The ${from} side can't grow: everything it can reach is walled off. The two never meet.` });
     }
-    t.step({ line: 23, array: [], board: board(dist, dead, tones({ [cell(target)]: "miss" })), vars: { answer: -1 }, done: "notfound",
+    t.step({ title: "They never meet", line: 23, array: [], board: board(dist, dead, tones({ [cell(target)]: "miss" })), vars: { answer: -1 }, done: "notfound",
       message: `One side ran out of new combinations before meeting the other: ${target} can't be reached. Return -1.` });
   },
 };

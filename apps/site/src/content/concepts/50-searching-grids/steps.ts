@@ -32,6 +32,8 @@ export function bfsLayers(o: {
   layerMsg: (d: number, cells: Cell[]) => string;
   stopAt?: Cell;
   ask?: boolean;
+  /** The step's short title for layer d (default "Distance d"). */
+  title?: (d: number) => string;
 }) {
   const { t, sources, dirs = DIRS4 } = o, R = o.rows.length, C = o.rows[0].length;
   const view = o.rows.map((r) => [...r]);
@@ -43,7 +45,7 @@ export function bfsLayers(o: {
     for (const [r, c] of layer) tones[key(r, c)] = "found";
     const reachedStop = o.stopAt && dist.has(key(...o.stopAt));
     const q = !asked && d === 1 ? (asked = true, { ask: { q: `${layer.length} cell${layer.length === 1 ? " is" : "s are"} reached at step 1. When are their own neighbours reached?`, options: ["At step 2, all together", "Right now, one at a time", "Only after the whole grid is checked"], answer: 0 } }) : {};
-    t.step({ ...q, line: o.line, array: [], board: { rows: view.map((r) => [...r]), labels: true, tones: { ...tones } }, vars: { distance: d, reached: dist.size }, message: o.layerMsg(d, layer) });
+    t.step({ ...q, title: o.title ? o.title(d) : `Distance ${d}`, line: o.line, array: [], board: { rows: view.map((r) => [...r]), labels: true, tones: { ...tones } }, vars: { distance: d, reached: dist.size }, message: o.layerMsg(d, layer) });
     for (const [r, c] of layer) tones[key(r, c)] = "visited";
     if (reachedStop) break;
     const next: Cell[] = [];
@@ -69,7 +71,7 @@ export function floodSteps(o: { t: T; rows: (string | number)[][]; start: Cell; 
     got.push([r, c]);
     t.op();
     const tones = { ...o.base, ...Object.fromEntries(got.map(([a, b]) => [key(a, b), "settled" as Tone])), [key(r, c)]: "active" as Tone };
-    t.step({ line: o.line, array: [], board: { rows, labels: true, tones }, stack: stack.map(([a, b]) => `(${a}, ${b})`), stackTitle: "cells to visit", vars: { [o.label]: got.length },
+    t.step({ title: `Visit (${r}, ${c})`, line: o.line, array: [], board: { rows, labels: true, tones }, stack: stack.map(([a, b]) => `(${a}, ${b})`), stackTitle: "cells to visit", vars: { [o.label]: got.length },
       message: `Visit (${r}, ${c}): the ${o.label} is now ${got.length}. Push its unvisited land neighbours to visit next.` });
     for (const [dr, dc] of DIRS4) {
       const nr = r + dr, nc = c + dc;

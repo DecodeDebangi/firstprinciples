@@ -8,12 +8,14 @@ summary: "In an undirected graph where each edge has a chance of success, find t
 insight: "A path's chance is the product of its edges' chances, and multiplying by a number at most 1 never makes it bigger. So the likeliest unfinished node can't be improved later: Dijkstra's algorithm, with a max-heap and products instead of sums."
 reads: [dijkstra, graphs]
 best: { time: "O(E log V)", space: "O(V + E)" }
-study: true
+view: focus
+brief: "Each edge has a chance of getting across, and a path's chance is the product. Return the best chance of getting from start to end."
+tabs:
+  - { id: rounds, name: "Sweep every edge", time: "O(V × E)", space: "O(V)" }
+  - { id: dijkstra, name: "Dijkstra", time: "O(E log V)", space: "O(V + E)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ The likeliest one not yet finished. Every other route to it passes through a nod
 
 Start with chance 1 at `start` and 0 elsewhere. Sweep every edge in both directions, improving the far end whenever going through the near end is likelier. Repeat sweeps until one changes nothing.
 
-<Viz client:visible approach="rounds" />
-
 <Complexity time="O(V × E)" space="O(V)">
 **Time.** Each sweep checks all E edges both ways, and up to V − 1 sweeps can be needed: **O(V × E)**.
 
@@ -46,8 +46,6 @@ Start with chance 1 at `start` and 0 elsewhere. Sweep every edge in both directi
 
 Keep a max-heap of (chance, node), starting with (1, start). Pop the likeliest. If it's `end`, return its chance. If it's out of date, skip it. Otherwise push each neighbour whose chance improves through it.
 
-<Viz client:visible approach="dijkstra" />
-
 <Complexity time="O(E log V)" space="O(V + E)">
 **Time.** Each edge is tried at most twice, once from each end, and may push one entry at O(log V): **O(E log V)**.
 
@@ -55,10 +53,6 @@ Keep a max-heap of (chance, node), starting with (1, start). Pop the likeliest. 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Using a min-heap.** Here bigger is better: the likeliest node must come out first.
 - **Adding the chances.** Independent chances multiply along a path.
 - **Forgetting the edges go both ways.** Add each edge to both nodes' lists.
-
-## Check yourself
-
-<Quiz client:visible title="Path with Maximum Probability" questions={questions} />
 
 ## Related problems
 

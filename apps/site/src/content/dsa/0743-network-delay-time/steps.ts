@@ -69,7 +69,7 @@ const bellman: Approach<Input> = {
     dist[k] = 0;
     const notes = () => Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, fmt(dist[i + 1])]));
     const tones = (extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, (dist[i + 1] < Infinity ? "visited" : "discard") as Tone])), ...extra });
-    t.step({ line: 3, array: [], graphs: G.draw(tones({ [k]: "found" }), notes()), vars: { round: 0 },
+    t.step({ title: `Start at ${k}`, line: 3, array: [], graphs: G.draw(tones({ [k]: "found" }), notes()), vars: { round: 0 },
       message: `The number on each link is how long a signal takes along it; under each node, the shortest time to it found so far. Only the start, ${k}, is known: 0. Now check every link, over and over, while anything improves.` });
     for (let round = 1; round <= n - 1; round++) {
       let changed = false;
@@ -77,7 +77,7 @@ const bellman: Approach<Input> = {
         t.op();
         const key = `${u}>${v}`;
         if (dist[u] === Infinity) {
-          t.step({ line: 7, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), { [key]: "discard" }, u), vars: { round, link: `${u} → ${v}` },
+          t.step({ title: `Round ${round}: ${u} → ${v} skipped`, line: 7, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), { [key]: "discard" }, u), vars: { round, link: `${u} → ${v}` },
             message: `Round ${round}, link ${u} → ${v}: ${u} hasn't been reached yet, so this link can't help (yet).` });
           continue;
         }
@@ -85,18 +85,18 @@ const bellman: Approach<Input> = {
         const better = cand < dist[v];
         const was = dist[v];
         if (better) { dist[v] = cand; changed = true; }
-        t.step({ ask: { q: `Round ${round}: through ${u}, node ${v} is ${dist[u]} + ${w} = ${cand} away. Its best so far is ${fmt(was)}. Update it?`, options: better ? [`Yes: ${cand} is faster`, "No: keep the old time"] : ["No: keep the old time", `Yes: ${cand} is faster`], answer: 0 },
+        t.step({ title: `Round ${round}: ${u} → ${v}`, ask: { q: `Round ${round}: through ${u}, node ${v} is ${dist[u]} + ${w} = ${cand} away. Its best so far is ${fmt(was)}. Update it?`, options: better ? [`Yes: ${cand} is faster`, "No: keep the old time"] : ["No: keep the old time", `Yes: ${cand} is faster`], answer: 0 },
           line: better ? 8 : 7, array: [], graphs: G.draw(tones({ [u]: "compare", [v]: better ? "found" : "miss" }), notes(), { [key]: better ? "found" : "miss" }, v), vars: { round, link: `${u} → ${v}` },
           message: better ? `${dist[u]} + ${w} = ${cand} < ${fmt(was)}: a faster way to ${v}. dist[${v}] = ${cand}.` : `${dist[u]} + ${w} = ${cand}, not faster than ${was}. Keep it.` });
       }
       if (!changed) {
-        t.step({ line: 11, array: [], graphs: G.draw(tones(), notes()), vars: { round },
+        t.step({ title: `Round ${round}: no change`, line: 11, array: [], graphs: G.draw(tones(), notes()), vars: { round },
           message: `Round ${round} changed nothing, so no later round will: every time is final.` });
         break;
       }
     }
     const ans = finish(dist, n);
-    t.step({ line: 13, array: [], graphs: G.draw(tones(), notes()), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
+    t.step({ title: ans < 0 ? "Someone unreached" : "Done", line: 13, array: [], graphs: G.draw(tones(), notes()), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
       message: ans < 0 ? "Some node was never reached: the signal can't get everywhere. Return -1." : `Every node is reached; the last one hears the signal at ${ans}. Return ${ans}. But each round rechecked every link: up to V rounds of E links, O(V × E).` });
   },
 };
@@ -140,19 +140,19 @@ const dijkstra: Approach<Input> = {
     };
     const panel = () => ({ stack: [...heap.items].sort((a, b) => b[0] - a[0] || b[1] - a[1]).map(([d, u]) => `node ${u} · time ${d}`), stackTitle: "Min-heap, smallest on top" });
     const used: Record<string, Tone> = {};
-    t.step({ line: 7, array: [], graphs: G.draw(tones({ [k]: "found" }), notes()), ...panel(), vars: {},
+    t.step({ title: `Start at ${k}`, line: 7, array: [], graphs: G.draw(tones({ [k]: "found" }), notes()), ...panel(), vars: {},
       message: `The number on each link is how long a signal takes along it; under each node, the fastest time found so far. Start at ${k} with time 0. Always continue from the closest node not yet finished: the heap keeps it on top.` });
     while (heap.size) {
       const top = heap.peek()!;
       const ask = heap.size > 1 ? { q: `The heap holds ${[...heap.items].sort((a, b) => a[0] - b[0]).map(([d, u]) => `${u} at ${d}`).join(", ")}. Which comes out?`, options: [`${top[1]}, at time ${top[0]}`, ...(heap.items.find((x) => x[0] > top[0]) ? [`${heap.items.find((x) => x[0] > top[0])![1]}, at time ${heap.items.find((x) => x[0] > top[0])![0]}`] : [])], answer: 0 } : undefined;
       const [d, u] = heap.pop()!;
       if (d > dist[u]) {
-        t.step({ ...(ask && ask.options.length > 1 ? { ask } : {}), line: 11, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), used, u), ...panel(), vars: { d, u },
+        t.step({ title: `${u} again: skip`, ...(ask && ask.options.length > 1 ? { ask } : {}), line: 11, array: [], graphs: G.draw(tones({ [u]: "compare" }), notes(), used, u), ...panel(), vars: { d, u },
           message: `Out comes ${u} at ${d}, but ${u} was already finished at ${dist[u]}. This entry is old and slower: skip it.` });
         continue;
       }
       done.add(u);
-      t.step({ ...(ask && ask.options.length > 1 ? { ask } : {}), line: 9, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { d, u },
+      t.step({ title: `Finish ${u}`, ...(ask && ask.options.length > 1 ? { ask } : {}), line: 9, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), used, u), ...panel(), vars: { d, u },
         message: `Out comes ${u} at ${d}. It's the closest unfinished node, and links never take negative time, so nothing can reach ${u} faster later: ${d} is final.${out[u].length ? ` Try its links to ${out[u].map(([v]) => v).join(", ")}.` : " It has no links out."}` });
       for (const [v, w] of out[u]) {
         t.op();
@@ -160,12 +160,12 @@ const dijkstra: Approach<Input> = {
         const was = dist[v];
         const better = d + w < dist[v];
         if (better) { dist[v] = d + w; heap.push([dist[v], v]); used[key] = "settled"; }
-        t.step({ line: better ? 15 : 13, array: [], graphs: G.draw(tones({ [u]: "found", [v]: better ? "active" : "miss" }), notes(), { ...used, [key]: better ? "found" : "miss" }, v), ...panel(), vars: { d, u },
+        t.step({ title: `${u} → ${v}`, line: better ? 15 : 13, array: [], graphs: G.draw(tones({ [u]: "found", [v]: better ? "active" : "miss" }), notes(), { ...used, [key]: better ? "found" : "miss" }, v), ...panel(), vars: { d, u },
           message: better ? `${d} + ${w} = ${d + w} < ${fmt(was)}: a faster way to ${v}. Record it and push (${d + w}, ${v}).` : `${d} + ${w} = ${d + w}, not faster than ${was}. Nothing to do.` });
       }
     }
     const ans = finish(dist, n);
-    t.step({ line: 17, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
+    t.step({ title: ans < 0 ? "Someone unreached" : "Done", line: 17, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
       message: ans < 0 ? "The heap is empty but some node was never reached. Return -1." : `The heap is empty. The last node hears the signal at ${ans}: return ${ans}. Each link was tried once, and each heap step costs O(log E): O(E log V).` });
   },
 };

@@ -66,7 +66,7 @@ function numIslands(grid)
     const owner = g.map((row) => row.map(() => 0));
     const stack: string[] = [];
     let count = 0, sunk = 0;
-    t.step({ line: 12, array: [], board: boardOf(g, owner), vars: { islands: 0 },
+    t.step({ title: "Scan the map", line: 12, array: [], board: boardOf(g, owner), vars: { islands: 0 },
       message: "Scan the map cell by cell. Land that no island has claimed yet starts a new island; then sink every land cell connected to it (up, down, left, right), so the scan never counts it again." });
     const sink = (r: number, c: number) => {
       t.op();
@@ -74,7 +74,7 @@ function numIslands(grid)
       owner[r][c] = count;
       sunk++;
       stack.push(`sink(${r}, ${c})`);
-      t.step({ line: 9, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "active" }), stack: [...stack], vars: { islands: count, row: r, col: c },
+      t.step({ title: `Sink (${r}, ${c})`, line: 9, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "active" }), stack: [...stack], vars: { islands: count, row: r, col: c },
         message: `Sink (${r}, ${c}): it joins island ${count}. Then try its four neighbours; water, sunk cells and the edge of the map return straight away.` });
       for (const [dr, dc] of DIRS) sink(r + dr, c + dc);
       stack.pop();
@@ -82,12 +82,12 @@ function numIslands(grid)
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       t.op();
       if (!g[r][c] || owner[r][c]) continue;
-      t.step({ ask: islandAsk(r, c, count), line: 16, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "compare" }), stack: [], vars: { islands: count + 1, row: r, col: c },
+      t.step({ title: `Island ${count + 1}`, ask: islandAsk(r, c, count), line: 16, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "compare" }), stack: [], vars: { islands: count + 1, row: r, col: c },
         message: `Land at (${r}, ${c}) that isn't sunk: island ${count + 1}. Sink all of it.` });
       count++;
       sink(r, c);
     }
-    t.step({ line: 18, array: [], board: boardOf(g, owner), stack: [], vars: { islands: count }, done: "found",
+    t.step({ title: "Done", line: 18, array: [], board: boardOf(g, owner), stack: [], vars: { islands: count }, done: "found",
       message: `${count} island${count === 1 ? "" : "s"}. Every cell is scanned once and sunk at most once, and each sink checks 4 neighbours: O(rows × cols) time. The recursion can be as deep as the biggest island: O(rows × cols) space in the worst case.` });
   },
 };
@@ -123,7 +123,7 @@ function numIslands(grid)
     const owner = g.map((row) => row.map(() => 0));
     let count = 0;
     const panel = (q: [number, number][]) => ({ stack: [...q].reverse().map(([a, b]) => `(${a}, ${b})`), stackTitle: "Queue, front first" });
-    t.step({ line: 5, array: [], board: boardOf(g, owner), ...panel([]), vars: { islands: 0 },
+    t.step({ title: "Scan the map", line: 5, array: [], board: boardOf(g, owner), ...panel([]), vars: { islands: 0 },
       message: "Scan the map. Unclaimed land starts a new island; flood it outward with a queue, one ring of neighbours at a time. Mark cells when they're queued, so none is queued twice." });
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       t.op();
@@ -131,7 +131,7 @@ function numIslands(grid)
       count++;
       owner[r][c] = count;
       const q: [number, number][] = [[r, c]];
-      t.step({ ask: islandAsk(r, c, count - 1), line: 10, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "compare" }), ...panel(q), vars: { islands: count, row: r, col: c },
+      t.step({ title: `Island ${count}`, ask: islandAsk(r, c, count - 1), line: 10, array: [], board: boardOf(g, owner, { [`${r},${c}`]: "compare" }), ...panel(q), vars: { islands: count, row: r, col: c },
         message: `Land at (${r}, ${c}) that isn't claimed: island ${count}. Mark it and queue it.` });
       while (q.length) {
         const [i, j] = q.shift()!;
@@ -148,11 +148,11 @@ function numIslands(grid)
             extra[`${x},${y}`] = "compare";
           }
         }
-        t.step({ line: fresh.length ? 20 : 14, array: [], board: boardOf(g, owner, extra), ...panel(q), vars: { islands: count, row: i, col: j },
+        t.step({ title: `Take (${i}, ${j})`, line: fresh.length ? 20 : 14, array: [], board: boardOf(g, owner, extra), ...panel(q), vars: { islands: count, row: i, col: j },
           message: `Take (${i}, ${j}) from the front. ${fresh.length ? `Unclaimed land next to it: ${fresh.join(", ")}. Mark and queue.` : "No unclaimed land next to it."}` });
       }
     }
-    t.step({ line: 21, array: [], board: boardOf(g, owner), ...panel([]), vars: { islands: count }, done: "found",
+    t.step({ title: "Done", line: 21, array: [], board: boardOf(g, owner), ...panel([]), vars: { islands: count }, done: "found",
       message: `${count} island${count === 1 ? "" : "s"}. Each cell is scanned once and queued at most once: O(rows × cols) time. The queue only holds an island's current frontier, usually far fewer cells than the island, and there's no recursion to overflow.` });
   },
 };

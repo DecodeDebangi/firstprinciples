@@ -92,11 +92,11 @@ export function makeRun(spec: Spec, generate: boolean): Approach<Input>["run"] {
     const L = generate ? { miss: 4, found: 10, push: 16, end: 17 } : { miss: 4, found: 10, push: 14, end: 15 };
     if (!dict.has(G.end)) {
       t.op();
-      t.step({ line: L.miss, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { answer: spec.fail }, done: "notfound",
+      t.step({ title: "Not in the list", line: L.miss, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { answer: spec.fail }, done: "notfound",
         message: `${G.end} isn't in the list, and every ${spec.thing} after the start must be. No sequence can end there: return ${spec.fail}.` });
       return;
     }
-    t.step({ line: generate ? 6 : 5, array: [], graphs: G.draw(tones({ [G.begin]: "found" }), notes()), ...panel(), vars: {},
+    t.step({ title: "Start the search", line: generate ? 6 : 5, array: [], graphs: G.draw(tones({ [G.begin]: "found" }), notes()), ...panel(), vars: {},
       message: `Lines join ${spec.thing}s that differ in exactly one letter: each is one allowed change. The shortest sequence is the fewest changes, so search breadth-first from ${G.begin}. The number under each ${spec.thing} is its count of ${spec.unit} so far.` });
     while (queue.length) {
       const w = queue.shift()!;
@@ -107,7 +107,7 @@ export function makeRun(spec: Spec, generate: boolean): Approach<Input>["run"] {
         let back = w;
         const path = [w];
         while (back !== G.begin) { back = [...steps].find(([x, k]) => k === steps.get(back)! - 1 && differ(x, back) === 1 && popped.has(x))![0]; path.unshift(back); }
-        t.step({ line: L.found, array: [], graphs: G.draw(tones(Object.fromEntries(path.map((p) => [p, "found" as Tone]))), notes(), Object.fromEntries(path.slice(1).map((p, i) => [G.ek(path[i], p), "found" as Tone])), w), ...panel(), vars: { answer: s }, done: "found",
+        t.step({ title: `${G.end} reached`, line: L.found, array: [], graphs: G.draw(tones(Object.fromEntries(path.map((p) => [p, "found" as Tone]))), notes(), Object.fromEntries(path.slice(1).map((p, i) => [G.ek(path[i], p), "found" as Tone])), w), ...panel(), vars: { answer: s }, done: "found",
           message: `${G.end} comes out of the queue at ${s}: ${path.join(" → ")}. Breadth-first search takes every ${spec.thing} at ${s - 1} out of the queue before any at ${s}, so no shorter sequence exists. Return ${s}.` });
         return;
       }
@@ -127,11 +127,11 @@ export function makeRun(spec: Spec, generate: boolean): Approach<Input>["run"] {
       }
       for (const x of fresh) tree[G.ek(w, x)] = "settled";
       const how = generate ? `Changing each of its ${w.length} letters to each of ${spec.alphabet.length} letters gives ${tried} candidates; checking each in the set` : `Comparing it with all ${tried} ${spec.thing}s in the list, letter by letter,`;
-      t.step({ ask: { q: `${w} comes out of the queue at ${s}. How many new ${spec.thing}s does it add?`, options: [String(fresh.length), String(fresh.length + 1)], answer: 0 },
+      t.step({ title: `Take ${w}`, ask: { q: `${w} comes out of the queue at ${s}. How many new ${spec.thing}s does it add?`, options: [String(fresh.length), String(fresh.length + 1)], answer: 0 },
         line: fresh.length ? L.push : L.push - 2, array: [], graphs: G.draw(tones({ [w]: "found", ...Object.fromEntries(fresh.map((x) => [x, "active" as Tone])) }), notes(), { ...tree, ...Object.fromEntries(fresh.map((x) => [G.ek(w, x), "found" as Tone])) }, w), ...panel(), vars: { [spec.thing]: w, at: s },
         message: `Take ${w} (${s}). ${how} ${fresh.length ? `finds new ones: ${fresh.join(", ")}, each at ${s + 1}.` : `finds nothing new.`}` });
     }
-    t.step({ line: L.end, array: [], graphs: G.draw(tones({ [G.end]: "miss" }), notes(), tree), ...panel(), vars: { answer: spec.fail }, done: "notfound",
+    t.step({ title: "Never reached", line: L.end, array: [], graphs: G.draw(tones({ [G.end]: "miss" }), notes(), tree), ...panel(), vars: { answer: spec.fail }, done: "notfound",
       message: `The queue is empty and ${G.end} was never reached: no chain of single changes leads there. Return ${spec.fail}.` });
   };
 }

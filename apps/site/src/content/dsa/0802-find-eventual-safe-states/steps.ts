@@ -74,7 +74,7 @@ const dfs: Approach<Input> = {
     const notes = () => Object.fromEntries(state.map((s, i) => [i, s === 2 ? "safe" : unsafe.has(i) ? "unsafe" : s === 1 ? "open" : ""]).filter(([, v]) => v));
     const panel = () => ({ stack: path.map((p) => `isSafe(${p})`) });
     const safeList = () => state.flatMap((s, i) => (s === 2 ? [i] : []));
-    t.step({ line: 5, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { safe: list([]) },
+    t.step({ title: "Depth-first", line: 5, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: { safe: list([]) },
       message: "A node is safe when every path from it ends at a node with no arrows out. So it's unsafe exactly when some path from it can reach a loop. Search depth-first; a node still open when we meet it again is on a loop." });
     const go = (u: number, from?: number): boolean => {
       t.op();
@@ -83,7 +83,7 @@ const dfs: Approach<Input> = {
         if (from !== undefined) {
           edgeT[`${from}>${u}`] = ok ? "settled" : "miss";
           const looped = !ok && path.includes(u);
-          t.step({ ask: { q: `From ${from}, the arrow leads to ${u}, which is ${ok ? "already safe" : looped ? "still open on this path" : "already known unsafe"}. Is ${from} still possibly safe?`, options: ok ? ["Yes: this way out is fine", "No: it's unsafe"] : ["No: it's unsafe", "Yes: this way out is fine"], answer: 0 },
+          t.step({ title: `Arrow to ${u}`, ask: { q: `From ${from}, the arrow leads to ${u}, which is ${ok ? "already safe" : looped ? "still open on this path" : "already known unsafe"}. Is ${from} still possibly safe?`, options: ok ? ["Yes: this way out is fine", "No: it's unsafe"] : ["No: it's unsafe", "Yes: this way out is fine"], answer: 0 },
             line: 8, array: [], graphs: G.draw(tones({ [u]: ok ? "found" : "miss" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
             message: ok ? `${u} is already known safe: this arrow is fine.` : looped ? `${u} is still open: the path ${[...path, u].join(" → ")} loops back. ${from} can reach a loop, so it's unsafe.` : `${u} was found unsafe earlier (it stays open forever). ${from} can reach it, so ${from} is unsafe too.` });
         }
@@ -92,14 +92,14 @@ const dfs: Approach<Input> = {
       state[u] = 1;
       path.push(u);
       if (from !== undefined) edgeT[`${from}>${u}`] = "active";
-      t.step({ line: 9, array: [], graphs: G.draw(tones({ [u]: "active" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
+      t.step({ title: `Explore ${u}`, line: 9, array: [], graphs: G.draw(tones({ [u]: "active" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
         message: `isSafe(${u}): mark it open.${G.out[u].length ? ` Its arrows go to ${G.out[u].join(", ")}; each must be safe.` : " It has no arrows out: nowhere to loop."}` });
       for (const v of G.out[u]) {
         t.op();
         if (!go(v, u)) {
           path.pop();
           unsafe.add(u);
-          t.step({ line: 12, array: [], graphs: G.draw(tones({ [u]: "miss" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
+          t.step({ title: `${u} is unsafe`, line: 12, array: [], graphs: G.draw(tones({ [u]: "miss" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
             message: `${u} can reach a loop through ${v}: return false. Its state stays 1 (open), which from now on reads as "unsafe".` });
           return false;
         }
@@ -107,7 +107,7 @@ const dfs: Approach<Input> = {
       state[u] = 2;
       path.pop();
       if (from !== undefined) edgeT[`${from}>${u}`] = "settled";
-      t.step({ line: 14, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
+      t.step({ title: `${u} is safe`, line: 14, array: [], graphs: G.draw(tones({ [u]: "found" }), notes(), edgeT, u), ...panel(), vars: { safe: list(safeList()) },
         message: G.out[u].length ? `Every arrow from ${u} leads somewhere safe: mark ${u} safe.` : `${u} has no way out: it's a dead end, so it's safe.` });
       return true;
     };
@@ -117,7 +117,7 @@ const dfs: Approach<Input> = {
       go(i);
     }
     const safe = safeList();
-    t.step({ line: 15, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { safe: list(safe) }, done: "found",
+    t.step({ title: "Done", line: 15, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { safe: list(safe) }, done: "found",
       message: `Safe nodes: ${safe.length ? safe.join(", ") : "none"}. Each node was explored once and each arrow followed once: O(V + E).` });
   },
 };
@@ -160,7 +160,7 @@ function eventualSafeNodes(n, edges)
     };
     const panel = () => ({ stack: [...ready].reverse().map((r) => `node ${r}`), stackTitle: "Ready, front first" });
     const safeList = () => safe.flatMap((s, i) => (s ? [i] : []));
-    t.step({ line: 7, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { safe: list([]) },
+    t.step({ title: "Count ways out", line: 7, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { safe: list([]) },
       message: `Under each node: how many arrows lead out of it that aren't known safe yet. Dead ends (${ready.length ? ready.join(", ") : "none"}) have none, so they're safe. Walk the arrows backwards from them.` });
     while (ready.length) {
       const v = ready.shift()!;
@@ -178,12 +178,12 @@ function eventualSafeNodes(n, edges)
       }
       const first = G.into[v][0];
       const ask = first !== undefined ? { q: `${v} is safe. Node ${first} points to it and had ${before[first]} way${before[first] === 1 ? "" : "s"} out not known safe. Is ${first} safe now?`, options: before[first] === 1 ? [`Yes: that was its last one`, `Not yet: it has others`] : [`Not yet: it has ${before[first] - 1} more`, `Yes: that was its last one`], answer: 0 } : undefined;
-      t.step({ ...(ask ? { ask } : {}), line: G.into[v].length ? 13 : 11, array: [], graphs: G.draw(tones({ [v]: "found" }), notes(), { ...used, ...fresh }, v), ...panel(), vars: { safe: list(safeList()) },
+      t.step({ title: `${v} is safe`, ...(ask ? { ask } : {}), line: G.into[v].length ? 13 : 11, array: [], graphs: G.draw(tones({ [v]: "found" }), notes(), { ...used, ...fresh }, v), ...panel(), vars: { safe: list(safeList()) },
         message: `${v} is safe. ${G.into[v].length ? `Arrows into it come from ${G.into[v].join(", ")}: one fewer unknown way out each.` : "Nothing points to it."}${freed.length ? ` Now every way out of ${freed.join(", ")} is safe.` : ""}` });
     }
     const stuck = Array.from({ length: n }, (_, i) => i).filter((i) => !safe[i]);
     const res = safeList();
-    t.step({ line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "discard" as Tone]))), notes(), used), ...panel(), vars: { safe: list(res) }, done: "found",
+    t.step({ title: "Done", line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "discard" as Tone]))), notes(), used), ...panel(), vars: { safe: list(res) }, done: "found",
       message: `Safe nodes: ${res.length ? res.join(", ") : "none"}.${stuck.length ? ` ${stuck.join(", ")} never ran out of unknown ways out: each can reach a loop.` : ""} Each node and arrow was handled once: O(V + E).` });
   },
 };

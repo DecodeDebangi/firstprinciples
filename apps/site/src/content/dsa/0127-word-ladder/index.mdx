@@ -8,12 +8,14 @@ summary: "Turn one word into another by changing one letter at a time, where eve
 insight: "Words are nodes and one-letter changes are edges, so the shortest sequence is a shortest path: breadth-first search. Finding a word's neighbours by trying every letter in every position, and checking a set, beats comparing it with every word in the list."
 reads: [bfs-over-states, graphs]
 best: { time: "O(N × L × 26)", space: "O(N × L)" }
-study: true
+view: focus
+brief: "Change one letter at a time, using only words from the list, to turn the start word into the end word. Return how many words the shortest chain has, or 0 if there is none."
+tabs:
+  - { id: compare, name: "Compare every word", time: "O(N² × L)", space: "O(N × L)" }
+  - { id: letters, name: "Change each letter", time: "O(N × L × 26)", space: "O(N × L)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ Each word is a node; two words are joined when they differ in exactly one letter
 
 Search breadth-first from the start word. For each word taken from the queue, compare it with every word in the list, letter by letter, and queue the unseen ones that differ in exactly one place.
 
-<Viz client:visible approach="compare" />
-
 <Complexity time="O(N² × L)" space="O(N × L)">
 **Time.** Each of the N words, when taken from the queue, is compared with all N words at O(L) each: **O(N² × L)**.
 
@@ -46,8 +46,6 @@ Search breadth-first from the start word. For each word taken from the queue, co
 
 Put the list in a set. For each word taken from the queue, change each position to each letter a to z and look the result up; queue the ones that are in the set and unseen.
 
-<Viz client:visible approach="letters" />
-
 <Complexity time="O(N × L × 26)" space="O(N × L)">
 **Time.** Each of the N words generates 26 × L candidates, and each lookup hashes a word of length L: **O(N × 26 × L²)**, usually written **O(N × L × 26)** treating the lookup as O(L).
 
@@ -55,10 +53,6 @@ Put the list in a set. For each word taken from the queue, change each position 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Marking words seen when they're taken out instead of when they're queued.** The same word is then queued many times.
 - **Counting changes instead of words.** The answer counts words, so the start alone is 1.
 - **Using depth-first search.** It can find a long sequence first and can't tell it isn't the shortest.
-
-## Check yourself
-
-<Quiz client:visible title="Word Ladder" questions={questions} />
 
 ## Related problems
 

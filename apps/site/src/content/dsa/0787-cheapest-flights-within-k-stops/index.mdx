@@ -8,12 +8,14 @@ summary: "Find the cheapest fare from one city to another using at most k stops 
 insight: "The cheapest route overall may have too many stops, so plain Dijkstra can give a fare that isn't allowed. Instead, find the cheapest fare to every city using at most 1 flight, then at most 2, and so on: each round extends the last round's fares by one flight, judged from a copy so a round never adds two."
 reads: [bellman-ford-and-floyd-warshall, dijkstra]
 best: { time: "O(k × E)", space: "O(V)" }
-study: true
+view: focus
+brief: "One-way flights with prices. Return the cheapest way from src to dst with at most k stops, or -1."
+tabs:
+  - { id: dfs, name: "Every route", time: "exponential in k", space: "O(k)" }
+  - { id: rounds, name: "k + 1 rounds", time: "O(k × E)", space: "O(V)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ The cheapest fare to every city using at most that many flights. The fares for r
 
 Depth-first search from `src`, taking any flight while flights remain, and keep the cheapest total that lands at `dst`.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="exponential in k" space="O(k)">
 **Time.** Each call can try every flight out of its city, k + 1 levels deep. With d flights per city that's about **d^(k+1)** routes, exponential in k.
 
@@ -46,8 +46,6 @@ Depth-first search from `src`, taking any flight while flights remain, and keep 
 
 Keep the cheapest fare to each city, starting with 0 at `src`. For each of k + 1 rounds: copy the fares into `next`, then for every flight (u, v, p), improve `next[v]` with `cost[u] + p`. Judging from `cost`, not `next`, keeps every round to one more flight.
 
-<Viz client:visible approach="rounds" />
-
 <Complexity time="O(k × E)" space="O(V)">
 **Time.** k + 1 rounds, each checking all E flights and copying V fares: **O(k × (V + E))**, usually written **O(k × E)**.
 
@@ -55,10 +53,6 @@ Keep the cheapest fare to each city, starting with 0 at `src`. For each of k + 1
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Updating the fares in place.** A city improved earlier in a round could pass the improvement on in the same round, so a route uses more flights than the round allows. Read from a copy.
 - **Running k rounds instead of k + 1.** k stops means k + 1 flights.
 - **Continuing past the destination.** Arriving at dst ends the route; the price only goes up from there.
-
-## Check yourself
-
-<Quiz client:visible title="Cheapest Flights Within K Stops" questions={questions} />
 
 ## Related problems
 

@@ -8,12 +8,14 @@ summary: "Given recipes, the ingredients each needs and the supplies you start w
 insight: "Treat it like course prerequisites: each recipe waits for its ingredients. Count what each recipe still lacks, and use up items from a queue that starts with the supplies; a recipe whose count reaches zero is made and joins the queue as an ingredient."
 reads: [topological-sort, graphs]
 best: { time: "O(R + I + S)", space: "O(R + I + S)" }
-study: true
+view: focus
+brief: "A recipe can be made once you have all its ingredients, and made recipes can go into others. Return every recipe you can make."
+tabs:
+  - { id: rounds, name: "Pass until stuck", time: "O(R × (R + I))", space: "O(R + I + S)" }
+  - { id: kahn, name: "Kahn's queue", time: "O(R + I + S)", space: "O(R + I + S)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
-import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +34,6 @@ When its last missing ingredient becomes available. Keep a count of missing ingr
 
 Keep a set of what you have. Pass over the recipes, making any whose ingredients are all in the set. Repeat until a whole pass makes nothing.
 
-<Viz client:visible approach="rounds" />
-
 <Complexity time="O(R × (R + I))" space="O(R + I + S)">
 **Time.** With R recipes and I ingredient links in total, each pass checks every link: O(R + I). A pass may make just one recipe, so up to R + 1 passes: **O(R × (R + I))**.
 
@@ -46,8 +46,6 @@ Keep a set of what you have. Pass over the recipes, making any whose ingredients
 
 For each recipe, count its ingredients and note, for each ingredient, which recipes use it. Start a queue with the supplies. Take an item and lower the count of every recipe that uses it; a recipe reaching zero is made and joins the queue.
 
-<Viz client:visible approach="kahn" />
-
 <Complexity time="O(R + I + S)" space="O(R + I + S)">
 **Time.** Each supply and each made recipe leaves the queue once, and each ingredient link is followed once: **O(R + I + S)**.
 
@@ -55,10 +53,6 @@ For each recipe, count its ingredients and note, for each ingredient, which reci
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Looking for cycles separately.** Recipes that wait on each other never reach zero; Kahn's algorithm leaves them out by itself.
 - **Assuming ingredients that are neither supplies nor recipes can be made.** They're simply missing.
 - **Recursing without a guard.** A depth-first version needs the three states, or recipes that wait on each other recurse forever.
-
-## Check yourself
-
-<Quiz client:visible title="Find All Possible Recipes from Given Supplies" questions={questions} />
 
 ## Related problems
 
