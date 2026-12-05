@@ -75,7 +75,7 @@ export const reachCode = `function canJump(nums)
 
 /* ---------- A running balance (Gas Station) ---------- */
 export type GasInput = { gas: number[]; cost: number[] };
-export const gasExample: GasInput = { gas: [2, 5, 1, 4, 3], cost: [3, 2, 4, 1, 4] };
+export const gasExample: GasInput = { gas: [3, 1, 2, 5, 4], cost: [4, 3, 1, 2, 5] };
 export const gasFields: InputField[] = [
   { key: "gas", label: "gas at each station", kind: "numbers" },
   { key: "cost", label: "cost to the next", kind: "numbers" },
@@ -107,7 +107,7 @@ export function tankSteps({ gas, cost }: GasInput, t: T, lines: { add: number; r
   }
   const ok = total >= 0 && start < n;
   t.step({ line: lines.done, array: net, labels: net.map((_, k) => `st ${k}`), ...(ok ? { tones: { [start]: "found" }, pointers: { start } } : {}), vars: { start: ok ? start : -1, total }, done: ok ? "found" : "notfound",
-    message: ok ? `All the gas adds up to ${total} more than all the costs (≥ 0), so a full lap is possible, and the last restart, station ${start}, never ran dry afterwards. Return ${start}. One pass: O(n).` : `Overall, gas minus cost is ${total} < 0: no start can complete the lap. Return -1.` });
+    message: ok ? `${total === 0 ? "All the gas exactly covers all the costs" : `All the gas adds up to ${total} more than all the costs`}, so a full lap is possible, and the last restart, station ${start}, never ran dry afterwards. Return ${start}. One pass: O(n).` : `Overall, gas minus cost is ${total} < 0: no start can complete the lap. Return -1.` });
   return ok ? start : -1;
 }
 export const tankCode = `function canCompleteCircuit(gas, cost)

@@ -2,7 +2,7 @@ import { measureGrowth, type Approach, type InputField, type Prepared, type Tone
 import { gasFields, gasPrepare, tankCode, tankSteps, type GasInput } from "../../concepts/49-greedy-in-practice/steps";
 
 export type Input = GasInput;
-export const example: Input = { gas: [1, 4, 2, 5, 3], cost: [3, 2, 4, 1, 4] };
+export const example: Input = { gas: [1, 2, 5, 3, 2], cost: [3, 3, 2, 2, 3] };
 export const fields: InputField[] = gasFields;
 export const prepare: (raw: Input) => Prepared<Input> = gasPrepare;
 
