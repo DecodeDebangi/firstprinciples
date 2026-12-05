@@ -1,0 +1,95 @@
+---
+title: "Bellman-Ford and Floyd-Warshall: limited stops, negative edges, every pair"
+topic: Graphs
+kind: Explainer
+order: 5
+summary: Two shortest-path methods built from repeated improvement instead of a heap. Bellman-Ford's rounds add one edge at a time, which handles a limit on the number of edges and negative edges, and spots negative cycles. Floyd-Warshall lets each city in turn be a stop and fills in the distance between every pair in O(V³).
+added: 2026-12-05
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+[Dijkstra's algorithm](/concepts/dijkstra/) is the fastest way to find shortest paths from one start, but it relies on
+two things: no negative edges, and no limit on how many edges a path may use. When either fails, or when you need
+the distance between **every** pair of nodes, use one of these two methods.
+
+## Bellman-Ford: one more edge per round
+
+Start with 0 at the start node and ∞ everywhere else. One **round** goes over every edge (u, v, w) and asks: is
+`dist[u] + w` smaller than `dist[v]`? If so, record it.
+
+After round 1, every node one edge away has a distance at least as good as the best one-edge path. After round 2,
+the best paths of up to two edges are covered, and so on. A shortest path never needs more than V − 1 edges (it would
+repeat a node), so **V − 1 rounds** always finish the job: **O(V × E)**.
+
+### When the number of edges is limited
+
+[Cheapest Flights Within K Stops](/dsa/cheapest-flights-within-k-stops/) asks for the cheapest fare using at most
+k + 1 flights. The cheapest route overall may have too many stops, so Dijkstra's algorithm can return a fare that
+isn't allowed. Bellman-Ford's rounds match the limit exactly: run **k + 1 rounds**, one per flight.
+
+There's one catch. Within a round, a node improved by an earlier edge could pass that improvement on to a later edge
+in the same round, chaining two flights into one. To stop that, judge every edge from a **copy** of the distances
+taken at the start of the round:
+
+<Viz client:visible approach="rounds" />
+
+Watch round 1: city 1 gets a fare of 100 in `next`, but the flight 1 → 2 is judged from `cost`, where city 1 is still
+∞. It has to wait for round 2.
+
+### Negative edges and negative cycles
+
+Bellman-Ford never declares a node finished, so a negative edge found late simply improves things in a later round.
+If some edge can still improve a distance after V − 1 rounds, there's a **negative cycle**: a loop whose total is
+below zero, which you could go round forever to make a path cheaper. Running one extra round is how you detect it.
+
+## Floyd-Warshall: every pair, one stop at a time
+
+To get the distance between **every pair**, keep a V × V table `d`. Start it with the edges' lengths, 0 on the
+diagonal and ∞ elsewhere. Then for each node `via` in turn, check every pair (i, j):
+
+> is going from i to via and then from via to j shorter than d[i][j]?
+
+After the round for `via = k`, the table holds the shortest distances that only stop at nodes 0 to k along the way.
+When every node has been a `via`, any stop is allowed: the table is complete. Three nested loops: **O(V³)** time and
+**O(V²)** space, whatever the number of edges.
+
+<Viz client:visible approach="floyd" />
+
+That's [Find the City With the Smallest Number of Neighbors at a Threshold
+Distance](/dsa/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/): once every distance is
+known, count each row's entries within the limit.
+
+## Which one to use
+
+| Situation | Use | Time |
+|---|---|---|
+| One start, non-negative edges | Dijkstra's algorithm | O(E log V) |
+| One start, a limit on the number of edges | Bellman-Ford, one round per edge allowed | O(k × E) |
+| One start, negative edges (or detect a negative cycle) | Bellman-Ford, V − 1 rounds (plus one to check) | O(V × E) |
+| Every pair, small or dense graph | Floyd-Warshall | O(V³) |
+| Every pair, large sparse graph, non-negative edges | Dijkstra from every node | O(V × E log V) |
+
+## Interview theory
+
+<QA q="Why does Bellman-Ford need at most V − 1 rounds?">
+A shortest path (with no negative cycle) never visits a node twice, so it has at most V − 1 edges. Round r gets every
+path of up to r edges right, so round V − 1 gets them all.
+</QA>
+
+<QA q="Why can't you use Dijkstra's algorithm for 'cheapest with at most k stops'?">
+Dijkstra keeps only the cheapest way to reach each node. The cheapest way to a node may use too many stops, while a
+pricier way with fewer stops is the one that can still reach the destination in time. It throws that one away. You'd
+have to track (node, stops used) pairs instead, which is more work than k + 1 Bellman-Ford rounds.
+</QA>
+
+<QA q="Does Floyd-Warshall work with negative edges?">
+Yes, as long as there's no negative cycle. And if there is one, some d[i][i] ends up below 0, which is how you
+detect it.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

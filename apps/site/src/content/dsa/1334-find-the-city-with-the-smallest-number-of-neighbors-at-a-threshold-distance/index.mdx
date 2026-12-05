@@ -1,0 +1,83 @@
+---
+title: Find the City With the Smallest Number of Neighbors at a Threshold Distance
+leetcode: { number: 1334, url: "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" }
+difficulty: Medium
+topics: [Shortest path, Graph, Dynamic programming]
+added: 2026-12-05
+summary: "For each city, count the other cities within a distance limit along the roads, and return the city with the fewest (the larger number on a tie). Compares Floyd-Warshall, which fills in every pair's distance in three loops, with running Dijkstra's algorithm from every city."
+insight: "This needs the distance between every pair of cities. Floyd-Warshall gets them all by letting each city in turn be a stop in the middle: if going through it shortens a route, record the shorter one."
+reads: [bellman-ford-and-floyd-warshall, dijkstra]
+best: { time: "O(V³)", space: "O(V²)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { questions } from "./quiz";
+import { Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` cities, numbered `0` to `n − 1`, joined by two-way roads `(a, b, length)`, and a distance limit. For each city, count how many other cities it can reach by a route no longer than the limit. Return the city with the smallest count; if several tie, return the one with the largest number.
+
+In the example, with limit 5, cities 0 and 4 can each reach only 2 others (0 reaches 1 and 2; 4 reaches 3 and 2). The others reach 3 or 4. They tie, so the answer is 4.
+
+## The key question
+
+> **What do you need to know, and how do you get it for every pair at once?**
+
+The shortest distance between every pair of cities. **Floyd-Warshall** builds them all: for each city `via`, check every pair (i, j) for a shorter route through `via`. After every city has had its turn, the table is complete.
+
+## Approach 1: Every pair at once (Floyd-Warshall)
+
+Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road). For each city `via`, for every pair (i, j), replace d[i][j] with d[i][via] + d[via][j] if that's shorter. Then count each row's entries within the limit.
+
+<Viz client:visible approach="floyd" />
+
+<Complexity time="O(V³)" space="O(V²)">
+**Time.** Three nested loops over the V cities: **O(V³)**. Counting is O(V²).
+
+**Space.** The V × V table: **O(V²)**.
+
+</Complexity>
+
+## Approach 2: Dijkstra from every city
+
+Run Dijkstra's algorithm from each city to get its distances to all the others, and count those within the limit as you go.
+
+<Viz client:visible approach="dijkstra" />
+
+<Complexity time="O(V × E log V)" space="O(V + E)">
+**Time.** V runs, each O(E log V): **O(V × E log V)**.
+
+**Space.** The road lists, one distance array and a heap: **O(V + E)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race the two on the same map. Both share one clock that ticks once per operation.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair at once (Floyd-Warshall) | O(V³) | O(V²) | Each city as a stop |
+| Dijkstra from every city | O(V × E log V) | O(V + E) | One start at a time |
+
+Neither always wins, so there's no growth chart. Floyd-Warshall costs O(V³) whatever the number of roads, and its three loops are tiny and fast. Dijkstra from every city costs O(V × E log V), which is less when there are few roads and more when nearly every pair has one.
+
+## Common mistakes
+
+- **Counting the city itself.** Its distance to itself is 0; count only other cities.
+- **Breaking ties toward the smaller number.** The problem asks for the largest: use ≤ when comparing counts while going up through the cities.
+- **Putting the via loop inside.** The loop over `via` must be the outermost one, or pairs are combined before their parts are final.
+- **Forgetting roads go both ways.** Fill both d[a][b] and d[b][a].
+
+## Check yourself
+
+<Quiz client:visible title="Find the City With the Smallest Number of Neighbors at a Threshold Distance" questions={questions} />
+
+## Related problems
+
+- [Cheapest Flights Within K Stops](/dsa/cheapest-flights-within-k-stops/). Bellman-Ford's rounds, the other method built on repeated improvement.
+- [Network Delay Time](/dsa/network-delay-time/). Dijkstra's algorithm from one start.
+- [Bellman-Ford and Floyd-Warshall](/concepts/bellman-ford-and-floyd-warshall/). Why letting one more city be a stop works.

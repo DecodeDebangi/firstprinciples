@@ -1,0 +1,85 @@
+---
+title: Cheapest Flights Within K Stops
+leetcode: { number: 787, url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/" }
+difficulty: Medium
+topics: [Shortest path, Graph, Dynamic programming]
+added: 2026-12-05
+summary: "Find the cheapest fare from one city to another using at most k stops on the way. Goes from trying every route that fits, to k + 1 rounds of Bellman-Ford, each allowing one more flight."
+insight: "The cheapest route overall may have too many stops, so plain Dijkstra can give a fare that isn't allowed. Instead, find the cheapest fare to every city using at most 1 flight, then at most 2, and so on: each round extends the last round's fares by one flight, judged from a copy so a round never adds two."
+reads: [bellman-ford-and-floyd-warshall, dijkstra]
+best: { time: "O(k × E)", space: "O(V)" }
+study: true
+---
+import Viz, { Compare } from "./Viz.tsx";
+import { growth } from "./steps";
+import { questions } from "./quiz";
+import { GrowthChart, Quiz } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` cities, numbered `0` to `n − 1`, and one-way flights `(from, to, price)`. Return the cheapest total price to get from city `src` to city `dst` with **at most `k` stops** in between (so at most `k + 1` flights), or `-1` if there's no such route.
+
+In the example, flights are 0 → 1 (100), 1 → 2 (100), 2 → 4 (100), 0 → 3 (200), 3 → 4 (400) and 1 → 4 (450), from 0 to 4 with at most 1 stop. The cheapest route overall, 0 → 1 → 2 → 4 for 300, has two stops. Among routes with one stop, 0 → 1 → 4 costs 550 and 0 → 3 → 4 costs 600, so the answer is 550.
+
+## The key question
+
+> **What should you know after allowing one flight, then two, then three?**
+
+The cheapest fare to every city using at most that many flights. The fares for r + 1 flights come from the fares for r flights plus one more flight. That's Bellman-Ford, stopped after k + 1 rounds, with each round reading the previous round's fares so it adds only one flight.
+
+## Approach 1: Try every route with at most k stops
+
+Depth-first search from `src`, taking any flight while flights remain, and keep the cheapest total that lands at `dst`.
+
+<Viz client:visible approach="dfs" />
+
+<Complexity time="exponential in k" space="O(k)">
+**Time.** Each call can try every flight out of its city, k + 1 levels deep. With d flights per city that's about **d^(k+1)** routes, exponential in k.
+
+**Space.** The call stack is at most k + 2 calls deep: **O(k)**.
+
+**What it wastes:** routes that share a beginning are walked again for every ending, and an expensive way to a city is followed even when a cheaper way with the same flights is known.
+</Complexity>
+
+## Approach 2: k + 1 rounds of cheaper fares (Bellman-Ford) (optimal)
+
+Keep the cheapest fare to each city, starting with 0 at `src`. For each of k + 1 rounds: copy the fares into `next`, then for every flight (u, v, p), improve `next[v]` with `cost[u] + p`. Judging from `cost`, not `next`, keeps every round to one more flight.
+
+<Viz client:visible approach="rounds" />
+
+<Complexity time="O(k × E)" space="O(V)">
+**Time.** k + 1 rounds, each checking all E flights and copying V fares: **O(k × (V + E))**, usually written **O(k × E)**.
+
+**Space.** Two arrays of V fares: **O(V)**.
+</Complexity>
+
+## Comparing the approaches
+
+Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
+
+<Compare client:visible />
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every route with at most k stops | exponential in k | O(k) | Every route |
+| k + 1 rounds of cheaper fares (Bellman-Ford) | **O(k × E)** | O(V) | One flight per round |
+
+<GrowthChart client:visible series={growth} caption="Operations when every city flies to every later city and k allows all of them." />
+
+## Common mistakes
+
+- **Using plain Dijkstra.** It keeps only the cheapest way to each city, which may use too many stops, and drops a pricier route with fewer stops that was the answer.
+- **Updating the fares in place.** A city improved earlier in a round could pass the improvement on in the same round, so a route uses more flights than the round allows. Read from a copy.
+- **Running k rounds instead of k + 1.** k stops means k + 1 flights.
+- **Continuing past the destination.** Arriving at dst ends the route; the price only goes up from there.
+
+## Check yourself
+
+<Quiz client:visible title="Cheapest Flights Within K Stops" questions={questions} />
+
+## Related problems
+
+- [Network Delay Time](/dsa/network-delay-time/). Bellman-Ford's rounds next to Dijkstra's algorithm, with no stop limit.
+- [Find the City With the Smallest Number of Neighbors at a Threshold Distance](/dsa/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/). Distances between every pair.
+- [Bellman-Ford and Floyd-Warshall](/concepts/bellman-ford-and-floyd-warshall/). Why the rounds work.
