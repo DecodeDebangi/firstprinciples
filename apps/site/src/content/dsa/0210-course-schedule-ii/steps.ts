@@ -38,7 +38,7 @@ const scan: Approach<Input> = {
     const order: number[] = [];
     const notes = () => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, taken[i] ? `#${order.indexOf(i) + 1}` : `needs ${needs[i].filter((b) => !taken[b]).length}`]));
     const tones = (extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(order.map((k) => [k, "settled" as Tone])), ...extra });
-    t.step({ line: 6, array: [], graphs: G.draw(tones(), notes()), vars: { order: show(order) },
+    t.step({ title: "The rule", line: 6, array: [], graphs: G.draw(tones(), notes()), vars: { order: show(order) },
       message: `An arrow b → a means "take b before a". Each round, scan the courses from 0 and take the first one whose prerequisites are all taken. Under each node: how many of its prerequisites are still not taken.` });
     while (order.length < n) {
       let pick = -1;
@@ -52,17 +52,17 @@ const scan: Approach<Input> = {
         blocked.push(i);
       }
       if (pick < 0) {
-        t.step({ line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(blocked.map((b) => [b, "miss" as Tone]))), notes()), vars: { order: "[]" }, done: "notfound",
+        t.step({ title: "Stuck: a cycle", line: 16, array: [], graphs: G.draw(tones(Object.fromEntries(blocked.map((b) => [b, "miss" as Tone]))), notes()), vars: { order: "[]" }, done: "notfound",
           message: `A whole scan found nothing ready: courses ${blocked.join(", ")} each wait on another of them. That's a cycle, so no order exists. Return an empty list.` });
         return;
       }
       const ask = blocked.length ? undefined : { q: `Course ${pick} is the first not yet taken. Can it be taken now?`, options: [needs[pick].length ? `Yes: ${needs[pick].join(", ")} are all taken` : "Yes: it needs nothing", "No: it must wait"], answer: 0 };
       taken[pick] = true;
       order.push(pick);
-      t.step({ ...(ask ? { ask } : {}), line: 13, array: [], graphs: G.draw(tones({ ...Object.fromEntries(blocked.map((b) => [b, "compare" as Tone])), [pick]: "found" }), notes(), {}, pick), vars: { order: show(order) },
+      t.step({ ...(ask ? { ask } : {}), title: `Round ${order.length}: take ${pick}`, line: 13, array: [], graphs: G.draw(tones({ ...Object.fromEntries(blocked.map((b) => [b, "compare" as Tone])), [pick]: "found" }), notes(), {}, pick), vars: { order: show(order) },
         message: `${blocked.length ? `Scan: ${blocked.map((b) => `${b} still waits on ${needs[b].filter((x) => !taken[x] || x === pick).join(" and ")}`).join("; ")}. ` : ""}Course ${pick} has everything it needs: take it (#${order.length}).${blocked.length ? " Every round rescans from 0, rechecking those same courses." : ""}` });
     }
-    t.step({ line: 17, array: [], graphs: G.draw(tones(), notes()), vars: { order: show(order) }, done: "found",
+    t.step({ title: "Done", line: 17, array: [], graphs: G.draw(tones(), notes()), vars: { order: show(order) }, done: "found",
       message: `All ${n} taken. Return ${show(order)}. But each round rescanned the courses and their prerequisites: up to V rounds of O(V + E), so O(V × (V + E)).` });
   },
 };
@@ -106,7 +106,7 @@ function findOrder(n, prereqs)
       return { ...out, ...extra };
     };
     const panel = () => ({ stack: [...ready].reverse().map((r) => `course ${r}`), stackTitle: "Ready, front first" });
-    t.step({ line: 7, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { order: show(order) },
+    t.step({ title: "Count prerequisites", line: 7, array: [], graphs: G.draw(tones(), notes(), used), ...panel(), vars: { order: show(order) },
       message: `An arrow b → a means "take b before a". Count each course's prerequisites (its in-degree, under each node). Courses needing nothing, ${ready.length ? ready.join(", ") : "none"}, go in the ready queue.` });
     while (ready.length) {
       const ask = ready.length > 1 ? { q: `Ready: ${ready.join(", ")}. Which course is taken next?`, options: [`${ready[0]}, the front of the queue`, `${ready[ready.length - 1]}, the back of the queue`], answer: 0 } : undefined;
@@ -122,12 +122,12 @@ function findOrder(n, prereqs)
         used[`${b}>${a}`] = "settled";
         if (indeg[a] === 0) { ready.push(a); unlocked.push(a); }
       }
-      t.step({ ...(ask ? { ask } : {}), line: G.after[b].length ? 13 : 11, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), { ...used, ...fresh }, b), ...panel(), vars: { order: show(order) },
+      t.step({ ...(ask ? { ask } : {}), title: `Take ${b}`, line: G.after[b].length ? 13 : 11, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), { ...used, ...fresh }, b), ...panel(), vars: { order: show(order) },
         message: `Take course ${b}: it's #${order.length} in the order. ${G.after[b].length ? `It was a prerequisite of ${G.after[b].join(", ")}: one fewer each.` : "Nothing depends on it."}${unlocked.length ? ` Now ready: ${unlocked.join(", ")}.` : ""}` });
     }
     const ok = order.length === n;
     const stuck = Array.from({ length: n }, (_, i) => i).filter((i) => !order.includes(i));
-    t.step({ line: ok ? 18 : 17, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "miss" as Tone]))), notes(), used), ...panel(), vars: { order: ok ? show(order) : "[]" }, done: ok ? "found" : "notfound",
+    t.step({ title: ok ? "Done" : "Stuck: a cycle", line: ok ? 18 : 17, array: [], graphs: G.draw(tones(Object.fromEntries(stuck.map((s) => [s, "miss" as Tone]))), notes(), used), ...panel(), vars: { order: ok ? show(order) : "[]" }, done: ok ? "found" : "notfound",
       message: ok ? `The queue is empty and all ${n} courses are in: return ${show(order)}. Each course and each arrow was handled once: O(V + E).`
         : `The queue ran dry after ${order.length}: courses ${stuck.join(", ")} still wait on each other, a cycle. Return an empty list.` });
   },
@@ -174,13 +174,13 @@ const dfs: Approach<Input> = {
     const notes = () => Object.fromEntries(state.map((s, i) => [i, s === 0 ? "" : s === 1 ? "open" : `done ${finished.indexOf(i) + 1}`]).filter(([, v]) => v));
     const panel = () => ({ stack: path.map((p) => `visit(${p})`) });
     const vars = () => ({ finished: show(finished) });
-    t.step({ line: 6, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: vars(),
+    t.step({ title: "Depth-first", line: 6, array: [], graphs: G.draw(tones(), notes()), ...panel(), vars: vars(),
       message: `Walk forward along the arrows depth-first. A course finishes only after every course that comes after it has finished, so the finish order is a valid order backwards.` });
     const go = (b: number, from?: number): boolean => {
       t.op();
       if (state[b] === 1) {
         if (from !== undefined) edgeT[`${from}>${b}`] = "miss";
-        t.step({ ask: { q: `From ${from}, the arrow leads to ${b}, which is still open. What does that mean?`, options: ["A cycle: no order exists", "Already finished: skip it"], answer: 0 },
+        t.step({ title: `${b} is open: a cycle`, ask: { q: `From ${from}, the arrow leads to ${b}, which is still open. What does that mean?`, options: ["A cycle: no order exists", "Already finished: skip it"], answer: 0 },
           line: 9, array: [], graphs: G.draw(tones({ [b]: "miss" }), notes(), edgeT, b), ...panel(), vars: vars(),
           message: `${b} is still open, on the current path (${[...path, b].join(" → ")}): the arrows loop back. A cycle.` });
         return false;
@@ -188,7 +188,7 @@ const dfs: Approach<Input> = {
       if (state[b] === 2) {
         if (from !== undefined) {
           edgeT[`${from}>${b}`] = "visited";
-          t.step({ ask: { q: `From ${from}, the arrow leads to ${b}, which has finished. What does that mean?`, options: ["Already finished: skip it", "A cycle: no order exists"], answer: 0 },
+          t.step({ title: `${b} already done`, ask: { q: `From ${from}, the arrow leads to ${b}, which has finished. What does that mean?`, options: ["Already finished: skip it", "A cycle: no order exists"], answer: 0 },
             line: 11, array: [], graphs: G.draw(tones({ [b]: "compare" }), notes(), edgeT, b), ...panel(), vars: vars(),
             message: `${b} has already finished, so it's already in the list. Nothing to do.` });
         }
@@ -197,27 +197,27 @@ const dfs: Approach<Input> = {
       state[b] = 1;
       path.push(b);
       if (from !== undefined) edgeT[`${from}>${b}`] = "active";
-      t.step({ line: 12, array: [], graphs: G.draw(tones({ [b]: "active" }), notes(), edgeT, b), ...panel(), vars: vars(),
+      t.step({ title: `Visit ${b}`, line: 12, array: [], graphs: G.draw(tones({ [b]: "active" }), notes(), edgeT, b), ...panel(), vars: vars(),
         message: `visit(${b}): mark it open.${G.after[b].length ? ` Courses after it: ${G.after[b].join(", ")}. Visit each before ${b} can finish.` : " Nothing comes after it."}` });
       for (const a of G.after[b]) { t.op(); if (!go(a, b)) return false; }
       state[b] = 2;
       path.pop();
       finished.push(b);
       if (from !== undefined) edgeT[`${from}>${b}`] = "settled";
-      t.step({ line: 17, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), edgeT, b), ...panel(), vars: vars(),
+      t.step({ title: `${b} finishes`, line: 17, array: [], graphs: G.draw(tones({ [b]: "found" }), notes(), edgeT, b), ...panel(), vars: vars(),
         message: `Everything after ${b} has finished, so ${b} finishes: it goes on the end of the finished list.` });
       return true;
     };
     for (let i = 0; i < n; i++) {
       t.op();
       if (!go(i)) {
-        t.step({ line: 21, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { ...vars(), order: "[]" }, done: "notfound",
+        t.step({ title: "Stuck: a cycle", line: 21, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { ...vars(), order: "[]" }, done: "notfound",
           message: "A cycle was found: no order exists. Return an empty list." });
         return;
       }
     }
     const order = [...finished].reverse();
-    t.step({ line: 22, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { ...vars(), order: show(order) }, done: "found",
+    t.step({ title: "Reverse the list", line: 22, array: [], graphs: G.draw(tones(), notes(), edgeT), ...panel(), vars: { ...vars(), order: show(order) }, done: "found",
       message: `Finished order ${show(finished)}, reversed: ${show(order)}. Every arrow points from earlier to later in it. Each course and arrow was handled once: O(V + E).` });
   },
 };

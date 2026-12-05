@@ -120,12 +120,14 @@ have a `## Check yourself` section with `<Quiz client:visible … />` and a `qui
 A new data structure needs a new renderer in `packages/ui` alongside `ArrayPlayer`, with its own step type in
 `trace.ts`.
 
-**Focus view (pilot, Course Schedule II):** `view: focus` in a problem's frontmatter switches it to the
-animation-first page (`components/FocusPage.astro` + `FocusLesson.tsx`): the topic's problems in a rail on the left,
-a short `brief:` (one or two sentences; defaults to the summary's first sentence), one tab per approach plus a race,
-the player with guess-first on and the code behind "Show code", the key idea and complexity cards, the `quiz.ts`
-questions, "Your turn" and "Next on your path". The MDX body is folded into "Notes", so it carries no `<Viz>`,
-`<Compare>` or `<Quiz>`. List the tabs in the frontmatter, in order:
+**Focus view (pilot, Course Schedule II):** `view: focus` in a problem's frontmatter switches it to the one-screen
+lesson (`components/FocusPage.astro` + `FocusLesson.tsx`, and `ArrayPlayer`'s `lesson` layout): the roadmap tree on the
+left; the title, a short `brief:` (defaults to the summary's first sentence), an approach switcher plus a race, and the
+stage with a strip of named steps in the middle; the step's words, Back / Next, the code and the state panels on the
+right. After the last step the right column becomes the quiz (`quiz.ts`, one question at a time), "your turn" and the
+next problem. Speed, sound, step links and your own input sit in the step card's ⋯ menu. The MDX body is folded into
+"Notes" below the screen, so it carries no `<Viz>`, `<Compare>` or `<Quiz>`. Give every `t.step` a short `title`
+("Take 0", "Round 2: take 4"); it labels the strip and the step card. List the tabs in the frontmatter, in order:
 `tabs: [{ id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }]` (ids as in `steps.ts`).
 (The key is `view`, not `layout`: MDX reserves `layout`.)
 

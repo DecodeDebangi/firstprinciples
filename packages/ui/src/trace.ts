@@ -155,6 +155,8 @@ export interface ArrayStep {
   scene?: SceneData;
   /** A key moment: marked on the slider so readers can jump to it. */
   key?: boolean;
+  /** A short name for the step ("Take 0"), shown on the lesson layout's step strip and step card. */
+  title?: string;
   /** No main view at all: for steps whose whole story is in the panels (variables, memory grid…). */
   hideStage?: boolean;
   /** A stack panel, top (innermost) last. */

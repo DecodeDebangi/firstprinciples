@@ -1,237 +1,205 @@
 ---
 /**
- * Animation-first problem page (pilot, `view: focus`): the topic's roadmap on the left; the animation, quiz and
- * next step in the middle; the full write-up folded into "Notes" at the bottom.
+ * One-screen problem page (pilot, `view: focus`): the roadmap tree on the left, then the lesson (stage, named steps,
+ * the step's words, code and state), all in one screen. After the last step the side column becomes the quiz. The
+ * full write-up sits below the screen as "Notes".
  */
 import { getCollection, type CollectionEntry } from "astro:content";
-import { Quiz, type QuizQuestion } from "@firstprinciples/ui";
+import type { QuizQuestion } from "@firstprinciples/ui";
 import { allTopics, homeTopic, topicSlug } from "../data/roadmap";
-import FocusLesson from "./FocusLesson.tsx";
-import ProgressToggle from "./ProgressToggle.tsx";
+import FocusLesson, { type LessonInfo } from "./FocusLesson.tsx";
 
 interface Props { p: CollectionEntry<"dsa">; background: CollectionEntry<"concepts">[] }
 const { p, background } = Astro.props;
 const folder = p.filePath!.split("/").at(-2)!;
 const quizzes = import.meta.glob<{ questions: QuizQuestion[] }>("../content/dsa/*/quiz.ts", { eager: true });
-const questions = quizzes[`../content/dsa/${folder}/quiz.ts`]?.questions;
 
-const home = homeTopic(p.data.topics);
+const home = homeTopic(p.data.topics)!;
 const rank = { Easy: 0, Medium: 1, Hard: 2 };
 const problems = await getCollection("dsa");
-const path = problems.filter((q) => homeTopic(q.data.topics) === home)
+const byTopic = (t: typeof home) => problems.filter((q) => homeTopic(q.data.topics) === t)
   .sort((a, b) => rank[a.data.difficulty] - rank[b.data.difficulty] || a.data.leetcode.number - b.data.leetcode.number);
-const at = path.findIndex((q) => q.id === p.id);
-const next = path[at + 1];
-// The other topics, in roadmap order, that have at least one problem.
-const others = allTopics.filter((t) => t !== home && problems.some((q) => homeTopic(q.data.topics) === t));
-const brief = p.data.brief ?? p.data.summary.split(/(?<=[.?!])\s/)[0];
+const path = byTopic(home);
+const next = path[path.findIndex((q) => q.id === p.id) + 1];
+const topics = allTopics.map((t) => ({ t, list: byTopic(t) })).filter((x) => x.list.length);
 const tabs = p.data.tabs ?? [];
 if (!tabs.length) throw new Error(`${p.id}: view "focus" needs tabs in its frontmatter`);
+
+const info: LessonInfo = {
+  folder,
+  slug: p.id,
+  title: p.data.title,
+  difficulty: p.data.difficulty,
+  brief: p.data.brief ?? p.data.summary.split(/(?<=[.?!])\s/)[0],
+  leetcode: p.data.leetcode,
+  tabs,
+  best: p.data.best.time,
+  insight: p.data.insight,
+  questions: quizzes[`../content/dsa/${folder}/quiz.ts`]?.questions,
+  next: next ? { title: next.data.title, href: `/dsa/${next.id}/`, sub: `${next.data.difficulty} · ${home.name}` }
+    : { title: `Back to ${home.name}`, href: `/topics/${topicSlug(home.name)}/`, sub: "End of this path" },
+};
 ---
-<div class="fp-focus">
-  <aside class="rail" aria-label={`Your path through ${home?.name}`}>
-    <details class="rail__box" open>
-      <summary>
-        <span class="rail__kicker">Your path</span>
-        <span class="rail__topic">{home?.name}</span>
-        <span class="rail__count" data-path-count data-total={path.length}>{path.length} problems</span>
-      </summary>
-      <div class="rail__bar" aria-hidden="true"><span data-path-bar></span></div>
-      <ol class="rail__list">
-        {path.map((q) => (
-          <li>
-            <a href={`/dsa/${q.id}/`} data-pslug={q.id} aria-current={q.id === p.id ? "page" : undefined}
-              class:list={[{ "is-here": q.id === p.id }]}>
-              <span class="rail__dot" aria-hidden="true"></span>
-              <span class="rail__name">{q.data.title}</span>
-              <span class:list={["rail__diff", `rail__diff--${q.data.difficulty}`]}>{q.data.difficulty[0]}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-      <a class="rail__all" href={`/topics/${topicSlug(home!.name)}/`}>{home?.name} topic page →</a>
-      <p class="rail__kicker rail__kicker--sub">Other topics</p>
-      <ul class="rail__others">
-        {others.map((t) => <li><a href={`/topics/${topicSlug(t.name)}/`}>{t.name}</a></li>)}
-      </ul>
-    </details>
-  </aside>
-
-  <article class="main">
-    <a class="back" href="/problems/">← All problems</a>
-    <header class="head">
-      <div>
-        <h1 data-pslug={p.id}>{p.data.title}</h1>
-        <div class="meta">
-          <span class={`pill pill--${p.data.difficulty}`}>{p.data.difficulty}</span>
-          {p.data.topics.map((t) => <span class="pill">{t}</span>)}
+<div class="fs">
+  <details class="tree" open>
+    <summary class="tree__sum">
+      <span class="tree__title">Roadmap</span>
+      <span class="tree__here">{home.name} · <span data-home-count data-total={path.length}>{path.length}</span></span>
+    </summary>
+    <nav class="tree__body" aria-label="Roadmap">
+      {topics.map(({ t, list }) => t === home ? (
+        <div class="tree__open">
+          <a class="tree__topic is-home" href={`/topics/${topicSlug(t.name)}/`}><span>▾ {t.name}</span><span class="tree__n" data-home-n>{list.length}</span></a>
+          <ol class="tree__list">
+            {list.map((q) => (
+              <li>
+                <a href={`/dsa/${q.id}/`} data-pslug={q.id} aria-current={q.id === p.id ? "page" : undefined} class:list={[{ "is-here": q.id === p.id }]}>
+                  <span class="tree__dot" aria-hidden="true"></span><span class="tree__name">{q.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-      <a class="act act--primary" href={p.data.leetcode.url} target="_blank" rel="noopener">
-        Solve on LeetCode #{p.data.leetcode.number} <span aria-hidden="true">↗</span>
-      </a>
-    </header>
-    <p class="brief">{brief}</p>
-    {background.length > 0 && (
-      <p class="reads">New to this? Read first: {background.map((c, k) => <>{k > 0 && " · "}<a href={`/concepts/${c.id}/`}>{c.data.title}</a></>)}</p>
-    )}
-
-    <h2 class="sr">Watch it run</h2>
-    <FocusLesson client:load folder={folder} tabs={tabs} insight={p.data.insight} best={p.data.best.time} />
-
-    {questions && (
-      <section class="check" aria-labelledby="check-yourself">
-        <h2 id="check-yourself" class="sr">Check yourself</h2>
-        <Quiz client:visible questions={questions} />
-      </section>
-    )}
-
-    <div class="end">
-      <section class="end__card">
-        <h2 class="end__label">Your turn</h2>
-        <p>Write the fastest approach yourself, without looking, and run it against LeetCode's tests.</p>
-        <ProgressToggle client:visible slug={p.id} />
-      </section>
-      {next ? (
-        <a class="end__card end__next" href={`/dsa/${next.id}/`}>
-          <span class="end__label">Next on your path</span>
-          <span class="end__title">{next.data.title} →</span>
-          <span class="end__sub">{next.data.difficulty} · {home?.name}</span>
-        </a>
       ) : (
-        <a class="end__card end__next" href={`/topics/${topicSlug(home!.name)}/`}>
-          <span class="end__label">End of this path</span>
-          <span class="end__title">Back to {home?.name} →</span>
-        </a>
-      )}
+        <a class="tree__topic" href={`/topics/${topicSlug(t.name)}/`}><span>▸ {t.name}</span><span class="tree__n">{list.length}</span></a>
+      ))}
+    </nav>
+    <div class="tree__foot">
+      Solved
+      <span class="tree__bar" aria-hidden="true"><span data-all-bar></span></span>
+      <span data-all-count data-total={problems.length}>0 / {problems.length}</span>
     </div>
+  </details>
 
-    <details class="notes">
-      <summary>
-        <span class="notes__title">Notes: the full write-up</span>
-        <span class="notes__sub">The problem in full, why each approach costs what it does, common mistakes and related problems.</span>
-      </summary>
-      <div class="prose notes__body">
-        <slot />
-      </div>
-    </details>
-  </article>
+  <FocusLesson client:load info={info} />
 </div>
+
+<section id="notes" class="notes">
+  <h2 class="notes__title">Notes</h2>
+  <p class="notes__sub">
+    The problem in full, why each approach costs what it does, common mistakes and related problems.
+    {background.length > 0 && <>New to this? Read first: {background.map((c, k) => <>{k > 0 && " · "}<a href={`/concepts/${c.id}/`}>{c.data.title}</a></>)}.</>}
+  </p>
+  <details class="notes__box">
+    <summary>Show the full write-up</summary>
+    <div class="prose notes__body"><slot /></div>
+  </details>
+</section>
 
 <script>
   import { load, onChange } from "../lib/progress";
-  // Tick off solved problems on the path, and fill the progress bar.
+  // Tick solved problems in the tree and fill the counts.
   function paint() {
     const done = load().problems;
-    let n = 0;
-    for (const a of document.querySelectorAll<HTMLAnchorElement>(".rail__list a[data-pslug]")) {
+    let home = 0;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".tree__list a[data-pslug]")) {
       const s = done[a.dataset.pslug!]?.status;
       a.classList.toggle("is-done", s === "solved");
       a.classList.toggle("is-shaky", s === "shaky");
-      if (s === "solved") n++;
+      if (s === "solved") home++;
     }
-    const count = document.querySelector<HTMLElement>("[data-path-count]");
-    const total = Number(count?.dataset.total ?? 0);
-    if (count) count.textContent = `${n} of ${total} solved`;
-    const bar = document.querySelector<HTMLElement>("[data-path-bar]");
-    if (bar) bar.style.width = `${total ? (100 * n) / total : 0}%`;
+    const all = Object.values(done).filter((e) => e.status === "solved").length;
+    const homeN = document.querySelector<HTMLElement>("[data-home-n]");
+    const homeC = document.querySelector<HTMLElement>("[data-home-count]");
+    if (homeN && homeC) { homeN.textContent = `${home}/${homeC.dataset.total}`; homeC.textContent = `${home} of ${homeC.dataset.total} solved`; }
+    const allC = document.querySelector<HTMLElement>("[data-all-count]");
+    const total = Number(allC?.dataset.total ?? 0);
+    if (allC) allC.textContent = `${all} / ${total}`;
+    const bar = document.querySelector<HTMLElement>("[data-all-bar]");
+    if (bar) bar.style.width = `${total ? (100 * all) / total : 0}%`;
   }
   paint();
   onChange(paint);
-  // On a phone the path starts folded, so the animation comes first.
-  if (matchMedia("(max-width: 1000px)").matches) document.querySelector(".rail__box")?.removeAttribute("open");
+  // Narrow screens: the tree starts folded, so the lesson comes first.
+  if (matchMedia("(max-width: 1100px)").matches) document.querySelector(".tree")?.removeAttribute("open");
+  // Keep the current problem in view inside the tree (scrolling only the tree, not the page).
+  const here = document.querySelector<HTMLElement>(".tree__list .is-here");
+  const body = document.querySelector<HTMLElement>(".tree__body");
+  if (here && body) body.scrollTop = here.offsetTop - body.offsetTop - body.clientHeight / 2;
 </script>
 
 <style>
-  .fp-focus { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
-  @media (max-width: 1000px) { .fp-focus { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  /* One screen: the header is 61px; the rest is the lesson. */
+  .fs { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 14px; height: calc(100vh - 61px - 28px); min-height: 640px; }
+  @media (max-width: 1100px) { .fs { grid-template-columns: minmax(0, 1fr); height: auto; gap: 10px; } }
 
-  /* Roadmap rail */
-  .rail { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
-  @media (max-width: 1000px) { .rail { position: static; max-height: none; } }
-  .rail__box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 14px; }
-  .rail__box summary { list-style: none; cursor: pointer; display: grid; gap: 2px; }
-  .rail__box summary::-webkit-details-marker { display: none; }
-  @media (min-width: 1001px) { .rail__box summary { cursor: default; pointer-events: none; } }
-  .rail__kicker { font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .rail__kicker--sub { margin: 18px 0 6px; }
-  .rail__topic { font-weight: 700; font-size: 17px; }
-  .rail__count { font-size: 13px; color: var(--muted); }
-  .rail__bar { height: 5px; border-radius: 99px; background: var(--surface-2); margin: 10px 0 12px; overflow: hidden; }
-  .rail__bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
-  .rail__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .rail__list a { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; text-decoration: none; color: var(--text-2); font-size: 13.5px; line-height: 1.3; }
-  .rail__list a:hover { background: var(--surface-2); color: var(--text); }
-  .rail__list a.is-here { background: var(--accent-soft); color: var(--text); font-weight: 600; }
-  .rail__dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); box-sizing: border-box; }
-  .is-here .rail__dot { border-color: var(--accent); background: var(--accent); }
-  .is-done .rail__dot { border-color: var(--tone-found-border); background: var(--tone-found-border); }
-  .is-shaky .rail__dot { border-color: var(--tone-compare-border); }
-  .rail__diff { font: 600 11px var(--font-mono); color: var(--muted); }
-  .rail__all { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 600; text-decoration: none; }
-  .rail__others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
-  .rail__others a { color: var(--text-2); text-decoration: none; }
-  .rail__others a:hover { color: var(--accent); }
+  .tree { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px 8px; }
+  .tree__sum { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 8px 8px; cursor: pointer; }
+  .tree__sum::-webkit-details-marker { display: none; }
+  @media (min-width: 1101px) { .tree__sum { pointer-events: none; cursor: default; } .tree__here { display: none; } }
+  .tree__title { font-weight: 700; }
+  .tree__here { font-size: 13px; color: var(--muted); }
+  .tree__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 1px; scrollbar-width: thin; position: relative; }
+  @media (max-width: 1100px) { .tree__body { max-height: 60vh; } }
+  .tree__topic { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--text-2); font-size: 14px; }
+  .tree__topic:hover { background: var(--surface-2); color: var(--text); }
+  .tree__topic.is-home { color: var(--text); font-weight: 600; }
+  .tree__n { font: 12px var(--font-mono); color: var(--muted); }
+  .tree__list { list-style: none; margin: 2px 0 6px 14px; padding: 0 0 0 8px; border-left: 1px solid var(--border); display: grid; gap: 1px; }
+  .tree__list a { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; text-decoration: none; font-size: 13px; color: var(--text-2); }
+  .tree__list a:hover { background: var(--surface-2); color: var(--text); }
+  .tree__list a.is-here { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .tree__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tree__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border); box-sizing: border-box; }
+  .is-here .tree__dot { background: var(--accent); border-color: var(--accent); }
+  .is-done .tree__dot { background: var(--tone-found-border); border-color: var(--tone-found-border); }
+  .is-shaky .tree__dot { border-color: var(--tone-compare-border); }
+  .tree__foot { display: flex; align-items: center; gap: 10px; padding: 10px 8px 2px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 6px; }
+  .tree__bar { flex: 1; height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .tree__bar span { display: block; height: 100%; width: 0; background: var(--tone-found-border); }
+  .tree__foot [data-all-count] { font-family: var(--font-mono); }
 
-  /* Main column */
-  .main { min-width: 0; }
-  .back { font-size: 14px; text-decoration: none; display: inline-block; margin-bottom: 10px; }
-  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 20px; }
-  .head h1 { margin: 0 0 8px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
-  .act { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .act--primary { background: var(--accent); color: var(--on-accent); }
-  .act--primary:hover { background: var(--accent-hover); color: var(--on-accent); }
-  .brief { margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: var(--text); max-width: 70ch; }
-  .reads { margin: 6px 0 18px; font-size: 14px; color: var(--muted); }
-  .reads a { font-weight: 600; }
-  .check { margin-top: 28px; }
-
-  .end { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 28px; }
-  .end__card { display: grid; gap: 6px; align-content: start; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-  .end__card p { margin: 0 0 6px; color: var(--text-2); font-size: 15px; }
-  .end__label { margin: 0; font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .end__next { text-decoration: none; color: var(--text); transition: border-color .15s, box-shadow .15s; }
-  .end__next:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-  .end__title { font-size: 18px; font-weight: 700; color: var(--accent); }
-  .end__sub { font-size: 13.5px; color: var(--muted); }
-
-  .notes { margin-top: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-  .notes > summary { cursor: pointer; padding: 14px 18px; display: grid; gap: 2px; }
-  .notes__title { font-weight: 700; }
-  .notes__sub { font-size: 14px; color: var(--muted); }
+  .notes { max-width: 860px; margin: 40px auto 0; }
+  .notes__title { margin: 0 0 4px; font-size: 22px; }
+  .notes__sub { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .notes__sub a { font-weight: 600; }
+  .notes__box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .notes__box > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
   .notes__body { padding: 0 18px 18px; border-top: 1px solid var(--border); }
 </style>
 
 <style is:global>
-  /* The tabbed lesson (FocusLesson.tsx) */
-  .fl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
-  .fl-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
-  .fl-tabs button:hover { border-color: var(--accent); color: var(--text); }
-  .fl-tabs button.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
-  .fl-tabs__n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); font-size: 12px; font-weight: 700; }
-  .is-on .fl-tabs__n { background: var(--accent); color: var(--on-accent); }
-  .fl-tabs code { font-size: 12px; color: var(--muted); background: none; padding: 0; }
-  .fl-tabs code.is-best { color: var(--accent); }
-  .fl-tabs__race { border-style: dashed !important; }
-  @media (max-width: 640px) {
-    .fl-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .fl-tabs button { padding: 8px 10px; font-size: 13.5px; }
-    .fl-tabs code { display: none; }
-  }
-  /* With the code shown, give it room for a full 52-character line. */
-  .fl .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
-  @media (max-width: 860px) { .fl .fp-player.is-study .fp-player__top { grid-template-columns: minmax(0, 1fr); } }
-  .fl-stage { min-height: 420px; }
-  .fl-wait { color: var(--muted); padding: 40px 0; text-align: center; }
-  .fl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
-  .fl-card { display: grid; gap: 6px; align-content: start; text-align: left; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
-  button.fl-card { cursor: pointer; }
-  button.fl-card:hover { border-color: var(--accent); }
-  .fl-card__label { font: 600 11.5px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .fl-card__body { font-size: 15.5px; line-height: 1.5; }
-  .fl-card--idea:not(.is-open) .fl-card__body { color: var(--muted); }
-  .fl-card--idea.is-open { border-left: 4px solid var(--accent); }
-  .fl-best { color: var(--accent); font-weight: 600; }
-  .fl-slow { color: var(--muted); }
+  /* The lesson (FocusLesson.tsx); the player's lesson layout itself lives in packages/ui/player.css. */
+  .fl { min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; }
+  .fl > .fp-player { flex: 1; }
+  .fl--wait > .fp-lesson__main, .fl--race > .fp-lesson__main { flex: 1; overflow: auto; }
+  .fl-wait { flex: 1; display: grid; place-items: center; color: var(--muted); }
+  .fl-head { display: grid; gap: 6px; }
+  .fl-titlerow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .fl-titlerow h1 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+  .fl-spacer { flex: 1; }
+  .fl-notes { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .fl-notes:hover { color: var(--accent); }
+  .fl-lc { font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+  .fl-lc:hover { background: var(--accent-soft); }
+  .fl-brief { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; max-width: 80ch; }
+  .fl-tabrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+  .fl-tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); }
+  .fl-tabs button { min-height: 32px; padding: 0 13px; border: 0; border-radius: 8px; background: none; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
+  .fl-tabs button:hover { color: var(--text); }
+  .fl-tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .fl-cost { font-size: 13px; color: var(--muted); }
+  .fl-cost code { font-size: 12.5px; }
+  .fl-label { display: block; font-size: 13px; color: var(--muted); }
+  .fl-quiz, .fl-turn, .fl-idea { display: flex; flex-direction: column; gap: 10px; }
+  .fl-quiz__top { display: flex; justify-content: space-between; font: 12.5px var(--font-mono); color: var(--muted); }
+  .fl-quiz__q { margin: 0; font-size: 18px; line-height: 1.3; }
+  .fl-quiz__opts { display: flex; flex-direction: column; gap: 6px; }
+  .fl .fl-quiz__opts button { text-align: left; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+  .fl .fl-quiz__opts button:hover:not(:disabled) { border-color: var(--accent); }
+  .fl .fl-quiz__opts button:disabled { cursor: default; }
+  .fl .fl-quiz__opts .is-right { border-color: var(--tone-found-border); background: var(--tone-found-bg); }
+  .fl .fl-quiz__opts .is-wrong { border-color: var(--tone-miss-border); background: var(--tone-miss-bg); }
+  .fl .fl-quiz__opts button:disabled { opacity: 1; }
+  .fl .fl-quiz__opts .is-dim { opacity: .55; }
+  .fl-quiz__why, .fl-turn p, .fl-idea p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .fl .fl-primary { font-size: 15px !important; display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .fl .fl-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .fl-next { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 20px; }
+  .fl-next:hover { border-color: var(--accent); }
+  .fl-next__title { display: block; font-size: 16px; font-weight: 700; color: var(--accent); }
+  .fl-next__sub { display: block; font-size: 13px; color: var(--muted); }
+  .fl .fl-again { font-size: 14px !important; min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--muted); font: inherit; cursor: pointer; }
+  .fl .fl-again:hover { color: var(--text); border-color: var(--accent); }
+  @media (max-width: 1100px) { .fl { height: auto; } }
 </style>

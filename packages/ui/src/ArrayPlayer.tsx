@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Tracer, type Approach, type ArrayStep } from "./trace";
 import { ArrayCells } from "./ArrayCells";
 import { ListView } from "./ListView";
@@ -38,6 +38,12 @@ export interface ArrayPlayerProps<I extends InputValues> {
   study?: boolean;
   /** Hide the code panel until the reader asks for it (a "Show code" button in the controls). */
   codeToggle?: boolean;
+  /**
+   * Lesson layout: the stage with a strip of named steps (`title` on each step) beside a column holding the step's
+   * words, Back / Next, the code and the state panels. `head` goes above the stage; `end`, if given, replaces the
+   * side column after the last step (e.g. a quiz), with a function that starts the animation again.
+   */
+  lesson?: { head?: ReactNode; end?: (again: () => void) => ReactNode };
 }
 
 export const SPEEDS = [
@@ -48,14 +54,18 @@ export const SPEEDS = [
 
 const show = (v: unknown) => (v === null || v === undefined ? "—" : String(v));
 
-export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fields, prepare, maxLength = 14, study = false, codeToggle = false }: ArrayPlayerProps<I>) {
+export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fields, prepare, maxLength = 14, study = false, codeToggle = false, lesson }: ArrayPlayerProps<I>) {
   const [showCode, setShowCode] = useState(!codeToggle);
+  const [ended, setEnded] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [ownInput, setOwnInput] = useState(false);
+  const stripRef = useRef<HTMLOListElement>(null);
   const [input, setInput] = useState<I>(initialInput);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   // Predict mode
-  const [predict, setPredict] = useState(study);
+  const [predict, setPredict] = useState(study || !!lesson);
   const [asking, setAsking] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<{ ok: boolean; answer: string } | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
@@ -139,6 +149,23 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
   const nextRef = useRef(next);
   nextRef.current = next;
 
+  // Lesson layout: keep the current step in view on the strip.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const el = strip?.querySelector<HTMLElement>("[aria-current='step']");
+    if (el && strip) {
+      const a = strip.getBoundingClientRect(), b = el.getBoundingClientRect();
+      strip.scrollTo({ left: strip.scrollLeft + b.left - a.left - (a.width - b.width) / 2, behavior: "smooth" });
+    }
+    // …and the current line in view inside the code panel.
+    const code = rootRef.current?.querySelector<HTMLElement>(".is-lesson .fp-code");
+    const line = code?.querySelector<HTMLElement>(".is-current");
+    if (code && line) {
+      const a = code.getBoundingClientRect(), b = line.getBoundingClientRect();
+      if (b.top < a.top + 8 || b.bottom > a.bottom - 8) code.scrollTo({ top: code.scrollTop + b.top - a.top - a.height / 3, behavior: "smooth" });
+    }
+  }, [idx]);
+
   // A sound for each step the reader moves to (not for the step shown when the page opens).
   useEffect(() => {
     if (shownIdx.current !== null && shownIdx.current !== idx && sound) playCue(cueFor(step, idx > 0 ? steps[idx - 1] : undefined));
@@ -206,15 +233,8 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
   const codeLines = approach.code.replace(/\n$/, "").split("\n");
   const opsChanged = prev !== undefined && prev.ops !== step.ops;
 
-  return (
-    <div className={`fp-player${linked ? " is-linked" : ""}${study ? " is-study" : ""}${showCode ? "" : " is-nocode"}`} id={`viz-${approach.id}`} ref={rootRef} tabIndex={0} onKeyDown={onKey}
-      aria-label={`Animation: ${approach.name}. Use left and right arrow keys to step, space to play.`}>
-      <div className="fp-player__top">
-        <div className="fp-stage">
-          {/* A tree can come with a list underneath (e.g. matching a list along a tree path). */}
-          {step.scene ? <SceneView step={step} /> : step.trees ? <>{<TreeView step={step} />}{step.lists && <ListView step={step} />}{step.board && <BoardView step={step} />}</> : step.graphs ? <GraphView step={step} /> : step.board ? <BoardView step={step} /> : step.lists ? <ListView step={step} /> : step.hideStage ? null : <ArrayCells step={step} />}
-
-          {question ? (
+  const viewsEl = <>{step.scene ? <SceneView step={step} /> : step.trees ? <>{<TreeView step={step} />}{step.lists && <ListView step={step} />}{step.board && <BoardView step={step} />}</> : step.graphs ? <GraphView step={step} /> : step.board ? <BoardView step={step} /> : step.lists ? <ListView step={step} /> : step.hideStage ? null : <ArrayCells step={step} />}</>;
+  const askEl = (question ? (
             <div className="fp-ask" role="group" aria-label="Predict the next step">
               <p className="fp-ask__q"><span className="fp-ask__tag">Your call</span> {question.q}</p>
               <div className="fp-ask__options">
@@ -235,8 +255,9 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
                 {step.message}
               </p>
             </>
-          )}
-
+    )
+  );
+  const panelsEl = (
           <div className="fp-panels">
             {step.vars && Object.keys(step.vars).length > 0 && (
               <div className="fp-panel">
@@ -321,9 +342,9 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
               <div className="fp-ops" key={opsChanged ? `o${idx}` : "same"}>{step.ops}</div>
             </div>
           </div>
-        </div>
-
-        {showCode && <pre className="fp-code" aria-label="Code, current line highlighted">
+  );
+  const codeEl = (
+    <pre className="fp-code" aria-label="Code, current line highlighted">
           {codeLines.map((l, i) => (
             <div key={i} className={`fp-line${step.line === i + 1 && !question ? " is-current" : ""}`}>
               <span className="fp-ln">{i + 1}</span>
@@ -331,7 +352,101 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
             </div>
           ))}
           <a className="fp-code-help" href="/concepts/how-to-read-the-code/">How to read this code</a>
-        </pre>}
+    </pre>
+  );
+
+  if (lesson) {
+    const after = steps[idx + 1];
+    const titleOf = (k: number) => steps[k]?.title ?? `Step ${k + 1}`;
+    const again = () => { setEnded(false); setScore({ right: 0, total: 0 }); go(0); };
+    const nextLabel = asking !== null ? "Pick an answer above"
+      : atEnd ? (lesson.end ? "Check yourself →" : "Start again")
+      : predict && after?.ask ? "What happens next?" : `Next: ${titleOf(idx + 1)} →`;
+    return (
+      <div className={`fp-player is-study is-lesson${linked ? " is-linked" : ""}`} id={`viz-${approach.id}`} ref={rootRef} tabIndex={0} onKeyDown={onKey}
+        aria-label={`Animation: ${approach.name}. Use left and right arrow keys to step.`}>
+        <div className="fp-lesson__main">
+          {lesson.head}
+          <div className="fp-lesson__stage">{viewsEl}</div>
+          <ol className="fp-strip" ref={stripRef} aria-label="Steps">
+            {steps.map((s, k) => (
+              <li key={k}>
+                <button type="button" onClick={() => { setEnded(false); go(k); }} aria-current={k === idx && !ended ? "step" : undefined}
+                  className={`${k < idx || ended ? "is-past" : ""}${s.ask ? " has-ask" : ""}`} title={s.ask ? "A step where you guess first" : undefined}>
+                  <span className="fp-strip__n">{k + 1}</span>{titleOf(k)}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {ownInput && fields.length > 0 && <InputForm fields={fields} initialInput={initialInput} shown={input} prepare={prepare} maxLength={maxLength}
+            onApply={(inp) => { setInput(inp); setEnded(false); go(0); setScore({ right: 0, total: 0 }); }} />}
+        </div>
+
+        <div className="fp-lesson__side">
+          {ended && lesson.end ? lesson.end(again) : (
+            <>
+              <section className="fp-card fp-stepcard" aria-label="This step">
+                <div className="fp-stepcard__top">
+                  <span className="fp-count">Step {idx + 1} of {steps.length}</span>
+                  {hasAsks && (
+                    <label className="fp-guess">
+                      <input type="checkbox" checked={predict} onChange={(e) => togglePredict(e.target.checked)} /> Guess first
+                    </label>
+                  )}
+                  <span className="fp-menuwrap">
+                    <button type="button" className="fp-more" aria-expanded={menu} aria-label="More options" onClick={() => setMenu(!menu)}>⋯</button>
+                    {menu && (
+                      <div className="fp-menu" role="group" aria-label="More options">
+                        <div className="fp-speed" role="group" aria-label="Speed when playing">
+                          {SPEEDS.map((sp, i) => (
+                            <button type="button" key={sp.label} className={i === speed ? "is-on" : ""} aria-pressed={i === speed} onClick={() => setSpeed(i)}>{sp.label}</button>
+                          ))}
+                        </div>
+                        <button type="button" onClick={() => { togglePlay(); setMenu(false); }} disabled={asking !== null}>{playing ? "Pause" : "Play it through"}</button>
+                        <button type="button" aria-pressed={sound} onClick={() => setSound(!sound)}>Sound: {sound ? "on" : "off"}</button>
+                        <button type="button" onClick={() => { share(); setMenu(false); }}>Copy a link to this step</button>
+                        {fields.length > 0 && <button type="button" aria-pressed={ownInput} onClick={() => { setOwnInput(!ownInput); setMenu(false); }}>{ownInput ? "Hide your own input" : "Try your own input"}</button>}
+                      </div>
+                    )}
+                  </span>
+                </div>
+                <h3 className="fp-stepcard__title">{question ? "Your call" : titleOf(idx)}</h3>
+                {askEl}
+                <div className="fp-stepcard__nav">
+                  <button type="button" onClick={() => go(idx - 1)} disabled={idx === 0}>← Back</button>
+                  <button type="button" className="fp-next" disabled={asking !== null}
+                    onClick={() => (atEnd ? (lesson.end ? setEnded(true) : again()) : next())}>{nextLabel}</button>
+                </div>
+                {predict && score.total > 0 && <span className="fp-score">{score.right} / {score.total} guesses right</span>}
+                {shareMsg && (
+                  <p className="fp-sharemsg" role="status">
+                    {shareMsg.text}
+                    {shareMsg.url && <input readOnly value={shareMsg.url} onFocus={(e) => e.currentTarget.select()} aria-label="Link to this step" />}
+                  </p>
+                )}
+              </section>
+              {codeEl}
+              {panelsEl}
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`fp-player${linked ? " is-linked" : ""}${study ? " is-study" : ""}${showCode ? "" : " is-nocode"}`} id={`viz-${approach.id}`} ref={rootRef} tabIndex={0} onKeyDown={onKey}
+      aria-label={`Animation: ${approach.name}. Use left and right arrow keys to step, space to play.`}>
+      <div className="fp-player__top">
+        <div className="fp-stage">
+          {viewsEl}
+
+          {askEl}
+
+          {panelsEl}
+        </div>
+
+        {showCode && codeEl}
       </div>
 
       {study ? (

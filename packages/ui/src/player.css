@@ -477,3 +477,75 @@
 .fp-player.is-study.is-nocode .fp-player__top { grid-template-columns: minmax(0, 1fr); }
 .fp-player .fp-codebtn { margin-left: auto; font-family: var(--font-mono); font-size: 13px; }
 .fp-player .fp-codebtn.is-on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* ---- Lesson layout: stage + named steps on the left, the step's words, code and state on the right ---- */
+.fp-player.is-lesson {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); gap: 14px;
+  margin: 0; padding: 0; border: 0; background: none; box-shadow: none; min-height: 0; height: 100%;
+}
+.fp-lesson__main {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 16px 18px 14px;
+}
+.fp-lesson__stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; overflow: auto; padding: 6px 0; }
+/* The graph grows to the room there is, keeping its shape. */
+.is-lesson .fp-graph { max-width: min(780px, calc((100vh - 330px) * 1.6)); }
+.is-lesson .fp-graphs { padding-bottom: 12px; }
+.fp-strip {
+  list-style: none; margin: 8px 0 0; padding: 8px; display: flex; gap: 4px; overflow-x: auto;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; scrollbar-width: thin;
+}
+.fp-strip li { flex: none; }
+.fp-player .fp-strip button {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 4px 10px; border-radius: 9px;
+  border: 1px solid transparent; background: none; color: var(--muted); font-size: 13px; white-space: nowrap;
+}
+.fp-player .fp-strip button.is-past { color: var(--text-2); }
+.fp-player .fp-strip button[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.fp-strip__n {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 10px; border: 1px solid var(--border); font: 700 11px var(--font-mono);
+}
+.is-past .fp-strip__n { background: var(--tone-found-bg); border-color: var(--tone-found-border); }
+[aria-current="step"] .fp-strip__n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.has-ask .fp-strip__n { box-shadow: 0 0 0 2px var(--tone-compare-border); }
+
+.fp-lesson__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow: auto; }
+.fp-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 14px 16px; }
+.fp-stepcard { display: flex; flex-direction: column; gap: 8px; }
+.fp-stepcard__top { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.fp-stepcard__top .fp-count { margin-right: auto; }
+.fp-guess { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.fp-guess input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.fp-menuwrap { position: relative; }
+.fp-player .fp-more { min-width: 36px; font-size: 18px; line-height: 1; padding: 2px 8px; }
+.fp-menu {
+  position: absolute; right: 0; top: 42px; z-index: 6; width: 240px; display: flex; flex-direction: column; gap: 4px;
+  padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow);
+}
+.fp-player .fp-menu > button { text-align: left; border-color: transparent; }
+.fp-player .fp-menu > button:hover { background: var(--surface-2); }
+.fp-menu .fp-speed { display: flex; gap: 4px; }
+.fp-menu .fp-speed button { flex: 1; }
+.fp-stepcard__title { margin: 0; font-size: 19px; line-height: 1.25; }
+.is-lesson .fp-message { margin: 0; border-left: 0; padding: 0; background: none; font-size: 15.5px; line-height: 1.55; color: var(--text-2); }
+.is-lesson .fp-message--found, .is-lesson .fp-message--notfound { color: var(--text); }
+.is-lesson .fp-ask { margin: 0; }
+.is-lesson .fp-ask__options { display: flex; flex-direction: column; gap: 6px; }
+.is-lesson .fp-ask__options button { text-align: left; }
+.is-lesson .fp-feedback { margin: 0; }
+.fp-stepcard__nav { display: flex; gap: 8px; margin-top: 4px; }
+.fp-player .fp-stepcard__nav button { min-height: 44px; }
+.fp-player .fp-stepcard__nav .fp-next { flex: 1; min-width: 0; }
+.is-lesson .fp-code { font-size: 12px; flex: 1 1 0; min-height: 150px; overflow: auto; }
+.is-lesson .fp-stepcard, .is-lesson .fp-panels { flex: none; }
+.is-lesson .fp-panels { gap: 8px; }
+.is-lesson .fp-panel { flex: 1 1 110px; min-width: 0; }
+.is-lesson .fp-panel--ops { flex: 0 1 96px; }
+
+@media (max-width: 900px) {
+  .fp-player.is-lesson { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .fp-lesson__side { overflow: visible; }
+  .is-lesson .fp-code { flex: none; max-height: 420px; }
+  .is-lesson .fp-graph { max-width: 560px; }
+}

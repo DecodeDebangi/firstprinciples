@@ -11,9 +11,9 @@ best: { time: "O(V + E)", space: "O(V + E)" }
 view: focus
 brief: "There are n courses, and each pair (a, b) says course b must come before course a. Return an order that takes every course, or an empty list if the prerequisites go round in a loop."
 tabs:
-  - { id: scan, name: "Rescan each round", time: "O(V × (V + E))", space: "O(V + E)" }
+  - { id: scan, name: "Rescan", time: "O(V × (V + E))", space: "O(V + E)" }
   - { id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }
-  - { id: dfs, name: "DFS finish order", time: "O(V + E)", space: "O(V + E)" }
+  - { id: dfs, name: "DFS order", time: "O(V + E)", space: "O(V + E)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";

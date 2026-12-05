@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrayPlayer, ComparePlayer, type Approach, type InputField, type Prepared } from "@firstprinciples/ui";
+import { ArrayPlayer, ComparePlayer, type Approach, type InputField, type Prepared, type QuizQuestion } from "@firstprinciples/ui";
+import ProgressToggle from "./ProgressToggle.tsx";
 
 /** A problem's steps.ts, loaded only when its page opens. */
 type StepsModule = {
@@ -11,76 +12,144 @@ type StepsModule = {
 const modules = import.meta.glob<StepsModule>("../content/dsa/*/steps.ts");
 
 export interface LessonTab { id: string; name: string; time: string; space: string }
+export interface LessonInfo {
+  folder: string;
+  slug: string;
+  title: string;
+  difficulty: string;
+  brief: string;
+  leetcode: { number: number; url: string };
+  tabs: LessonTab[];
+  best: string;
+  insight?: string;
+  questions?: QuizQuestion[];
+  next?: { title: string; href: string; sub: string };
+}
 
 const RACE = "race";
 
+/** "Check yourself" one question at a time, then "your turn" and the next problem. Fills the side column. */
+function EndPanel({ info, again }: { info: LessonInfo; again: () => void }) {
+  const qs = info.questions ?? [];
+  const [k, setK] = useState(0);
+  const [picked, setPicked] = useState<(number | null)[]>(() => qs.map(() => null));
+  const right = picked.filter((p, i) => p === qs[i]?.answer).length;
+  const answered = picked.filter((p) => p !== null).length;
+  const quizDone = k >= qs.length;
+  const q = qs[k];
+  const mine = picked[k];
+
+  return (
+    <>
+      {!quizDone && q && (
+        <section className="fp-card fl-quiz" aria-label="Check yourself">
+          <div className="fl-quiz__top"><span>Check yourself · {k + 1} of {qs.length}</span><span>{answered ? `${right} of ${answered} right` : ""}</span></div>
+          <h3 className="fl-quiz__q">{q.q}</h3>
+          <div className="fl-quiz__opts">
+            {q.options.map((o, i) => (
+              <button type="button" key={i} disabled={mine !== null} onClick={() => setPicked(picked.map((p, j) => (j === k ? i : p)))}
+                className={mine === null ? "" : i === q.answer ? "is-right" : i === mine ? "is-wrong" : "is-dim"}>{o}</button>
+            ))}
+          </div>
+          {mine !== null && (
+            <>
+              <p className="fl-quiz__why">{mine === q.answer ? "Right. " : "Not quite. "}{q.why}</p>
+              <button type="button" className="fl-primary" onClick={() => setK(k + 1)}>{k + 1 < qs.length ? "Next question →" : "Finish"}</button>
+            </>
+          )}
+        </section>
+      )}
+      {quizDone && (
+        <section className="fp-card fl-turn" aria-label="Your turn">
+          {qs.length > 0 && <div className="fl-quiz__top"><span>Check yourself · {right} of {qs.length} right</span></div>}
+          <h3 className="fl-quiz__q">Now write it yourself</h3>
+          <p>Write the fastest approach without looking, then run it against LeetCode's tests.</p>
+          <a className="fl-primary" href={info.leetcode.url} target="_blank" rel="noopener">Solve on LeetCode #{info.leetcode.number} ↗</a>
+          <ProgressToggle slug={info.slug} />
+        </section>
+      )}
+      {info.insight && (
+        <section className="fp-card fl-idea">
+          <span className="fl-label">Key idea</span>
+          <p>{info.insight}</p>
+        </section>
+      )}
+      {info.next && (
+        <a className="fp-card fl-next" href={info.next.href}>
+          <span><span className="fl-label">Next on your path</span><span className="fl-next__title">{info.next.title}</span><span className="fl-next__sub">{info.next.sub}</span></span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+      <button type="button" className="fl-again" onClick={again}>Watch it again</button>
+    </>
+  );
+}
+
 /**
- * The animation-first lesson: one tab per approach plus a race, the player (guess-first on, code behind a
- * toggle), and two small cards under it: the key idea (hidden until tapped) and the chosen approach's cost.
+ * The one-screen lesson: title and approach switcher over the stage, a strip of named steps under it, and the
+ * step's words, code and state beside it. After the last step the side column becomes the quiz.
  */
-export default function FocusLesson({ folder, tabs, insight, best }: { folder: string; tabs: LessonTab[]; insight?: string; best: string }) {
+export default function FocusLesson({ info }: { info: LessonInfo }) {
+  const { tabs, best } = info;
   const [mod, setMod] = useState<StepsModule | null>(null);
   const [failed, setFailed] = useState(false);
   // Open on the first approach that reaches the best time, unless a shared link names another.
   const [tab, setTab] = useState(() => (tabs.find((t) => t.time === best) ?? tabs[0]).id);
-  const [reveal, setReveal] = useState(false);
 
   useEffect(() => {
-    const load = modules[`../content/dsa/${folder}/steps.ts`];
+    const load = modules[`../content/dsa/${info.folder}/steps.ts`];
     if (!load) { setFailed(true); return; }
     load().then(setMod, () => setFailed(true));
     const q = new URLSearchParams(window.location.search).get("approach");
     if (q && tabs.some((t) => t.id === q)) setTab(q);
-  }, [folder, tabs]);
+  }, [info.folder, tabs]);
 
   const current = tabs.find((t) => t.id === tab);
-
-  return (
-    <div className="fl">
-      <div className="fl-tabs" role="tablist" aria-label="Approaches">
-        {tabs.map((t, k) => (
-          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? "is-on" : ""} onClick={() => setTab(t.id)}>
-            <span className="fl-tabs__n">{k + 1}</span>
-            <span className="fl-tabs__name">{t.name}</span>
-            <code className={t.time === best ? "is-best" : ""}>{t.time}</code>
-          </button>
-        ))}
-        <button type="button" role="tab" aria-selected={tab === RACE} className={`fl-tabs__race${tab === RACE ? " is-on" : ""}`} onClick={() => setTab(RACE)}>
-          <span className="fl-tabs__name">Race them</span>
-        </button>
+  const head = (
+    <div className="fl-head">
+      <div className="fl-titlerow">
+        <h1 data-pslug={info.slug}>{info.title}</h1>
+        <span className={`pill pill--${info.difficulty}`}>{info.difficulty}</span>
+        <span className="fl-spacer" />
+        <a className="fl-lc" href={info.leetcode.url} target="_blank" rel="noopener">LeetCode {info.leetcode.number} ↗</a>
       </div>
+      <p className="fl-brief">{info.brief}</p>
+      <div className="fl-tabrow">
+        <div className="fl-tabs" role="tablist" aria-label="Approach">
+          {tabs.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>{t.name}</button>
+          ))}
+          <button type="button" role="tab" aria-selected={tab === RACE} onClick={() => setTab(RACE)}>Race</button>
+        </div>
+        <span className="fl-cost">
+          {current ? <><code>{current.time}</code> time · <code>{current.space}</code> space{current.time !== best && <span className="fl-slow"> · slower</span>}</> : "Two approaches, one clock"}
+          {" · "}<a className="fl-notes" href="#notes">Notes ↓</a>
+        </span>
+      </div>
+    </div>
+  );
 
-      <div className="fl-stage" role="tabpanel">
-        {failed ? (
-          <p className="fl-wait">The animation couldn't load. Reload the page to try again.</p>
-        ) : !mod ? (
-          <p className="fl-wait">Loading the animation…</p>
-        ) : tab === RACE ? (
+  if (failed || !mod) {
+    return (
+      <div className="fl fl--wait">
+        <div className="fp-lesson__main">{head}<p className="fl-wait">{failed ? "The animation couldn't load. Reload the page to try again." : "Loading the animation…"}</p></div>
+      </div>
+    );
+  }
+  if (tab === RACE) {
+    return (
+      <div className="fl fl--race">
+        <div className="fp-lesson__main">
+          {head}
           <ComparePlayer approaches={Object.values(mod.approaches)} initialInput={mod.example} fields={mod.fields} prepare={mod.prepare} />
-        ) : (
-          <ArrayPlayer key={tab} study codeToggle approach={mod.approaches[tab]} initialInput={mod.example} fields={mod.fields} prepare={mod.prepare} />
-        )}
-      </div>
-
-      <div className="fl-cards">
-        {insight && (
-          <button type="button" className={`fl-card fl-card--idea${reveal ? " is-open" : ""}`} aria-expanded={reveal} onClick={() => setReveal(!reveal)}>
-            <span className="fl-card__label">Key idea{reveal ? "" : " · tap to reveal"}</span>
-            <span className="fl-card__body">{reveal ? insight : "Try the animation first, guessing as you go. Then check your idea here."}</span>
-          </button>
-        )}
-        <div className="fl-card">
-          <span className="fl-card__label">{current ? "This approach" : "The race"}</span>
-          {current ? (
-            <span className="fl-card__body">
-              <code>{current.time}</code> time · <code>{current.space}</code> space
-              {current.time === best ? <span className="fl-best"> · the fastest here</span> : <span className="fl-slow"> · slower: see the next tab</span>}
-            </span>
-          ) : (
-            <span className="fl-card__body">Pick two approaches above the lanes. The best here is <code>{best}</code>.</span>
-          )}
         </div>
       </div>
+    );
+  }
+  return (
+    <div className="fl">
+      <ArrayPlayer key={tab} approach={mod.approaches[tab]} initialInput={mod.example} fields={mod.fields} prepare={mod.prepare}
+        lesson={{ head, end: (again) => <EndPanel info={info} again={again} /> }} />
     </div>
   );
 }

@@ -16,9 +16,11 @@ interface Props {
   imageAlt?: string;
   /** A wider main column, for problem pages in study mode (lesson path beside the article). */
   wide?: boolean;
+  /** The full window width with a slim margin, for one-screen lesson pages. */
+  bleed?: boolean;
 }
 const {
-  title, description, type = "website", noindex = false, wide = false,
+  title, description, type = "website", noindex = false, wide = false, bleed = false,
   image = "/og.png",
   imageAlt = "firstprinciples: algorithms explained from brute force to optimal, with step-by-step animations",
 } = Astro.props;
@@ -84,7 +86,7 @@ const ogImage = new URL(image, Astro.site);
         </button>
       </div>
     </header>
-    <main class:list={["wrap", { "wrap--wide": wide }]} id="main" tabindex="-1">
+    <main class:list={["wrap", { "wrap--wide": wide, "wrap--bleed": bleed }]} id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
