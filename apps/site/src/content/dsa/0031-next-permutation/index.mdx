@@ -1,0 +1,73 @@
+---
+title: Next Permutation
+leetcode: { number: 31, url: "https://leetcode.com/problems/next-permutation/" }
+difficulty: Medium
+topics: [Two pointers, Array]
+added: 2026-12-06
+summary: "Rearrange a list into the next larger ordering in dictionary order, or the smallest if it's already the largest. Goes from listing every ordering to finding a pivot, swapping and reversing the tail."
+insight: "Walk left past the falling tail to the pivot. Swap it with the smallest bigger number in the tail, then reverse the tail so it's as small as possible."
+reads: [two-pointers, arrays-and-indices]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Change nums in place into the next larger ordering of its numbers, comparing orderings like dictionary words. If it's already the largest, change it to the smallest."
+tabs:
+  - { id: all, name: "List every ordering", time: "O(n!·n)", space: "O(n!·n)" }
+  - { id: pivot, name: "Pivot, swap, reverse", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Orderings of the same numbers can be compared like dictionary words: compare the first numbers, then the second, and
+so on. Change `nums` in place into the next larger ordering. If it's already the largest, change it to the smallest
+(sorted from smallest to largest).
+
+`[2, 4, 3, 1]` becomes `[3, 1, 2, 4]`.
+
+## The key question
+
+> **Which position should change?**
+
+The one furthest right that can still grow. A tail that falls from left to right is already the largest it can be,
+so the change happens just before it.
+
+## Approach 1: List every ordering
+
+<Complexity time="O(n!·n)" space="O(n!·n)">
+**Time.** n! orderings, each n long: **O(n!·n)**, plus sorting them.
+
+**Space.** All of them stored: **O(n!·n)**.
+</Complexity>
+
+## Approach 2: Pivot, swap, reverse (optimal)
+
+1. From the right, find the first `i` with `nums[i] < nums[i + 1]`: the pivot.
+2. From the right, find the first `j` with `nums[j] > nums[i]` and swap them.
+3. Reverse everything after `i`. If there was no pivot, reverse the whole list.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** At most three passes: **O(n)**.
+
+**Space.** In place: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| List every ordering | O(n!·n) | O(n!·n) | Sort all, take the next |
+| Pivot, swap, reverse | **O(n)** | **O(1)** | Smallest change at the right end |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using `>` instead of `≥` while walking left.** Equal neighbours belong to the falling tail too.
+- **Sorting the tail.** It's always falling after the swap, so reversing is enough and costs O(n).
+
+## Related problems
+
+- [Permutations](/dsa/permutations/). Generate every ordering.
+- [Reverse String](/dsa/reverse-string/). The two-pointer reverse used on the tail.

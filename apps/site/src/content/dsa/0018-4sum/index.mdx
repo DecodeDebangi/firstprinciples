@@ -1,0 +1,71 @@
+---
+title: 4Sum
+leetcode: { number: 18, url: "https://leetcode.com/problems/4sum/" }
+difficulty: Medium
+topics: [Two pointers, Sorting, Array]
+added: 2026-12-06
+summary: "Find every different group of four numbers that adds up to a target. Goes from trying all groups of four to sorting, fixing two numbers and closing in on the other two with pointers."
+insight: "It's 3Sum with one more fixed number: sort, fix i and j, then two pointers find the last two. Skip repeated values at every level."
+reads: [two-pointers, sorting-as-a-tool]
+best: { time: "O(n³)", space: "O(1)" }
+view: focus
+brief: "Return every group of four numbers from nums, at four different positions, that adds up to target. The same group of values must not appear twice."
+tabs:
+  - { id: brute, name: "Every four", time: "O(n⁴)", space: "O(1)" }
+  - { id: sorted, name: "Sort + two pointers", time: "O(n³)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return every group `[a, b, c, d]` from four different positions of `nums` with `a + b + c + d = target`. Groups
+with the same values count once.
+
+For `[2, -1, 0, 3, -2, 1, 0]` and target `1`, the answer is `[-2, -1, 1, 3]`, `[-2, 0, 0, 3]`, `[-2, 0, 1, 2]` and
+`[-1, 0, 0, 2]`.
+
+## The key question
+
+> **How is this different from 3Sum?**
+
+Only by one more fixed number. Fix two with nested loops, and the last two come from the same two-pointer walk.
+
+## Approach 1: Try every group of four
+
+<Complexity time="O(n⁴)" space="O(1)">
+**Time.** About n⁴/24 groups: **O(n⁴)**.
+
+**Space.** Only the answer set: **O(1)** besides the output.
+</Complexity>
+
+## Approach 2: Sort, fix two, two pointers (optimal)
+
+Sort. For each `i` and each `j > i` (skipping values already tried at that level), close in with `lo` and `hi`
+exactly as in 3Sum.
+
+<Complexity time="O(n³)" space="O(1)">
+**Time.** O(n²) pairs, each with an O(n) walk: **O(n³)**.
+
+**Space.** Sorting in place: **O(1)** besides the output.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every four | O(n⁴) | O(1) | Check all combinations |
+| Sort + two pointers | **O(n³)** | O(1) | Two fixed, two closing in |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Skipping repeats of j wrongly.** Skip only when `j > i + 1`, or `[-2, -2, 2, 2]` style groups are lost.
+- **Overflow.** On LeetCode the four numbers can add past 32-bit limits; add them in a wider type.
+
+## Related problems
+
+- [3Sum](/dsa/3sum/). The same idea with one fixed number.
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). The two-pointer walk at the core.

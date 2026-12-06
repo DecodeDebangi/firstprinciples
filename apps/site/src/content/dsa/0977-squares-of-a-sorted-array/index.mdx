@@ -1,0 +1,73 @@
+---
+title: Squares of a Sorted Array
+leetcode: { number: 977, url: "https://leetcode.com/problems/squares-of-a-sorted-array/" }
+difficulty: Easy
+topics: [Two pointers, Array, Sorting]
+added: 2026-12-06
+summary: "Square every number of a sorted list and return the squares sorted. Goes from squaring and sorting to two pointers that pick the largest square from either end."
+insight: "In a sorted list, the largest square always comes from one of the two ends. Compare the ends and fill the answer from the back."
+reads: [two-pointers]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "nums is sorted, smallest first, and may hold negative numbers. Return the square of every number, sorted smallest first."
+tabs:
+  - { id: sort, name: "Square, then sort", time: "O(n log n)", space: "O(n)" }
+  - { id: ends, name: "Two pointers", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` is sorted from smallest to largest and may contain negative numbers. Return a list of every number squared,
+also sorted from smallest to largest.
+
+For `[-6, -2, 1, 3, 5]` the squares are `36, 4, 1, 9, 25`; sorted, that's `[1, 4, 9, 25, 36]`.
+
+## The key question
+
+> **Where in the list is the largest square?**
+
+At one of the two ends: either the most negative number or the largest positive one. So two pointers at the ends
+can always find the next largest square.
+
+## Approach 1: Square everything, then sort
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Squaring is O(n); the sort is **O(n log n)**.
+
+**Space.** The output list: **O(n)**.
+
+**What it wastes:** nums was already sorted, and the sort throws that away.
+</Complexity>
+
+## Approach 2: Two pointers from both ends (optimal)
+
+Put `l` at the start and `r` at the end. Compare `|nums[l]|` and `|nums[r]|`; the larger one's square goes into the
+last free slot of the output, and that pointer moves inward.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One square placed per step: **O(n)**.
+
+**Space.** The output list: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Square, then sort | O(n log n) | O(n) | Ignore the order |
+| Two pointers from both ends | **O(n)** | O(n) | The largest square is at an end |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Filling from the front.** The smallest square can be anywhere in the middle; the largest is always at an end.
+- **Comparing the numbers instead of their sizes.** Compare `|nums[l]|` with `|nums[r]|`, or their squares.
+
+## Related problems
+
+- [Merge Sorted Array](/dsa/merge-sorted-array/). Fill from the back by comparing two candidates.
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). Two pointers moving inward on a sorted list.

@@ -1,0 +1,71 @@
+---
+title: Rearrange Array Elements by Sign
+leetcode: { number: 2149, url: "https://leetcode.com/problems/rearrange-array-elements-by-sign/" }
+difficulty: Medium
+topics: [Two pointers, Array]
+added: 2026-12-06
+summary: "Alternate positives and negatives, starting with a positive, keeping each group's order. Goes from splitting into two lists and interleaving to writing each number straight to its slot."
+insight: "Positives belong in the even slots and negatives in the odd ones. Keep one write pointer for each and step it by 2."
+reads: [two-pointers, arrays-and-indices]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "nums has as many positive as negative numbers. Return them alternating, positive first, with each sign's numbers kept in their original order."
+tabs:
+  - { id: split, name: "Split and interleave", time: "O(n)", space: "O(n)" }
+  - { id: direct, name: "Two write pointers", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` has an even length, half positive numbers and half negative. Return a list where signs alternate, starting
+with a positive, and where the positives appear in their original order, as do the negatives.
+
+`[4, -3, 6, 2, -8, -1]` becomes `[4, -3, 6, -8, 2, -1]`.
+
+## The key question
+
+> **Where does each number go?**
+
+The k-th positive goes to slot `2k` and the k-th negative to slot `2k + 1`. Two write pointers stepping by 2 place
+everything in one pass.
+
+## Approach 1: Split by sign, then interleave
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass to split, one to interleave: **O(n)**.
+
+**Space.** Two lists of n/2 plus the output: **O(n)**.
+</Complexity>
+
+## Approach 2: Write each number straight to its slot
+
+Start `p` at 0 and `q` at 1. A positive goes to `out[p]` and `p` moves on by 2; a negative goes to `out[q]` and `q`
+moves on by 2.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Only the output list: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Split and interleave | O(n) | O(n) | Two lists, then merge |
+| Two write pointers | O(n) | O(n) | Each number to its slot |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Swapping in place.** It's tempting, but it scrambles the order inside each sign.
+- **Starting with a negative.** The first slot is for a positive.
+
+## Related problems
+
+- [Sort Array By Parity](/dsa/sort-array-by-parity/). Split by a property, but any order is allowed.
+- [Move Zeroes](/dsa/move-zeroes/). A write pointer that keeps the order.

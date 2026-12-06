@@ -1,0 +1,71 @@
+---
+title: Duplicate Zeros
+leetcode: { number: 1089, url: "https://leetcode.com/problems/duplicate-zeros/" }
+difficulty: Easy
+topics: [Two pointers, Array]
+added: 2026-12-06
+summary: "Write every 0 twice in place, shifting the rest right and dropping what falls off the end. Goes from shifting at each zero to counting zeros and writing from the back."
+insight: "Count the zeros to know how far each number moves, then write from the back, so nothing is overwritten before it's read."
+reads: [rewriting-arrays-in-place, two-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Change arr in place so every 0 appears twice, shifting the other numbers right. The list keeps its length: numbers pushed past the end are dropped."
+tabs:
+  - { id: shift, name: "Shift at each zero", time: "O(n²)", space: "O(1)" }
+  - { id: back, name: "Write from the back", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Change the list `arr` in place so that each `0` is written twice, with the numbers after it shifted right. The list
+keeps its length, so whatever is pushed past the end is lost.
+
+`[3, 0, 4, 0, 5, 6, 7]` becomes `[3, 0, 0, 4, 0, 0, 5]`: 6 and 7 fall off.
+
+## The key question
+
+> **How far does each number move?**
+
+By the number of zeros before it. Counting the zeros first tells you where the last number lands, so you can fill the
+list from the back without overwriting anything you still need.
+
+## Approach 1: Shift right at every zero
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Each zero shifts up to the whole rest of the list: **O(n²)**.
+
+**Space.** In place: **O(1)**.
+</Complexity>
+
+## Approach 2: Count zeros, then write from the back (optimal)
+
+Count the zeros. Set `i` to the last index and `j` to `i + zeros`, where `arr[i]` would land in a longer list.
+Walk backwards: write `arr[i]` at `j` when `j` is inside the list, and if it's a zero, write a second zero at `j − 1`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass to count, one to write: **O(n)**.
+
+**Space.** Two pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Shift at each zero | O(n²) | O(1) | Move the rest every time |
+| Write from the back | **O(n)** | O(1) | Each number moves once |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Writing forward.** The first doubled zero overwrites the next number before it's read.
+- **A zero right at the edge.** Its first copy may fit while the second doesn't; check `j < n` for each write.
+
+## Related problems
+
+- [Merge Sorted Array](/dsa/merge-sorted-array/). Fill from the back so nothing is overwritten.
+- [Move Zeroes](/dsa/move-zeroes/). Another in-place rewrite with two pointers.

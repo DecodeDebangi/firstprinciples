@@ -1,0 +1,71 @@
+---
+title: Interval List Intersections
+leetcode: { number: 986, url: "https://leetcode.com/problems/interval-list-intersections/" }
+difficulty: Medium
+topics: [Two pointers, Intervals]
+added: 2026-12-06
+summary: "Find where two sorted lists of intervals overlap. Goes from comparing every pair to two pointers that drop whichever current interval ends first."
+insight: "Two intervals overlap on [max of starts, min of ends] when that's not empty. After comparing, the one that ends first can't touch anything later, so move past it."
+reads: [two-pointers, greedy-intervals]
+best: { time: "O(m + n)", space: "O(1)" }
+view: focus
+brief: "Two lists of intervals, each sorted with no overlaps inside the list. Return every stretch covered by both lists, in order."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(m·n)", space: "O(1)" }
+  - { id: walk, name: "Two pointers", time: "O(m + n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get two lists of closed intervals `[start, end]`. Inside each list the intervals are sorted and don't overlap.
+Return the intersections: every stretch that lies in an interval of both lists, in order.
+
+With `[1,4] [6,9] [12,15]` and `[3,7] [8,13]`, the answer is `[3,4] [6,7] [8,9] [12,13]`.
+
+## The key question
+
+> **After comparing two current intervals, which one can you forget?**
+
+The one that ends first. Every later interval of the other list starts after the current one there, which ends no
+earlier, so it can't reach back.
+
+## Approach 1: Try every pair
+
+<Complexity time="O(m·n)" space="O(1)">
+**Time.** Each of the m intervals against each of the n: **O(m·n)**.
+
+**Space.** Nothing beyond the output: **O(1)**.
+</Complexity>
+
+## Approach 2: Two pointers (optimal)
+
+Keep `i` in the first list and `j` in the second. Their overlap is `[max(starts), min(ends)]` if the start is at most
+the end. Then move the pointer whose interval ends first.
+
+<Complexity time="O(m + n)" space="O(1)">
+**Time.** Each step moves one pointer: **O(m + n)**.
+
+**Space.** Two pointers, beyond the output: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair | O(m·n) | O(1) | Check all combinations |
+| Two pointers | **O(m + n)** | O(1) | Drop the one that ends first |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Moving both pointers.** The interval that ends later may still overlap the next one in the other list.
+- **Using `<` instead of `≤`.** Intervals are closed: `[4, 4]` counts when one ends at 4 and the other starts there.
+
+## Related problems
+
+- [Merge Intervals](/dsa/merge-intervals/). Combine overlapping intervals of one list.
+- [Merge Sorted Array](/dsa/merge-sorted-array/). Two pointers walking two sorted lists.

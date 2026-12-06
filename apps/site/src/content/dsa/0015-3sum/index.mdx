@@ -1,0 +1,71 @@
+---
+title: 3Sum
+leetcode: { number: 15, url: "https://leetcode.com/problems/3sum/" }
+difficulty: Medium
+topics: [Two pointers, Sorting, Array]
+added: 2026-12-06
+summary: "Find every different triple of numbers that adds up to zero. Goes from trying all triples to sorting, fixing one number, and closing in on the other two with two pointers."
+insight: "After sorting, fix nums[i]; the other two must add up to −nums[i], which two pointers from both ends find in one pass. Skip repeated values to avoid repeated triples."
+reads: [two-pointers, sorting-as-a-tool]
+best: { time: "O(n²)", space: "O(1)" }
+view: focus
+brief: "Return every triple of numbers from nums, at three different positions, that adds up to 0. The same triple of values must not appear twice."
+tabs:
+  - { id: brute, name: "Every triple", time: "O(n³)", space: "O(1)" }
+  - { id: sorted, name: "Sort + two pointers", time: "O(n²)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return every triple `[a, b, c]` taken from three different positions of `nums` with `a + b + c = 0`. Two triples
+with the same values count once, whatever positions they came from.
+
+For `[-3, 1, 2, -1, 0, 2, 1]` the answer is `[-3, 1, 2]` and `[-1, 0, 1]`.
+
+## The key question
+
+> **If one number is fixed, what's left?**
+
+Finding two numbers with a given sum, which is easy on a sorted list: start pointers at both ends and move the one
+that brings the sum closer.
+
+## Approach 1: Try every triple
+
+<Complexity time="O(n³)" space="O(1)">
+**Time.** About n³/6 triples: **O(n³)**.
+
+**Space.** Only the answer set: **O(1)** besides the output.
+</Complexity>
+
+## Approach 2: Sort, fix one, two pointers (optimal)
+
+Sort `nums`. For each `i`, skipping values already tried, set `lo = i + 1` and `hi = n − 1`. If the sum is below 0,
+move `lo` right; above 0, move `hi` left; at 0, record the triple and move `lo` past copies of its value.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** The sort is O(n log n); each `i` walks the rest once: **O(n²)**.
+
+**Space.** Sorting in place: **O(1)** besides the output.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every triple | O(n³) | O(1) | Check all combinations |
+| Sort + two pointers | **O(n²)** | O(1) | One fixed, two closing in |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Repeated triples.** Skip an `i` equal to the previous one, and move `lo` past copies after a match.
+- **Skipping the wrong way.** Compare `nums[i]` with `nums[i − 1]`, not `nums[i + 1]`, or you lose triples like `[-1, -1, 2]`.
+
+## Related problems
+
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). The two-pointer step inside 3Sum.
+- [4Sum](/dsa/4sum/). One more fixed number.

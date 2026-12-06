@@ -1,0 +1,72 @@
+---
+title: Reverse Words in a String III
+leetcode: { number: 557, url: "https://leetcode.com/problems/reverse-words-in-a-string-iii/" }
+difficulty: Easy
+topics: [Two pointers, String]
+added: 2026-12-06
+summary: "Reverse the letters of every word while keeping the words in order. Goes from splitting and joining to two pointers swapping letters inside each word."
+insight: "Find each word's start and end, then swap its outer letters and move inward, the same way you'd reverse a whole string."
+reads: [two-pointers, strings-and-characters]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "s holds words separated by single spaces. Reverse the letters of each word, keeping the words and spaces where they are."
+tabs:
+  - { id: split, name: "Split and join", time: "O(n)", space: "O(n)" }
+  - { id: swap, name: "Two pointers", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`s` is a sentence of words separated by single spaces. Reverse the order of the letters inside each word, but keep
+the words in their original order.
+
+`"cats eat fish"` becomes `"stac tae hsif"`.
+
+## The key question
+
+> **How do you reverse just one part of a string?**
+
+With two pointers at that part's ends, swapping and moving inward. Do that once per word, finding each word by its
+spaces.
+
+## Approach 1: Split, reverse each word, join
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Every letter is copied a constant number of times: **O(n)**.
+
+**Space.** The list of words and the new strings: **O(n)**.
+</Complexity>
+
+## Approach 2: Two pointers inside each word
+
+Turn `s` into a list of characters. Scan for word ends. For each word from `start` to `end − 1`, swap the letters at
+`l` and `r` and move both inward until they meet.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Each letter is visited by the scan and swapped at most once: **O(n)**.
+
+**Space.** The character list: **O(n)**, since strings usually can't be changed in place. In a language with mutable
+strings, it's O(1) extra.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Split and join | O(n) | O(n) | Let the library do it |
+| Two pointers | O(n) | O(n) | Reverse each stretch in place |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting the last word.** It has no space after it; treat the end of the text as a word end too.
+- **Reversing the whole sentence.** That would also reverse the word order.
+
+## Related problems
+
+- [Reverse String](/dsa/reverse-string/). The same swap, on the whole string.
+- [Reverse Words in a String](/dsa/reverse-words-in-a-string/). Reverse the word order instead of the letters.

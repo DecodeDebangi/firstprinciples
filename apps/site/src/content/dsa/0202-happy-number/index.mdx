@@ -1,0 +1,72 @@
+---
+title: Happy Number
+leetcode: { number: 202, url: "https://leetcode.com/problems/happy-number/" }
+difficulty: Easy
+topics: [Two pointers, Hash map, Math]
+added: 2026-12-06
+summary: "Keep replacing a number with the sum of the squares of its digits; it's happy if this reaches 1. Goes from remembering every number seen to slow and fast pointers that spot the loop with no memory."
+insight: "The numbers form a chain that either reaches 1 or loops. Spotting the loop is cycle detection: a set of seen numbers, or a fast pointer catching a slow one."
+reads: [fast-and-slow-pointers, how-hash-maps-work]
+best: { time: "O(log n)", space: "O(1)" }
+view: focus
+brief: "Replace n with the sum of the squares of its digits, again and again. Return true if this reaches 1, and false if it loops forever without reaching 1."
+tabs:
+  - { id: set, name: "Seen set", time: "O(log n)", space: "O(log n)" }
+  - { id: floyd, name: "Slow and fast", time: "O(log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Start from a positive whole number `n`. Replace it with the sum of the squares of its digits, and keep doing that.
+If you reach `1`, `n` is **happy**: return `true`. If the numbers go round in a loop that never includes 1, return
+`false`.
+
+`7 → 49 → 97 → 130 → 10 → 1`, so 7 is happy. `4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4` loops, so 4 isn't.
+
+## The key question
+
+> **How do you know a loop has started?**
+
+A number came back. Either remember every number in a set, or run two pointers through the chain at different
+speeds: in a loop, the fast one catches the slow one.
+
+## Approach 1: Remember every number seen
+
+<Complexity time="O(log n)" space="O(log n)">
+**Time.** Each step costs one unit per digit, and the numbers quickly drop below a few hundred, so the total is
+dominated by the first step: **O(log n)**.
+
+**Space.** The set of numbers seen: **O(log n)** by the same argument.
+</Complexity>
+
+## Approach 2: Slow and fast pointers (optimal)
+
+`slow` takes one step at a time and `fast` takes two. Stop when `fast` reaches 1 (happy) or meets `slow` (a loop).
+
+<Complexity time="O(log n)" space="O(1)">
+**Time.** Same chain, walked about three times: **O(log n)**.
+
+**Space.** Two numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Seen set | O(log n) | O(log n) | Remember and look up |
+| Slow and fast | O(log n) | **O(1)** | Fast catches slow in a loop |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding the digits instead of their squares.** next(49) is 16 + 81 = 97, not 13.
+- **Waiting for n itself to come back.** The loop may not include n (like 2 → 4 → 16 → … → 4).
+
+## Related problems
+
+- [Linked List Cycle](/dsa/linked-list-cycle/). The same slow and fast pointers, on a linked list.
+- [Linked List Cycle II](/dsa/linked-list-cycle-ii/). Also find where the loop starts.

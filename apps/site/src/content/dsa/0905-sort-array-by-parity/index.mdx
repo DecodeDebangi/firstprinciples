@@ -1,0 +1,71 @@
+---
+title: Sort Array By Parity
+leetcode: { number: 905, url: "https://leetcode.com/problems/sort-array-by-parity/" }
+difficulty: Easy
+topics: [Two pointers, Array]
+added: 2026-12-06
+summary: "Rearrange a list so every even number comes before every odd one. Goes from building an evens list and an odds list to two pointers that swap misplaced numbers in place."
+insight: "Keep evens left of l and odds right of r. When l sees an odd and r sees an even, one swap fixes both."
+reads: [two-pointers, rewriting-arrays-in-place]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Rearrange nums so every even number comes before every odd number. Any such order is accepted."
+tabs:
+  - { id: lists, name: "Two lists", time: "O(n)", space: "O(n)" }
+  - { id: swap, name: "Swap in place", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Rearrange the list `nums` so that all even numbers come first, followed by all odd numbers. Any arrangement like
+that is a correct answer.
+
+For `[5, 8, 3, 2, 7, 4]`, one answer is `[4, 8, 2, 3, 7, 5]`.
+
+## The key question
+
+> **Can you fix the order without a second list?**
+
+Yes. Grow an even zone from the left and an odd zone from the right. A number on the wrong side gets swapped with
+one that is wrong on the other side.
+
+## Approach 1: Evens list, then odds list
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Two new lists holding every number: **O(n)**.
+</Complexity>
+
+## Approach 2: Two pointers, swap in place (optimal)
+
+`l` starts at the left, `r` at the right. If `nums[l]` is even, it's already in place: move `l`. If `nums[r]` is
+odd, move `r`. Otherwise `nums[l]` is odd and `nums[r]` is even: swap them.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Each step moves a pointer or fixes two numbers: **O(n)**.
+
+**Space.** Two pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Two lists | O(n) | O(n) | Sort into buckets |
+| Swap in place | O(n) | **O(1)** | Two zones that grow inward |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Moving both pointers after every check.** Move only the one whose number is already in place, or swap.
+- **Expecting the original order.** This swap changes the order inside each group, which is allowed here.
+
+## Related problems
+
+- [Move Zeroes](/dsa/move-zeroes/). Split a list into two groups in place, keeping the order.
+- [Sort Colors](/dsa/sort-colors/). Three groups instead of two.

@@ -1,0 +1,78 @@
+---
+title: Circular Array Loop
+leetcode: { number: 457, url: "https://leetcode.com/problems/circular-array-loop/" }
+difficulty: Medium
+topics: [Two pointers, Array, Hash map]
+added: 2026-12-06
+summary: "Decide whether jumping around a circular list can loop forever in one direction through more than one spot. Goes from walking n jumps from every start to slow and fast pointers that clear dead paths."
+insight: "Each spot has exactly one next spot, so this is cycle detection: slow and fast pointers find a loop, and paths that fail are set to 0 so they're never walked twice."
+reads: [fast-and-slow-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "From index i, jump nums[i] steps (forward if positive, back if negative), wrapping round the ends. Return true if some loop of jumps exists that goes one way only and visits more than one index."
+tabs:
+  - { id: walk, name: "Walk from every start", time: "O(n²)", space: "O(1)" }
+  - { id: floyd, name: "Slow and fast", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` is circular and has no zeros. Standing at index `i`, you jump `nums[i]` places: forward if it's positive,
+backward if negative, wrapping round the ends. Return `true` if there's a loop of jumps that:
+
+- goes in one direction only (all positive or all negative numbers), and
+- visits more than one index.
+
+In `[1, -2, 1, 2, 2, 3]`, the jumps 2 → 3 → 5 → 2 are all forward, so the answer is `true`.
+
+## The key question
+
+> **Each index has exactly one next index. What does that make this?**
+
+A linked list that may loop back on itself, so the slow and fast pointers from Linked List Cycle apply, with two
+extra rules: stop when the direction changes, and ignore an index that jumps to itself.
+
+## Approach 1: Walk n jumps from every start
+
+From each start, jump up to n times. If you get through n jumps without a change of direction or a self-jump, you
+must be going round a loop.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Up to n jumps from each of n starts: **O(n²)**.
+
+**Space.** A few variables: **O(1)**.
+</Complexity>
+
+## Approach 2: Slow and fast, clearing dead paths (optimal)
+
+From each start, move `slow` one jump and `fast` two while every spot they land on goes the start's direction. If
+they meet on an index that doesn't jump to itself, return `true`. Otherwise set every number along the path from the
+start to 0, so later starts stop as soon as they reach it.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every index is walked a few times before it's cleared, and never again: **O(n)**.
+
+**Space.** The marks are written into nums itself: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Walk from every start | O(n²) | O(1) | Re-walk the same paths |
+| Slow and fast | **O(n)** | O(1) | Each dead path is cleared once |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting one-spot loops.** If `next(i) = i`, that's a loop of length 1, which doesn't count.
+- **Wrapping negative positions.** In many languages `-1 % n` is negative; add n before taking the remainder again.
+
+## Related problems
+
+- [Happy Number](/dsa/happy-number/). Slow and fast pointers on a chain of numbers.
+- [Linked List Cycle](/dsa/linked-list-cycle/). The same cycle detection on a linked list.
