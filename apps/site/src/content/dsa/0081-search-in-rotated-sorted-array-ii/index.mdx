@@ -1,0 +1,72 @@
+---
+title: Search in Rotated Sorted Array II
+leetcode: { number: 81, url: "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/" }
+difficulty: Medium
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Search a sorted list that's been rotated and may contain repeats. Goes from a scan to binary search on whichever half is in order, shrinking both ends when repeats hide the order."
+insight: "At least one half around mid is in order; check whether the target fits there. When nums[lo], nums[mid] and nums[hi] are equal you can't tell, so drop both ends."
+reads: [binary-search-invariants]
+best: { time: "O(log n) usually", space: "O(1)" }
+view: focus
+brief: "nums was sorted (repeats allowed), then rotated at an unknown point. Return true if target is in it."
+tabs:
+  - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log n) usually", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` was sorted from smallest to largest, possibly with repeats, and then rotated: some front part was moved to the
+end. Return whether `target` is in it.
+
+In `[3, 1, 2, 3, 3, 3, 3]` (the sorted `[1, 2, 3, 3, 3, 3, 3]` rotated), 2 is there: `true`.
+
+## The key question
+
+> **What changes from [Search in Rotated Sorted Array](/dsa/search-in-rotated-sorted-array/) once repeats are allowed?**
+
+Comparing `nums[lo]` with `nums[mid]` can't always tell which half is in order: if both equal `nums[hi]`, the drop
+could be on either side. Then all you can do is drop the two ends and look again.
+
+## Approach 1: Scan
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every number: **O(n)**.
+
+**Space.** One index: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the sorted half
+
+If `nums[mid]` is the target, done. If `nums[lo]`, `nums[mid]` and `nums[hi]` are equal, move both ends inward.
+Otherwise one half is in order: if the target lies within it, search there; else search the other half.
+
+<Complexity time="O(log n) usually" space="O(1)">
+**Time.** Usually **O(log n)**. A list that's mostly one repeated value can force the shrink step every time:
+O(n) in the worst case, no better than a scan.
+
+**Space.** Three indices: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan | O(n) | O(1) | Read everything |
+| Binary search | **O(log n) usually** | O(1) | Search the ordered half |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Skipping the equal case.** With `[3, 1, 2, 3, 3, 3, 3]`, `nums[lo] ≤ nums[mid]` wrongly calls the left half sorted.
+- **Using `<` at the wrong end.** The ordered half's range check must include its own end value.
+
+## Related problems
+
+- [Search in Rotated Sorted Array](/dsa/search-in-rotated-sorted-array/). The same search without repeats.
+- [Find Minimum in Rotated Sorted Array II](/dsa/find-minimum-in-rotated-sorted-array-ii/). Repeats again, looking for the drop.

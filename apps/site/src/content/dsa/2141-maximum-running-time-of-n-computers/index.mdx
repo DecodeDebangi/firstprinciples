@@ -1,0 +1,71 @@
+---
+title: Maximum Running Time of N Computers
+leetcode: { number: 2141, url: "https://leetcode.com/problems/maximum-running-time-of-n-computers/" }
+difficulty: Hard
+topics: [Binary search, Greedy]
+added: 2026-12-06
+summary: "Keep n computers running at once for as long as possible with batteries you can swap freely. Goes from trying every running time to binary search on it, with a sum check."
+insight: "For a target T, a battery can help for at most T minutes (it can't run two computers at once). T works exactly when the capped minutes add up to at least n × T."
+reads: [binary-search-on-answers]
+best: { time: "O(m log(sum))", space: "O(1)" }
+view: focus
+brief: "n computers must all run at the same time. Each battery lasts the given minutes and can be swapped between computers at any moment. Return the most minutes all n can run together."
+tabs:
+  - { id: linear, name: "Try each time", time: "O(m · sum / n)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(m log(sum))", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have `n` computers and some batteries; battery `i` lasts `batteries[i]` minutes. At any moment you can move
+batteries between computers instantly, but a battery powers only one computer at a time. Return the most minutes all
+`n` computers can run at the same time.
+
+With 3 computers and batteries `[9, 2, 4, 3, 1]`, the answer is `5`: the 9-minute battery can only help for 5.
+
+## The key question
+
+> **For a target of T minutes, how much can each battery really contribute?**
+
+At most T minutes, because it can't power two computers at once. Cap each battery at T and add them up: T is
+possible exactly when that's at least n × T.
+
+## Approach 1: Try every running time
+
+<Complexity time="O(m · sum / n)" space="O(1)">
+**Time.** Up to sum / n targets, each checked in O(m): **O(m · sum / n)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the running time (optimal)
+
+Search T between 0 and `sum / n`. If the capped sum reaches `n × mid`, keep `mid..hi`; otherwise `lo..mid − 1`.
+
+<Complexity time="O(m log(sum))" space="O(1)">
+**Time.** log(sum) checks of O(m): **O(m log(sum))**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try each time | O(m · sum / n) | O(1) | Count up |
+| Binary search | **O(m log(sum))** | O(1) | Halve the times |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Comparing the plain total with n × T.** A long battery can't cover two computers at once; cap it at T.
+- **Overflow.** On LeetCode the sums pass 32 bits.
+
+## Related problems
+
+- [Capacity To Ship Packages Within D Days](/dsa/capacity-to-ship-packages-within-d-days/). Binary search on the answer with a greedy check.
+- [Maximum Value at a Given Index in a Bounded Array](/dsa/maximum-value-at-a-given-index-in-a-bounded-array/). The largest value whose cost fits.

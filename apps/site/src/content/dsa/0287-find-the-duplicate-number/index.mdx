@@ -1,0 +1,83 @@
+---
+title: Find the Duplicate Number
+leetcode: { number: 287, url: "https://leetcode.com/problems/find-the-duplicate-number/" }
+difficulty: Medium
+topics: [Binary search, Two pointers, Array]
+added: 2026-12-06
+summary: "n + 1 numbers from 1 to n, one value repeated: find it without changing the list and with O(1) extra space. Goes from a seen set, to binary search on the value by counting, to cycle detection with slow and fast pointers."
+insight: "Treat each value as a link to that position. The repeated value has two links pointing at it, so it's where the path from 0 enters a cycle."
+reads: [binary-search-on-answers, fast-and-slow-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "nums holds n + 1 numbers, each from 1 to n, and exactly one value repeats (maybe several times). Return it without changing nums, using O(1) extra space."
+tabs:
+  - { id: set, name: "Seen set", time: "O(n)", space: "O(n)" }
+  - { id: count, name: "Count + binary search", time: "O(n log n)", space: "O(1)" }
+  - { id: floyd, name: "Slow and fast", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` holds `n + 1` whole numbers, each between 1 and `n`, so some value must repeat; exactly one value does (it may
+appear more than twice). Return it, without changing `nums` and with only O(1) extra space.
+
+In `[2, 5, 1, 4, 3, 5]`, the answer is `5`.
+
+## The key question
+
+> **How can the values themselves stand in for extra memory?**
+
+Two ways. Count how many values are at most `mid` to binary search for the repeat. Or read each value as a pointer to
+a position: the repeated value is where the path from position 0 first loops back.
+
+## Approach 1: Remember what you've seen
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass: **O(n)**.
+
+**Space.** The set: **O(n)**, which breaks the space rule.
+</Complexity>
+
+## Approach 2: Binary search on the value, by counting
+
+If more than `mid` numbers are at most `mid`, a value from 1 to `mid` repeats; otherwise the repeat is above `mid`.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** log n rounds, each counting all n numbers: **O(n log n)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Approach 3: Slow and fast pointers (optimal)
+
+Follow links `i → nums[i]` from 0 with a slow pointer (one link) and a fast one (two links) until they meet. Then send
+slow back to 0 and move both one link at a time; they meet at the repeat.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Both phases take O(n) steps: **O(n)**.
+
+**Space.** Two pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Seen set | O(n) | O(n) | Remember values |
+| Count + binary search | O(n log n) | O(1) | Too many small values |
+| Slow and fast | **O(n)** | **O(1)** | The repeat is the cycle's entrance |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Sorting.** It finds the repeat but changes `nums`, which isn't allowed.
+- **Returning the meeting point of phase 1.** That's somewhere in the cycle, not necessarily its entrance.
+
+## Related problems
+
+- [Linked List Cycle II](/dsa/linked-list-cycle-ii/). The same two-phase walk on a linked list.
+- [First Missing Positive](/dsa/first-missing-positive/). Values used as positions in another way.

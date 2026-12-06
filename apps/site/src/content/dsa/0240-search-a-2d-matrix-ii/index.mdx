@@ -1,0 +1,72 @@
+---
+title: Search a 2D Matrix II
+leetcode: { number: 240, url: "https://leetcode.com/problems/search-a-2d-matrix-ii/" }
+difficulty: Medium
+topics: [Binary search, Matrix]
+added: 2026-12-06
+summary: "Search a grid whose rows and columns are each sorted. Goes from checking every cell to a staircase walk from the top-right corner that drops a row or a column per step."
+insight: "From the top-right corner, moving left only gets smaller and moving down only gets bigger, so each comparison rules out a whole row or column."
+reads: [searching-grids, binary-search-invariants]
+best: { time: "O(m + n)", space: "O(1)" }
+view: focus
+brief: "Every row of grid increases from left to right and every column from top to bottom. Return true if target is in the grid."
+tabs:
+  - { id: scan, name: "Every cell", time: "O(m·n)", space: "O(1)" }
+  - { id: stairs, name: "Staircase", time: "O(m + n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+In `grid`, each row increases from left to right and each column increases from top to bottom. Unlike
+[Search a 2D Matrix](/dsa/search-a-2d-matrix/), a row doesn't have to start after the previous one ends. Return
+whether `target` appears.
+
+In the 4 × 4 example, 13 sits in the bottom row: the answer is `true`.
+
+## The key question
+
+> **Where can one comparison tell you which way to go?**
+
+At the top-right corner. Left of it everything is smaller; below it everything is bigger. Too big means the whole
+column is out; too small means the whole row is out.
+
+## Approach 1: Check every cell
+
+<Complexity time="O(m·n)" space="O(1)">
+**Time.** Every cell: **O(m·n)**.
+
+**Space.** Two indices: **O(1)**.
+</Complexity>
+
+## Approach 2: Staircase from the top-right (optimal)
+
+Start at row 0, last column. If the value is the target, done. If it's bigger, move left; if smaller, move down. Stop
+when you leave the grid.
+
+<Complexity time="O(m + n)" space="O(1)">
+**Time.** Each step removes a row or a column: at most **O(m + n)** steps.
+
+**Space.** Two indices: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every cell | O(m·n) | O(1) | Ignore the order |
+| Staircase | **O(m + n)** | O(1) | Drop a row or column per step |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Starting at the top-left.** Both directions grow there, so the comparison doesn't say where to go.
+- **Binary searching the grid as one list.** That needs each row to start after the previous ends; here it doesn't.
+
+## Related problems
+
+- [Search a 2D Matrix](/dsa/search-a-2d-matrix/). A grid that reads as one sorted list.
+- [Kth Smallest Element in a Sorted Matrix](/dsa/kth-smallest-element-in-a-sorted-matrix/). The same kind of grid.

@@ -1,0 +1,83 @@
+---
+title: Median of Two Sorted Arrays
+leetcode: { number: 4, url: "https://leetcode.com/problems/median-of-two-sorted-arrays/" }
+difficulty: Hard
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Find the median of two sorted arrays taken together. Goes from merging up to the middle to binary searching where to cut the shorter array."
+insight: "Cut both arrays so the left parts hold half the numbers. The cut is right when every left number is ≤ every right number, and binary search finds it in the shorter array."
+reads: [binary-search-on-answers, binary-search-invariants]
+best: { time: "O(log min(m, n))", space: "O(1)" }
+view: focus
+brief: "Given two sorted arrays a and b, return the median of all their numbers together, without building the merged array."
+tabs:
+  - { id: merge, name: "Merge to the middle", time: "O(m + n)", space: "O(1)" }
+  - { id: binary, name: "Binary search the cut", time: "O(log min(m, n))", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Two arrays, each sorted smallest first. Return the median of all their numbers together: the middle number if
+the total count is odd, or the average of the two middle numbers if it is even.
+
+`a = [2, 9, 12, 14]` and `b = [1, 3, 4, 5, 6, 20]` together are `1 2 3 4 5 6 9 12 14 20`, so the median is
+`(5 + 6) / 2 = 5.5`.
+
+## The key question
+
+> **Where do the two arrays split into a smaller half and a bigger half?**
+
+Pick how many numbers come from `a` on the left side; the rest of the left side must come from `b`. Only one
+choice puts every left number at or below every right number, and binary search finds it.
+
+## Approach 1: Merge up to the middle
+
+Walk both arrays like a merge, always taking the smaller front number, and stop at the middle position. Keep the
+last two numbers taken for the even case.
+
+<Complexity time="O(m + n)" space="O(1)">
+**Time.** About (m + n) / 2 steps: **O(m + n)**.
+
+**Space.** Two indexes and two numbers: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search the cut (optimal)
+
+Let `half = floor((m + n + 1) / 2)`. Cut `a` after `i` numbers and `b` after `j = half - i`. Name the numbers next
+to the cuts `aL`, `aR`, `bL`, `bR` (use −∞ and +∞ past the ends). Within each array the order is already right, so
+only two checks matter:
+
+- `aL > bR`: too much of `a` on the left. Move `i` left.
+- `bL > aR`: too little of `a` on the left. Move `i` right.
+- Otherwise the cut is right: the median is `max(aL, bL)` for an odd total, or its average with `min(aR, bR)`.
+
+Search over the shorter array, so `j` always lands inside `b`.
+
+<Complexity time="O(log min(m, n))" space="O(1)">
+**Time.** Each try halves the range of `i`, which runs over the shorter array: **O(log min(m, n))**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Merge to the middle | O(m + n) | O(1) | Count up to the middle |
+| Binary search the cut | **O(log min(m, n))** | O(1) | Only one cut balances both sides |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Searching the longer array.** Then `j` can fall below 0 or past `n`.
+- **Forgetting the ends.** When `i = 0` there is no `aL`; treat it as −∞ (and a missing right number as +∞).
+- **Integer division for the average.** `(5 + 6) / 2` must be 5.5, not 5.
+
+## Related problems
+
+- [Search in Rotated Sorted Array](/dsa/search-in-rotated-sorted-array/). Another binary search on a cut point.
+- [Find Minimum in Rotated Sorted Array](/dsa/find-minimum-in-rotated-sorted-array/). Finding a split by comparing neighbours.

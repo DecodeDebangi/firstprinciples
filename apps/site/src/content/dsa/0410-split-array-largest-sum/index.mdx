@@ -1,0 +1,72 @@
+---
+title: Split Array Largest Sum
+leetcode: { number: 410, url: "https://leetcode.com/problems/split-array-largest-sum/" }
+difficulty: Hard
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Cut a list into k pieces so the largest piece's sum is as small as possible. Goes from trying every limit to binary search on the limit, checked by filling pieces greedily."
+insight: "Turn it around: given a limit, fill pieces greedily and count them. A higher limit never needs more pieces, so binary search for the smallest limit that needs at most k."
+reads: [binary-search-on-answers]
+best: { time: "O(n log(sum))", space: "O(1)" }
+view: focus
+brief: "Cut nums into k non-empty pieces of neighbouring numbers. Return the smallest possible value of the largest piece's sum."
+tabs:
+  - { id: linear, name: "Try each limit", time: "O(n·sum)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(n log(sum))", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Cut `nums` into exactly `k` non-empty pieces, each a run of neighbouring numbers. Among all ways, return the smallest
+possible largest piece sum.
+
+For `[3, 6, 2, 7, 4]` and `k = 3`, cutting into `[3, 6] [2, 7] [4]` gives sums 9, 9 and 4, and nothing does better
+than 9.
+
+## The key question
+
+> **If someone gives you a limit, can you check it quickly?**
+
+Yes: fill pieces from the left, starting a new one only when the next number would push past the limit. That uses as
+few pieces as possible. If it's at most `k`, the limit is achievable.
+
+## Approach 1: Try each limit from the biggest number up
+
+<Complexity time="O(n·sum)" space="O(1)">
+**Time.** Up to sum − max limits, each checked in O(n): **O(n·sum)**.
+
+**Space.** A few counters: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the limit (optimal)
+
+Search limits between `max(nums)` and `sum(nums)`. If the greedy check needs at most `k` pieces, keep the lower half
+including `mid`; otherwise the upper half.
+
+<Complexity time="O(n log(sum))" space="O(1)">
+**Time.** log(sum) checks of O(n): **O(n log(sum))**.
+
+**Space.** A few counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try each limit | O(n·sum) | O(1) | Count up |
+| Binary search | **O(n log(sum))** | O(1) | Halve the limits |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Requiring exactly k pieces in the check.** Fewer is fine; pieces can always be split further.
+- **Starting below the biggest number.** No limit below it can work.
+
+## Related problems
+
+- [Capacity To Ship Packages Within D Days](/dsa/capacity-to-ship-packages-within-d-days/). The same check, with days for pieces.
+- [Koko Eating Bananas](/dsa/koko-eating-bananas/). Binary search on a rate with a greedy check.

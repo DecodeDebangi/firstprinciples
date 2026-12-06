@@ -1,0 +1,77 @@
+---
+title: My Calendar II
+leetcode: { number: 731, url: "https://leetcode.com/problems/my-calendar-ii/" }
+difficulty: Medium
+topics: [Intervals, Design, Binary search]
+added: 2026-12-06
+summary: "Accept a booking unless it would make some moment triple-booked. Goes from counting every time unit to keeping a second list of where two bookings already overlap."
+insight: "Remember the stretches that are already double-booked. A new booking fails exactly when it touches one of them."
+reads: [greedy-intervals, sorting-as-a-tool]
+best: { time: "O(n) per call", space: "O(n)" }
+view: focus
+brief: "book(start, end) reserves start up to but not including end. Two bookings may overlap; reject a booking that would put three on the same moment."
+tabs:
+  - { id: count, name: "Count each unit", time: "O(end - start) per call", space: "O(range of times)" }
+  - { id: lists, name: "Overlaps list", time: "O(n) per call", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a calendar with `book(start, end)`, covering the times from `start` up to, but not including, `end`. A
+double booking (two bookings sharing some time) is fine. If accepting the booking would put three bookings on the
+same moment, reject it and return `false`; otherwise accept it and return `true`.
+
+Requests `[1,6)`, `[3,9)`, `[4,7)`, `[8,12)`, `[3,5)` get `true, true, false, true, false`.
+
+## The key question
+
+> **Where is the calendar already full?**
+
+A moment is full once two bookings cover it. Track exactly those moments and each request needs one check against
+them.
+
+## Approach 1: Count every time unit
+
+Keep a count per time unit. Reject the request if any unit it needs is already at 2; otherwise add 1 to each.
+
+<Complexity time="O(end - start) per call" space="O(range of times)">
+**Time.** One step per unit of the booking: **O(end - start)** per call. With times up to a billion this is hopeless.
+
+**Space.** A count for every unit ever used.
+</Complexity>
+
+## Approach 2: Bookings plus their overlaps (optimal)
+
+Keep the accepted bookings and a second list, `doubled`, of the stretches where two of them overlap. A request
+fails if it overlaps anything in `doubled`. Otherwise, before adding it, record its overlap with each booking,
+`[max(s, start), min(e, end))`, in `doubled`.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** One pass over each list: **O(n) per call**, independent of how long the bookings are.
+
+**Space.** Both lists hold O(n) intervals: each doubled stretch is the overlap of two bookings that can't
+overlap a third, so they stay small.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count each unit | O(end - start) per call | O(range) | A counter per moment |
+| Overlaps list | **O(n) per call** | O(n) | Remember where it's already double |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding the overlaps of a rejected booking.** Check `doubled` first; only an accepted booking adds overlaps.
+- **Merging doubled stretches with the bookings.** A request may overlap two bookings safely as long as those two
+  don't overlap each other where it lands.
+
+## Related problems
+
+- [My Calendar I](/dsa/my-calendar-i/). No overlaps allowed at all.
+- [My Calendar III](/dsa/my-calendar-iii/). Report the most bookings at once.

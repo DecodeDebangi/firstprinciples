@@ -1,0 +1,76 @@
+---
+title: My Calendar III
+leetcode: { number: 732, url: "https://leetcode.com/problems/my-calendar-iii/" }
+difficulty: Hard
+topics: [Intervals, Prefix sum, Design, Binary search]
+added: 2026-12-06
+summary: "Accept every booking and report the most bookings that overlap at one moment. Goes from counting every time unit to sweeping over just the start and end points."
+insight: "Only a start or an end changes how many bookings are running. Record +1 at each start and -1 at each end, and the peak of the running total is the answer."
+reads: [prefix-sums, greedy-intervals]
+best: { time: "O(n) per call", space: "O(n)" }
+view: focus
+brief: "book(start, end) always succeeds. After each booking, return the largest number of bookings that cover the same moment."
+tabs:
+  - { id: count, name: "Count each unit", time: "O(end - start) per call", space: "O(range of times)" }
+  - { id: sweep, name: "Sweep line", time: "O(n) per call", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a calendar with `book(start, end)`, covering the times from `start` up to, but not including, `end`. Every
+booking is accepted. After each one, return the largest number of bookings that share some single moment.
+
+Requests `[1,6)`, `[3,9)`, `[4,7)`, `[8,12)`, `[3,5)` return `1, 2, 3, 3, 4`.
+
+## The key question
+
+> **Where can the number of running bookings change?**
+
+Only at a start or an end. Between two such points the count stays the same, so those points are all that needs
+looking at.
+
+## Approach 1: Count every time unit
+
+Add 1 to a counter for each unit the booking covers, and keep the highest counter seen.
+
+<Complexity time="O(end - start) per call" space="O(range of times)">
+**Time.** One step per unit of the booking: **O(end - start)** per call.
+
+**Space.** A counter for every unit ever used.
+</Complexity>
+
+## Approach 2: Sweep line (optimal)
+
+Keep an ordered map of changes: `+1` at each start, `-1` at each end. To answer, walk the map in time order with a
+running total; its highest value is the most bookings at once.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** Inserting two points is O(log n); the walk visits up to 2n points: **O(n) per call**.
+
+**Space.** Up to 2n points: **O(n)**.
+</Complexity>
+
+A segment tree over the times can answer in O(log n) per call, at the cost of much more code.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count each unit | O(end - start) per call | O(range) | A counter per moment |
+| Sweep line | **O(n) per call** | O(n) | Only starts and ends matter |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting the end as covered.** `[1, 6)` and `[6, 9)` never overlap: the `-1` at 6 applies before anything
+  starting at 6 is counted, because they sum in the same map entry.
+- **Forgetting earlier peaks.** The answer never goes down; the walk covers all bookings, so it finds the old peak too.
+
+## Related problems
+
+- [My Calendar I](/dsa/my-calendar-i/). No overlaps allowed.
+- [My Calendar II](/dsa/my-calendar-ii/). At most two at once.

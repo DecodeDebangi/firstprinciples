@@ -1,0 +1,70 @@
+---
+title: Find Minimum in Rotated Sorted Array II
+leetcode: { number: 154, url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/" }
+difficulty: Hard
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Find the smallest number in a rotated sorted list that may contain repeats. Goes from a scan to binary search against the right end, stepping hi down by one when values tie."
+insight: "Compare nums[mid] with nums[hi]: bigger means the drop is right of mid, smaller means mid is past it. On a tie, drop hi; mid still holds that value."
+reads: [binary-search-invariants]
+best: { time: "O(log n) usually", space: "O(1)" }
+view: focus
+brief: "nums was sorted (repeats allowed), then rotated at an unknown point. Return its smallest number."
+tabs:
+  - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log n) usually", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` was sorted from smallest to largest, possibly with repeats, and then rotated. Return its smallest number.
+
+In `[2, 2, 2, 0, 1, 2]`, the answer is `0`.
+
+## The key question
+
+> **When nums[mid] equals nums[hi], what can you safely throw away?**
+
+Not half the list: the drop could be on either side. But `hi` itself can go, because the same value is still at
+`mid`.
+
+## Approach 1: Scan
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every number: **O(n)**.
+
+**Space.** One number: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search against the right end
+
+If `nums[mid] > nums[hi]`, the minimum is right of `mid`: `lo = mid + 1`. If smaller, it's `mid` or left: `hi = mid`.
+If equal, `hi -= 1`.
+
+<Complexity time="O(log n) usually" space="O(1)">
+**Time.** Usually **O(log n)**; when most values are equal the tie step runs often, up to O(n).
+
+**Space.** Three indices: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan | O(n) | O(1) | Read everything |
+| Binary search | **O(log n) usually** | O(1) | Compare with the right end |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **`hi = mid − 1` when `nums[mid] < nums[hi]`.** mid itself may be the minimum.
+- **Moving lo on a tie.** `nums[lo]` could be the minimum; only `hi` is safe to drop.
+
+## Related problems
+
+- [Find Minimum in Rotated Sorted Array](/dsa/find-minimum-in-rotated-sorted-array/). The same search without repeats.
+- [Search in Rotated Sorted Array II](/dsa/search-in-rotated-sorted-array-ii/). Repeats again, searching for a target.

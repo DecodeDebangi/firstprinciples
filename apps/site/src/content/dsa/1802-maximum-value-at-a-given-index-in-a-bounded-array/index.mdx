@@ -1,0 +1,71 @@
+---
+title: Maximum Value at a Given Index in a Bounded Array
+leetcode: { number: 1802, url: "https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/" }
+difficulty: Medium
+topics: [Binary search, Greedy, Math]
+added: 2026-12-06
+summary: "Build a list of positive numbers whose neighbours differ by at most 1 and whose total stays within a limit, with the biggest possible value at one position. Goes from raising the peak one at a time to binary search on the peak."
+insight: "For a peak v, the cheapest list slopes down by 1 on each side and stops at 1. Bigger peaks cost more, so binary search for the largest one that fits."
+reads: [binary-search-on-answers]
+best: { time: "O(log maxSum)", space: "O(1)" }
+view: focus
+brief: "Make a list of n positive whole numbers where neighbours differ by at most 1 and the total is at most maxSum. Return the largest value possible at position index."
+tabs:
+  - { id: linear, name: "Raise one at a time", time: "O(maxSum)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log maxSum)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a list of `n` positive whole numbers where neighbouring numbers differ by at most 1 and the total is at most
+`maxSum`. Return the largest value that position `index` can hold.
+
+With `n = 6`, `index = 2` and `maxSum = 14`, a peak of 3 fits (`[1, 2, 3, 2, 1, 1]` totals 10), but a peak of 4 needs
+`[2, 3, 4, 3, 2, 1]`, which totals 15. The answer is `3`.
+
+## The key question
+
+> **For a given peak, what's the cheapest list?**
+
+Slope down by 1 on each side of `index`, never going below 1. Its total grows with the peak, so binary search on the
+peak with that total as the check.
+
+## Approach 1: Raise the peak one at a time
+
+<Complexity time="O(maxSum)" space="O(1)">
+**Time.** Up to maxSum tries, each with an O(1) formula for the total: **O(maxSum)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the peak (optimal)
+
+Search peaks from 1 to `maxSum`. If the cheapest list for `mid` fits, the answer is `mid` or higher; otherwise lower.
+
+<Complexity time="O(log maxSum)" space="O(1)">
+**Time.** log(maxSum) checks, each O(1) with the arithmetic-series formula: **O(log maxSum)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Raise one at a time | O(maxSum) | O(1) | Count up |
+| Binary search | **O(log maxSum)** | O(1) | Halve the peaks |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Letting the slope go below 1.** Values must stay positive; past the slope, the rest are 1s.
+- **Building the list in the check.** On LeetCode n is huge; add up each side with the arithmetic-series formula.
+
+## Related problems
+
+- [Sqrt(x)](/dsa/sqrtx/). Binary search for the largest value whose cost fits.
+- [Capacity To Ship Packages Within D Days](/dsa/capacity-to-ship-packages-within-d-days/). Binary search on the answer with a check.

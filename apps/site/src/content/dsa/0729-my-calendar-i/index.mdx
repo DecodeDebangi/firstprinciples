@@ -1,0 +1,75 @@
+---
+title: My Calendar I
+leetcode: { number: 729, url: "https://leetcode.com/problems/my-calendar-i/" }
+difficulty: Medium
+topics: [Binary search, Design, Intervals]
+added: 2026-12-06
+summary: "Accept a booking only if it overlaps no earlier one. Goes from comparing with every booking to keeping bookings sorted and checking only the two neighbours."
+insight: "Accepted bookings never overlap, so sorted by start they're also sorted by end. A new booking can only clash with the booking just before it or just after it."
+reads: [binary-search-invariants, greedy-intervals]
+best: { time: "O(log n) per call", space: "O(n)" }
+view: focus
+brief: "Design a calendar. book(start, end) reserves start up to but not including end, and returns true only if it overlaps no booking already accepted."
+tabs:
+  - { id: list, name: "Check all", time: "O(n) per call", space: "O(n)" }
+  - { id: sorted, name: "Sorted neighbours", time: "O(log n) per call", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a calendar with one method, `book(start, end)`. A booking covers the times from `start` up to, but not
+including, `end`. If it overlaps a booking already accepted, reject it and return `false`; otherwise record it and
+return `true`.
+
+Requests `[2,6)`, `[4,8)`, `[6,9)`, `[0,2)`, `[1,3)` get `true, false, true, true, false`.
+
+## The key question
+
+> **Which accepted bookings could a new one clash with?**
+
+Only its neighbours by start time. Accepted bookings don't overlap each other, so the one starting just before the
+new booking reaches furthest right among everything earlier, and the one starting just after starts first among
+everything later.
+
+## Approach 1: Compare with every booking
+
+Two bookings `[a, b)` and `[c, d)` overlap when `a < d` and `c < b`. Check the request against each one.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** Every accepted booking: **O(n) per call**, O(n²) over n calls.
+
+**Space.** The bookings: **O(n)**.
+</Complexity>
+
+## Approach 2: Sorted bookings, check the neighbours (optimal)
+
+Keep bookings in an ordered map keyed by start (a balanced search tree, like `TreeMap` or `SortedList`). Look up the
+booking with the largest start `≤ start` and the one with the smallest start `> start`, and check just those two.
+
+<Complexity time="O(log n) per call" space="O(n)">
+**Time.** Two lookups and an insert in a balanced tree: **O(log n) per call**.
+
+**Space.** The bookings: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check all | O(n) per call | O(n) | Scan every booking |
+| Sorted neighbours | **O(log n) per call** | O(n) | Only two can clash |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Treating touching bookings as overlapping.** `[2, 6)` and `[6, 9)` share no time.
+- **Checking only the previous booking.** The next one can start before the new one ends.
+
+## Related problems
+
+- [My Calendar II](/dsa/my-calendar-ii/). Double bookings allowed, triple bookings not.
+- [My Calendar III](/dsa/my-calendar-iii/). Report the most bookings at once.

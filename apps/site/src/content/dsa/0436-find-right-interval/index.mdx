@@ -1,0 +1,72 @@
+---
+title: Find Right Interval
+leetcode: { number: 436, url: "https://leetcode.com/problems/find-right-interval/" }
+difficulty: Medium
+topics: [Binary search, Sorting, Intervals]
+added: 2026-12-06
+summary: "For each interval, find the one that starts soonest at or after it ends. Goes from checking every other interval to sorting the starts and binary searching each end."
+insight: "Sort the starts once, keeping their indices. Then each interval's answer is the first start at or after its end: a binary search."
+reads: [binary-search-invariants, sorting-as-a-tool]
+best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+brief: "Every interval starts at a different point. For each interval i, return the index of the interval with the smallest start that is at least i's end, or -1 if there's none."
+tabs:
+  - { id: scan, name: "Check all", time: "O(n²)", space: "O(1)" }
+  - { id: binary, name: "Sort + binary search", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get intervals `[start, end]`, all with different starts. The **right interval** of interval `i` is the one with
+the smallest start that is at least `i`'s end (it may be `i` itself). Return each interval's right interval as an
+index, or `-1` when there isn't one.
+
+For `[1,4] [2,3] [5,6] [3,4]` the answer is `[2, 3, -1, 2]`.
+
+## The key question
+
+> **Which list, if sorted, turns each question into a search?**
+
+The starts. Each interval asks "what's the first start at or after my end?", which binary search answers on sorted
+starts.
+
+## Approach 1: Check every other interval
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Each interval against all n: **O(n²)**.
+
+**Space.** Nothing beyond the answer: **O(1)**.
+</Complexity>
+
+## Approach 2: Sort the starts, binary search each end (optimal)
+
+Make a list of `(start, index)` pairs sorted by start. For each interval, binary search for the first start `≥` its
+end and record that index.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Sorting is O(n log n), then n searches of O(log n): **O(n log n)**.
+
+**Space.** The sorted list: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check all | O(n²) | O(1) | Compare every pair |
+| Sort + binary search | **O(n log n)** | O(n) | One search per interval |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Returning the start instead of the index.** Keep each start's original index.
+- **Using `>` instead of `≥`.** An interval starting exactly at the end counts.
+
+## Related problems
+
+- [Search Insert Position](/dsa/search-insert-position/). The "first position at least x" search.
+- [Merge Intervals](/dsa/merge-intervals/). Another problem that starts by sorting interval starts.
