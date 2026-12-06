@@ -1,0 +1,81 @@
+---
+title: LRU Cache
+leetcode: { number: 146, url: "https://leetcode.com/problems/lru-cache/" }
+difficulty: Medium
+topics: [Linked list, Hash map, Design]
+added: 2026-12-06
+summary: "Design a fixed-size cache that evicts the least recently used key. Goes from a list searched on every call to a hash map plus a doubly linked list, O(1) per call."
+insight: "A doubly linked list keeps keys in order of use, and a hash map points straight at each key's node, so finding, moving and evicting are all a few pointer changes."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(1) per call", space: "O(capacity)" }
+view: focus
+brief: "Build a cache with get(key) and put(key, value), both O(1). When a put goes over capacity, throw out the key used longest ago."
+tabs:
+  - { id: list, name: "Searched list", time: "O(capacity) per call", space: "O(capacity)" }
+  - { id: lru, name: "Map + linked list", time: "O(1) per call", space: "O(capacity)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Design a cache that holds at most `capacity` keys:
+
+- `get(key)` returns the key's value, or `-1` if it isn't cached. It counts as a use.
+- `put(key, value)` sets the value (adding the key if new; it also counts as a use). If that makes the cache too big,
+  remove the *least recently used* key: the one whose last use is oldest.
+
+Both must run in O(1) on average.
+
+With capacity 2, `put 4 40, put 7 70, get 4, put 9 90, get 7, put 4 45, get 4, get 9` gets `40, -1, 45, 90`: `put 9`
+evicts 7, since 4 was used more recently.
+
+## The key question
+
+> **What structure finds a key, moves it to "most recent", and drops the oldest, all in O(1)?**
+
+A hash map for finding, and a doubly linked list in order of use for moving and dropping. The map stores each key's
+node, so nothing ever has to be searched.
+
+## Approach 1: Items in use order, searched one by one
+
+Keep `[key, value]` pairs in a list, most recent first. Each call searches for the key and moves or inserts it at the
+front; an overfull list drops its last item.
+
+<Complexity time="O(capacity) per call" space="O(capacity)">
+**Time.** Searching and shifting the list: **O(capacity)** per call.
+
+**Space.** **O(capacity)**.
+</Complexity>
+
+## Approach 2: Map plus doubly linked list (optimal)
+
+Use two sentinel nodes, `head` and `tail`, so every real node has neighbours on both sides. `get` looks up the node
+in the map, unlinks it and adds it after `head`. `put` updates and moves an existing node, or creates one, maps it,
+adds it after `head`, and, if over capacity, unlinks `tail.prev` and removes its key from the map.
+
+<Complexity time="O(1) per call" space="O(capacity)">
+**Time.** A map lookup and a constant number of pointer changes: **O(1)** per call.
+
+**Space.** A node and a map entry per key: **O(capacity)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Searched list | O(capacity) per call | O(capacity) | Order kept, but finding is slow |
+| Map + linked list | **O(1) per call** | O(capacity) | The map finds, the list orders |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting that put counts as a use.** Updating an existing key must move it to the front too.
+- **Not storing the key in the node.** When evicting `tail.prev`, you need its key to remove it from the map.
+
+## Related problems
+
+- [LFU Cache](/dsa/lfu-cache/). Evict by how often a key is used, then by how recently.
+- [Design HashMap](/dsa/design-hashmap/). The map underneath.

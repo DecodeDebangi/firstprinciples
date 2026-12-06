@@ -1,0 +1,75 @@
+---
+title: Reverse Nodes in Even Length Groups
+leetcode: { number: 2074, url: "https://leetcode.com/problems/reverse-nodes-in-even-length-groups/" }
+difficulty: Medium
+topics: [Linked list]
+added: 2026-12-06
+summary: "Split a linked list into groups of size 1, 2, 3, … and reverse every group whose actual length is even. Goes from reversing values in an array to relinking groups in place."
+insight: "Walk group by group with a pointer before each group. Count the group's real length first; only even lengths get reversed and reconnected."
+reads: [arrays-and-indices]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Nodes form groups of sizes 1, 2, 3, … in order; the last group takes whatever is left. Reverse each group with an even number of nodes and return the head."
+tabs:
+  - { id: array, name: "Via an array", time: "O(n)", space: "O(n)" }
+  - { id: relink, name: "Relink in place", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Split a linked list into consecutive groups: the first node is group 1, the next two are group 2, the next three
+group 3, and so on. The last group gets whatever is left, which may be fewer than its size. Reverse every group whose
+actual number of nodes is even, and return the head.
+
+`5 → 2 → 6 → 3 → 9 → 1 → 7 → 0` has groups `5`, `2 6`, `3 9 1` and `7 0`. Groups `2 6` and `7 0` have even lengths, so
+the result is `5 → 6 → 2 → 3 → 9 → 1 → 0 → 7`.
+
+## The key question
+
+> **Which length decides whether a group flips?**
+
+The number of nodes actually in it. Count the group before deciding, so a short last group is judged by its real size.
+
+## Approach 1: Reverse even groups in an array
+
+Copy the values, walk the group boundaries, reverse even-length blocks, and write back.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** **O(n)**.
+
+**Space.** The array: **O(n)**.
+</Complexity>
+
+## Approach 2: Relink even groups in place (optimal)
+
+Keep `prev` on the node before the current group. Count up to `size` nodes after it. If the count is even, reverse
+those links, connect `prev` to the group's new first node and its new last node to the rest, and move `prev` to that
+new last node. If odd, just walk `prev` forward. Then `size += 1`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Each node is counted once and relinked at most once: **O(n)**.
+
+**Space.** A few pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Via an array | O(n) | O(n) | Reverse values |
+| Relink in place | O(n) | **O(1)** | Count, then reverse links |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using the planned size.** A last group planned for 4 with 3 nodes is odd and stays.
+- **Losing the node after the group.** Save it before reversing the links.
+
+## Related problems
+
+- [Reverse Nodes in k-Group](/dsa/reverse-nodes-in-k-group/). Fixed-size groups.
+- [Reverse Linked List](/dsa/reverse-linked-list/). The reversal itself.

@@ -1,0 +1,77 @@
+---
+title: Insertion Sort List
+leetcode: { number: 147, url: "https://leetcode.com/problems/insertion-sort-list/" }
+difficulty: Medium
+topics: [Linked list, Sorting]
+added: 2026-12-06
+summary: "Sort a linked list with insertion sort. Inserts each node into a growing sorted list after a dummy, then adds a tail check that makes nearly-sorted input fast."
+insight: "Take nodes off the front and link each into a sorted list after a dummy node. Checking the sorted tail first skips the walk whenever the next node is at least as big."
+reads: [sorting-as-a-tool]
+best: { time: "O(n²)", space: "O(1)" }
+view: focus
+brief: "Sort the list in increasing order using insertion sort, and return the new head."
+tabs:
+  - { id: insert, name: "Insert from front", time: "O(n²)", space: "O(1)" }
+  - { id: tail, name: "Tail check first", time: "O(n²)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Sort a linked list in increasing order using insertion sort: take the nodes one at a time and place each into its
+spot in a sorted list. Return the sorted list's head.
+
+`4 → 1 → 6 → 3 → 7 → 2` becomes `1 → 2 → 3 → 4 → 6 → 7`.
+
+## The key question
+
+> **Where does the next node go, and how do you link it there?**
+
+After the last sorted node that is ≤ it. A dummy node in front means there is always a "node before", even when it
+goes first.
+
+## Approach 1: Insert each node from the front
+
+For each node, walk `prev` from the dummy while `prev.next.val ≤ curr.val`, then link `curr` between `prev` and
+`prev.next`.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Inserting the k-th node can walk k nodes: **O(n²)**. Even sorted input walks the whole list every time.
+
+**Space.** Nodes are relinked, not copied: **O(1)**.
+</Complexity>
+
+## Approach 2: Check the sorted tail first
+
+Keep a pointer to the sorted list's last node. If the next node is at least as big, link it on the end without a walk.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Still **O(n²)** in the worst case (reverse-sorted input), but **O(n)** when the input is already sorted.
+
+**Space.** **O(1)**.
+</Complexity>
+
+For a faster sort, see Sort List, which merge-sorts in O(n log n).
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Insert from front | O(n²) | O(1) | Always walk from the dummy |
+| Tail check first | O(n²), O(n) if sorted | O(1) | Skip the walk when it goes last |
+
+<GrowthChart client:visible series={growth} />
+
+The chart uses already-sorted input, where the tail check shines.
+
+## Common mistakes
+
+- **Losing the rest of the list.** Save `curr.next` before relinking `curr`.
+- **Using `<` instead of `≤` while walking.** Either sorts, but `≤` keeps equal values in their original order.
+
+## Related problems
+
+- [Sort List](/dsa/sort-list/). Merge sort for O(n log n).
+- [Merge Two Sorted Lists](/dsa/merge-two-sorted-lists/). Linking nodes in order with a dummy.

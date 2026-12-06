@@ -1,0 +1,75 @@
+---
+title: Design HashSet
+leetcode: { number: 705, url: "https://leetcode.com/problems/design-hashset/" }
+difficulty: Easy
+topics: [Hash map, Design, Linked list]
+added: 2026-12-06
+summary: "Build a set of whole numbers without a built-in hash table. Goes from one list searched every time to buckets chosen by key mod B."
+insight: "key mod B decides which of B buckets a key lives in, so add, remove and contains only search one short bucket."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(1) average per call", space: "O(n + B)" }
+view: focus
+brief: "Implement add(key), remove(key) and contains(key) for a set of whole numbers without using a built-in hash set."
+tabs:
+  - { id: list, name: "One list", time: "O(n) per call", space: "O(n)" }
+  - { id: buckets, name: "Buckets", time: "O(1) average", space: "O(n + B)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a set of whole numbers without any built-in hash table:
+
+- `add(key)` puts the key in the set (once, even if added again).
+- `remove(key)` takes it out if present.
+- `contains(key)` says whether it's there.
+
+`add 4, add 9, add 14, contains 9, add 4, remove 9, contains 9, contains 14` answers `true, false, true`.
+
+## The key question
+
+> **How do you make "is it there?" fast without searching everything?**
+
+Agree in advance where each key lives: bucket `key mod B`. Then only that bucket needs a look.
+
+## Approach 1: One list of keys
+
+Keep all keys in one list; every operation searches it.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** A full search: **O(n)** per call.
+
+**Space.** **O(n)**.
+</Complexity>
+
+## Approach 2: Buckets with chaining (optimal)
+
+Make `B` buckets, each a short list. Every operation goes to `buckets[key mod B]`. Keys that share a bucket are
+chained in its list.
+
+<Complexity time="O(1) average" space="O(n + B)">
+**Time.** One bucket: **O(1)** on average when B grows with n; O(n) if every key collides.
+
+**Space.** **O(n + B)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| One list | O(n) per call | O(n) | Search everything |
+| Buckets | **O(1) average** | O(n + B) | Search one bucket |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding duplicates.** Check the bucket before pushing.
+- **Assuming one key per bucket.** Different keys collide; keep a list in each bucket.
+
+## Related problems
+
+- [Design HashMap](/dsa/design-hashmap/). The same buckets, with values.
+- [Contains Duplicate](/dsa/contains-duplicate/). A set in action.

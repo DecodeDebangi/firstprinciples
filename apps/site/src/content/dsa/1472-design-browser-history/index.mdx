@@ -1,0 +1,79 @@
+---
+title: Design Browser History
+leetcode: { number: 1472, url: "https://leetcode.com/problems/design-browser-history/" }
+difficulty: Medium
+topics: [Linked list, Design, Stack]
+added: 2026-12-06
+summary: "Model a browser tab's history with visit, back and forward. Goes from a doubly linked list of pages to an array with a current index and a last index, O(1) per call."
+insight: "Keep pages in an array with cur (where you are) and last (how far forward you can go). Visiting writes at cur + 1 and sets last there, cutting off the old forward pages."
+reads: [arrays-and-indices, stack-patterns]
+best: { time: "O(1) per call", space: "O(n)" }
+view: focus
+brief: "Start on a homepage. visit(url) opens a page and clears forward history; back(steps) and forward(steps) move at most that far and return the page you land on."
+tabs:
+  - { id: list, name: "Linked list", time: "O(steps) per move", space: "O(n)" }
+  - { id: array, name: "Array + indexes", time: "O(1) per call", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A browser tab starts on a homepage:
+
+- `visit(url)` goes to `url` from the current page. Any forward history is cleared.
+- `back(steps)` moves back up to `steps` pages (stopping at the first) and returns the current page.
+- `forward(steps)` moves forward up to `steps` pages (stopping at the latest) and returns the current page.
+
+Starting on `home`: `visit news, visit blog, visit shop, back 1, back 1, forward 1, visit mail, forward 2, back 3`
+returns `blog, news, blog, mail, home` for the five moves.
+
+## The key question
+
+> **What does a visit do to the pages ahead of you?**
+
+It cuts them off. So the history is always one line of pages, and all you need is where you are and where the line
+ends.
+
+## Approach 1: Doubly linked list of pages
+
+Each page links to the previous and next. `visit` links a new node after `cur` (dropping the old forward part);
+`back` and `forward` follow links one step at a time.
+
+<Complexity time="O(steps) per move" space="O(n)">
+**Time.** visit is **O(1)**; back and forward walk one node per step: **O(steps)**.
+
+**Space.** One node per page: **O(n)**.
+</Complexity>
+
+## Approach 2: Array with cur and last (optimal)
+
+Store pages in an array. `visit` does `cur += 1`, writes the page there, and sets `last ← cur`. `back` sets
+`cur ← max(0, cur - steps)`, `forward` sets `cur ← min(last, cur + steps)`.
+
+<Complexity time="O(1) per call" space="O(n)">
+**Time.** Index arithmetic: **O(1)** per call (an array append is O(1) on average).
+
+**Space.** **O(n)** pages.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Linked list | O(steps) per move | O(n) | Walk the links |
+| Array + indexes | **O(1) per call** | O(n) | Jump by arithmetic |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Keeping forward pages after a visit.** `forward` must not reach pages from before the visit; that's what `last`
+  is for.
+- **Moving past the ends.** Clamp to the homepage and to `last`.
+
+## Related problems
+
+- [LRU Cache](/dsa/lru-cache/). Another design built on a doubly linked list.
+- [Min Stack](/dsa/min-stack/). A design question about keeping extra state per operation.

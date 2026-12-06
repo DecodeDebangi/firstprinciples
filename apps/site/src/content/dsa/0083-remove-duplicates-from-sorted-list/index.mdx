@@ -1,0 +1,70 @@
+---
+title: Remove Duplicates from Sorted List
+leetcode: { number: 83, url: "https://leetcode.com/problems/remove-duplicates-from-sorted-list/" }
+difficulty: Easy
+topics: [Linked list]
+added: 2026-12-06
+summary: "Keep one node per value in a sorted linked list. Goes from building a fresh list of distinct values to unlinking equal neighbours in place."
+insight: "In a sorted list, copies sit next to each other. Compare each node with its next and unlink the next while it matches."
+reads: [two-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "The list is sorted. Remove nodes so each value appears once, and return the head."
+tabs:
+  - { id: rebuild, name: "Rebuild", time: "O(n)", space: "O(n)" }
+  - { id: skip, name: "Unlink in place", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given the head of a sorted linked list, remove nodes so that every value appears exactly once, and return the head.
+
+`1 → 1 → 2 → 3 → 3 → 3 → 5` becomes `1 → 2 → 3 → 5`.
+
+## The key question
+
+> **Where can a node's copies be?**
+
+Right after it. Sorting puts every copy of a value in one run, so checking `curr.next` is enough.
+
+## Approach 1: Collect distinct values, build a new list
+
+Walk the list with a set, keep each first occurrence, then build a new list from them.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One walk and one build: **O(n)**.
+
+**Space.** The set and the new nodes: **O(n)**. It also ignores that the list is sorted.
+</Complexity>
+
+## Approach 2: Unlink equal neighbours in place (optimal)
+
+While `curr.next` has the same value as `curr`, set `curr.next ← curr.next.next`. When they differ, move `curr` on.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Each step either unlinks a node or moves past one: **O(n)**.
+
+**Space.** One pointer: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+Both take O(n) time, so the growth chart is left out; the difference is space.
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Rebuild | O(n) | O(n) | Copy the distinct values |
+| Unlink in place | O(n) | **O(1)** | Copies are neighbours |
+
+## Common mistakes
+
+- **Moving curr after unlinking.** With three copies in a row, the third would survive.
+- **Not checking `curr.next ≠ none`.** The last node has nothing after it.
+
+## Related problems
+
+- [Remove Duplicates from Sorted Array](/dsa/remove-duplicates-from-sorted-array/). The same idea in an array.
+- [Remove Linked List Elements](/dsa/remove-linked-list-elements/). Unlinking by value.

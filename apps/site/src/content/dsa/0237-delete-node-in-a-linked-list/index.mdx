@@ -1,0 +1,72 @@
+---
+title: Delete Node in a Linked List
+leetcode: { number: 237, url: "https://leetcode.com/problems/delete-node-in-a-linked-list/" }
+difficulty: Medium
+topics: [Linked list]
+added: 2026-12-06
+summary: "Remove a node from a linked list when you're handed only that node, not the head. Goes from shifting every later value back to copying the next value and unlinking the next node."
+insight: "You can't reach the node before, so don't unlink this one. Copy the next node's value into it and unlink the next node instead."
+reads: [arrays-and-indices]
+best: { time: "O(1)", space: "O(1)" }
+view: focus
+brief: "You're given one node of a linked list (never the last), but not the head. Delete its value from the list. Values are all different."
+tabs:
+  - { id: shift, name: "Shift values", time: "O(n)", space: "O(1)" }
+  - { id: copy, name: "Copy next", time: "O(1)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're handed one node of a singly linked list, but not the head. The node is never the last one, and all values are
+different. Delete it: afterwards the list should read the same as before, minus that node's value.
+
+In `6 → 2 → 9 → 4 → 7`, given the 2 node, the list should become `6 → 9 → 4 → 7`.
+
+## The key question
+
+> **Without the node before it, what can you change?**
+
+Only this node and the ones after it. So make this node *look like* the next one, and remove the next one, which you
+can reach.
+
+## Approach 1: Shift every later value back
+
+Copy each later value one node back, then drop the final node.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every node after the given one: **O(n)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Become the next node (optimal)
+
+`node.val ← node.next.val`, then `node.next ← node.next.next`.
+
+<Complexity time="O(1)" space="O(1)">
+**Time.** Two assignments: **O(1)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Shift values | O(n) | O(1) | Move everything back |
+| Copy next | **O(1)** | O(1) | Only the next node changes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Looking for the previous node.** There's no way back in a singly linked list.
+- **Forgetting it's the next node that leaves.** The given node object stays in the list with a new value.
+
+## Related problems
+
+- [Remove Linked List Elements](/dsa/remove-linked-list-elements/). Removing with access to the whole list.
+- [Remove Duplicates from Sorted List](/dsa/remove-duplicates-from-sorted-list/). Unlinking the next node.

@@ -1,0 +1,72 @@
+---
+title: Middle of the Linked List
+leetcode: { number: 876, url: "https://leetcode.com/problems/middle-of-the-linked-list/" }
+difficulty: Easy
+topics: [Linked list, Two pointers]
+added: 2026-12-06
+summary: "Return the middle node of a linked list (the second one when there are two). Goes from counting and walking again to slow and fast pointers in one pass."
+insight: "Move one pointer two steps for every one step of another. When the fast one reaches the end, the slow one is halfway."
+reads: [fast-and-slow-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return the middle node of the list. With an even number of nodes, return the second of the two middle ones."
+tabs:
+  - { id: count, name: "Count, then walk", time: "O(n)", space: "O(1)" }
+  - { id: fast, name: "Slow and fast", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given the head of a linked list, return its middle node. If the list has an even number of nodes, there are two
+middles; return the second.
+
+For `4 → 7 → 1 → 8 → 2 → 6` the middles are 1 and 8, so return the 8.
+
+## The key question
+
+> **How do you find "halfway" without knowing the length?**
+
+Send two pointers at different speeds. When the fast one has done the whole list, the slow one has done half.
+
+## Approach 1: Count, then walk half
+
+Walk once to count `n`, then walk `floor(n / 2)` steps from the head.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** n steps to count plus n/2 to walk: **O(n)**, about 1.5n steps.
+
+**Space.** A counter and a pointer: **O(1)**.
+</Complexity>
+
+## Approach 2: Slow and fast pointers (optimal)
+
+Both start at the head. Each round, `slow` moves one node and `fast` moves two. Stop when `fast` is `none` or on the
+last node; `slow` is the middle.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** fast crosses the list once: **O(n)**, about n steps.
+
+**Space.** Two pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count, then walk | O(n) | O(1) | Two walks |
+| Slow and fast | O(n) | O(1) | One walk, two speeds |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Checking only `fast.next`.** When `fast` is already `none`, `fast.next` fails; check `fast` first.
+- **Returning the first middle.** Stopping when `fast.next.next` is `none` gives the first; this problem wants the second.
+
+## Related problems
+
+- [Linked List Cycle](/dsa/linked-list-cycle/). Two speeds again, to detect a loop.
+- [Delete the Middle Node of a Linked List](/dsa/delete-the-middle-node-of-a-linked-list/). Find the middle, then unlink it.

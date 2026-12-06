@@ -1,0 +1,73 @@
+---
+title: Delete the Middle Node of a Linked List
+leetcode: { number: 2095, url: "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/" }
+difficulty: Medium
+topics: [Linked list, Two pointers]
+added: 2026-12-06
+summary: "Remove the middle node (index floor(n / 2)) of a linked list. Goes from counting and walking again to slow and fast pointers that stop one node early."
+insight: "To unlink a node you need the one before it. Give the fast pointer a two-node head start, and slow stops right before the middle."
+reads: [fast-and-slow-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Remove the node at index floor(n / 2), counting from 0, and return the head."
+tabs:
+  - { id: count, name: "Count, then walk", time: "O(n)", space: "O(1)" }
+  - { id: fast, name: "Slow and fast", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given the head of a linked list with `n` nodes, remove the node at index `floor(n / 2)` (counting from 0) and return
+the head. A one-node list becomes empty.
+
+`5 → 3 → 9 → 1 → 6 → 2 → 8` has 7 nodes, so remove index 3 (the 1): `5 → 3 → 9 → 6 → 2 → 8`.
+
+## The key question
+
+> **How do you stop one node before the middle in a single walk?**
+
+Give the fast pointer a head start of two nodes. Then the slow pointer lags exactly one node behind where it would
+otherwise stop.
+
+## Approach 1: Count, then stop before the middle
+
+Count `n`, then walk `floor(n / 2) - 1` steps from the head and unlink `prev.next`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** A full walk plus a half walk: **O(n)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Slow and fast, one node behind (optimal)
+
+Start `slow` at the head and `fast` two nodes ahead. Move them one and two nodes at a time until `fast` can't move two
+more. Then `slow.next` is the middle: set `slow.next ← slow.next.next`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One walk: **O(n)**.
+
+**Space.** Two pointers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count, then walk | O(n) | O(1) | Two walks |
+| Slow and fast | O(n) | O(1) | One walk, stop one early |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Stopping on the middle.** In a singly linked list you can't unlink a node from itself; stop on the node before it.
+- **Forgetting one node.** `head.next.next` doesn't exist; handle that case first.
+
+## Related problems
+
+- [Middle of the Linked List](/dsa/middle-of-the-linked-list/). Find the middle without removing it.
+- [Remove Nth Node From End of List](/dsa/remove-nth-node-from-end-of-list/). A head start to stop before the target.

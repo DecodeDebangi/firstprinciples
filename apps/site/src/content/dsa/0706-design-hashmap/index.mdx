@@ -1,0 +1,79 @@
+---
+title: Design HashMap
+leetcode: { number: 706, url: "https://leetcode.com/problems/design-hashmap/" }
+difficulty: Easy
+topics: [Hash map, Design, Linked list]
+added: 2026-12-06
+summary: "Build a key → value map without a built-in hash table. Goes from one list of pairs searched every time to buckets chosen by key mod B, each a short chain."
+insight: "Use key mod B to pick one of B buckets and keep each bucket's pairs in a short list. An operation only searches one bucket."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(1) average per call", space: "O(n + B)" }
+view: focus
+brief: "Implement put(key, value), get(key) (or -1) and remove(key) without using a built-in hash map."
+tabs:
+  - { id: pairs, name: "One list", time: "O(n) per call", space: "O(n)" }
+  - { id: buckets, name: "Buckets", time: "O(1) average", space: "O(n + B)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Build a map from whole-number keys to values without any built-in hash table:
+
+- `put(key, value)` adds the key, or updates its value if it's already there.
+- `get(key)` returns the value, or `-1` if the key is missing.
+- `remove(key)` deletes the key if present.
+
+`put 3 30, put 8 80, put 12 5, get 8, put 3 33, remove 8, get 8, get 3` returns `80, -1, 33` for the three gets.
+
+## The key question
+
+> **How do you avoid searching every key on every call?**
+
+Decide up front where a key can live. `key mod B` sends each key to one of B buckets, so only that bucket needs
+searching.
+
+## Approach 1: One list of pairs
+
+Keep all `[key, value]` pairs in one list and search it each time.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** A full search: **O(n)** per call.
+
+**Space.** One pair per key: **O(n)**.
+</Complexity>
+
+## Approach 2: Buckets with chaining (optimal)
+
+Make `B` buckets, each a short list. Every operation works only on `buckets[key mod B]`. Keys that land in the same
+bucket are *chained* in its list. Real hash maps also grow `B` when the buckets get full, keeping lists short.
+
+<Complexity time="O(1) average" space="O(n + B)">
+**Time.** One bucket's list, about n / B pairs: **O(1)** on average when B grows with n. Worst case, all keys in one
+bucket: O(n).
+
+**Space.** The pairs plus the bucket array: **O(n + B)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| One list | O(n) per call | O(n) | Search everything |
+| Buckets | **O(1) average** | O(n + B) | Search one short bucket |
+
+<GrowthChart client:visible series={growth} />
+
+The chart uses keys 0, 1, 2, … with 5 fixed buckets, so each bucket grows as n / 5; a real map would also grow B.
+
+## Common mistakes
+
+- **Adding a second pair on update.** `put` on an existing key must change its value, not append another pair.
+- **Ignoring collisions.** Different keys share buckets; compare keys, not just bucket numbers.
+
+## Related problems
+
+- [Design HashSet](/dsa/design-hashset/). The same buckets, keys only.
+- [LRU Cache](/dsa/lru-cache/). A hash map paired with a linked list.

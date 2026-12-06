@@ -1,0 +1,74 @@
+---
+title: Sort List
+leetcode: { number: 148, url: "https://leetcode.com/problems/sort-list/" }
+difficulty: Medium
+topics: [Linked list, Sorting, Two pointers]
+added: 2026-12-06
+summary: "Sort a linked list in O(n log n). Goes from copying the values into an array to merge sorting the list itself."
+insight: "Split the list at its middle, sort both halves, and merge them by relinking nodes. Merging is cheap on a list: no shifting, no extra array."
+reads: [sorting-as-a-tool, recursion, fast-and-slow-pointers]
+best: { time: "O(n log n)", space: "O(log n)" }
+view: focus
+brief: "Sort the linked list in increasing order and return its head."
+tabs:
+  - { id: array, name: "Via an array", time: "O(n log n)", space: "O(n)" }
+  - { id: merge, name: "Merge sort", time: "O(n log n)", space: "O(log n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given the head of a linked list, sort it in increasing order and return the head, in O(n log n) time.
+
+`5 → 2 → 8 → 1 → 4` becomes `1 → 2 → 4 → 5 → 8`.
+
+## The key question
+
+> **Which O(n log n) sort works well without indexes?**
+
+Merge sort. Finding the middle takes slow and fast pointers, and merging two sorted lists only relinks nodes.
+
+## Approach 1: Copy, sort, write back
+
+Copy the values into an array, sort it, and write the values back into the nodes in order.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort: **O(n log n)**.
+
+**Space.** The array copy: **O(n)**.
+</Complexity>
+
+## Approach 2: Merge sort the list (optimal)
+
+If the list has 0 or 1 nodes, it's sorted. Otherwise find the middle with slow and fast pointers, cut the list after
+it, sort both halves recursively, and merge them with a dummy node and a tail pointer.
+
+<Complexity time="O(n log n)" space="O(log n)">
+**Time.** log n levels of halving; every level merges n nodes in total: **O(n log n)**.
+
+**Space.** No new nodes; the recursion is **O(log n)** deep. A bottom-up version (merging runs of 1, 2, 4, …) gets
+this to O(1).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Via an array | O(n log n) | O(n) | Sort somewhere easier |
+| Merge sort | O(n log n) | **O(log n)** | Relink nodes in place |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Picking the second middle in a 2-node list.** Then the left half is the whole list and the recursion never ends;
+  choose the first middle (start `fast` at `head.next`).
+- **Forgetting to cut.** Without `mid.next ← none`, the left half still runs into the right.
+
+## Related problems
+
+- [Merge Two Sorted Lists](/dsa/merge-two-sorted-lists/). The merge step.
+- [Insertion Sort List](/dsa/insertion-sort-list/). A simpler O(n²) sort.
+- [Middle of the Linked List](/dsa/middle-of-the-linked-list/). Finding where to split.

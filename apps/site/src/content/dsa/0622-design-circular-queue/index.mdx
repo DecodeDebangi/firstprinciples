@@ -1,0 +1,79 @@
+---
+title: Design Circular Queue
+leetcode: { number: 622, url: "https://leetcode.com/problems/design-circular-queue/" }
+difficulty: Medium
+topics: [Linked list, Design, Queue]
+added: 2026-12-06
+summary: "Build a fixed-size queue whose space is reused as items leave. Goes from an array that shifts on every dequeue to a ring buffer with a head index and a count."
+insight: "Treat a fixed array as a ring: the next free slot is (head + count) mod k. Removing from the front just moves head, so nothing ever shifts."
+reads: [stacks-queues-monotonic, arrays-and-indices]
+best: { time: "O(1) per call", space: "O(k)" }
+view: focus
+brief: "Implement a queue of capacity k: enQueue, deQueue, Front, Rear, isEmpty and isFull, each O(1)."
+tabs:
+  - { id: shift, name: "Shifting array", time: "O(k) per dequeue", space: "O(k)" }
+  - { id: ring, name: "Ring buffer", time: "O(1) per call", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Implement a first-in, first-out queue that holds at most `k` items:
+
+- `enQueue(x)` adds `x` at the back; returns `false` if full.
+- `deQueue()` removes the front item; returns `false` if empty.
+- `Front()` and `Rear()` return the front and back items, or `-1` if empty.
+- `isEmpty()` and `isFull()`.
+
+With `k = 3`: `enqueue 4, enqueue 8, enqueue 2, enqueue 6, dequeue, enqueue 6, front, rear, dequeue, isfull` returns
+`true, true, true, false, true, true, 8, 6, true, false`.
+
+## The key question
+
+> **How do you remove from the front without moving the rest?**
+
+Don't move anything: move the front marker. With a fixed array, the slots freed at the start get reused by wrapping
+the back around to them.
+
+## Approach 1: Array that shifts on dequeue
+
+A plain array with the front at index 0. `deQueue` removes index 0 and shifts every item left.
+
+<Complexity time="O(k) per dequeue" space="O(k)">
+**Time.** Shifting: **O(k)** per dequeue; everything else O(1).
+
+**Space.** **O(k)**.
+</Complexity>
+
+## Approach 2: Ring buffer with head and count (optimal)
+
+Keep an array of `k` slots, `head` (the front's slot) and `count`. The back is `(head + count - 1) mod k`, and a new
+item goes in `(head + count) mod k`. `deQueue` does `head ← (head + 1) mod k` and `count -= 1`.
+
+<Complexity time="O(1) per call" space="O(k)">
+**Time.** Arithmetic only: **O(1)** per call.
+
+**Space.** **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Shifting array | O(k) per dequeue | O(k) | Front fixed at index 0 |
+| Ring buffer | **O(1) per call** | O(k) | Front moves, slots wrap |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Telling full from empty with head and tail alone.** They meet in both cases; keep a count (or leave one slot
+  unused).
+- **Forgetting the wrap.** Every index must be taken `mod k`.
+
+## Related problems
+
+- [Implement Queue using Stacks](/dsa/implement-queue-using-stacks/). Another way to build a queue.
+- [Design Browser History](/dsa/design-browser-history/). A design kept O(1) with indexes.
