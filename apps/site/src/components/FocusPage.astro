@@ -6,7 +6,8 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { QuizQuestion } from "@firstprinciples/ui";
-import { allTopics, homeTopic, topicSlug } from "../data/roadmap";
+import { allTopics, homeTopic, practisedTopics, topicSlug } from "../data/roadmap";
+import { planOrder } from "../lib/plan";
 import FocusLesson, { type LessonInfo } from "./FocusLesson.tsx";
 
 interface Props { p: CollectionEntry<"dsa">; background: CollectionEntry<"concepts">[] }
@@ -15,10 +16,10 @@ const folder = p.filePath!.split("/").at(-2)!;
 const quizzes = import.meta.glob<{ questions: QuizQuestion[] }>("../content/dsa/*/quiz.ts", { eager: true });
 
 const home = homeTopic(p.data.topics)!;
-const rank = { Easy: 0, Medium: 1, Hard: 2 };
 const problems = await getCollection("dsa");
-const byTopic = (t: typeof home) => problems.filter((q) => homeTopic(q.data.topics) === t)
-  .sort((a, b) => rank[a.data.difficulty] - rank[b.data.difficulty] || a.data.leetcode.number - b.data.leetcode.number);
+// Same order as the topic page's practice plan, keeping only the problems that live under this topic.
+const byTopic = (t: typeof home) => planOrder(problems.filter((q) => practisedTopics(q.data.topics).includes(t)))
+  .filter((q) => homeTopic(q.data.topics) === t);
 const path = byTopic(home);
 const next = path[path.findIndex((q) => q.id === p.id) + 1];
 const topics = allTopics.map((t) => ({ t, list: byTopic(t) })).filter((x) => x.list.length);
