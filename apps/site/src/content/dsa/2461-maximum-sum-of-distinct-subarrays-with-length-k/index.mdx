@@ -1,0 +1,74 @@
+---
+title: Maximum Sum of Distinct Subarrays With Length K
+leetcode: { number: 2461, url: "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/" }
+difficulty: Medium
+topics: [Sliding window, Hash map]
+added: 2026-12-06
+summary: "Find the biggest sum of k consecutive numbers that are all different. Goes from checking every window from scratch to sliding one window with a count map."
+insight: "Slide a window of k with a running sum and a count per value. The window is all different exactly when the map has k keys."
+reads: [hashing-patterns, prefix-sums]
+best: { time: "O(n)", space: "O(k)" }
+view: focus
+brief: "Among all runs of k consecutive numbers with no repeats, return the biggest sum, or 0 if there are none."
+tabs:
+  - { id: brute, name: "Every window", time: "O(n·k)", space: "O(k)" }
+  - { id: window, name: "Sliding counts", time: "O(n)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given `nums` and a length `k`, look at every run of `k` consecutive numbers in which no value repeats. Return the
+biggest sum among them, or `0` if no run qualifies.
+
+In `[4, 2, 4, 5, 1, 5, 3]` with `k = 3`, the runs `2 4 5`, `4 5 1` and `1 5 3` qualify, and the biggest sum is 11.
+
+## The key question
+
+> **How can a window know it has no repeats without rechecking all k numbers?**
+
+Keep a count per value as numbers enter and leave. The window has no repeats exactly when there are k different
+values in the map.
+
+## Approach 1: Check every window
+
+For each start, build a set and a sum of the k numbers.
+
+<Complexity time="O(n·k)" space="O(k)">
+**Time.** k steps for each of the n - k + 1 windows: **O(n·k)**.
+
+**Space.** The set: **O(k)**.
+</Complexity>
+
+## Approach 2: Slide with counts and a running sum (optimal)
+
+Add the number entering on the right to the sum and the map; once the window is longer than k, subtract the
+number leaving on the left and lower its count, removing it at zero. When the window is k long and the map has k
+keys, compare the sum with the best.
+
+<Complexity time="O(n)" space="O(k)">
+**Time.** Constant work as each number enters and leaves: **O(n)**.
+
+**Space.** The map holds at most k + 1 values: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every window | O(n·k) | O(k) | Rebuild each window |
+| Sliding counts | **O(n)** | O(k) | One in, one out |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Leaving zero counts in the map.** The key count then includes values no longer in the window.
+- **Checking before the window is full.** The first k - 1 positions don't make a window yet.
+
+## Related problems
+
+- [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](/dsa/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/). A fixed window with a running sum.
+- [Contains Duplicate II](/dsa/contains-duplicate-ii/). Repeats inside a sliding window.

@@ -1,0 +1,73 @@
+---
+title: Frequency of the Most Frequent Element
+leetcode: { number: 1838, url: "https://leetcode.com/problems/frequency-of-the-most-frequent-element/" }
+difficulty: Medium
+topics: [Sliding window, Sorting, Prefix sum]
+added: 2026-12-06
+summary: "With at most k single-step increases, make some value appear as often as possible. Goes from reaching left from every target to one sliding window over the sorted array."
+insight: "Sort, then a window can all become its right end for right end × length - sum. Shrink from the left whenever that is more than k."
+reads: [sorting-as-a-tool, prefix-sums]
+best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+brief: "One operation adds 1 to any number. With at most k operations, how many copies of the same value can nums end up with?"
+tabs:
+  - { id: brute, name: "Reach left", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "Sliding window", time: "O(n log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+One operation adds 1 to any number in `nums`. Using at most `k` operations in total, make some value appear as many
+times as possible, and return that count.
+
+From `[3, 9, 6, 1, 7]` with `k = 5`, raise 3 to 7 (4 operations) and 6 to 7 (1 operation): three 7s.
+
+## The key question
+
+> **Which numbers should be raised to a given target?**
+
+The ones just below it. After sorting, those are its left neighbours, and the group to raise is always one window
+ending at the target.
+
+## Approach 1: Sort, then reach left from each target
+
+For each number as the target, walk left adding the cost of raising each neighbour until the budget runs out.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Up to n steps left for each of n targets: **O(n²)**, plus O(n log n) to sort.
+
+**Space.** Sorting in place: **O(1)** extra.
+</Complexity>
+
+## Approach 2: Sort, then slide a window (optimal)
+
+Grow the window to the right, keeping its sum. Making every number equal the right end costs
+`nums[right] × length - sum`. While that is more than `k`, drop the leftmost number.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** Sorting is **O(n log n)**; the window moves each edge at most n times: O(n).
+
+**Space.** **O(1)** beyond the sort.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Reach left | O(n²) | O(1) | Each target starts over |
+| Sliding window | **O(n log n)** | O(1) | The left edge only moves forward |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting to sort.** The cheapest numbers to raise must sit next to the target.
+- **Overflow.** `nums[right] × length` can pass 32 bits; use a wider type.
+
+## Related problems
+
+- [Longest Repeating Character Replacement](/dsa/longest-repeating-character-replacement/). A window limited by a budget of changes.
+- [Max Consecutive Ones III](/dsa/max-consecutive-ones-iii/). Shrink when the budget is spent.

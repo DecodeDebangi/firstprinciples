@@ -1,0 +1,87 @@
+---
+title: Count Number of Nice Subarrays
+leetcode: { number: 1248, url: "https://leetcode.com/problems/count-number-of-nice-subarrays/" }
+difficulty: Medium
+topics: [Sliding window, Prefix sum, Hash map]
+added: 2026-12-06
+summary: "Count the runs of an array that contain exactly k odd numbers. Goes from counting from every start, to a map of odd counts, to two at-most windows."
+insight: "Only odd or even matters, so this is counting runs with sum k in a 0/1 array. Exactly k is at most k minus at most k - 1."
+reads: [prefix-sums, two-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "A run of consecutive numbers is nice if exactly k of them are odd. Count the nice runs."
+tabs:
+  - { id: brute, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: prefix, name: "Odd-count map", time: "O(n)", space: "O(n)" }
+  - { id: window, name: "Two windows", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an array of integers and a number `k`, call a run of consecutive numbers *nice* if exactly `k` of its numbers
+are odd. Count the nice runs.
+
+`[3, 2, 5, 4, 6, 7]` with `k = 2` has 5 nice runs: `3 2 5`, `3 2 5 4`, `3 2 5 4 6`, `2 5 4 6 7` and `5 4 6 7`.
+
+## The key question
+
+> **What does this look like if every number becomes 1 (odd) or 0 (even)?**
+
+Counting runs whose 0/1 sum is exactly `k`. That's the same problem as Binary Subarrays With Sum, with the same
+tools.
+
+## Approach 1: Count odds from every start
+
+From each start, grow the run and count each end where the odd count is exactly `k`.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n starts, up to n ends: **O(n²)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Odd counts so far in a map
+
+Track how many odd numbers you've seen so far, and how many earlier points had each count (count 0 once, at the
+very start). A run ending here is nice when it starts after a point with `odds - k` odd numbers.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One lookup per number: **O(n)**.
+
+**Space.** Up to n + 1 counts in the map: **O(n)**.
+</Complexity>
+
+## Approach 3: At most k minus at most k - 1 (optimal)
+
+`atMost(g)` slides a window that shrinks while it holds more than `g` odd numbers and adds `right - left + 1` runs
+per end. The answer is `atMost(k) - atMost(k - 1)`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Two passes, both edges moving forward: **O(n)**.
+
+**Space.** A few counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every start | O(n²) | O(1) | Re-count each run |
+| Odd-count map | O(n) | O(n) | Earlier points with odds - k |
+| Two windows | **O(n)** | **O(1)** | Exactly = at most minus at most |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Shrinking to "exactly k".** Even numbers on the left let several starts work for one end; one window can't
+  count them all.
+- **Negative numbers.** `-3 % 2` is `-1` in many languages; test oddness with `x % 2 ≠ 0`.
+
+## Related problems
+
+- [Binary Subarrays With Sum](/dsa/binary-subarrays-with-sum/). The same problem on 0s and 1s.
+- [Subarrays with K Different Integers](/dsa/subarrays-with-k-different-integers/). The at-most trick with distinct values.

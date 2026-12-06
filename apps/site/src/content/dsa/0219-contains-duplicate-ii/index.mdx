@@ -1,0 +1,73 @@
+---
+title: Contains Duplicate II
+leetcode: { number: 219, url: "https://leetcode.com/problems/contains-duplicate-ii/" }
+difficulty: Easy
+topics: [Sliding window, Hash map]
+added: 2026-12-06
+summary: "Say whether some value appears twice within k places of itself. Goes from looking back k places for every number to sliding a set of the last k numbers."
+insight: "Only the last k numbers can pair with the current one, so keep exactly those in a set and drop the oldest as you move."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(n)", space: "O(k)" }
+view: focus
+brief: "Return true if two equal numbers sit at most k positions apart in nums."
+tabs:
+  - { id: brute, name: "Look back k", time: "O(n·k)", space: "O(1)" }
+  - { id: window, name: "Window set", time: "O(n)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an array `nums` and a number `k`, return `true` if some value appears at two positions `i` and `j` with
+`|i - j| ≤ k`, and `false` otherwise.
+
+In `[5, 2, 8, 3, 2, 3]` with `k = 2`, the 2s are 3 places apart (too far), but the 3s are 2 apart, so the answer
+is `true`.
+
+## The key question
+
+> **Which earlier numbers can still pair with the current one?**
+
+Only the last k. Everything older is too far away now and for every later number too.
+
+## Approach 1: Look back k places
+
+For each position, compare with the k numbers before it.
+
+<Complexity time="O(n·k)" space="O(1)">
+**Time.** Up to k comparisons per number: **O(n·k)**.
+
+**Space.** Two indexes: **O(1)**.
+</Complexity>
+
+## Approach 2: A set of the last k numbers (optimal)
+
+Slide a window of the last k numbers, kept in a set. Check the current number against the set, add it, and if the
+set holds more than k, remove the number that just fell k + 1 places behind.
+
+<Complexity time="O(n)" space="O(k)">
+**Time.** One check, one add and at most one remove per number: **O(n)**.
+
+**Space.** At most k numbers in the set: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Look back k | O(n·k) | O(1) | Re-check the same numbers |
+| Window set | **O(n)** | O(k) | Remember only what can still match |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Checking after adding.** Test `nums[j]` against the set before adding it, or it always finds itself.
+- **Removing the wrong number.** When the set holds k + 1, the one to drop is `nums[j - k]`.
+
+## Related problems
+
+- [Contains Duplicate](/dsa/contains-duplicate/). Any distance counts.
+- [Longest Substring Without Repeating Characters](/dsa/longest-substring-without-repeating-characters/). A window that must stay repeat-free.

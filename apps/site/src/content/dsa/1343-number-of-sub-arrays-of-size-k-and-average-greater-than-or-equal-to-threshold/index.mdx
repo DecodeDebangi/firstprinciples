@@ -1,0 +1,74 @@
+---
+title: Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold
+leetcode: { number: 1343, url: "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/" }
+difficulty: Medium
+topics: [Sliding window, Array]
+added: 2026-12-06
+summary: "Count the length-k stretches whose average is at least a threshold. Goes from adding up every window to sliding one running sum."
+insight: "Compare sums with k × threshold instead of averages, and update the sum as the window slides: add the number entering, subtract the one leaving."
+reads: [prefix-sums, arrays-and-indices]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Count how many runs of k consecutive numbers in arr have an average of at least threshold."
+tabs:
+  - { id: brute, name: "Sum every window", time: "O(n·k)", space: "O(1)" }
+  - { id: window, name: "Running sum", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an array `arr`, a length `k` and a `threshold`, count the runs of `k` consecutive numbers whose average is at
+least `threshold`.
+
+In `[3, 1, 4, 6, 2, 5, 1, 7]` with `k = 3` and `threshold = 4`, the windows `4 6 2`, `6 2 5` and `5 1 7` pass, so
+the answer is 3.
+
+## The key question
+
+> **How does a window's sum change when it moves one place?**
+
+By one number in and one number out. There's no need to add the other k - 1 again.
+
+## Approach 1: Add up every window
+
+For each start, add the k numbers and compare with `k × threshold`.
+
+<Complexity time="O(n·k)" space="O(1)">
+**Time.** k additions for each of n - k + 1 windows: **O(n·k)**.
+
+**Space.** A sum and a count: **O(1)**.
+</Complexity>
+
+## Approach 2: Slide a running sum (optimal)
+
+Add up the first window once. Then for each new right end, add `arr[right]` and subtract `arr[right - k]`, and check
+`sum ≥ k × threshold`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Two operations per move: **O(n)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sum every window | O(n·k) | O(1) | Re-add overlapping numbers |
+| Running sum | **O(n)** | O(1) | One in, one out |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Dividing to get the average.** Integer division rounds down and can wrongly fail a window; compare the sum
+  with `k × threshold`.
+- **Missing the first window.** Check it before the loop starts sliding.
+
+## Related problems
+
+- [Maximum Average Subarray I](/dsa/maximum-average-subarray-i/). The same running sum, keeping the best.
+- [Maximum Sum of Distinct Subarrays With Length K](/dsa/maximum-sum-of-distinct-subarrays-with-length-k/). A fixed window with an extra rule.

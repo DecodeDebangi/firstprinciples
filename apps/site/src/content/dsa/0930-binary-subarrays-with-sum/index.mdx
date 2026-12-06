@@ -1,0 +1,87 @@
+---
+title: Binary Subarrays With Sum
+leetcode: { number: 930, url: "https://leetcode.com/problems/binary-subarrays-with-sum/" }
+difficulty: Medium
+topics: [Sliding window, Prefix sum, Hash map]
+added: 2026-12-06
+summary: "Count the runs of a 0/1 array that add up to exactly goal. Goes from summing from every start, to prefix sums in a map, to two at-most windows."
+insight: "Counting sums of exactly goal is awkward to slide, but at most g is easy. Exactly goal is at most goal minus at most goal - 1."
+reads: [prefix-sums, two-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "nums holds only 0s and 1s. Count the non-empty runs of consecutive numbers that add up to exactly goal."
+tabs:
+  - { id: brute, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: prefix, name: "Prefix map", time: "O(n)", space: "O(n)" }
+  - { id: window, name: "Two windows", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an array of 0s and 1s and a number `goal`, count the non-empty runs of consecutive numbers whose sum is exactly
+`goal`.
+
+`[1, 0, 1, 0, 0, 1]` with `goal = 2` has 5 such runs.
+
+## The key question
+
+> **How do zeros break a simple window, and how do you get around it?**
+
+With zeros, several starts give the same sum for one end, so "shrink until the sum fits" doesn't land on one answer.
+Counting *at most* g is easy with a window, and two such counts subtract to *exactly*.
+
+## Approach 1: Sum from every start
+
+From each start, add numbers to the right and count each end where the sum equals `goal`.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n starts, up to n ends: **O(n²)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Prefix sums in a map
+
+Keep a running total and a map from each earlier total to how often it appeared (starting with total 0 once). At
+each position, runs ending here with sum `goal` match earlier totals of `sum - goal`.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One lookup and one update per number: **O(n)**.
+
+**Space.** Up to n + 1 different totals: **O(n)**.
+</Complexity>
+
+## Approach 3: At most goal minus at most goal - 1 (optimal)
+
+`atMost(g)` slides a window: add the right number, move `left` while the sum is over `g`, then every start from `left`
+to `right` works, so add `right - left + 1`. The answer is `atMost(goal) - atMost(goal - 1)`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Two passes, each moving both edges forward at most n times: **O(n)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every start | O(n²) | O(1) | Re-add each run |
+| Prefix map | O(n) | O(n) | Earlier totals of sum - goal |
+| Two windows | **O(n)** | **O(1)** | Exactly = at most minus at most |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting total 0 in the map.** Runs starting at index 0 need an "earlier total" of 0.
+- **Calling atMost(-1) with a window.** When goal is 0, `atMost(goal - 1)` must return 0.
+
+## Related problems
+
+- [Subarray Sum Equals K](/dsa/subarray-sum-equals-k/). The prefix map, with any numbers.
+- [Count Number of Nice Subarrays](/dsa/count-number-of-nice-subarrays/). The same problem in disguise.
+- [Subarrays with K Different Integers](/dsa/subarrays-with-k-different-integers/). The same at-most trick.

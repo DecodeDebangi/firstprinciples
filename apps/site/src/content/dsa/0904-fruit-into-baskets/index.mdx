@@ -1,0 +1,77 @@
+---
+title: Fruit Into Baskets
+leetcode: { number: 904, url: "https://leetcode.com/problems/fruit-into-baskets/" }
+difficulty: Medium
+topics: [Sliding window, Hash map]
+added: 2026-12-06
+summary: "Find the longest run of trees containing at most two fruit types. Goes from walking from every tree to a window that shrinks when a third type enters."
+insight: "Keep a window with at most two types and a count per type. When a third type enters, move the left edge until one type's count drops to zero."
+reads: [hashing-patterns, two-pointers]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Trees stand in a row; fruits[i] is the type of tree i. With two baskets that each hold one type, pick from a run of consecutive trees, one fruit each. What's the most fruit you can pick?"
+tabs:
+  - { id: brute, name: "From every tree", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "Two-type window", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Trees stand in a row, and `fruits[i]` is the type of fruit tree `i` grows. You have two baskets, each holding any
+amount of one type. Choose a starting tree and move right, picking one fruit from every tree, until a tree's type
+fits neither basket. Return the most fruit you can pick.
+
+Put plainly: the length of the longest run of consecutive trees with at most two types. For
+`[1, 2, 1, 3, 3, 2, 2, 3, 1]` it's 5, the run `3, 3, 2, 2, 3`.
+
+## The key question
+
+> **When a third type enters, which trees can stay?**
+
+Only those after the last tree of one of the two older types. Moving the left edge forward until a type's count
+hits zero keeps exactly those.
+
+## Approach 1: Walk from every tree
+
+From each start, walk right with a set of types and stop at the third.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Up to n trees from each of n starts: **O(n²)**.
+
+**Space.** At most three types in the set: **O(1)**.
+</Complexity>
+
+## Approach 2: Window with at most two types (optimal)
+
+Grow the window on the right, counting each type. While it holds three types, remove the leftmost tree and
+decrease its count, deleting a type when it reaches zero. After each step, the window is the longest valid run
+ending at `right`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Each tree enters once and leaves at most once: **O(n)**.
+
+**Space.** The count map never holds more than three types: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| From every tree | O(n²) | O(1) | Re-walk the same trees |
+| Two-type window | **O(n)** | O(1) | Shrink only as far as needed |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Jumping the left edge to the newest type.** In `1, 2, 1, 3`, the window after the 3 starts at the last 1,
+  not at the 3.
+- **Leaving zero counts in the map.** Then the map's size overcounts the types.
+
+## Related problems
+
+- [Longest Substring Without Repeating Characters](/dsa/longest-substring-without-repeating-characters/). Shrink when a repeat enters.
+- [Subarrays with K Different Integers](/dsa/subarrays-with-k-different-integers/). Counts windows with exactly k types.

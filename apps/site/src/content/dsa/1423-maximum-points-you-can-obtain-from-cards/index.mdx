@@ -1,0 +1,77 @@
+---
+title: Maximum Points You Can Obtain from Cards
+leetcode: { number: 1423, url: "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/" }
+difficulty: Medium
+topics: [Sliding window, Prefix sum]
+added: 2026-12-06
+summary: "Take k cards from the two ends of a row to score the most points. Goes from adding up every split to swapping one card per split."
+insight: "Every pick is l cards from the left plus k - l from the right. Moving between neighbouring splits swaps just one card, so keep a running total."
+reads: [prefix-sums, two-pointers]
+best: { time: "O(k)", space: "O(1)" }
+view: focus
+brief: "Cards lie in a row with points on each. Take exactly k cards, each from the left end or the right end. Return the most points you can collect."
+tabs:
+  - { id: brute, name: "Every split", time: "O(k²)", space: "O(1)" }
+  - { id: swap, name: "Swap one card", time: "O(k)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Cards lie in a row, each worth some points. Take exactly `k` cards; each one must come from the current left end or
+right end of the row. Return the highest total you can collect.
+
+From `[2, 9, 1, 1, 4, 3, 8]` with `k = 3`, take `2, 9` from the left and `8` from the right for 19.
+
+## The key question
+
+> **What do two neighbouring picks have in common?**
+
+All but one card on each end. Going from `l` left cards to `l - 1` gives back `cards[l - 1]` and takes one more card
+from the right.
+
+## Approach 1: Add up every split
+
+For `l` from 0 to k, add the first `l` cards and the last `k - l`.
+
+<Complexity time="O(k²)" space="O(1)">
+**Time.** k + 1 splits of k additions each: **O(k²)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Swap one card at a time (optimal)
+
+Start with the first k cards. Then, k times, give back the last left card and take the next card from the right,
+keeping the best total.
+
+The same idea from the other side: the cards *not* taken are always one run of `n - k` in the middle, so the answer
+is the total minus the smallest such window.
+
+<Complexity time="O(k)" space="O(1)">
+**Time.** k to build the first total, then k swaps: **O(k)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every split | O(k²) | O(1) | Re-add each pick |
+| Swap one card | **O(k)** | O(1) | Neighbouring picks differ by one swap |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Greedily taking the bigger end.** A small card can hide a big one behind it: `[1, 100, 2, 3]` with k = 2 needs
+  the 1 first.
+- **Off-by-one on the right card.** With `l` left cards, the right cards start at `n - (k - l)`.
+
+## Related problems
+
+- [Maximum Average Subarray I](/dsa/maximum-average-subarray-i/). A fixed window with a running sum.
+- [Minimum Size Subarray Sum](/dsa/minimum-size-subarray-sum/). A window over the middle of an array.

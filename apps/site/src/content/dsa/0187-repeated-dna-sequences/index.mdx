@@ -1,0 +1,73 @@
+---
+title: Repeated DNA Sequences
+leetcode: { number: 187, url: "https://leetcode.com/problems/repeated-dna-sequences/" }
+difficulty: Medium
+topics: [Sliding window, Hash map, String]
+added: 2026-12-06
+summary: "List every 10-letter stretch of a DNA strand that appears more than once. Goes from comparing every pair of windows to remembering each window in a set."
+insight: "Slide a fixed 10-letter window and keep every window seen in a set. Seeing one again means it repeats."
+reads: [hashing-patterns, strings-and-characters]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "A strand is a string of A, C, G and T. Return every 10-letter substring that occurs more than once, in any order."
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(n)" }
+  - { id: set, name: "Seen set", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A DNA strand is written with the letters `A`, `C`, `G` and `T`. Return every substring of exactly 10 letters that
+appears at least twice in the strand (overlapping copies count). Each one goes in the answer once.
+
+In `ACGTTACGTTACGTTG`, `ACGTTACGTT` starts at 0 and again at 5, and no other window repeats.
+
+## The key question
+
+> **Have I seen this exact window before?**
+
+A set answers that in one lookup, so each window only needs to be looked up once.
+
+## Approach 1: Compare every pair of windows
+
+Compare each 10-letter window with every later one.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** About n²/2 pairs, each a 10-letter compare: **O(n²)**.
+
+**Space.** The answer set: **O(n)**.
+</Complexity>
+
+## Approach 2: Set of windows seen (optimal)
+
+Slide the window one letter at a time. If the window is already in `seen`, add it to the answer; then add it to
+`seen`.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** n - 9 windows, each a constant 10-letter copy and lookup: **O(n)**.
+
+**Space.** Up to n - 9 windows in the set: **O(n)**. Packing each window into a number (2 bits per letter) makes
+the keys small, but the bound is the same.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair | O(n²) | O(n) | Re-compare windows |
+| Seen set | **O(n)** | O(n) | One lookup per window |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding a window to the answer every time it repeats.** Use a set for the answer too.
+- **Off-by-one on the last window.** Starts run from 0 to n - 10 inclusive.
+
+## Related problems
+
+- [Contains Duplicate II](/dsa/contains-duplicate-ii/). A set over a sliding window.
+- [Find All Anagrams in a String](/dsa/find-all-anagrams-in-a-string/). A fixed-size window over a string.

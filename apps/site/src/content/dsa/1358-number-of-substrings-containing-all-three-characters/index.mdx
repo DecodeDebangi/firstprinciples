@@ -1,0 +1,74 @@
+---
+title: Number of Substrings Containing All Three Characters
+leetcode: { number: 1358, url: "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/" }
+difficulty: Medium
+topics: [Sliding window, Hash map, String]
+added: 2026-12-06
+summary: "Count the substrings of an a/b/c string that contain all three letters. Goes from growing a substring from every start to counting a whole block of starts per end."
+insight: "If a substring has all three letters, so does every longer one around it. For each end, find the latest start that still works; all earlier starts work too."
+reads: [two-pointers, strings-and-characters]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "s uses only the letters a, b and c. Count the substrings that contain each of the three at least once."
+tabs:
+  - { id: brute, name: "From every start", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "Shrinking window", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A string `s` uses only `a`, `b` and `c`. Count its substrings (runs of consecutive letters) that contain at least
+one of each letter.
+
+`aabcbca` has 11 of them, from the short `abc` and `bca` up to the whole string.
+
+## The key question
+
+> **For a given end, which starts work?**
+
+All starts up to some point. Making a substring longer on the left never removes a letter, so once a start works,
+every earlier start works too.
+
+## Approach 1: Grow from every start
+
+From each start, extend right, tracking the letters seen, and count each end once all three are present.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n starts, up to n ends each: **O(n²)**.
+
+**Space.** A set of at most 3 letters: **O(1)**.
+</Complexity>
+
+## Approach 2: Shrink while all three are in (optimal)
+
+Move `right` along the string, counting letters in the window `left..right`. While the window holds all three, drop
+`s[left]` and move `left` forward. Afterwards, the window is missing a letter, but starting anywhere from 0 to
+`left - 1` would put it back, so add `left` to the total.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** `left` and `right` each move at most n times: **O(n)**.
+
+**Space.** Three counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| From every start | O(n²) | O(1) | Count one substring at a time |
+| Shrinking window | **O(n)** | O(1) | Count a block of starts per end |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding 1 per end.** Each end can pair with many starts; add `left`, the number of starts that work.
+- **Resetting `left`.** It never moves back: a start that failed for one end fails for every earlier end too.
+
+## Related problems
+
+- [Minimum Window Substring](/dsa/minimum-window-substring/). Shrink while the window still covers what's needed.
+- [Count Number of Nice Subarrays](/dsa/count-number-of-nice-subarrays/). Counting many subarrays per end.
