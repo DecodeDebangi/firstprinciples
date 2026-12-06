@@ -1,0 +1,72 @@
+---
+title: Sum of Subarray Ranges
+leetcode: { number: 2104, url: "https://leetcode.com/problems/sum-of-subarray-ranges/" }
+difficulty: Medium
+topics: [Monotonic stack, Array]
+added: 2026-12-06
+summary: "Add up max − min over every subarray. Goes from growing each subarray while tracking its min and max to a monotonic stack that counts how many subarrays each number is the maximum or minimum of."
+insight: "The sum of ranges is the sum of subarray maximums minus the sum of subarray minimums. Each number is the maximum of (j − k) × (i − j) subarrays, where k and i are its nearest bigger neighbours."
+reads: [monotonic-stack-patterns, stacks-queues-monotonic]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "A subarray's range is its largest number minus its smallest. Return the sum of the ranges of all subarrays of nums."
+tabs:
+  - { id: extend, name: "Grow each subarray", time: "O(n²)", space: "O(1)" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A subarray is a stretch of neighbouring numbers. Its range is its largest number minus its smallest. Return the sum
+of the ranges of every subarray of `nums`.
+
+For `[3, 1, 4, 2]`, the ranges are `0 2 3 3` (starting at 0), `0 3 3` (at 1), `0 2` (at 2) and `0` (at 3): `16`.
+
+## The key question
+
+> **Instead of asking each subarray for its max, can you ask each number how many subarrays it's the max of?**
+
+Yes. A number is the maximum of every subarray that stays between its nearest bigger neighbours. Count those, do the
+same for minimums, and subtract.
+
+## Approach 1: Grow every subarray, track min and max
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n + 1)/2 subarrays, each extended in O(1): **O(n²)**.
+
+**Space.** A few variables: **O(1)**.
+</Complexity>
+
+## Approach 2: Monotonic stack (optimal)
+
+Keep a stack of positions whose values fall from bottom to top. When `nums[i]` is at least the top's value, pop the
+top `j`: the new top `k` is its nearest bigger value on the left, and `i` the first at least as big on the right. It's
+the maximum of `(j − k) × (i − j)` subarrays. Repeat with "at most" for minimums.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Each position is pushed and popped once per pass: **O(n)**.
+
+**Space.** The stack: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Grow each subarray | O(n²) | O(1) | Visit every subarray |
+| Monotonic stack | **O(n)** | O(n) | Count each number's share |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting ties twice.** Use strictly bigger on one side and at least as big on the other.
+- **Forgetting to empty the stack.** Positions left at the end are the maximum up to the last index; `i = n` pops them.
+
+## Related problems
+
+- [Sum of Subarray Minimums](/dsa/sum-of-subarray-minimums/). The same counting, for minimums only.
+- [Daily Temperatures](/dsa/daily-temperatures/). A falling stack that finds the next bigger value.

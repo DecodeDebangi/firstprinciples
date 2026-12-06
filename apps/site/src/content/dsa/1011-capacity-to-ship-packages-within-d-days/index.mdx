@@ -1,0 +1,71 @@
+---
+title: Capacity To Ship Packages Within D Days
+leetcode: { number: 1011, url: "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/" }
+difficulty: Medium
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Find the smallest ship capacity that delivers packages in order within a number of days. Goes from trying every capacity to binary search on the capacity, with a greedy check."
+insight: "A bigger ship never needs more days, so capacities go \"too small\" then \"works\". Binary search for the boundary, checking each guess by loading greedily in order."
+reads: [binary-search-on-answers]
+best: { time: "O(n log(sum))", space: "O(1)" }
+view: focus
+brief: "Packages must ship in the given order. Each day the ship carries packages in order up to its capacity. Return the smallest capacity that ships them all within days days."
+tabs:
+  - { id: linear, name: "Try each capacity", time: "O(n·sum)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(n log(sum))", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Packages with the given `weights` must be shipped in order. Each day the ship loads packages, in order, as long as
+their total stays within its capacity. Return the smallest capacity that ships every package within `days` days.
+
+With weights `[4, 2, 5, 1, 3, 2]` and 2 days, capacity 11 works (`4 2 5` then `1 3 2`), but 10 needs three days.
+
+## The key question
+
+> **If capacity c works, does c + 1?**
+
+Yes. So the capacities split into a "too small" stretch then a "works" stretch, and binary search finds the first one
+that works, between the heaviest package and the total weight.
+
+## Approach 1: Try capacities from the heaviest package up
+
+<Complexity time="O(n·sum)" space="O(1)">
+**Time.** Up to (sum − max) capacities, each checked in O(n): **O(n·sum)**.
+
+**Space.** A few counters: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the capacity (optimal)
+
+Search between `max(weights)` and `sum(weights)`. For each `mid`, load greedily and count the days. If they fit, keep
+the lower half including `mid`; otherwise the upper half.
+
+<Complexity time="O(n log(sum))" space="O(1)">
+**Time.** log(sum) checks of O(n) each: **O(n log(sum))**.
+
+**Space.** A few counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try each capacity | O(n·sum) | O(1) | Count up |
+| Binary search | **O(n log(sum))** | O(1) | Halve the capacities |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Starting below the heaviest package.** The greedy check would never fit it.
+- **`hi = mid − 1` when mid works.** mid itself might be the answer.
+
+## Related problems
+
+- [Koko Eating Bananas](/dsa/koko-eating-bananas/). Binary search on a speed, with a similar check.
+- [Sqrt(x)](/dsa/sqrtx/). Binary search on the answer in its simplest form.

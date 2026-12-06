@@ -1,0 +1,68 @@
+---
+title: Check If N and Its Double Exist
+leetcode: { number: 1346, url: "https://leetcode.com/problems/check-if-n-and-its-double-exist/" }
+difficulty: Easy
+topics: [Hash map, Array]
+added: 2026-12-06
+summary: "Decide whether a list holds some number and its double at different positions. Goes from checking every pair to a set of numbers seen so far."
+insight: "For each number, ask a set whether its double or its half has already appeared. Checking both covers either order."
+reads: [hashing-patterns]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Return true if arr has two different positions i and j with arr[i] = 2 × arr[j]."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: set, name: "Seen set", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return `true` if the list `arr` contains a number and its double at two different positions, and `false` otherwise.
+
+`[6, 5, 11, 3, 8]` is `true`: 6 is twice 3.
+
+## The key question
+
+> **When you reach a number, what partner could already be behind you?**
+
+Its double or its half. A set answers "seen it?" in O(1), so one pass is enough.
+
+## Approach 1: Check every pair
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Every ordered pair: **O(n²)**.
+
+**Space.** Nothing extra: **O(1)**.
+</Complexity>
+
+## Approach 2: Seen set (optimal)
+
+For each `x`: if `2x` is in the set, or `x` is even and `x / 2` is, return `true`. Otherwise add `x`.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass with O(1) lookups: **O(n)**.
+
+**Space.** The set: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair | O(n²) | O(1) | Compare everything |
+| Seen set | **O(n)** | O(n) | Look up the partner |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Zero.** A single 0 is its own double, but the positions must differ; adding after checking handles it.
+- **Halving odd numbers.** In integer division 7 / 2 = 3 would wrongly match a 3.
+
+## Related problems
+
+- [Two Sum](/dsa/two-sum/). The same "look up the partner" pass with a map.
+- [Contains Duplicate](/dsa/contains-duplicate/). A seen set in its simplest form.

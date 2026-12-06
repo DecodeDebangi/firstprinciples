@@ -1,0 +1,70 @@
+---
+title: Intersection of Two Arrays II
+leetcode: { number: 350, url: "https://leetcode.com/problems/intersection-of-two-arrays-ii/" }
+difficulty: Easy
+topics: [Hash map, Array, Sorting]
+added: 2026-12-06
+summary: "Return the common values of two lists, repeated as often as both lists contain them. Goes from sorting both and walking two pointers to counting one list and spending the counts."
+insight: "Each value appears min(count in nums1, count in nums2) times. Count one list, then let each number of the other list use up one copy."
+reads: [hashing-patterns, two-pointers]
+best: { time: "O(m + n)", space: "O(m)" }
+view: focus
+brief: "Return the values common to nums1 and nums2, each repeated as many times as it appears in both lists. Any order is accepted."
+tabs:
+  - { id: sort, name: "Sort and walk", time: "O(n log n)", space: "O(1)" }
+  - { id: count, name: "Count map", time: "O(m + n)", space: "O(m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return the values found in both `nums1` and `nums2`. A value appears in the answer as many times as it appears in
+*both*: if one list has it twice and the other three times, it appears twice. The order doesn't matter.
+
+For `[4, 7, 2, 7]` and `[7, 9, 7, 4, 4]`, the answer is `[7, 7, 4]`.
+
+## The key question
+
+> **How many copies of a value belong in the answer?**
+
+The smaller of its two counts. Counting one list in a map, then letting each number of the other list use up one
+copy, gives exactly that.
+
+## Approach 1: Sort both, walk two pointers
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The two sorts: **O(n log n)**, then a linear walk.
+
+**Space.** Sorting in place: **O(1)** besides the output.
+</Complexity>
+
+## Approach 2: Count the first list, spend the counts (optimal time)
+
+Count `nums1` in a map. For each `y` in `nums2`, if its count is above 0, add `y` and lower the count.
+
+<Complexity time="O(m + n)" space="O(m)">
+**Time.** One pass over each list: **O(m + n)**.
+
+**Space.** The map: **O(m)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort and walk | O(n log n) | **O(1)** | Step past the smaller value |
+| Count map | **O(m + n)** | O(m) | Spend nums1's copies |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using a set.** That loses repeats; this problem keeps them.
+- **Counting the bigger list.** Count the smaller one to keep the map small.
+
+## Related problems
+
+- [Intersection of Two Arrays](/dsa/intersection-of-two-arrays/). The same question with each value once.
+- [Merge Sorted Array](/dsa/merge-sorted-array/). Two pointers over two sorted lists.

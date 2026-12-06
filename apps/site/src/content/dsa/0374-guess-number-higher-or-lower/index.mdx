@@ -1,0 +1,69 @@
+---
+title: Guess Number Higher or Lower
+leetcode: { number: 374, url: "https://leetcode.com/problems/guess-number-higher-or-lower/" }
+difficulty: Easy
+topics: [Binary search]
+added: 2026-12-06
+summary: "Find a hidden number from 1 to n using a guess function that says higher or lower. Goes from guessing every number to guessing the middle and halving."
+insight: "Every answer of 'higher' or 'lower' rules out one side. Guess the middle, and each answer halves what's left."
+reads: [binary-search-invariants]
+best: { time: "O(log n)", space: "O(1)" }
+view: focus
+brief: "A number from 1 to n is hidden. guess(g) returns −1 if g is too high, 1 if too low and 0 if right. Return the hidden number."
+tabs:
+  - { id: linear, name: "One by one", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Halving", time: "O(log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A number between 1 and `n` has been picked. You can call `guess(g)`, which returns `-1` if `g` is higher than the
+pick, `1` if it's lower and `0` if it's right. Return the pick.
+
+With `n = 12` and a pick of 9: guessing 6 says "higher", 9 says "right".
+
+## The key question
+
+> **How much does one answer tell you?**
+
+Which side of your guess the pick is on. Guessing the middle makes that rule out half of what's left.
+
+## Approach 1: Guess 1, 2, 3, …
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Up to n guesses: **O(n)**.
+
+**Space.** One counter: **O(1)**.
+</Complexity>
+
+## Approach 2: Guess the middle (optimal)
+
+Keep the range `lo..hi` that must contain the pick. Guess its middle; move `hi` below it on `-1`, `lo` above it on `1`.
+
+<Complexity time="O(log n)" space="O(1)">
+**Time.** The range halves each guess: **O(log n)**.
+
+**Space.** Three numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| One by one | O(n) | O(1) | Ignore the hint |
+| Halving | **O(log n)** | O(1) | Each hint halves the range |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Mixing up the signs.** `-1` means your guess is too high.
+- **Overflow in `(lo + hi) / 2`.** Use `lo + (hi − lo) / 2`.
+
+## Related problems
+
+- [Binary Search](/dsa/binary-search/). Halving over a sorted list.
+- [First Bad Version](/dsa/first-bad-version/). Binary search driven by a yes/no function.

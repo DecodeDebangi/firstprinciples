@@ -1,0 +1,70 @@
+---
+title: Sqrt(x)
+leetcode: { number: 69, url: "https://leetcode.com/problems/sqrtx/" }
+difficulty: Easy
+topics: [Binary search, Math]
+added: 2026-12-06
+summary: "Find the square root of x, rounded down, without a built-in square root. Goes from counting up to binary search on the answer."
+insight: "Candidates r with r² ≤ x all come before those with r² > x. Binary search for the last one that works."
+reads: [binary-search-on-answers, binary-search-invariants]
+best: { time: "O(log x)", space: "O(1)" }
+view: focus
+brief: "Return the square root of x rounded down to a whole number, without using a built-in power or square root."
+tabs:
+  - { id: linear, name: "Count up", time: "O(√x)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log x)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a whole number `x ≥ 0`, return the largest whole number `r` with `r × r ≤ x`, which is the square root of `x`
+rounded down. Built-in square root and power functions aren't allowed.
+
+For `x = 13`: `3 × 3 = 9 ≤ 13` but `4 × 4 = 16 > 13`, so the answer is `3`.
+
+## The key question
+
+> **If r works, what about the numbers below it?**
+
+They all work too. So the candidates split into "works" then "fails", and binary search finds the boundary.
+
+## Approach 1: Count up
+
+<Complexity time="O(√x)" space="O(1)">
+**Time.** About √x tries: **O(√x)**.
+
+**Space.** One counter: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the answer (optimal)
+
+Search between `lo = 0` and `hi = x`. If `mid²` fits, the answer is `mid` or bigger: `lo = mid`. Otherwise it's
+smaller: `hi = mid − 1`. Round `mid` up so the range always shrinks.
+
+<Complexity time="O(log x)" space="O(1)">
+**Time.** The range halves each step: **O(log x)**.
+
+**Space.** Three numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count up | O(√x) | O(1) | Try every candidate |
+| Binary search | **O(log x)** | O(1) | Halve the candidates |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Rounding mid down with `lo = mid`.** When `hi = lo + 1` the range never shrinks.
+- **Overflow.** `mid × mid` can exceed 32 bits on LeetCode's inputs.
+
+## Related problems
+
+- [Binary Search](/dsa/binary-search/). The same halving on a sorted list.
+- [Koko Eating Bananas](/dsa/koko-eating-bananas/). Binary search on the answer, with a harder check.

@@ -1,0 +1,75 @@
+---
+title: Minimum Remove to Make Valid Parentheses
+leetcode: { number: 1249, url: "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/" }
+difficulty: Medium
+topics: [Stack, String]
+added: 2026-12-06
+summary: "Remove as few parentheses as possible so the rest are balanced. Goes from a stack of open positions to two passes with a counter that each drop one kind of extra parenthesis."
+insight: "A ) with no open ( before it must go, and so must every ( that's still open at the end. Removing exactly those is the minimum."
+reads: [stack-patterns]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "s has letters and parentheses. Remove the fewest parentheses so every ( has a matching ) after it, and return the result. Any correct answer is accepted."
+tabs:
+  - { id: stack, name: "Stack of positions", time: "O(n)", space: "O(n)" }
+  - { id: passes, name: "Two passes", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`s` is made of small letters, `(` and `)`. Remove the smallest number of parentheses so that the result is balanced:
+every `(` is closed by a later `)`, and every `)` closes an earlier `(`. Letters stay. If several answers exist, any
+one is accepted.
+
+`"(a)b)c(d(e)"` becomes `"(a)bcd(e)"`: the `)` after `b` closes nothing, and the `(` before `d` is never closed.
+
+## The key question
+
+> **Which parentheses can never be part of a match?**
+
+A `)` that arrives when no `(` is open, and a `(` still open at the end. Every other parenthesis can be paired, so
+removing exactly those is the minimum.
+
+## Approach 1: Stack of open positions
+
+Push the position of each `(`. A `)` pops the latest one, or is dropped if the stack is empty. Positions left on the
+stack at the end are dropped too.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass, plus building the result: **O(n)**.
+
+**Space.** The stack and the set of dropped positions: **O(n)**.
+</Complexity>
+
+## Approach 2: Two passes with a counter
+
+Left to right, count open `(` and skip any `)` when the count is 0. Right to left over what's left, count `)` and skip
+any `(` when that count is 0.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Two passes: **O(n)**.
+
+**Space.** The kept characters: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Stack of positions | O(n) | O(n) | Match, then drop leftovers |
+| Two passes | O(n) | O(n) | Each direction drops one kind |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Dropping the first unmatched ( instead of the leftovers.** Use the positions still open at the end.
+- **Removing letters.** Only parentheses may go.
+
+## Related problems
+
+- [Valid Parentheses](/dsa/valid-parentheses/). Check balance with a stack.
+- [Remove All Adjacent Duplicates in String](/dsa/remove-all-adjacent-duplicates-in-string/). Another string cleaned with a stack.

@@ -1,0 +1,71 @@
+---
+title: Single Element in a Sorted Array
+leetcode: { number: 540, url: "https://leetcode.com/problems/single-element-in-a-sorted-array/" }
+difficulty: Medium
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "In a sorted list where every number appears twice except one, find that one in O(log n). Goes from checking pairs in order to binary searching for where the pairing breaks."
+insight: "Before the single number, pairs start at even positions; after it, at odd ones. Checking the pair at an even mid tells you which side you're on."
+reads: [binary-search-invariants]
+best: { time: "O(log n)", space: "O(1)" }
+view: focus
+brief: "nums is sorted, and every number appears exactly twice except one, which appears once. Return that one, in O(log n) time."
+tabs:
+  - { id: pairs, name: "Check pairs", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` is sorted. Every number in it appears exactly twice, except one number that appears once. Return that number,
+in O(log n) time and O(1) extra space.
+
+In `[1, 1, 2, 2, 3, 5, 5, 7, 7]`, the answer is `3`.
+
+## The key question
+
+> **What changes after the single number?**
+
+The pairing shifts. Before it, pairs sit at positions (0, 1), (2, 3), …; after it, at (5, 6), (7, 8), …. So an even
+position whose right neighbour matches is before the single number, and one that doesn't is at or after it.
+
+## Approach 1: Check pairs left to right
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Up to n/2 pairs checked: **O(n)**.
+
+**Space.** One index: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search on the pairing (optimal)
+
+Take `mid`, moved down to an even position. If `nums[mid] = nums[mid + 1]`, the break is to the right: `lo = mid + 2`.
+Otherwise it's at `mid` or left: `hi = mid`.
+
+<Complexity time="O(log n)" space="O(1)">
+**Time.** The range halves each step: **O(log n)**.
+
+**Space.** Three indices: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check pairs | O(n) | O(1) | Walk until a pair breaks |
+| Binary search | **O(log n)** | O(1) | Even positions show the side |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Comparing with the left neighbour at an odd mid.** Fix the parity first, or the rule flips.
+- **Using XOR of everything.** It's correct but O(n); the sort is what allows O(log n).
+
+## Related problems
+
+- [Single Number](/dsa/single-number/). The same question on an unsorted list, solved with XOR.
+- [Find Peak Element](/dsa/find-peak-element/). Binary search guided by a neighbour comparison.

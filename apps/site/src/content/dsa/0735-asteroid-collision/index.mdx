@@ -1,0 +1,71 @@
+---
+title: Asteroid Collision
+leetcode: { number: 735, url: "https://leetcode.com/problems/asteroid-collision/" }
+difficulty: Medium
+topics: [Stack, Array]
+added: 2026-12-06
+summary: "Asteroids fly left or right; when two meet, the smaller explodes. Return what's left. Goes from crashing pairs and rescanning to a stack of survivors that each new left-flyer fights."
+insight: "Only a left-flyer arriving after right-flyers can collide, and it hits the nearest one first: the top of a stack of survivors."
+reads: [stack-patterns]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Each number is an asteroid: its size, flying right if positive and left if negative. When two meet, the smaller explodes (both if equal). Return the asteroids left at the end."
+tabs:
+  - { id: repeat, name: "Crash and rescan", time: "O(n²)", space: "O(n)" }
+  - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Each number in `asteroids` is an asteroid in a row: its absolute value is its size, and its sign is its direction
+(positive flies right, negative flies left). All move at the same speed. When two meet, the smaller one explodes;
+equal sizes both explode. Return the asteroids that remain, in order.
+
+`[6, -2, 3, 4, -5, 2]`: -2 hits 6 and explodes; -5 destroys 4 and 3 but explodes on 6. The answer is `[6, 2]`.
+
+## The key question
+
+> **Which asteroid does a left-flyer hit first?**
+
+The nearest right-flyer before it, which is the last survivor so far. That's the top of a stack.
+
+## Approach 1: Crash the first meeting pair, repeat
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Up to n crashes, each after a scan: **O(n²)**.
+
+**Space.** The shrinking copy: **O(n)**.
+</Complexity>
+
+## Approach 2: Stack of survivors (optimal)
+
+For each asteroid `x`: while `x` flies left and the top flies right, crash them. If the top is smaller, pop and keep
+going; if equal, pop and `x` is gone; if bigger, `x` is gone. If `x` survives, push it.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Each asteroid is pushed once and popped at most once: **O(n)**.
+
+**Space.** The stack: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Crash and rescan | O(n²) | O(n) | Start over after each crash |
+| Stack | **O(n)** | O(n) | Fight the top until safe |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Crashing a right-flyer into a left-flyer before it.** `[-3, 5]` fly apart and never meet.
+- **Stopping after one crash.** A big left-flyer can destroy several right-flyers in a row.
+
+## Related problems
+
+- [Valid Parentheses](/dsa/valid-parentheses/). Each closer fights the top of the stack.
+- [Daily Temperatures](/dsa/daily-temperatures/). Popping the top while the new item wins.

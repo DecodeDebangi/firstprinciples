@@ -1,0 +1,69 @@
+---
+title: Intersection of Two Arrays
+leetcode: { number: 349, url: "https://leetcode.com/problems/intersection-of-two-arrays/" }
+difficulty: Easy
+topics: [Hash map, Array]
+added: 2026-12-06
+summary: "Return the values two lists have in common, each once. Goes from searching the second list for every number to a set lookup per number."
+insight: "Turn one list into a set; then each number of the other list needs only an O(1) membership check."
+reads: [hashing-patterns, how-hash-maps-work]
+best: { time: "O(m + n)", space: "O(m)" }
+view: focus
+brief: "Return every value that appears in both nums1 and nums2, each value once, in any order."
+tabs:
+  - { id: nested, name: "Search each", time: "O(m·n)", space: "O(1)" }
+  - { id: sets, name: "Set lookup", time: "O(m + n)", space: "O(m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return the values that appear in both `nums1` and `nums2`. Each value appears once in the answer, however many times
+it repeats; the order doesn't matter.
+
+For `[4, 7, 2, 7]` and `[7, 9, 4, 4]`, the answer is `[4, 7]`.
+
+## The key question
+
+> **What makes "is this number in the other list?" fast?**
+
+A set. Build it once from one list, and every question after that costs O(1).
+
+## Approach 1: Search the second list for each number
+
+<Complexity time="O(m·n)" space="O(1)">
+**Time.** Each of m numbers against all n: **O(m·n)**.
+
+**Space.** Only the answer: **O(1)** besides the output.
+</Complexity>
+
+## Approach 2: Set of the first list (optimal)
+
+Put `nums1` in a set. Walk `nums2`; any number found in the set goes into the answer set.
+
+<Complexity time="O(m + n)" space="O(m)">
+**Time.** Building the set and one pass: **O(m + n)**.
+
+**Space.** The set: **O(m)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Search each | O(m·n) | O(1) | Scan for every number |
+| Set lookup | **O(m + n)** | O(m) | One O(1) check per number |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding repeats.** Use a set for the answer too, so 7 appears once.
+- **Forgetting the sort-based option.** Sorting both and walking two pointers uses O(1) extra space, at O(n log n) time.
+
+## Related problems
+
+- [Intersection of Two Arrays II](/dsa/intersection-of-two-arrays-ii/). Keep repeats as often as both lists have them.
+- [Contains Duplicate](/dsa/contains-duplicate/). Set membership in its simplest form.

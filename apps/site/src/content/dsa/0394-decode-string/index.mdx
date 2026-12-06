@@ -1,0 +1,73 @@
+---
+title: Decode String
+leetcode: { number: 394, url: "https://leetcode.com/problems/decode-string/" }
+difficulty: Medium
+topics: [Stack, String, Recursion]
+added: 2026-12-06
+summary: "Expand groups like 3[ab] into ababab, even when they're nested. Goes from expanding the innermost group over and over to one pass with stacks that remember each open group."
+insight: "On [, save the repeat count and the text built so far; on ], repeat the group's text and glue it after what was saved. The stacks hold one entry per open group."
+reads: [stack-patterns, recursion]
+best: { time: "O(output)", space: "O(output)" }
+view: focus
+brief: "In s, k[text] means text written k times, and groups can be nested. Return the fully expanded string."
+tabs:
+  - { id: inner, name: "Innermost first", time: "O(depth × output)", space: "O(output)" }
+  - { id: stack, name: "Two stacks", time: "O(output)", space: "O(output)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+In the encoded string `s`, a group `k[text]` stands for `text` written `k` times. Groups can sit inside other groups.
+Return the decoded string.
+
+`2[x3[y]]z`: `3[y]` is `yyy`, so `x3[y]` is `xyyy`, twice, then `z`: `xyyyxyyyz`.
+
+## The key question
+
+> **When a group closes, what do you need to finish it?**
+
+Its repeat count and whatever text came before it in the enclosing group. Both were known when the group opened, so
+save them then, on stacks, since groups close in the reverse order they open.
+
+## Approach 1: Expand the innermost group, repeat
+
+<Complexity time="O(depth × output)" space="O(output)">
+**Time.** Each expansion rebuilds the text; with nested groups the long text is rebuilt once per level:
+**O(depth × output)**.
+
+**Space.** The text: **O(output)**.
+</Complexity>
+
+## Approach 2: Stacks of counts and texts (optimal)
+
+Walk `s` with `cur` (the current group's text) and `k` (the number being read). A digit extends `k`; `[` pushes `k`
+and `cur` and resets both; `]` pops them and sets `cur` to the saved text plus `cur` repeated; a letter is appended.
+
+<Complexity time="O(output)" space="O(output)">
+**Time.** Every output character is written a constant number of times per closing bracket it passes; in practice
+proportional to the output: **O(output)**.
+
+**Space.** The stacks and texts: **O(output)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Innermost first | O(depth × output) | O(output) | Rewrite the text repeatedly |
+| Two stacks | **O(output)** | O(output) | Save state on [, finish on ] |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Single-digit counts.** `10[a]` needs `k = k × 10 + digit`.
+- **Forgetting the text before the group.** In `x3[y]`, the result is `x` followed by `yyy`, not just `yyy`.
+
+## Related problems
+
+- [Valid Parentheses](/dsa/valid-parentheses/). Brackets matched with a stack.
+- [Evaluate Reverse Polish Notation](/dsa/evaluate-reverse-polish-notation/). A stack that holds unfinished work.

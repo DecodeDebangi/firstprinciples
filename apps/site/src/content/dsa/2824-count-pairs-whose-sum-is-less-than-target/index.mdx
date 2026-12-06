@@ -1,0 +1,70 @@
+---
+title: Count Pairs Whose Sum is Less than Target
+leetcode: { number: 2824, url: "https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/" }
+difficulty: Easy
+topics: [Two pointers, Sorting, Array]
+added: 2026-12-06
+summary: "Count the pairs of positions whose numbers add up to less than a target. Goes from checking every pair to sorting and counting a whole run of pairs at each step."
+insight: "After sorting, if nums[lo] + nums[hi] is below the target, nums[lo] pairs with everything up to hi: count hi − lo at once."
+reads: [two-pointers, sorting-as-a-tool]
+best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+brief: "Return how many pairs of positions i < j have nums[i] + nums[j] < target."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: sorted, name: "Sort + two pointers", time: "O(n log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Count the pairs of positions `i < j` in `nums` with `nums[i] + nums[j] < target`.
+
+For `[-2, 4, 1, 3, -1]` and target 2, the pairs are (−2, 1), (−2, 3), (−2, −1) and (1, −1): the answer is `4`.
+
+## The key question
+
+> **When a pair is small enough, which other pairs must be small enough too?**
+
+After sorting, swapping the larger number for anything smaller keeps the sum below the target. So one check counts a
+whole run of pairs.
+
+## Approach 1: Check every pair
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n − 1)/2 pairs: **O(n²)**.
+
+**Space.** A counter: **O(1)**.
+</Complexity>
+
+## Approach 2: Sort, then two pointers (optimal)
+
+Sort. With `lo` at the start and `hi` at the end: if the sum is below the target, add `hi − lo` and move `lo`;
+otherwise move `hi`.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The sort dominates: **O(n log n)**.
+
+**Space.** Sorting in place: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair | O(n²) | O(1) | Check each pair |
+| Sort + two pointers | **O(n log n)** | O(1) | Count a run per step |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding 1 instead of `hi − lo`.** That's the whole point: all partners up to `hi` work.
+- **Using ≤.** The sum must be strictly less than the target.
+
+## Related problems
+
+- [3Sum](/dsa/3sum/). The same inward walk on a sorted list.
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). Two pointers looking for an exact sum.

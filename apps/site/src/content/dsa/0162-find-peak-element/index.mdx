@@ -1,0 +1,70 @@
+---
+title: Find Peak Element
+leetcode: { number: 162, url: "https://leetcode.com/problems/find-peak-element/" }
+difficulty: Medium
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Find any number bigger than both neighbours, in O(log n). Goes from walking until the numbers drop to a binary search that always moves uphill."
+insight: "With the edges counting as −∞, walking uphill must reach a peak. Compare mid with its right neighbour and keep the uphill half."
+reads: [binary-search-invariants]
+best: { time: "O(log n)", space: "O(1)" }
+view: focus
+brief: "Neighbours in nums are always different. Return the position of any peak: a number bigger than its neighbours, where past either end counts as −∞."
+tabs:
+  - { id: scan, name: "Walk", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A **peak** is a number bigger than its neighbours. Imagine `−∞` just beyond both ends of `nums`, and neighbours are
+never equal. Return the position of any peak, in O(log n) time.
+
+In `[1, 3, 2, 4, 6, 5]`, both 3 (position 1) and 6 (position 4) are peaks; either answer is accepted.
+
+## The key question
+
+> **The list isn't sorted. What can one comparison tell you?**
+
+Which way is uphill. If `nums[mid] < nums[mid + 1]`, keep climbing right and you must reach a peak before the `−∞`
+at the end. So that half always contains one.
+
+## Approach 1: Walk until the next one is smaller
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Up to n comparisons: **O(n)**.
+
+**Space.** One index: **O(1)**.
+</Complexity>
+
+## Approach 2: Binary search uphill (optimal)
+
+If `nums[mid] < nums[mid + 1]`, set `lo = mid + 1`; otherwise `hi = mid`. When `lo = hi`, that's a peak.
+
+<Complexity time="O(log n)" space="O(1)">
+**Time.** The range halves each step: **O(log n)**.
+
+**Space.** Three indices: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Walk | O(n) | O(1) | Stop at the first drop |
+| Binary search | **O(log n)** | O(1) | Always keep the uphill half |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Setting `hi = mid − 1` on a downhill.** `mid` itself might be the peak.
+- **Thinking binary search needs a sorted list.** It only needs a rule that says which half to keep.
+
+## Related problems
+
+- [Find Minimum in Rotated Sorted Array](/dsa/find-minimum-in-rotated-sorted-array/). Binary search on a list that isn't sorted.
+- [Valid Mountain Array](/dsa/valid-mountain-array/). A list that rises to one peak, then falls.

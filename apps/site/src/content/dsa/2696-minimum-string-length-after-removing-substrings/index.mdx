@@ -1,0 +1,72 @@
+---
+title: Minimum String Length After Removing Substrings
+leetcode: { number: 2696, url: "https://leetcode.com/problems/minimum-string-length-after-removing-substrings/" }
+difficulty: Easy
+topics: [Stack, String]
+added: 2026-12-06
+summary: "Keep cutting \"AB\" and \"CD\" out of a string and return the shortest length you can reach. Goes from repeated cutting and rescanning to a stack where each letter cancels against the top."
+insight: "A cut makes the letters on either side meet, which is exactly what popping a stack does: the new top meets the next letter."
+reads: [stack-patterns]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Remove \"AB\" or \"CD\" from s, again and again, as long as one appears. Return the length of what's left."
+tabs:
+  - { id: replace, name: "Cut and rescan", time: "O(n²)", space: "O(n)" }
+  - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`s` is made of capital letters. While `s` contains `"AB"` or `"CD"`, you may cut one of them out. Return the
+smallest length `s` can end up with.
+
+`"ACDBXCABD"`: cut CD to get `"ABXCABD"`, cut AB to get `"XCABD"`, cut AB again to get `"XCD"`, then CD: `"X"`. The
+answer is `1`.
+
+## The key question
+
+> **After a cut, which letters can form a new pair?**
+
+Only the two that were on either side of the cut. A stack keeps "the letter just before" on top, so each new letter
+only needs to check the top.
+
+## Approach 1: Cut and rescan
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Up to n/2 cuts, each followed by a scan of up to n letters: **O(n²)**.
+
+**Space.** The shrinking copy of the text: **O(n)**.
+</Complexity>
+
+## Approach 2: Stack (optimal)
+
+For each letter: if the top of the stack and this letter make `"AB"` or `"CD"`, pop; otherwise push. The stack's size
+at the end is the answer. The order of cuts doesn't change it.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One push or pop per letter: **O(n)**.
+
+**Space.** The stack: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Cut and rescan | O(n²) | O(n) | Start over after each cut |
+| Stack | **O(n)** | O(n) | Only the top can pair up |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Cutting once per pair found in the first scan.** New pairs appear after cuts, like the CD in `"CABD"`.
+- **Matching both orders.** `"BA"` and `"DC"` don't cancel.
+
+## Related problems
+
+- [Remove All Adjacent Duplicates in String](/dsa/remove-all-adjacent-duplicates-in-string/). The same stack, cancelling equal letters.
+- [Valid Parentheses](/dsa/valid-parentheses/). Each closing bracket cancels against the top.

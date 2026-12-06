@@ -1,0 +1,71 @@
+---
+title: Find First and Last Position of Element in Sorted Array
+leetcode: { number: 34, url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" }
+difficulty: Medium
+topics: [Binary search, Array]
+added: 2026-12-06
+summary: "Find where a target's run of copies starts and ends in a sorted list. Goes from scanning everything to two binary searches that keep going after a match."
+insight: "On a match, don't stop: remember it and keep halving toward the edge you want. One search leans left, the other right."
+reads: [binary-search-invariants]
+best: { time: "O(log n)", space: "O(1)" }
+view: focus
+brief: "nums is sorted, smallest first. Return the first and last positions of target, or [-1, -1] if it's not there."
+tabs:
+  - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Two binary searches", time: "O(log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` is sorted from smallest to largest and may contain repeats. Return `[first, last]`: the first and last positions
+where `target` appears, or `[-1, -1]` if it doesn't.
+
+In `[2, 4, 4, 4, 7, 9, 9]`, the 4s run from position 1 to 3: the answer is `[1, 3]`.
+
+## The key question
+
+> **Plain binary search finds *a* match. How do you find the first one?**
+
+Keep searching after the match. Remember it, then move `hi` below `mid` to look for an earlier copy. For the last
+one, move `lo` above `mid` instead.
+
+## Approach 1: Scan
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every number is read: **O(n)**.
+
+**Space.** Two positions: **O(1)**.
+</Complexity>
+
+## Approach 2: Two binary searches (optimal)
+
+Run binary search twice. Both move toward the target as usual, but on a match they record `mid` and keep going: left
+for the first copy, right for the last.
+
+<Complexity time="O(log n)" space="O(1)">
+**Time.** Two searches: **O(log n)**.
+
+**Space.** A few numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan | O(n) | O(1) | Read everything |
+| Two binary searches | **O(log n)** | O(1) | Lean left, then right |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Expanding outward from one match.** If every number is the target, that's O(n) again.
+- **Returning the match without searching further.** It may sit in the middle of the run.
+
+## Related problems
+
+- [Binary Search](/dsa/binary-search/). The basic search these two build on.
+- [Search Insert Position](/dsa/search-insert-position/). Another search for an edge rather than a match.
