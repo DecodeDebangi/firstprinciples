@@ -18,7 +18,7 @@ const trieView = (tr: Trie, tones: Record<string, Tone> = {}): TreeData => ({ ..
 
 export type WordsInput = { words: string };
 export const wordsExample: WordsInput = { words: "flow, flower, flight, dog" };
-export const wordsFields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const wordsFields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 32 }];
 export function wordsPrepare(raw: WordsInput): Prepared<WordsInput> {
   const w = [...new Set(parseWords(raw.words))];
   if (!w.length || w.length > 6) return { error: "Give 1 to 6 words, separated by commas." };

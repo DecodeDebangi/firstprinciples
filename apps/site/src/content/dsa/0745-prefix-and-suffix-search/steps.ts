@@ -3,7 +3,7 @@ import { parseWords } from "../../concepts/42-tries/steps";
 
 export type Input = { words: string; queries: string };
 export const example: Input = { words: "ape, apple, maple", queries: "ap e, ma le, a x" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }, { key: "queries", label: "queries (prefix suffix)", kind: "raw" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }, { key: "queries", label: "queries (prefix suffix)", kind: "raw" }];
 type Q = { pref: string; suff: string };
 const parseQ = (s: string): Q[] => s.split(/[,;\n]+/).map((x) => x.trim().split(/\s+/)).filter((p) => p.length === 2).map(([pref, suff]) => ({ pref: pref.toLowerCase(), suff: suff.toLowerCase() }));
 export function prepare(raw: Input): Prepared<Input> {

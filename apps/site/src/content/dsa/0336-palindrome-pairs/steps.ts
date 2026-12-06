@@ -3,7 +3,7 @@ import { parseWords } from "../../concepts/42-tries/steps";
 
 export type Input = { words: string };
 export const example: Input = { words: "race, car, ecar, a, ra" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }];
 export function prepare(raw: Input): Prepared<Input> {
   const w = parseWords(raw.words);
   if (w.length < 2 || w.length > 6) return { error: "Give 2 to 6 words, separated by commas." };

@@ -2,7 +2,7 @@ import { measureGrowth, type Approach, type InputField, type Prepared, type Tone
 
 export type Input = { words: string };
 export const example: Input = { words: "tap, pat, owl, low, apt, cat" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }];
 
 export const parseWords = (s: string) => s.split(/[\s,]+/).filter(Boolean);
 export function prepare(raw: Input): Prepared<Input> {

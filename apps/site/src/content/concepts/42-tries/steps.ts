@@ -96,7 +96,7 @@ export function searchSteps(trie: Trie, word: string, t: T, lines: { missing: nu
 /* ---------- The read's two animations ---------- */
 export type BuildInput = { words: string };
 export const buildExample: BuildInput = { words: "car, cat, cart, dog" };
-export const buildFields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const buildFields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }];
 export function buildPrepare(raw: BuildInput): Prepared<BuildInput> {
   const w = parseWords(raw.words);
   if (!w.length) return { error: "Give at least one word." };
@@ -131,7 +131,7 @@ const build: Approach<BuildInput> = {
 export type SearchInput = { words: string; query: string };
 export const searchExample: SearchInput = { words: "car, cat, cart, dog", query: "ca" };
 export const searchFields: InputField[] = [
-  { key: "words", label: "words", kind: "text" },
+  { key: "words", label: "words", kind: "text", max: 60 },
   { key: "query", label: "search for", kind: "text" },
 ];
 export function searchPrepare(raw: SearchInput): Prepared<SearchInput> {

@@ -3,7 +3,7 @@ import { Trie, parseWords } from "../../concepts/42-tries/steps";
 
 export type Input = { s: string; dict: string };
 export const example: Input = { s: "icecreamcone", dict: "ice, cream, icecream, cone, creamcone" };
-export const fields: InputField[] = [{ key: "s", label: "s", kind: "text" }, { key: "dict", label: "dictionary", kind: "text" }];
+export const fields: InputField[] = [{ key: "s", label: "s", kind: "text" }, { key: "dict", label: "dictionary", kind: "text", max: 45 }];
 export function prepare(raw: Input): Prepared<Input> {
   const s = raw.s.toLowerCase(), d = [...new Set(parseWords(raw.dict))];
   if (!/^[a-z]{1,14}$/.test(s)) return { error: "Use a string s of 1 to 14 letters a to z." };

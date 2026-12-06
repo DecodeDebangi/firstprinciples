@@ -3,7 +3,7 @@ import { bfsLayers, charGridError, key, parseCharGrid, DIRS8 } from "../../conce
 
 export type Input = { grid: string };
 export const example: Input = { grid: "00010 11010 00000 01110 00010" };
-export const fields: InputField[] = [{ key: "grid", label: "grid (0 open, 1 blocked)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "grid (0 open, 1 blocked)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "01", 5, 5);
   if (e) return { error: e };

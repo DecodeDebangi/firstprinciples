@@ -86,7 +86,7 @@ export function floodSteps(o: { t: T; rows: (string | number)[][]; start: Cell; 
 /* ---------- The read's animations ---------- */
 export type GridInput = { grid: string };
 export const layersExample: GridInput = { grid: "S..#. ..#.. ....S #.#.. ....." };
-export const layersFields: InputField[] = [{ key: "grid", label: "grid (S start, . open, # wall)", kind: "text" }];
+export const layersFields: InputField[] = [{ key: "grid", label: "grid (S start, . open, # wall)", kind: "raw" }];
 export function layersPrepare(raw: GridInput): Prepared<GridInput> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "S.#");
   if (e) return { error: e };
@@ -123,7 +123,7 @@ const layers: Approach<GridInput> = {
 
 export type AreaInput = { grid: string };
 export const areaExample: AreaInput = { grid: "11000 10011 00011 11000" };
-export const areaFields: InputField[] = [{ key: "grid", label: "grid (1 land, 0 water)", kind: "text" }];
+export const areaFields: InputField[] = [{ key: "grid", label: "grid (1 land, 0 water)", kind: "raw" }];
 export function areaPrepare(raw: AreaInput): Prepared<AreaInput> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "01");
   return e ? { error: e } : { input: { grid: g.map((r) => r.join("")).join(" ") } };

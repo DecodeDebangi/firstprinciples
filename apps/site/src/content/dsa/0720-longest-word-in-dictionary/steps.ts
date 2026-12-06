@@ -3,7 +3,7 @@ import { Trie, parseWords } from "../../concepts/42-tries/steps";
 
 export type Input = { words: string };
 export const example: Input = { words: "c, ca, cat, cats, cab, d, do, dot, dotty" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 44 }];
 export function prepare(raw: Input): Prepared<Input> {
   const w = [...new Set(parseWords(raw.words))];
   if (!w.length) return { error: "Give at least one word." };

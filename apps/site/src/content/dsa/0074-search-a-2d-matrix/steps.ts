@@ -4,7 +4,7 @@ import { gridError, gridText, key, parseGrid } from "../../concepts/35-grids/ste
 export type Input = { grid: string; target: number };
 export const example: Input = { grid: "1 4 6 9 / 11 13 17 20 / 24 28 31 35", target: 17 };
 export const fields: InputField[] = [
-  { key: "grid", label: "grid (rows split by /)", kind: "text" },
+  { key: "grid", label: "grid (rows split by /)", kind: "raw" },
   { key: "target", label: "target", kind: "number" },
 ];
 export function prepare(raw: Input): Prepared<Input> {

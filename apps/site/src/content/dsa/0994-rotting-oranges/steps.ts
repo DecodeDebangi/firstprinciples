@@ -3,7 +3,7 @@ import { bfsLayers, charGridError, key, parseCharGrid, DIRS4, type Cell } from "
 
 export type Input = { grid: string };
 export const example: Input = { grid: "2110 1101 0112 1001" };
-export const fields: InputField[] = [{ key: "grid", label: "grid (2 rotten, 1 fresh, 0 empty)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "grid (2 rotten, 1 fresh, 0 empty)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "012");
   return e ? { error: e } : { input: { grid: g.map((r) => r.join("")).join(" ") } };

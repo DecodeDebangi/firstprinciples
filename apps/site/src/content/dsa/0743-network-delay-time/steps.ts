@@ -7,7 +7,7 @@ export const example: Input = { n: 5, times: [1, 2, 4, 3, 2, 2, 2, 4, 1, 1, 3, 1
 
 export const fields: InputField[] = [
   { key: "n", label: "nodes n", kind: "number" },
-  { key: "times", label: "links (u, v, time)", kind: "numbers" },
+  { key: "times", label: "links (u, v, time)", kind: "numbers", max: 40 },
   { key: "k", label: "start k", kind: "number" },
 ];
 

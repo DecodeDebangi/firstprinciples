@@ -8,6 +8,10 @@ export interface InputField {
   /** "tree" = a level-order list where `null` marks a missing child, as LeetCode writes trees. */
   /** "text" drops all whitespace; "raw" keeps the text exactly as typed, spaces included. */
   kind: "numbers" | "number" | "text" | "raw" | "tree";
+  /** For "numbers": allow decimals such as 0.5, not only whole numbers. */
+  /** For "text" (characters) and "numbers" (count): a higher limit than the player's default, for lists the page's prepare() bounds itself. */
+  max?: number;
+  decimals?: boolean;
   hint?: string;
 }
 
@@ -17,17 +21,22 @@ export function toText(v: number | number[] | string | (number | null)[]) {
   return Array.isArray(v) ? v.map((x) => (x === null ? "null" : x)).join(", ") : String(v);
 }
 
+/** Upper bound for "raw" fields, which pages check more tightly themselves. */
+const RAW_MAX = 120;
+
 export function parseDraft(fields: InputField[], draft: Record<string, string>, maxLength: number): { raw: InputValues } | { error: string } {
   const raw: InputValues = {};
   for (const f of fields) {
     const text = (draft[f.key] ?? "").trim();
     if (f.kind === "raw") {
       const exact = draft[f.key] ?? "";
-      if (exact.length > maxLength) return { error: `${f.label} can be at most ${maxLength} characters so the animation fits.` };
+      // Raw text holds grids, sentences and operation lists; each page's prepare() sets its own size limits.
+      if (exact.length > RAW_MAX) return { error: `${f.label} can be at most ${RAW_MAX} characters.` };
       raw[f.key] = exact;
     } else if (f.kind === "text") {
       const compact = text.replace(/\s+/g, "");
-      if (compact.length > maxLength) return { error: `${f.label} can be at most ${maxLength} characters so the animation fits.` };
+      const cap = f.max ?? maxLength;
+      if (compact.length > cap) return { error: `${f.label} can be at most ${cap} characters so the animation fits.` };
       raw[f.key] = compact;
     } else if (f.kind === "tree") {
       const parts = text.split(/[\s,]+/).filter(Boolean);
@@ -44,8 +53,10 @@ export function parseDraft(fields: InputField[], draft: Record<string, string>, 
     } else {
       const parts = text.split(/[\s,]+/).filter(Boolean);
       const nums = parts.map(Number);
-      if (parts.length === 0 || nums.some((n) => !Number.isInteger(n))) return { error: `${f.label} must be whole numbers separated by commas.` };
-      if (nums.length > maxLength) return { error: `${f.label} can have at most ${maxLength} numbers so the animation fits.` };
+      if (parts.length === 0 || nums.some((n) => (f.decimals ? !Number.isFinite(n) : !Number.isInteger(n))))
+        return { error: `${f.label} must be ${f.decimals ? "numbers" : "whole numbers"} separated by commas.` };
+      const cap = f.max ?? maxLength;
+      if (nums.length > cap) return { error: `${f.label} can have at most ${cap} numbers so the animation fits.` };
       raw[f.key] = nums;
     }
   }

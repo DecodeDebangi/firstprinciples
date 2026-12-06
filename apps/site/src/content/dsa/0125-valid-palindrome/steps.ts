@@ -4,10 +4,11 @@ export type Input = { s: string };
 
 export const example: Input = { s: "Top spot!" };
 
-export const fields: InputField[] = [{ key: "s", label: "s", kind: "text" }];
+export const fields: InputField[] = [{ key: "s", label: "s", kind: "raw" }];
 
 export function prepare(raw: Input): Prepared<Input> {
   if (raw.s.length === 0) return { error: "Type at least one character." };
+  if (raw.s.length > 20) return { error: "Use at most 20 characters so the animation fits." };
   return { input: raw };
 }
 

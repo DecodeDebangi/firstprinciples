@@ -6,7 +6,7 @@ export type Input = { board: string };
 export const example: Input = {
   board: "5...7.... / ..3...8.. / .9......2 / ...6..... / 4....1... / .......3. / ....2...5 / .6....... / .....9.5.",
 };
-export const fields: InputField[] = [{ key: "board", label: "board (9 rows of 9, . for empty, split by /)", kind: "text" }];
+export const fields: InputField[] = [{ key: "board", label: "board (9 rows of 9, . for empty, split by /)", kind: "text", max: 100 }];
 export const parseBoard = (s: string) => s.split("/").map((r) => r.replace(/[\s,]/g, "")).filter(Boolean).map((r) => r.split(""));
 export function prepare(raw: Input): Prepared<Input> {
   const b = parseBoard(raw.board);

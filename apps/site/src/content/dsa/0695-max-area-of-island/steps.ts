@@ -3,7 +3,7 @@ import { charGridError, floodSteps, key, parseCharGrid, DIRS4, type Cell } from 
 
 export type Input = { grid: string };
 export const example: Input = { grid: "110010 100011 001011 111000" };
-export const fields: InputField[] = [{ key: "grid", label: "grid (1 land, 0 water)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "grid (1 land, 0 water)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "01");
   return e ? { error: e } : { input: { grid: g.map((r) => r.join("")).join(" ") } };

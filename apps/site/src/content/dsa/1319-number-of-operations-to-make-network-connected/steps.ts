@@ -6,7 +6,7 @@ export type Input = { n: number; links: string };
 export const example: Input = { n: 7, links: "0-1, 0-2, 1-2, 3-4, 3-5, 4-5" };
 export const fields: InputField[] = [
   { key: "n", label: "computers n", kind: "number" },
-  { key: "links", label: "cables (0-1, …)", kind: "text" },
+  { key: "links", label: "cables (0-1, …)", kind: "text", max: 60 },
 ];
 export function prepare(raw: Input): Prepared<Input> {
   if (raw.n < 1 || raw.n > 7) return { error: "Use 1 to 7 computers so the drawing fits." };

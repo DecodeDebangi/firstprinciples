@@ -4,7 +4,7 @@ import type { Approach, InputField, ListRow, Prepared, Tone } from "@firstprinci
 export type Input = { list: string };
 type P = Input;
 export const example: Input = { list: "4 2 [6 1 [8]] 7" };
-export const fields: InputField[] = [{ key: "list", label: "list ( [ … ] after a node is its child list )", kind: "text" }];
+export const fields: InputField[] = [{ key: "list", label: "list ( [ … ] after a node is its child list )", kind: "raw" }];
 
 type Node = { val: number; next: number; child: number }; // indices, -1 = none
 function parse(text: string): { nodes: Node[]; head: number } | string {

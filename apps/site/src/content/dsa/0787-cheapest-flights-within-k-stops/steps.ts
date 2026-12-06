@@ -7,7 +7,7 @@ export const example: Input = { n: 5, flights: [0, 1, 100, 1, 2, 100, 2, 4, 100,
 
 export const fields: InputField[] = [
   { key: "n", label: "cities n", kind: "number" },
-  { key: "flights", label: "flights (from, to, price)", kind: "numbers" },
+  { key: "flights", label: "flights (from, to, price)", kind: "numbers", max: 40 },
   { key: "src", label: "from", kind: "number" },
   { key: "dst", label: "to", kind: "number" },
   { key: "k", label: "most stops k", kind: "number" },

@@ -4,7 +4,7 @@ import { tablePanel } from "../../concepts/44-dp-on-a-grid/steps";
 
 export type Input = { grid: string };
 export const example: Input = { grid: "1 4 2 / 3 1 5 / 6 2 1" };
-export const fields: InputField[] = [{ key: "grid", label: "costs (rows split by /)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "costs (rows split by /)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseGrid(raw.grid);
   const e = gridError(g, 3, 3);

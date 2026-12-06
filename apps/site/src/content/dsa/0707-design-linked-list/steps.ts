@@ -3,7 +3,7 @@ import { measureGrowth, type Approach, type InputField, type ListRow, type Prepa
 /** Operations as text, e.g. "addAtHead 4, addAtTail 9, addAtIndex 1 6, get 2, deleteAtIndex 0, get 0". */
 export type Input = { ops: string };
 export const example: Input = { ops: "addAtHead 4, addAtTail 9, addAtIndex 1 6, get 2, deleteAtIndex 0, get 0" };
-export const fields: InputField[] = [{ key: "ops", label: "operations", kind: "text" }];
+export const fields: InputField[] = [{ key: "ops", label: "operations", kind: "raw" }];
 
 type Op = { name: "get" | "addAtHead" | "addAtTail" | "addAtIndex" | "deleteAtIndex"; args: number[] };
 const ARITY: Record<Op["name"], number> = { get: 1, addAtHead: 1, addAtTail: 1, addAtIndex: 2, deleteAtIndex: 1 };

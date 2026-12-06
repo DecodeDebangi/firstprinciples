@@ -2,7 +2,7 @@ import { Heap, heapTree, measureGrowth, type Approach, type InputField, type Pre
 
 export type Input = { words: string; k: number };
 export const example: Input = { words: "go, at, go, to, at, go, up, to, at, be", k: 2 };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }, { key: "k", label: "k", kind: "number" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 80 }, { key: "k", label: "k", kind: "number" }];
 const parse = (s: string) => s.toLowerCase().split(/[\s,]+/).filter(Boolean);
 export function prepare(raw: Input): Prepared<Input> {
   const w = parse(raw.words);

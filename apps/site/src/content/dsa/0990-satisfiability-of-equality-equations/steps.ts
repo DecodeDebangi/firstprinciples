@@ -3,7 +3,7 @@ import { UnionFind, pathText, unionSteps } from "../../concepts/43-union-find/st
 
 export type Input = { eqs: string };
 export const example: Input = { eqs: "a==b, c==d, b!=c, d==a" };
-export const fields: InputField[] = [{ key: "eqs", label: "equations (a==b, b!=c, …)", kind: "text" }];
+export const fields: InputField[] = [{ key: "eqs", label: "equations (a==b, b!=c, …)", kind: "text", max: 60 }];
 type Eq = { x: string; y: string; same: boolean };
 export const parseEqs = (s: string): Eq[] => [...s.matchAll(/([a-z])\s*(==|!=)\s*([a-z])/g)].map((m) => ({ x: m[1], y: m[3], same: m[2] === "==" }));
 export function prepare(raw: Input): Prepared<Input> {

@@ -7,7 +7,7 @@ export const example: Input = { n: 5, roads: [0, 1, 2, 1, 2, 3, 2, 3, 1, 0, 4, 8
 
 export const fields: InputField[] = [
   { key: "n", label: "cities n", kind: "number" },
-  { key: "roads", label: "roads (a, b, length)", kind: "numbers" },
+  { key: "roads", label: "roads (a, b, length)", kind: "numbers", max: 40 },
   { key: "limit", label: "distance limit", kind: "number" },
 ];
 

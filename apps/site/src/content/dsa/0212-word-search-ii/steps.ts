@@ -4,7 +4,7 @@ import { DIRS, boardError, boardView, parseBoard } from "../0079-word-search/ste
 
 export type Input = { board: string; words: string };
 export const example: Input = { board: "seed, eats, dote", words: "eats, seat, dote, toe, east" };
-export const fields: InputField[] = [{ key: "board", label: "board (rows)", kind: "raw" }, { key: "words", label: "words", kind: "text" }];
+export const fields: InputField[] = [{ key: "board", label: "board (rows)", kind: "raw" }, { key: "words", label: "words", kind: "text", max: 60 }];
 export function prepare(raw: Input): Prepared<Input> {
   const e = boardError(raw.board); if (e) return { error: e };
   const w = parseWords(raw.words);

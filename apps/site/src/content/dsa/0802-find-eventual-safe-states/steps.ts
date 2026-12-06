@@ -7,7 +7,7 @@ export const example: Input = { n: 7, edges: [0, 1, 0, 2, 1, 3, 3, 4, 4, 1, 2, 5
 
 export const fields: InputField[] = [
   { key: "n", label: "nodes n", kind: "number" },
-  { key: "edges", label: "arrows (u, v: u → v)", kind: "numbers" },
+  { key: "edges", label: "arrows (u, v: u → v)", kind: "numbers", max: 40 },
 ];
 
 export function prepare(raw: Input): Prepared<Input> {

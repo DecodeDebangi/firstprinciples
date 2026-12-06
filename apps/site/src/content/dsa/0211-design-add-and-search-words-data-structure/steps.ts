@@ -4,7 +4,7 @@ import { Trie, buildPrepare, parseWords, wordPanel } from "../../concepts/42-tri
 export type Input = { words: string; query: string };
 export const example: Input = { words: "bad, bed, bid, mad, pat", query: ".a." };
 export const fields: InputField[] = [
-  { key: "words", label: "words added", kind: "text" },
+  { key: "words", label: "words added", kind: "text", max: 60 },
   { key: "query", label: "search (. matches any letter)", kind: "text" },
 ];
 export function prepare(raw: Input): Prepared<Input> {

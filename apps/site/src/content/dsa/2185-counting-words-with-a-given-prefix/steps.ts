@@ -4,7 +4,7 @@ import { CountTrie } from "../../concepts/68-trie-counts/steps";
 
 export type Input = { words: string; pref: string };
 export const example: Input = { words: "cart, care, dog, carp, cat", pref: "car" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }, { key: "pref", label: "prefix", kind: "text" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }, { key: "pref", label: "prefix", kind: "text" }];
 export function prepare(raw: Input): Prepared<Input> {
   const w = parseWords(raw.words), p = raw.pref.toLowerCase();
   if (!w.length || w.length > 6 || w.some((x) => !/^[a-z]{1,6}$/.test(x))) return { error: "Give 1 to 6 words of 1 to 6 letters a to z." };

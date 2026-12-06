@@ -52,7 +52,7 @@ export function countInsertSteps(tr: CountTrie, word: string, t: T, lines: { cre
 /* ---------- The read: build with counts ---------- */
 export type WordsInput = { words: string };
 export const wordsExample: WordsInput = { words: "car, cat, cart, dog" };
-export const wordsFields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const wordsFields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }];
 const fits = (words: string[]) => { const t = new Trie(); words.forEach((w) => t.insert(w)); return t.nodes.filter((n) => !n.kids!.length).length <= 6 && t.nodes.length <= 18; };
 export function wordsPrepare(raw: WordsInput): Prepared<WordsInput> {
   const w = parseWords(raw.words);
@@ -84,7 +84,7 @@ export const buildCounts: Approach<WordsInput> = {
 /* ---------- The read: count words with a prefix ---------- */
 export type PrefixInput = { words: string; prefix: string };
 export const prefixExample: PrefixInput = { words: "car, cat, cart, dog", prefix: "ca" };
-export const prefixFields: InputField[] = [{ key: "words", label: "words", kind: "text" }, { key: "prefix", label: "prefix", kind: "text" }];
+export const prefixFields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }, { key: "prefix", label: "prefix", kind: "text" }];
 export function prefixPrepare(raw: PrefixInput): Prepared<PrefixInput> {
   const r = wordsPrepare({ words: raw.words }); if ("error" in r) return { error: r.error };
   if (!/^[a-z]{1,6}$/.test(raw.prefix.toLowerCase())) return { error: "Use a prefix of 1 to 6 letters a to z." };
@@ -120,7 +120,7 @@ export const countPrefix: Approach<PrefixInput> = {
 /* ---------- The read: delete a word ---------- */
 export type EraseInput = { words: string; word: string };
 export const eraseExample: EraseInput = { words: "car, cat, cart, dog", word: "cart" };
-export const eraseFields: InputField[] = [{ key: "words", label: "words", kind: "text" }, { key: "word", label: "delete", kind: "text" }];
+export const eraseFields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 60 }, { key: "word", label: "delete", kind: "text" }];
 export function erasePrepare(raw: EraseInput): Prepared<EraseInput> {
   const r = wordsPrepare({ words: raw.words }); if ("error" in r) return { error: r.error };
   const w = raw.word.toLowerCase();

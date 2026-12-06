@@ -4,7 +4,7 @@ import { UnionFind, parseLinks, unionSteps } from "../../concepts/43-union-find/
 /** Edges between nodes 1 … n, in order; n is the number of edges. */
 export type Input = { edges: string };
 export const example: Input = { edges: "1-3, 3-4, 2-4, 1-5, 5-2, 4-6" };
-export const fields: InputField[] = [{ key: "edges", label: "edges in order (1-3, …)", kind: "text" }];
+export const fields: InputField[] = [{ key: "edges", label: "edges in order (1-3, …)", kind: "text", max: 60 }];
 export function prepare(raw: Input): Prepared<Input> {
   const e = parseLinks(raw.edges), n = e.length;
   if (n < 3 || n > 7) return { error: "Give 3 to 7 edges." };

@@ -3,7 +3,7 @@ import { Trie, parseWords, wordPanel } from "../../concepts/42-tries/steps";
 
 export type Input = { products: string; word: string };
 export const example: Input = { products: "bank, bag, cab, band, banana, bat", word: "ban" };
-export const fields: InputField[] = [{ key: "products", label: "products", kind: "text" }, { key: "word", label: "typed word", kind: "text" }];
+export const fields: InputField[] = [{ key: "products", label: "products", kind: "text", max: 60 }, { key: "word", label: "typed word", kind: "text" }];
 export function prepare(raw: Input): Prepared<Input> {
   const p = parseWords(raw.products), w = raw.word.toLowerCase();
   if (!p.length || p.length > 7) return { error: "Give 1 to 7 products, separated by commas." };

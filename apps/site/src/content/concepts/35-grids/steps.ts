@@ -19,7 +19,7 @@ type T = Parameters<Approach<{ grid: string }>["run"]>[1];
 /* ---------- Walking row by row ---------- */
 export type WalkInput = { grid: string };
 export const walkExample: WalkInput = { grid: "4 7 1 9 / 2 8 6 3 / 5 0 7 2" };
-export const walkFields: InputField[] = [{ key: "grid", label: "grid (rows split by /)", kind: "text" }];
+export const walkFields: InputField[] = [{ key: "grid", label: "grid (rows split by /)", kind: "raw" }];
 export function walkPrepare(raw: WalkInput): Prepared<WalkInput> {
   const g = parseGrid(raw.grid);
   const e = gridError(g, 4, 5);
@@ -117,7 +117,7 @@ const neighbours: Approach<NbrInput> = {
 /* ---------- Transposing ---------- */
 export type TrInput = { grid: string };
 export const trExample: TrInput = { grid: "1 2 3 4 / 5 6 7 8 / 9 10 11 12 / 13 14 15 16" };
-export const trFields: InputField[] = [{ key: "grid", label: "square grid (rows split by /)", kind: "text" }];
+export const trFields: InputField[] = [{ key: "grid", label: "square grid (rows split by /)", kind: "raw" }];
 export function trPrepare(raw: TrInput): Prepared<TrInput> {
   const g = parseGrid(raw.grid);
   const e = gridError(g, 5, 5, true);

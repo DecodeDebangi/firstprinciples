@@ -4,7 +4,7 @@ import { DIRS4, key, type Cell } from "../../concepts/50-searching-grids/steps";
 
 export type Input = { grid: string };
 export const example: Input = { grid: "1 2 2 3 5 / 3 2 3 4 4 / 2 4 5 3 1 / 6 7 1 4 5" };
-export const fields: InputField[] = [{ key: "grid", label: "heights (rows split by /)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "heights (rows split by /)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseGrid(raw.grid), e = gridError(g, 4, 5);
   if (e) return { error: e };

@@ -54,7 +54,7 @@ export type LruInput = { capacity: number; ops: string };
 export const lruExample: LruInput = { capacity: 2, ops: "put 1 10, put 2 20, get 1, put 3 30, get 2, get 3" };
 export const lruFields: InputField[] = [
   { key: "capacity", label: "capacity", kind: "number" },
-  { key: "ops", label: "operations", kind: "text", hint: "put key value, get key" },
+  { key: "ops", label: "operations", kind: "raw", hint: "put key value, get key" },
 ];
 type Op = { kind: "get"; key: number } | { kind: "put"; key: number; val: number };
 function parse(s: string): Op[] | string {

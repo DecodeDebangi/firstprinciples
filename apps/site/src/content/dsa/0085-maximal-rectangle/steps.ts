@@ -3,7 +3,7 @@ import { charGridError, key, parseCharGrid } from "../../concepts/50-searching-g
 
 export type Input = { grid: string };
 export const example: Input = { grid: "101100 111110 011111 110111" };
-export const fields: InputField[] = [{ key: "grid", label: "grid (1 filled, 0 empty)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "grid (1 filled, 0 empty)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseCharGrid(raw.grid), e = charGridError(g, "01");
   return e ? { error: e } : { input: { grid: g.map((r) => r.join("")).join(" ") } };

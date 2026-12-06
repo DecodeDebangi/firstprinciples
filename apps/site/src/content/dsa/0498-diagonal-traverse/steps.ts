@@ -3,7 +3,7 @@ import { gridError, gridText, key, parseGrid } from "../../concepts/35-grids/ste
 
 export type Input = { grid: string };
 export const example: Input = { grid: "1 2 3 4 / 5 6 7 8 / 9 10 11 12" };
-export const fields: InputField[] = [{ key: "grid", label: "grid (rows split by /)", kind: "text" }];
+export const fields: InputField[] = [{ key: "grid", label: "grid (rows split by /)", kind: "raw" }];
 export function prepare(raw: Input): Prepared<Input> {
   const g = parseGrid(raw.grid);
   const e = gridError(g, 5, 6);

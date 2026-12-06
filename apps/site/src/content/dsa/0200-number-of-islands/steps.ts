@@ -5,7 +5,7 @@ export type Input = { map: string };
 
 export const example: Input = { map: "11001 10011 00100 10110" };
 
-export const fields: InputField[] = [{ key: "map", label: "map (rows of 0/1, space-separated)", kind: "text" }];
+export const fields: InputField[] = [{ key: "map", label: "map (rows of 0/1, space-separated)", kind: "raw" }];
 
 export function prepare(raw: Input): Prepared<Input> {
   // Rows are separated by spaces or "/"; commas inside a row are ignored, so "1,0/0,1" works too.

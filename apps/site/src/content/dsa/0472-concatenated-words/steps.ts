@@ -3,7 +3,7 @@ import { Trie, parseWords } from "../../concepts/42-tries/steps";
 
 export type Input = { words: string };
 export const example: Input = { words: "go, at, goat, to, gate, togo" };
-export const fields: InputField[] = [{ key: "words", label: "words", kind: "text" }];
+export const fields: InputField[] = [{ key: "words", label: "words", kind: "text", max: 32 }];
 export function prepare(raw: Input): Prepared<Input> {
   const w = [...new Set(parseWords(raw.words))];
   if (!w.length || w.length > 7) return { error: "Give 1 to 7 different words, separated by commas." };

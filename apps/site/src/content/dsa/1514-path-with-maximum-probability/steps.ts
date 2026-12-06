@@ -8,7 +8,7 @@ export const example: Input = { n: 5, edges: [3, 4, 1, 3, 2, 3, 2, 1, 0, 1, 0, 2
 export const fields: InputField[] = [
   { key: "n", label: "nodes n", kind: "number" },
   { key: "edges", label: "edges (a, b)", kind: "numbers" },
-  { key: "probs", label: "chance per edge", kind: "numbers" },
+  { key: "probs", label: "chance per edge", kind: "numbers", decimals: true },
   { key: "start", label: "start", kind: "number" },
   { key: "end", label: "end", kind: "number" },
 ];
