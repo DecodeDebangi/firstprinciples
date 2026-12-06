@@ -1,0 +1,91 @@
+---
+title: Minimum Time Difference
+leetcode: { number: 539, url: "https://leetcode.com/problems/minimum-time-difference/" }
+difficulty: Medium
+topics: [Sorting, String, Math]
+added: 2026-12-06
+summary: "Find the smallest number of minutes between any two clock times, going round midnight if that's shorter. Goes from comparing every pair, to sorting the minutes, to marking 1440 slots, one per minute of the day."
+insight: "In sorted order the closest times are neighbours, plus the last and first across midnight; and with only 1440 possible minutes, marking slots sorts them for free."
+reads: [sorting-as-a-tool, numbers-and-remainders]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Given clock times as HH:MM, return the smallest gap in minutes between any two of them. The clock wraps at midnight."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(n)" }
+  - { id: sort, name: "Sort minutes", time: "O(n log n)", space: "O(n)" }
+  - { id: slots, name: "1440 slots", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of 24-hour clock times written `HH:MM`. Return the smallest number of minutes between any two of them.
+The clock wraps: `23:55` and `00:10` are 15 minutes apart.
+
+For `22:15, 01:05, 09:40, 23:50` the answer is `75`: from 23:50 across midnight to 01:05.
+
+## The key question
+
+> **After sorting, which pairs can be the closest?**
+
+Neighbours, and one more: the latest and the earliest time, which are neighbours across midnight.
+
+## Approach 1: Compare every pair
+
+Turn each time into minutes after midnight. For each pair, the distance is `d` one way round or `1440 − d` the other;
+keep the smallest.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** n(n − 1)/2 pairs: **O(n²)**.
+
+**Space.** The minutes: **O(n)**.
+
+**What it wastes:** most pairs aren't neighbours on the clock.
+</Complexity>
+
+## Approach 2: Sort the minutes
+
+Sort the minutes, compare neighbours, and add the gap across midnight: `first + 1440 − last`.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort: **O(n log n)**.
+
+**Space.** The minutes: **O(n)**.
+
+**What it wastes:** a comparison sort, when the values only range over 1440 minutes.
+</Complexity>
+
+## Approach 3: A slot for every minute of the day (optimal)
+
+Mark each time's minute in 1440 slots (a time seen twice means the answer is 0). Walk the slots in order: the gaps
+between marked slots, plus the gap across midnight, give the answer.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** n marks plus a walk over 1440 slots: **O(n + 1440)**, which is O(n). (With more than 1440 times, some time
+repeats, so the answer is 0 straight away.)
+
+**Space.** 1440 slots, a fixed size: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Compare every pair | O(n²) | O(n) | All pairs |
+| Sort the minutes | O(n log n) | O(n) | Neighbours plus midnight |
+| A slot for every minute | **O(n)** | **O(1)** | Counting sort over 1440 minutes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting midnight.** The latest and earliest times may be the closest pair.
+- **Missing repeats.** The same time twice means 0.
+- **Comparing the text.** `"9:00"` and `"10:00"` don't compare correctly as strings; convert to minutes.
+
+## Related problems
+
+- [Minimum Absolute Difference](/dsa/minimum-absolute-difference/). Smallest gaps by sorting, without the wrap.
+- [Height Checker](/dsa/height-checker/). Counting sort over a small range.

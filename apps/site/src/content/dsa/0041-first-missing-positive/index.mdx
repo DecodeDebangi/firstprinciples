@@ -1,0 +1,92 @@
+---
+title: First Missing Positive
+leetcode: { number: 41, url: "https://leetcode.com/problems/first-missing-positive/" }
+difficulty: Hard
+topics: [Array, Hash map]
+added: 2026-12-06
+summary: "Find the smallest positive whole number that isn't in the list, in O(n) time and O(1) extra space. Goes from sorting, to a hash set, to swapping each value v into slot v so the list marks itself."
+insight: "The answer is between 1 and n + 1, so the list can be its own set: put every value v from 1 to n into slot v, then the first slot without its number is the answer."
+reads: [rewriting-arrays-in-place, hashing-patterns]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return the smallest positive whole number missing from an unsorted list, in O(n) time with O(1) extra space."
+tabs:
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(1)" }
+  - { id: set, name: "Hash set", time: "O(n)", space: "O(n)" }
+  - { id: place, name: "Own slots", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get an unsorted list `nums` of whole numbers (they can be negative, zero or repeated). Return the smallest
+positive whole number that isn't in it. Aim for O(n) time and O(1) extra space.
+
+In `[3, 4, -1, 1, 9, 2]`, 1, 2, 3 and 4 are present and 5 is not, so the answer is `5`. In `[7, 8, 9]` it's `1`.
+
+## The key question
+
+> **With n numbers, how big can the answer possibly be?**
+
+At most `n + 1`: if all of 1..n are present, the answer is `n + 1`, and otherwise one of them is missing. So only the
+values 1..n matter, and there are exactly n slots to record them in.
+
+## Approach 1: Sort, then count up
+
+Sort the list, then walk it looking for 1, 2, 3, ... in turn.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** Sorting is **O(n log n)**; the walk is O(n).
+
+**Space.** Sorting in place: **O(1)** extra (some sorts use O(log n)).
+
+**What it wastes:** it orders every number, but only "is k present?" matters.
+</Complexity>
+
+## Approach 2: Hash set, then count up
+
+Put every number in a set, then try 1, 2, 3, ... until one is missing.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Filling the set is O(n), and the count-up stops by n + 1: **O(n)**.
+
+**Space.** The set: **O(n)**.
+
+**What it wastes:** the set's memory. The list itself has n slots, exactly enough to record 1..n.
+</Complexity>
+
+## Approach 3: Put each number in its own slot (optimal)
+
+Treat index `v − 1` as the home of value `v`. For each position, keep swapping its value into its home while the
+value is in 1..n and the home doesn't already hold it. Then scan: the first slot `i + 1` that doesn't hold `i + 1` is
+the answer, or `n + 1` if every slot does.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Every swap puts a value in its home for good, so there are at most n swaps across the whole loop, plus n
+checks: **O(n)**.
+
+**Space.** The list is rewritten in place: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort, then count up | O(n log n) | O(1) | Order everything |
+| Hash set, then count up | **O(n)** | O(n) | Membership in a set |
+| Put each number in its own slot | **O(n)** | **O(1)** | The list marks itself |
+
+<GrowthChart client:visible series={growth} caption="Operations on n, n − 1, ..., 1, where every value starts in the wrong slot." />
+
+## Common mistakes
+
+- **Swapping a repeated value forever.** Stop when the home slot already holds the value.
+- **Advancing i after one swap.** The value swapped in also needs a home; keep swapping at the same index.
+- **Forgetting the n + 1 case.** If every slot holds its number, nothing in the list is missing below n + 1.
+
+## Related problems
+
+- [Missing Number](/dsa/missing-number/). Exactly one of 0..n is missing: a sum or XOR does it.
+- [Find All Numbers Disappeared in an Array](/dsa/find-all-numbers-disappeared-in-an-array/). The list marks itself again, with signs instead of swaps.

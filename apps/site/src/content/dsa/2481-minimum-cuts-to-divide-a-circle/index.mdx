@@ -1,0 +1,78 @@
+---
+title: Minimum Cuts to Divide a Circle
+leetcode: { number: 2481, url: "https://leetcode.com/problems/minimum-cuts-to-divide-a-circle/" }
+difficulty: Easy
+topics: [Math]
+added: 2026-12-06
+summary: "Find the fewest straight cuts through the centre that split a circle into n equal slices. Goes from trying 0, 1, 2, ... cuts to a rule: n / 2 when n is even, n when it's odd, and 0 for one slice."
+insight: "A cut straight across makes two slices at once but always an even count, so even n needs n / 2 cuts and odd n needs one cut per slice."
+reads: [numbers-and-remainders]
+best: { time: "O(1)", space: "O(1)" }
+view: focus
+brief: "A cut is a straight line through the centre, across the whole circle or from the centre to the edge. Return the fewest cuts that split the circle into n equal slices."
+tabs:
+  - { id: try, name: "Try each count", time: "O(n)", space: "O(1)" }
+  - { id: rule, name: "Even, odd or one", time: "O(1)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A cut is a straight line that passes through the centre of a circle. It either goes all the way across (through the
+centre and out to both edges) or runs from the centre to one edge. Return the fewest cuts that split the circle into
+`n` equal slices.
+
+For 6 slices, 3 cuts straight across at equal angles do it. For 3 slices, you need 3 cuts from the centre (like a
+peace sign without the stem), and for 1 slice, no cut at all.
+
+## The key question
+
+> **How many slices does one cut straight across make, compared with a cut from the centre?**
+
+A cut straight across adds two slices; a cut from the centre adds one. But cuts straight across always make an even
+number of slices.
+
+## Approach 1: Try 0, 1, 2, ... cuts
+
+For each count k, check whether k cuts straight across (2k slices) or k cuts from the centre (k slices, for k ≥ 2)
+make exactly `n`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** For odd n, every count up to n is tried: **O(n)**.
+
+**Space.** A counter: **O(1)**.
+
+**What it wastes:** the answer only depends on whether n is even.
+</Complexity>
+
+## Approach 2: Even, odd or one (optimal)
+
+`n = 1` needs 0 cuts. Even `n` needs `n / 2` cuts straight across. Odd `n` can't come from cuts straight across, so
+it needs `n` cuts from the centre.
+
+<Complexity time="O(1)" space="O(1)">
+**Time.** Two checks: **O(1)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try 0, 1, 2, ... cuts | O(n) | O(1) | Test each count |
+| Even, odd or one | **O(1)** | O(1) | A rule from the parity of n |
+
+<GrowthChart client:visible series={growth} caption="Operations for odd n, where every count up to n is tried." />
+
+## Common mistakes
+
+- **Answering 1 for n = 1.** The whole circle is already one slice.
+- **Answering n / 2 for odd n.** Cuts straight across always make an even number of slices.
+
+## Related problems
+
+- [Power of Two](/dsa/power-of-two/). Another question answered by one property of n.
+- [Fizz Buzz](https://leetcode.com/problems/fizz-buzz/). Branching on remainders.

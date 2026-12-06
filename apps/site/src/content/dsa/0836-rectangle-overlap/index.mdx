@@ -1,0 +1,76 @@
+---
+title: Rectangle Overlap
+leetcode: { number: 836, url: "https://leetcode.com/problems/rectangle-overlap/" }
+difficulty: Easy
+topics: [Math]
+added: 2026-12-06
+summary: "Decide whether two axis-aligned rectangles share some area. Goes from ruling out the four ways they can miss to measuring the shared width and height directly."
+insight: "Rectangles overlap exactly when their x ranges overlap and their y ranges overlap; the shared range runs from the larger start to the smaller end."
+best: { time: "O(1)", space: "O(1)" }
+view: focus
+brief: "Each rectangle is given by its bottom-left and top-right corners. Return true if the two share some area; touching at an edge or a corner doesn't count."
+tabs:
+  - { id: misses, name: "Four ways to miss", time: "O(1)", space: "O(1)" }
+  - { id: axes, name: "Width and height", time: "O(1)", space: "O(1)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A rectangle with sides along the axes is given as `[x1, y1, x2, y2]`: its bottom-left corner `(x1, y1)` and its
+top-right corner `(x2, y2)`. Given two of them, return `true` if they share some area. Rectangles that only touch at
+an edge or a corner don't overlap.
+
+`[0, 0, 4, 3]` and `[2, 1, 6, 5]` overlap in a 2 × 2 square. `[0, 0, 2, 2]` and `[2, 0, 4, 2]` only share an edge,
+so they don't.
+
+## The key question
+
+> **What does "overlap" look like if you only look at the x axis?**
+
+Each rectangle squashes to a segment. Two rectangles overlap exactly when their x segments overlap **and** their y
+segments overlap.
+
+## Approach 1: Rule out the four ways to miss
+
+Two rectangles miss each other only if one is entirely left of, right of, below or above the other. Check those four
+cases; if none holds, they overlap.
+
+<Complexity time="O(1)" space="O(1)">
+**Time.** Four comparisons: **O(1)**.
+
+**Space.** Nothing extra: **O(1)**.
+
+**What it wastes:** nothing, but it's four cases to get right, with `≤` (touching) in each.
+</Complexity>
+
+## Approach 2: Measure the overlap (optimal)
+
+The shared x range runs from the larger left edge to the smaller right edge; the same for y. They overlap when both
+lengths are positive. This also gives the shared area, if you ever need it: `width × height`.
+
+<Complexity time="O(1)" space="O(1)">
+**Time.** Two min/max pairs: **O(1)**.
+
+**Space.** Two numbers: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Rule out the four ways to miss | O(1) | O(1) | Left, right, below, above |
+| Measure the overlap | **O(1)** | O(1) | Shared width > 0 and shared height > 0 |
+
+Both are a handful of comparisons, so there's no growth chart.
+
+## Common mistakes
+
+- **Counting a shared edge as overlap.** Use `> 0` for the width and height (or `≤` in the miss checks).
+- **Checking whether a corner is inside the other rectangle.** Two rectangles can cross like a plus sign with no corner inside the other.
+- **Mixing up the corners.** `x1, y1` is bottom-left and `x2, y2` is top-right.
+
+## Related problems
+
+- [Merge Intervals](/dsa/merge-intervals/). The same "larger start, smaller end" test, in one dimension.
+- [Rectangle Area](https://leetcode.com/problems/rectangle-area/). Two areas minus the shared `width × height`.

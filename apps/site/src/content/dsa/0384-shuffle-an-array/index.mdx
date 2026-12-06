@@ -1,0 +1,80 @@
+---
+title: Shuffle an Array
+leetcode: { number: 384, url: "https://leetcode.com/problems/shuffle-an-array/" }
+difficulty: Medium
+topics: [Array, Math]
+added: 2026-12-06
+summary: "Design shuffle() and reset() for a list, where every order is equally likely. Goes from drawing numbers out of a bag one by one to the Fisher–Yates shuffle, which swaps each slot from the back with a random slot at or before it."
+insight: "Fill the slots from the back: swap slot i with a random slot from 0 to i. Each slot gets a fair pick among the numbers not yet placed, so all n! orders are equally likely."
+reads: [arrays-and-indices]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Given a list, design shuffle(), which returns a random order of it with every order equally likely, and reset(), which returns the original list."
+tabs:
+  - { id: bag, name: "Draw from a bag", time: "O(n²)", space: "O(n)" }
+  - { id: fy, name: "Fisher–Yates", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of numbers. Design two operations:
+
+- `shuffle()` returns a random rearrangement of the list, where every possible order is equally likely.
+- `reset()` returns the list in its original order.
+
+For `[1, 2, 3]` there are 6 orders, and each should come out of `shuffle()` one time in six. (The animation uses a
+fixed sequence of "random" picks, so a replay shows the same steps.)
+
+## The key question
+
+> **How do you make every one of the n! orders equally likely?**
+
+Choose the numbers one slot at a time, each slot fairly among the numbers not placed yet: n choices, then n − 1, and
+so on. That's n × (n − 1) × ... × 1 = n! equally likely outcomes, one per order.
+
+## Approach 1: Draw from a bag
+
+Copy the numbers into a bag. Repeatedly pick a random number from the bag, append it to the result and remove it from
+the bag.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** n draws, and each removal from the middle of a list shifts up to n numbers: **O(n²)**.
+
+**Space.** The bag and the result: **O(n)**.
+
+**What it wastes:** the shifting. The numbers not placed yet can stay in the same list, at the front.
+</Complexity>
+
+## Approach 2: Fisher–Yates, swapping from the back (optimal)
+
+Copy the list. For `i` from the last index down to 1, pick a random `j` from 0 to `i` and swap `a[i]` and `a[j]`.
+Slots after `i` are final; slots up to `i` are the bag.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One random pick and one swap per slot: **O(n)**.
+
+**Space.** The copy that `shuffle()` returns: **O(n)**. (Keeping the original for `reset()` is also O(n).)
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Draw from a bag | O(n²) | O(n) | Remove each pick from a list |
+| Fisher–Yates | **O(n)** | O(n) | The bag is the front of the list |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Picking j from the whole list every time.** That has nⁿ equally likely runs, which can't divide evenly into n! orders, so some orders are favoured.
+- **Picking j from 0 to i − 1.** Then a number can never stay in its slot, and some orders never happen.
+- **Shuffling the original.** Keep an untouched copy for `reset()`.
+
+## Related problems
+
+- [Insert Delete GetRandom O(1)](/dsa/insert-delete-getrandom-o1/). Random picks from a list kept in step with a map.
+- [Random Pick with Weight](https://leetcode.com/problems/random-pick-with-weight/). Random picks where some numbers are more likely.

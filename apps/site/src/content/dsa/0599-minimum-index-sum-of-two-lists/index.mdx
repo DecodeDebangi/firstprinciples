@@ -1,0 +1,78 @@
+---
+title: Minimum Index Sum of Two Lists
+leetcode: { number: 599, url: "https://leetcode.com/problems/minimum-index-sum-of-two-lists/" }
+difficulty: Easy
+topics: [Hash map, String, Array]
+added: 2026-12-06
+summary: "Find the words two lists share with the smallest sum of their positions, keeping ties. Goes from comparing every pair of words to mapping one list's words to their index and scanning the other."
+insight: "Map each word of the first list to its index; then one pass over the second list gives every common word's index sum in O(1)."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(n + m)", space: "O(n)" }
+view: focus
+brief: "Two lists of different words share at least one word. Return every common word whose index in list1 plus its index in list2 is the smallest."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n · m)", space: "O(1)" }
+  - { id: map, name: "Index map", time: "O(n + m)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get two lists of words; within each list the words are all different, and the lists share at least one word. For
+each shared word, add its index in `list1` to its index in `list2`. Return every shared word with the smallest sum (in
+any order).
+
+For `tea, juice, soda, milk` and `milk, cola, tea, soda`: tea scores 0 + 2 = 2, soda 2 + 3 = 5 and milk 3 + 0 = 3, so
+the answer is `["tea"]`. If two words tie for the smallest sum, return both.
+
+## The key question
+
+> **For a word in list2, how do you find its index in list1 without scanning?**
+
+Store list1's words in a map from word to index once; each lookup is then O(1).
+
+## Approach 1: Compare every pair
+
+For each word in `list1`, scan `list2` for it, and keep the shared words with the smallest sum.
+
+<Complexity time="O(n · m)" space="O(1)">
+**Time.** Each of the n words scans up to m words: **O(n · m)** comparisons (each comparison of two words also costs
+up to their length).
+
+**Space.** The result: **O(1)** extra.
+
+**What it wastes:** list2 is scanned again for every word of list1.
+</Complexity>
+
+## Approach 2: Map list1's words to their index (optimal)
+
+Build the map from `list1`, then walk `list2`. For a shared word, compute the sum: a smaller one starts a new result,
+an equal one joins it.
+
+<Complexity time="O(n + m)" space="O(n)">
+**Time.** n insertions and m lookups: **O(n + m)** (times the word length for hashing).
+
+**Space.** The map: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Compare every pair | O(n · m) | O(1) | Scan list2 for each word |
+| Map list1's words to their index | **O(n + m)** | O(n) | One lookup per word |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Returning only one word.** Ties all belong in the answer.
+- **Forgetting to clear the result on a new best.** Words from a worse sum must go.
+- **Stopping early at the first shared word.** A later word can still have a smaller sum.
+
+## Related problems
+
+- [Two Sum](/dsa/two-sum/). A map from value to index, then one pass.
+- [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/). The common items, without positions.

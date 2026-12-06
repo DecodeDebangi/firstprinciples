@@ -21,6 +21,8 @@ export interface LessonInfo {
   leetcode: { number: number; url: string };
   tabs: LessonTab[];
   best: string;
+  /** Best space, to pick the opening tab when several approaches reach the best time. */
+  bestSpace?: string;
   insight?: string;
   questions?: QuizQuestion[];
   next?: { title: string; href: string; sub: string };
@@ -94,7 +96,7 @@ export default function FocusLesson({ info }: { info: LessonInfo }) {
   const [mod, setMod] = useState<StepsModule | null>(null);
   const [failed, setFailed] = useState(false);
   // Open on the first approach that reaches the best time, unless a shared link names another.
-  const [tab, setTab] = useState(() => (tabs.find((t) => t.time === best) ?? tabs[0]).id);
+  const [tab, setTab] = useState(() => (tabs.find((t) => t.time === best && t.space === info.bestSpace) ?? tabs.find((t) => t.time === best) ?? tabs[0]).id);
 
   useEffect(() => {
     const load = modules[`../content/dsa/${info.folder}/steps.ts`];

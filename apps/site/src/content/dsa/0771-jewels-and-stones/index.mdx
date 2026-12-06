@@ -1,0 +1,74 @@
+---
+title: Jewels and Stones
+leetcode: { number: 771, url: "https://leetcode.com/problems/jewels-and-stones/" }
+difficulty: Easy
+topics: [Hash map, String]
+added: 2026-12-06
+summary: "Count how many of your stones are jewels, where each letter of jewels is one jewel type. Goes from scanning the jewel types for every stone to one set lookup per stone."
+insight: "Put the jewel types in a set, then each stone is one O(1) lookup."
+reads: [how-hash-maps-work, counting-characters]
+best: { time: "O(j + s)", space: "O(j)" }
+view: focus
+brief: "Each letter in jewels is a type of jewel, and each letter in stones is a stone you have. Count how many of your stones are jewels."
+tabs:
+  - { id: scan, name: "Scan the jewels", time: "O(j · s)", space: "O(1)" }
+  - { id: set, name: "Set of jewels", time: "O(j + s)", space: "O(j)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get two strings of letters. Each letter in `jewels` is a kind of stone that is a jewel; the letters in `jewels`
+are all different. Each letter in `stones` is a stone you have. Count how many of your stones are jewels. Letters are
+case-sensitive, so `a` and `A` are different kinds.
+
+With `jewels = "xZ"` and `stones = "xZZyyxq"`, the stones `x`, `Z`, `Z` and `x` are jewels: the answer is `4`.
+
+## The key question
+
+> **For each stone, how fast can you answer "is this a jewel?"**
+
+Scanning the jewel types takes up to j comparisons. A set answers in one lookup.
+
+## Approach 1: Scan the jewels for each stone
+
+For every stone, compare it with each jewel type until one matches.
+
+<Complexity time="O(j · s)" space="O(1)">
+**Time.** Each of the s stones may compare against all j jewel types: **O(j · s)**.
+
+**Space.** A counter: **O(1)**.
+
+**What it wastes:** the same jewel list is scanned again for every stone.
+</Complexity>
+
+## Approach 2: Put the jewels in a set (optimal)
+
+Add every jewel type to a set, then count the stones that are in the set.
+
+<Complexity time="O(j + s)" space="O(j)">
+**Time.** j insertions and s lookups, each O(1) on average: **O(j + s)**.
+
+**Space.** The set of jewel types: **O(j)**, at most 52 letters.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan the jewels for each stone | O(j · s) | O(1) | Compare with every type |
+| Put the jewels in a set | **O(j + s)** | O(j) | One lookup per stone |
+
+<GrowthChart client:visible series={growth} caption="Operations when no stone is a jewel, so every scan runs to the end." />
+
+## Common mistakes
+
+- **Ignoring case.** `A` and `a` are different jewel types.
+- **Building the set from the stones.** That answers "which kinds do I have?", not "how many of my stones are jewels?".
+
+## Related problems
+
+- [Contains Duplicate](/dsa/contains-duplicate/). A set answering "seen this before?".
+- [Uncommon Words from Two Sentences](/dsa/uncommon-words-from-two-sentences/). Counting with a hash map.

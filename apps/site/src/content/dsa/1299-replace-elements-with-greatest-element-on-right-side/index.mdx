@@ -1,0 +1,76 @@
+---
+title: Replace Elements with Greatest Element on Right Side
+leetcode: { number: 1299, url: "https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/" }
+difficulty: Easy
+topics: [Array]
+added: 2026-12-06
+summary: "Replace every number with the largest number to its right, and the last one with -1. Goes from scanning the right side for each position to one walk from the right that carries the maximum."
+insight: "Walk from the right end. The biggest number seen so far is exactly the biggest number to the right of where you stand."
+reads: [arrays-and-indices, rewriting-arrays-in-place]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Replace each number with the largest number somewhere to its right. The last number has nothing to its right, so it becomes -1."
+tabs:
+  - { id: scan, name: "Scan right", time: "O(n²)", space: "O(n)" }
+  - { id: right, name: "From the right", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list `arr`. Replace every number with the largest number to its right. The last number has nothing to its
+right, so it becomes `-1`. Return the list.
+
+`[17, 18, 5, 4, 6, 1]` becomes `[18, 6, 6, 6, 1, -1]`: right of 17 the biggest is 18; right of 18 it's 6; and so on.
+
+## The key question
+
+> **Which direction makes "the biggest number to my right" something you already know?**
+
+Right to left. By the time you stand at a position, every number to its right has been passed, so a single running
+maximum is the answer.
+
+## Approach 1: Scan the right side for each position
+
+For each position, scan everything to its right and take the largest.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Position i scans n − 1 − i numbers. Adding those up gives about n²/2: **O(n²)**.
+
+**Space.** A separate output list: **O(n)**. (Writing in place works too, from left to right, since each position only reads to its right.)
+
+**What it wastes:** neighbouring positions scan almost the same right side again.
+</Complexity>
+
+## Approach 2: Walk from the right, carry the maximum (optimal)
+
+Start with `best = -1`. From the last position to the first: remember the old number, write `best` in its place,
+then let the old number update `best`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass, constant work per position: **O(n)**.
+
+**Space.** Rewrites the list in place with two variables: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan the right side for each | O(n²) | O(n) | Re-scan for every position |
+| Walk from the right, carry the max | **O(n)** | O(1) | A running maximum, right to left |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Updating best before writing.** Then each position would get a maximum that includes itself.
+- **Losing the old value.** Save `arr[i]` before overwriting it; it's needed for `best`.
+- **Walking left to right with a running maximum.** That gives the biggest number to the *left*, not the right.
+
+## Related problems
+
+- [Next Greater Element I](/dsa/next-greater-element-i/). The *nearest* bigger number to the right, not the biggest: a monotonic stack.
+- [Best Time to Buy and Sell Stock](/dsa/best-time-to-buy-and-sell-stock/). Carrying a running minimum in one pass.

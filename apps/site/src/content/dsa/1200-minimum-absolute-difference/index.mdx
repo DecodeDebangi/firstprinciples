@@ -1,0 +1,75 @@
+---
+title: Minimum Absolute Difference
+leetcode: { number: 1200, url: "https://leetcode.com/problems/minimum-absolute-difference/" }
+difficulty: Easy
+topics: [Sorting, Array]
+added: 2026-12-06
+summary: "Find every pair of numbers whose difference is the smallest in the list. Goes from checking every pair to sorting and comparing neighbours."
+insight: "After sorting, each number's closest value is right next to it, so only n − 1 neighbouring gaps need checking."
+reads: [sorting-as-a-tool]
+best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+brief: "Given different numbers, return every pair [a, b] with a < b whose difference b − a is the smallest of any pair, sorted by a."
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: sort, name: "Sort + neighbours", time: "O(n log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of different whole numbers. Find the smallest difference between any two of them, and return every
+pair `[a, b]` (with `a < b`) that has it, in increasing order of `a`.
+
+For `[8, 3, 12, 5, 10]` the smallest difference is 2, and the pairs are `[[3, 5], [8, 10], [10, 12]]`.
+
+## The key question
+
+> **In sorted order, where is each number's closest value?**
+
+Right next to it. Any number further away has a neighbour in between that's closer, so only neighbouring pairs can
+have the smallest difference.
+
+## Approach 1: Check every pair
+
+Compare every pair, keep the smallest difference and the pairs that have it, then sort the pairs.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n − 1)/2 pairs: **O(n²)**.
+
+**Space.** **O(1)** beyond the answer.
+
+**What it wastes:** most pairs aren't neighbours in sorted order, so they can't be the closest.
+</Complexity>
+
+## Approach 2: Sort, then compare neighbours (optimal)
+
+Sort the list. One pass finds the smallest gap between neighbours; a second pass collects the neighbour pairs with
+that gap, already in order.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The sort is **O(n log n)**; the two passes are O(n).
+
+**Space.** Sorting in place: **O(1)** extra beyond the answer (some sorts use O(log n)).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check every pair | O(n²) | O(1) | All pairs |
+| Sort, then compare neighbours | **O(n log n)** | O(1) | Only neighbours can be closest |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Comparing neighbours without sorting.** In the original order, neighbours mean nothing.
+- **Returning only the first pair.** Every pair with the smallest gap belongs in the answer.
+
+## Related problems
+
+- [Height Checker](/dsa/height-checker/). Sorting a copy to compare against.
+- [Contains Duplicate](/dsa/contains-duplicate/). After sorting, duplicates are neighbours too.

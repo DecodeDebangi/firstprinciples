@@ -1,0 +1,77 @@
+---
+title: Maximum Gap
+leetcode: { number: 164, url: "https://leetcode.com/problems/maximum-gap/" }
+difficulty: Medium
+topics: [Sorting, Array]
+added: 2026-12-06
+summary: "Find the largest difference between neighbours once the list is sorted, in linear time. Goes from sorting and scanning to buckets narrower than the average gap, which keep only their min and max."
+insight: "The largest gap is at least the average gap. With buckets narrower than that average, it must cross between buckets, so each bucket only needs its min and max."
+reads: [sorting-which-one-when]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Return the largest difference between two neighbouring numbers in the sorted order of the list, in O(n) time. Return 0 for fewer than two numbers."
+tabs:
+  - { id: sort, name: "Sort first", time: "O(n log n)", space: "O(1)" }
+  - { id: buckets, name: "Buckets", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of whole numbers (0 or more). Return the largest difference between two numbers that sit next to each
+other once the list is sorted, using O(n) time. With fewer than two numbers, return 0.
+
+For `[9, 1, 14, 3, 20, 6]` the sorted list is 1, 3, 6, 9, 14, 20, with gaps 2, 3, 3, 5 and 6: the answer is `6`.
+
+## The key question
+
+> **How small can the largest gap be?**
+
+The n − 1 gaps add up to `max − min`, so the largest is at least their average, `(max − min) / (n − 1)`. Any two
+numbers closer than that can't form the largest gap, so they don't need to be ordered.
+
+## Approach 1: Sort, then scan the gaps
+
+Sort, then take the largest difference between neighbours.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The sort: **O(n log n)**.
+
+**Space.** Sorting in place: **O(1)** extra.
+
+**What it wastes:** it orders numbers that sit too close together to matter.
+</Complexity>
+
+## Approach 2: Buckets narrower than the average gap (optimal)
+
+Split the range from `min` to `max` into buckets of width `max(1, floor((max − min) / (n − 1)))`. Drop each number into
+its bucket, keeping only the bucket's min and max. Numbers in one bucket are closer than the average gap, so the largest
+gap runs from one non-empty bucket's max to the next non-empty bucket's min.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass to fill the buckets and one over them; there are at most about n buckets: **O(n)**.
+
+**Space.** Two numbers per bucket: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort, then scan the gaps | O(n log n) | O(1) | Order everything |
+| Buckets narrower than the average gap | **O(n)** | O(n) | Only bucket edges matter |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **A bucket width of 0.** When all numbers are close, `floor(...)` can be 0; use at least 1.
+- **Comparing inside buckets.** Gaps inside a bucket can't be the largest; only compare across buckets.
+- **Forgetting empty buckets.** Skip them, and measure from the last non-empty bucket's max.
+
+## Related problems
+
+- [Minimum Absolute Difference](/dsa/minimum-absolute-difference/). The smallest gap, where sorting is the way.
+- [Sort Colors](/dsa/sort-colors/). Sorting without comparisons when values are limited.

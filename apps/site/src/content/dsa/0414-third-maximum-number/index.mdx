@@ -1,0 +1,77 @@
+---
+title: Third Maximum Number
+leetcode: { number: 414, url: "https://leetcode.com/problems/third-maximum-number/" }
+difficulty: Easy
+topics: [Sorting, Array]
+added: 2026-12-06
+summary: "Return the third largest distinct value, or the largest if there are fewer than three distinct values. Goes from sorting and counting distinct values to one pass that keeps a podium of three."
+insight: "Keep the three largest different values in three variables; each number either repeats one, takes a place and pushes the rest down, or is ignored."
+reads: [sorting-as-a-tool]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return the third largest distinct number in the list. If there are fewer than three distinct numbers, return the largest."
+tabs:
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(1)" }
+  - { id: slots, name: "Three slots", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of numbers. Return the third largest **distinct** value (repeats count once). If there are fewer than
+three distinct values, return the largest.
+
+In `[4, 9, 4, 2, 7, 9]` the distinct values from the top are 9, 7, 4, so the answer is `4`. In `[3, 3, 8]` there are
+only two, so the answer is `8`.
+
+## The key question
+
+> **How much do you need to remember to know the third largest?**
+
+Just three values: the top three distinct ones so far. Anything smaller than third place can never matter.
+
+## Approach 1: Sort descending, count distinct
+
+Sort from largest to smallest, then walk down counting values that differ from the one before. The third new value
+is the answer.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The sort: **O(n log n)**.
+
+**Space.** Sorting in place: **O(1)** extra.
+
+**What it wastes:** it orders every number, when only the top three matter.
+</Complexity>
+
+## Approach 2: One pass, three slots (optimal)
+
+Keep `first`, `second` and `third`, all empty at the start. For each number: skip it if it equals one of them;
+otherwise put it in the first place it beats, shifting the lower places down.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** A few comparisons per number: **O(n)**.
+
+**Space.** Three variables: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort descending, count distinct | O(n log n) | O(1) | Order everything |
+| One pass, three slots | **O(n)** | O(1) | A podium of three |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting repeats.** `[2, 2, 1]` has two distinct values, so the answer is 2, not 1.
+- **Using the smallest possible number to mean "empty".** The list may contain it; use a separate "none".
+- **Forgetting to shift.** A new first place pushes the old first to second and the old second to third.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). The k-th largest for any k, with a heap.
+- [Majority Element](/dsa/majority-element/). Another one-pass answer with a couple of variables.

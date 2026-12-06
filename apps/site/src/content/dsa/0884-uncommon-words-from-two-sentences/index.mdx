@@ -1,0 +1,74 @@
+---
+title: Uncommon Words from Two Sentences
+leetcode: { number: 884, url: "https://leetcode.com/problems/uncommon-words-from-two-sentences/" }
+difficulty: Easy
+topics: [Hash map, String]
+added: 2026-12-06
+summary: "Find the words that appear exactly once across two sentences combined. Goes from recounting each word through the whole list to one counting pass with a map."
+insight: "A word is uncommon exactly when it appears once in both sentences put together, so count every word once and keep the 1s."
+reads: [how-hash-maps-work, counting-characters]
+best: { time: "O(w)", space: "O(w)" }
+view: focus
+brief: "A word is uncommon if it appears exactly once in one sentence and not at all in the other. Return all uncommon words of two sentences."
+tabs:
+  - { id: recount, name: "Recount each", time: "O(w²)", space: "O(1)" }
+  - { id: map, name: "Count in a map", time: "O(w)", space: "O(w)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get two sentences of lowercase words separated by spaces. A word is **uncommon** if it appears exactly once in
+one sentence and doesn't appear in the other. Return all uncommon words, in any order.
+
+For `red fox jumps high` and `red dog jumps far`, the uncommon words are `fox`, `high`, `dog` and `far`.
+
+## The key question
+
+> **"Once in one sentence and never in the other": how can that be said more simply?**
+
+Exactly once across both sentences together. So one count over all the words answers it.
+
+## Approach 1: Recount each word
+
+Join the words of both sentences into one list. For each word, count how often it appears in the whole list; keep it
+if the count is 1.
+
+<Complexity time="O(w²)" space="O(1)">
+**Time.** Each of the w words is counted with a full pass: **O(w²)** comparisons.
+
+**Space.** **O(1)** beyond the word list and the answer.
+
+**What it wastes:** every count is redone from scratch, even for repeated words.
+</Complexity>
+
+## Approach 2: Count once in a map (optimal)
+
+Walk all the words once, adding 1 to each word's count in a map. Then return the words with count 1.
+
+<Complexity time="O(w)" space="O(w)">
+**Time.** One map update per word, then one pass over the map: **O(w)** (times the word length for hashing).
+
+**Space.** The map: **O(w)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recount each word | O(w²) | O(1) | A full pass per word |
+| Count once in a map | **O(w)** | O(w) | One counting pass |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Treating the sentences separately.** A word that's twice in one sentence and absent from the other is not uncommon.
+- **Returning each repeated word.** Only count-1 words belong in the answer.
+
+## Related problems
+
+- [First Unique Character in a String](/dsa/first-unique-character-in-a-string/). The same counting idea, for letters.
+- [Jewels and Stones](/dsa/jewels-and-stones/). Membership with a set.

@@ -1,0 +1,76 @@
+---
+title: Remove Covered Intervals
+leetcode: { number: 1288, url: "https://leetcode.com/problems/remove-covered-intervals/" }
+difficulty: Medium
+topics: [Intervals, Sorting]
+added: 2026-12-06
+summary: "Count the intervals left after removing every interval that lies inside another. Goes from checking each interval against all others to sorting by start (longest first on ties) and tracking the furthest end."
+insight: "Sorted by start, with longer intervals first on ties, an interval is covered exactly when an earlier one already reaches at least as far right."
+reads: [greedy-intervals, sorting-as-a-tool]
+best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+brief: "Remove every interval that lies inside another interval of the list, and return how many remain."
+tabs:
+  - { id: pairs, name: "All pairs", time: "O(n²)", space: "O(1)" }
+  - { id: sweep, name: "Sort and sweep", time: "O(n log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of different intervals `[start, end]`. An interval `[a, b]` is **covered** by `[c, d]` when `c ≤ a` and
+`b ≤ d`. Remove every covered interval and return how many remain.
+
+For `[2,8], [1,4], [3,6], [6,10], [1,9]`: `[2,8]` and `[3,6]` lie inside `[1,9]`, and `[1,4]` does too, so 2 remain
+(`[1,9]` and `[6,10]`).
+
+## The key question
+
+> **If intervals are sorted by start, what does "covered" reduce to?**
+
+Every earlier interval starts no later, so an interval is covered as soon as some earlier interval ends no earlier.
+Keeping the furthest end seen so far answers that in O(1).
+
+## Approach 1: Check each against all others
+
+For each interval, look for another that contains it.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** Every interval against every other: **O(n²)**.
+
+**Space.** A counter: **O(1)**.
+
+**What it wastes:** without an order, every check starts from scratch.
+</Complexity>
+
+## Approach 2: Sort by start, longest first, then sweep (optimal)
+
+Sort by start, breaking ties by end from longest to shortest. Walk the intervals with `maxEnd`, the furthest end so
+far. An interval that ends beyond `maxEnd` is kept and extends it; anything else is covered.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** The sort is **O(n log n)**; the sweep is O(n).
+
+**Space.** Sorting in place: **O(1)** extra.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check each against all others | O(n²) | O(1) | Search for a container |
+| Sort by start, then sweep | **O(n log n)** | O(1) | The furthest end so far |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Sorting ties the wrong way.** With `[1, 4]` before `[1, 9]`, the longer one looks new and both are kept.
+- **Comparing only with the previous interval.** A much earlier, longer interval can cover several later ones; track the furthest end.
+
+## Related problems
+
+- [Merge Intervals](/dsa/merge-intervals/). Sort by start and sweep, merging overlaps instead.
+- [Non-overlapping Intervals](/dsa/non-overlapping-intervals/). Sorting intervals and keeping a running end.

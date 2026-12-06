@@ -1,0 +1,78 @@
+---
+title: Count Primes
+leetcode: { number: 204, url: "https://leetcode.com/problems/count-primes/" }
+difficulty: Medium
+topics: [Math, Array]
+added: 2026-12-06
+summary: "Count the prime numbers below n. Goes from testing every number by division up to its square root to the Sieve of Eratosthenes, which crosses out the multiples of each prime."
+insight: "Instead of testing each number, cross out the multiples of every prime you meet, starting at p × p; whatever is never crossed out is prime."
+reads: [numbers-and-remainders]
+best: { time: "O(n log log n)", space: "O(n)" }
+view: focus
+brief: "Return how many prime numbers are smaller than n."
+tabs:
+  - { id: trial, name: "Trial division", time: "O(n√n)", space: "O(1)" }
+  - { id: sieve, name: "Sieve", time: "O(n log log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a whole number `n`, return how many prime numbers are smaller than `n`. A prime is a whole number above 1 whose
+only dividers are 1 and itself.
+
+Below 20 there are 8 primes: 2, 3, 5, 7, 11, 13, 17 and 19. Below 2 there are none.
+
+## The key question
+
+> **Instead of asking "is k prime?" for every k, what can one prime tell you about many numbers at once?**
+
+Every multiple of a prime p (beyond p itself) is not prime. Crossing them out in one sweep settles many numbers at
+once.
+
+## Approach 1: Test each number by division
+
+For each k from 2 to n − 1, try dividers d = 2, 3, ... while d × d ≤ k. If none divides k, it's prime.
+
+<Complexity time="O(n√n)" space="O(1)">
+**Time.** Testing k takes up to √k divisions, and there are n numbers: **O(n√n)**.
+
+**Space.** A few counters: **O(1)**.
+
+**What it wastes:** it rediscovers the same facts. Every even number is tested again, even though 2 already rules them
+all out.
+</Complexity>
+
+## Approach 2: Sieve of Eratosthenes (optimal)
+
+Start with every number marked prime, except 0 and 1. For p = 2, 3, ... while p × p < n: if p is still marked, cross
+out p × p, p × p + p, p × p + 2p, ... Then count what's left.
+
+<Complexity time="O(n log log n)" space="O(n)">
+**Time.** Prime p crosses out about n / p numbers. Adding n / p over the primes gives n × (1/2 + 1/3 + 1/5 + ...),
+and that sum of prime reciprocals grows like log log n: **O(n log log n)**, almost linear.
+
+**Space.** One flag per number: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Test each number by division | O(n√n) | O(1) | Divide up to √k |
+| Sieve of Eratosthenes | **O(n log log n)** | O(n) | Cross out multiples of primes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting n itself.** The question asks for primes *smaller than* n.
+- **Starting the crossing at 2 × p.** It's correct but wasteful; every multiple below p × p is already crossed out.
+- **Running p all the way to n.** Stop once p × p reaches n; nothing new gets crossed out after that.
+
+## Related problems
+
+- [Ugly Number II](/dsa/ugly-number-ii/). Building numbers from a few primes instead of crossing them out.
+- [Power of Two](/dsa/power-of-two/). Another question about a number's factors.

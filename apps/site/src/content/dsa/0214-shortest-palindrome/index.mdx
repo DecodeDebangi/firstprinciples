@@ -1,0 +1,81 @@
+---
+title: Shortest Palindrome
+leetcode: { number: 214, url: "https://leetcode.com/problems/shortest-palindrome/" }
+difficulty: Hard
+topics: [String, String matching, Palindrome]
+added: 2026-12-06
+summary: "Add the fewest letters in front of a string to make it a palindrome. Goes from checking each prefix for being a palindrome, longest first, to one pass of the KMP prefix table over s + # + reverse(s)."
+insight: "The answer only depends on the longest palindrome s starts with. That start also ends reverse(s), so the KMP prefix table of s + # + reverse(s) gives its length in one pass."
+reads: [palindromes, finding-a-word]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "You may only add letters at the front of s. Return the shortest palindrome you can make."
+tabs:
+  - { id: prefixes, name: "Check each prefix", time: "O(n²)", space: "O(n)" }
+  - { id: kmp, name: "Prefix table", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a string `s` and may add letters only in front of it. Return the shortest palindrome (a string that reads
+the same backwards) you can make this way.
+
+For `abacd`, the string starts with the palindrome `aba`; the leftover `cd` must be mirrored in front, giving
+`dcabacd`. For `xyz`, only `x` is a palindromic start, so the answer is `zyxyz`.
+
+## The key question
+
+> **Which part of s can stay without anything mirrored for it?**
+
+The longest palindrome that `s` starts with. Everything after it must appear reversed in front. So the problem is
+finding that longest palindromic start.
+
+## Approach 1: Try each prefix, longest first
+
+Check `s[0..n−1]`, then `s[0..n−2]`, and so on, until one reads the same backwards. Reverse the rest and put it in
+front.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Up to n prefixes, each checked in up to n/2 comparisons: **O(n²)**. A string like `baaa...a` checks almost
+every prefix.
+
+**Space.** Building the answer: **O(n)**.
+
+**What it wastes:** each check starts over, ignoring what the previous check learned.
+</Complexity>
+
+## Approach 2: Prefix table on s + # + reverse(s) (optimal)
+
+A palindromic start of `s`, read backwards, is itself, so it's also how `reverse(s)` ends. Join `t = s + "#" +
+reverse(s)` and build the KMP **prefix table**: `lps[i]` is the length of the longest start of `t` that also ends at
+position `i`. The last entry is the length of the longest palindromic start (the `#` keeps the match inside `s`).
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Building the table over 2n + 1 letters is O(n): `k` goes up by at most 1 per letter, and every fall back
+lowers it, so there are at most as many fall backs as increases.
+
+**Space.** `t` and the table: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try each prefix, longest first | O(n²) | O(n) | Check palindromes one by one |
+| Prefix table on s + # + reverse(s) | **O(n)** | O(n) | Longest start that's also an end |
+
+<GrowthChart client:visible series={growth} caption="Operations on baaa...a, where almost every prefix is checked." />
+
+## Common mistakes
+
+- **Adding letters at the end.** Only the front may change, so the kept part must be a start of s.
+- **Leaving out the separator.** Without `#`, a match can run across into `reverse(s)` and come out longer than s.
+- **Mirroring the whole string.** `reverse(s) + s` is a palindrome but rarely the shortest.
+
+## Related problems
+
+- [Find the Index of the First Occurrence in a String](/dsa/find-the-index-of-the-first-occurrence-in-a-string/). The prefix table used for searching.
+- [Longest Palindromic Substring](/dsa/longest-palindromic-substring/). The longest palindrome anywhere, not just at the start.

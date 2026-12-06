@@ -1,0 +1,98 @@
+---
+title: Insert Delete GetRandom O(1)
+leetcode: { number: 380, url: "https://leetcode.com/problems/insert-delete-getrandom-o1/" }
+difficulty: Medium
+topics: [Hash map, Array]
+added: 2026-12-06
+summary: "Build a set of numbers with insert, remove and getRandom, each in O(1) on average. Goes from a plain list (slow insert and remove), to a hash set (slow getRandom), to a list plus a value-to-index map that removes by moving the last number into the gap."
+insight: "A list gives random picks and a map gives lookups; to delete from the middle of the list in O(1), move the last number into the hole and pop the end."
+reads: [how-hash-maps-work, hashing-patterns]
+best: { time: "O(1)", space: "O(n)" }
+view: focus
+brief: "Design a set with insert(x), remove(x) and getRandom(), where each takes O(1) time on average and getRandom returns every stored number with equal chance."
+tabs:
+  - { id: list, name: "Plain list", time: "O(n)", space: "O(n)" }
+  - { id: set, name: "Hash set", time: "O(n)", space: "O(n)" }
+  - { id: both, name: "List + map", time: "O(1)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Design a set of whole numbers with three operations:
+
+- `insert(x)` adds `x` if it isn't there yet, and returns whether it was added.
+- `remove(x)` removes `x` if it's there, and returns whether it was removed.
+- `getRandom()` returns one of the stored numbers, each with the same chance. The set is never empty when it's called.
+
+Each operation should take O(1) time on average.
+
+After `insert 4, insert 7, insert 4, insert 9, remove 7`, the set holds 4 and 9; the second `insert 4` returns false.
+
+## The key question
+
+> **One structure is good at "where is x?" and another at "give me the k-th item". Can you keep both in step?**
+
+A hash map finds a value in O(1); a list jumps to a random index in O(1). The hard part is deleting from the middle of
+the list without shifting everything after it.
+
+## Approach 1: A plain list
+
+Store the numbers in a list. `getRandom` picks a random index, but `insert` must scan to check for a repeat, and
+`remove` must scan to find the number and then shift the rest left.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** insert and remove scan up to n numbers: **O(n)** each. getRandom is O(1).
+
+**Space.** The list: **O(n)**.
+
+**What it wastes:** every lookup is a scan.
+</Complexity>
+
+## Approach 2: A hash set
+
+A set makes `insert` and `remove` O(1), but it has no positions, so `getRandom` must walk to its k-th number.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** insert and remove are O(1) on average; getRandom walks up to n numbers: **O(n)**.
+
+**Space.** The set: **O(n)**.
+
+**What it wastes:** it can't jump to a position.
+</Complexity>
+
+## Approach 3: List + index map, swap with last (optimal)
+
+Keep the numbers in a list and a map from each number to its index. `insert` appends and records the index. `remove`
+looks up the index, moves the last number into that slot (updating its map entry), pops the end and deletes the
+removed number from the map. `getRandom` picks a random index.
+
+<Complexity time="O(1)" space="O(n)">
+**Time.** Each operation does a few map lookups and list writes at the end: **O(1)** on average (hash maps are O(1)
+on average).
+
+**Space.** The list and the map: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | insert / remove | getRandom | Space |
+|---|---|---|---|
+| A plain list | O(n) | O(1) | O(n) |
+| A hash set | O(1) | O(n) | O(n) |
+| List + index map | **O(1)** | **O(1)** | O(n) |
+
+<GrowthChart client:visible series={growth} caption="Operations for n inserts, then n getRandoms, then n removes." />
+
+## Common mistakes
+
+- **Forgetting to update the moved number's index.** After moving the last number into the gap, its map entry must point to the new slot.
+- **Removing the last number.** Then the "move" is onto itself; update the map before deleting, or check for this case, so the entry isn't put back.
+- **Deleting from the middle of the list.** That shifts every later number: O(n).
+
+## Related problems
+
+- [Two Sum](/dsa/two-sum/). A map from value to index, the same building block.
+- [Shuffle an Array](/dsa/shuffle-an-array/). Fair random choices from a list.

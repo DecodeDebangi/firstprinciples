@@ -1,0 +1,77 @@
+---
+title: Majority Element II
+leetcode: { number: 229, url: "https://leetcode.com/problems/majority-element-ii/" }
+difficulty: Medium
+topics: [Array, Hash map]
+added: 2026-12-06
+summary: "Find every value that appears more than n / 3 times. Goes from counting every value in a map to voting with two candidates (Boyer–Moore), which needs only four variables."
+insight: "At most two values can appear more than n / 3 times. Keep two candidates with vote counts and let any three different numbers cancel each other; then recount the two survivors."
+reads: [hashing-patterns]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return every value that appears more than n / 3 times in the list, where n is the list's length."
+tabs:
+  - { id: map, name: "Count map", time: "O(n)", space: "O(n)" }
+  - { id: vote, name: "Two-candidate vote", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of `n` numbers. Return every value that appears more than `n / 3` times, in any order.
+
+In `[2, 7, 2, 5, 7, 2, 7, 1]`, n / 3 is about 2.67; 2 and 7 each appear 3 times, so the answer is `[2, 7]`.
+
+## The key question
+
+> **How many values can appear more than n / 3 times?**
+
+At most two: three of them would need more than n numbers. So two candidates are enough, if you can find them without
+counting everything.
+
+## Approach 1: Count every value
+
+Count each value in a map, then keep the values whose count is above `n / 3`.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One map update per number, then one pass over the map: **O(n)**.
+
+**Space.** The map can hold up to n different values: **O(n)**.
+
+**What it wastes:** memory for values that can't possibly qualify.
+</Complexity>
+
+## Approach 2: Vote with two candidates (optimal)
+
+This extends the voting from [Majority Element](/dsa/majority-element/). Keep two candidates and their vote counts. A
+number equal to a candidate adds a vote; a number that fits an empty candidate takes that place; any other number
+cancels one vote from each candidate, so three different values knock each other out. A value with more than n / 3
+copies can't be cancelled completely, so it ends as a candidate. Then count the two candidates to confirm.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass to vote and one to confirm: **O(n)**.
+
+**Space.** Four variables: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count every value | O(n) | O(n) | A count per value |
+| Vote with two candidates | **O(n)** | **O(1)** | Triples cancel out |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Skipping the final count.** Candidates are only possibilities; `[1, 2, 3]` leaves candidates with one copy each.
+- **Checking `x = c1` after the empty-slot checks.** A number matching a candidate must add a vote first, or the same value can fill both slots.
+- **Using `≥ n / 3`.** The value must appear *more than* n / 3 times.
+
+## Related problems
+
+- [Majority Element](/dsa/majority-element/). More than n / 2: one candidate.
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). Counting, then picking the most frequent.

@@ -1,0 +1,72 @@
+---
+title: Max Consecutive Ones
+leetcode: { number: 485, url: "https://leetcode.com/problems/max-consecutive-ones/" }
+difficulty: Easy
+topics: [Array]
+added: 2026-12-06
+summary: "Find the length of the longest unbroken run of 1s in a list of 0s and 1s. Goes from counting again from every start to one pass that keeps the current run and the best run."
+insight: "Keep two numbers: the current run, which a 0 resets, and the best run seen so far."
+reads: [arrays-and-indices]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "A list holds only 0s and 1s. Return the length of the longest stretch of 1s with no 0 in between."
+tabs:
+  - { id: starts, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: pass, name: "One pass", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list `nums` that holds only `0`s and `1`s. Return the length of the longest stretch of consecutive `1`s.
+
+In `[1, 1, 0, 1, 1, 1, 0, 1]` the runs of 1s have lengths 2, 3 and 1, so the answer is `3`.
+
+## The key question
+
+> **When a 0 arrives, what do you still need to remember?**
+
+Only the best run so far. The current run is over, so it starts again from 0.
+
+## Approach 1: Count from every start
+
+For each index, count how many 1s follow it in a row, and keep the largest count.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** On a list of all 1s, start 0 counts n ones, start 1 counts n − 1, and so on: about n²/2 checks, **O(n²)**.
+
+**Space.** A few counters: **O(1)**.
+
+**What it wastes:** a run of length k is counted again from each of its k starts.
+</Complexity>
+
+## Approach 2: One pass, reset on 0 (optimal)
+
+Walk once with two counters. A `1` adds one to `run` and may raise `best`; a `0` sets `run` back to 0.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One look at each number: **O(n)**.
+
+**Space.** Two counters: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count from every start | O(n²) | O(1) | Recount each run from each start |
+| One pass, reset on 0 | **O(n)** | O(1) | Current run + best run |
+
+<GrowthChart client:visible series={growth} caption="Operations on a list of all 1s, the worst case for counting from every start." />
+
+## Common mistakes
+
+- **Updating best only when a 0 arrives.** If the list ends with the longest run, no 0 comes after it. Update best on every 1 (or once more after the loop).
+- **Resetting best instead of run.** A 0 ends the current run; the best run found so far stays.
+
+## Related problems
+
+- [Max Consecutive Ones III](/dsa/max-consecutive-ones-iii/). You may flip up to k zeros: a sliding window.
+- [Longest Consecutive Sequence](/dsa/longest-consecutive-sequence/). Runs of consecutive values, not positions.

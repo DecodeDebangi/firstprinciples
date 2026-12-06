@@ -1,0 +1,76 @@
+---
+title: Roman to Integer
+leetcode: { number: 13, url: "https://leetcode.com/problems/roman-to-integer/" }
+difficulty: Easy
+topics: [String, Hash map]
+added: 2026-12-06
+summary: "Turn a Roman numeral into a number. Goes from checking every position against the six subtractive pairs to one rule: subtract a letter when the next one is worth more, otherwise add it."
+insight: "A letter worth less than the letter after it is subtracted; every other letter is added."
+reads: [strings-and-characters]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Convert a Roman numeral like CDXLIX into the number it stands for."
+tabs:
+  - { id: pairs, name: "Six pairs first", time: "O(n)", space: "O(1)" }
+  - { id: ahead, name: "Look one ahead", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Roman numerals use seven letters: `I` 1, `V` 5, `X` 10, `L` 50, `C` 100, `D` 500 and `M` 1000. Letters are usually
+written from largest to smallest and added up, but six pairs subtract instead: `IV` 4, `IX` 9, `XL` 40, `XC` 90,
+`CD` 400 and `CM` 900. Given a valid numeral, return its value.
+
+`CDXLIX` is `CD` (400) + `XL` (40) + `IX` (9) = `449`. `MMVI` is 2006.
+
+## The key question
+
+> **What do the six subtracting pairs have in common?**
+
+In each one, a smaller letter comes right before a bigger one. So you don't need the list of pairs: compare each
+letter with the next.
+
+## Approach 1: Look for the six pairs first
+
+At each position, check whether the next two letters are one of the six pairs. If so, add the pair's value and skip
+two letters; otherwise add the single letter.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Up to six comparisons per position: **O(n)**.
+
+**Space.** A fixed table: **O(1)**.
+
+**What it wastes:** a special table of pairs, checked at every position, where one comparison would do.
+</Complexity>
+
+## Approach 2: Subtract when the next letter is bigger (optimal)
+
+Walk the letters. If a letter is worth less than the next one, subtract it; otherwise add it.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One comparison per letter: **O(n)**.
+
+**Space.** The seven letter values: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Look for the six pairs first | O(n) | O(1) | A table of pairs |
+| Subtract when the next letter is bigger | **O(n)** | O(1) | One comparison per letter |
+
+<GrowthChart client:visible series={growth} caption="Operations on MMM...: the pair check runs six comparisons at every position." />
+
+## Common mistakes
+
+- **Comparing with the previous letter but forgetting to undo it.** If you look back instead, you must subtract the previous letter twice (once to undo adding it).
+- **Reading past the end.** The last letter has no next letter; it's always added.
+
+## Related problems
+
+- [String to Integer (atoi)](/dsa/string-to-integer-atoi/). Reading a number out of text, one character at a time.
+- [Integer to Roman](https://leetcode.com/problems/integer-to-roman/). The other direction, greedily taking the largest value that fits.

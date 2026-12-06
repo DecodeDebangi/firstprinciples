@@ -1,0 +1,77 @@
+---
+title: Reverse Integer
+leetcode: { number: 7, url: "https://leetcode.com/problems/reverse-integer/" }
+difficulty: Medium
+topics: [Math]
+added: 2026-12-06
+summary: "Reverse the digits of a 32-bit integer, returning 0 if the result doesn't fit in 32 bits. Goes from reversing the text and range-checking with a wider number to popping and pushing digits with an overflow check before each step."
+insight: "Take digits off the end with mod 10 and append them with rev × 10 + d, but check rev ≤ (limit − d) / 10 first, so the number never passes 32 bits."
+reads: [numbers-and-remainders]
+best: { time: "O(log x)", space: "O(1)" }
+view: focus
+brief: "Reverse the digits of a signed 32-bit integer. If the reversed number doesn't fit in 32 bits, return 0, and don't use a bigger number type along the way."
+tabs:
+  - { id: text, name: "Reverse the text", time: "O(log x)", space: "O(log x)" }
+  - { id: digits, name: "Pop and push digits", time: "O(log x)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a whole number `x` that fits in 32 bits (from −2147483648 to 2147483647). Reverse its digits and keep the
+sign. If the reversed number doesn't fit in 32 bits, return `0`. Assume you can't store any number bigger than that.
+
+`1234` becomes `4321`, `-560` becomes `-65`, and `1563847412` becomes `0`: reversed it's 2147483651, just past the limit.
+
+## The key question
+
+> **How do you know a number will be too big before you've made it?**
+
+Before turning `rev` into `rev × 10 + d`, check `rev ≤ floor((limit − d) / 10)`. If that fails, the next value
+would pass the limit, so stop without computing it.
+
+## Approach 1: Reverse the text, then range-check
+
+Turn `|x|` into text, reverse it, read it back as a number, restore the sign, and return 0 if it's out of range.
+
+<Complexity time="O(log x)" space="O(log x)">
+**Time.** A number x has about log₁₀ x digits, and each is handled once: **O(log x)**.
+
+**Space.** The text copy of the digits: **O(log x)**.
+
+**What it wastes:** reading the reversed text back needs a number type bigger than 32 bits, which the problem rules
+out.
+</Complexity>
+
+## Approach 2: Pop and push digits, check first (optimal)
+
+Take the last digit with `x mod 10`, remove it with `floor(x / 10)`, and append it to `rev` with `rev × 10 + d`,
+after checking that this stays within the limit (2147483647, or 2147483648 for a negative x).
+
+<Complexity time="O(log x)" space="O(1)">
+**Time.** One loop round per digit: **O(log x)**.
+
+**Space.** A few numbers, all within 32 bits: **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Reverse the text, then range-check | O(log x) | O(log x) | Needs a wider number |
+| Pop and push digits, check first | **O(log x)** | O(1) | Check before each append |
+
+<GrowthChart client:visible series={growth} caption="Operations by the number of digits; both are one pass over the digits." />
+
+## Common mistakes
+
+- **Checking after the multiply.** Once `rev × 10 + d` has overflowed, the value you'd check is already wrong.
+- **Using the same limit for both signs.** The negative side reaches 2147483648, one more than the positive side.
+- **Negative remainders.** In some languages `-7 mod 10` is `-7`; working with `|x|` and the sign apart avoids it.
+
+## Related problems
+
+- [Palindrome Number](https://leetcode.com/problems/palindrome-number/). Reverse half of the digits and compare.
+- [Plus One](/dsa/plus-one/). Digits handled one at a time, with a carry.

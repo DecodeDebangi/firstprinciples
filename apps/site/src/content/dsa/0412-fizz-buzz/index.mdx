@@ -1,0 +1,73 @@
+---
+title: Fizz Buzz
+leetcode: { number: 412, url: "https://leetcode.com/problems/fizz-buzz/" }
+difficulty: Easy
+topics: [String, Math]
+added: 2026-12-06
+summary: "List 1 to n, saying Fizz for multiples of 3, Buzz for multiples of 5 and FizzBuzz for both. Goes from an if-chain that checks 15 first to building each word from pieces."
+insight: "Start with an empty word, add Fizz if 3 divides k and Buzz if 5 does; if nothing was added, use the number."
+reads: [numbers-and-remainders, strings-and-characters]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "For each number from 1 to n, write Fizz if it's a multiple of 3, Buzz if of 5, FizzBuzz if of both, and otherwise the number itself."
+tabs:
+  - { id: branches, name: "If-chain", time: "O(n)", space: "O(1)" }
+  - { id: build, name: "Build from pieces", time: "O(n)", space: "O(1)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Return a list of `n` strings, one for each number `k` from 1 to `n`: `"FizzBuzz"` if `k` is divisible by both 3 and
+5, `"Fizz"` if only by 3, `"Buzz"` if only by 5, and otherwise `k` written as text.
+
+For `n = 6`: `["1", "2", "Fizz", "4", "Buzz", "Fizz"]`.
+
+## The key question
+
+> **Is FizzBuzz a separate case, or just Fizz followed by Buzz?**
+
+It's both pieces together. Building the word from pieces handles it without a special case.
+
+## Approach 1: Check 15, then 3, then 5
+
+An if-chain. Check divisibility by 15 first, because a multiple of 15 would otherwise stop at the Fizz branch.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Up to three checks per number: **O(n)**.
+
+**Space.** Nothing beyond the answer list: **O(1)** extra.
+
+**What it wastes:** nothing in time, but the order of the branches matters, and every new rule multiplies the combinations.
+</Complexity>
+
+## Approach 2: Build the word from pieces (optimal)
+
+Start with an empty word, add `"Fizz"` if 3 divides `k`, add `"Buzz"` if 5 does, and use the number if the word is
+still empty.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Two checks per number: **O(n)**.
+
+**Space.** **O(1)** extra.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check 15, then 3, then 5 | O(n) | O(1) | Order the branches |
+| Build the word from pieces | **O(n)** | O(1) | Pieces combine by themselves |
+
+Both do a couple of checks per number, so there's no growth chart: the difference is how easily the code grows.
+
+## Common mistakes
+
+- **Checking 3 before 15.** Then 15 prints Fizz.
+- **Starting at 0.** The list runs from 1 to n.
+- **Returning numbers instead of text.** Every entry is a string.
+
+## Related problems
+
+- [Minimum Cuts to Divide a Circle](/dsa/minimum-cuts-to-divide-a-circle/). A rule decided by divisibility.
+- [Count Primes](/dsa/count-primes/). Divisibility at scale.

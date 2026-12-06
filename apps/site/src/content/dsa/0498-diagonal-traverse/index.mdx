@@ -1,0 +1,78 @@
+---
+title: Diagonal Traverse
+leetcode: { number: 498, url: "https://leetcode.com/problems/diagonal-traverse/" }
+difficulty: Medium
+topics: [Matrix, Array]
+added: 2026-12-06
+summary: "Read a grid diagonal by diagonal in a zigzag, alternating up-right and down-left. Goes from collecting each diagonal and reversing every other one to walking the zigzag directly and bouncing off the edges."
+insight: "Cells on one diagonal share r + c. Walk up-right (r − 1, c + 1) or down-left (r + 1, c − 1), and when the next step would leave the grid, move to the next diagonal and turn around."
+reads: [grids]
+best: { time: "O(m · n)", space: "O(1)" }
+view: focus
+brief: "Return all the numbers of an m × n grid in zigzag diagonal order: up-right along the first diagonal, down-left along the next, and so on."
+tabs:
+  - { id: lists, name: "Collect and flip", time: "O(m · n)", space: "O(min(m, n))" }
+  - { id: bounce, name: "Walk and bounce", time: "O(m · n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get an `m × n` grid of numbers. Return all of them in zigzag diagonal order: start at the top-left corner, go
+up-right along each diagonal, then down-left along the next one, and so on, until the bottom-right corner.
+
+For the grid `1 2 3 4 / 5 6 7 8 / 9 10 11 12`, the answer is `[1, 2, 5, 9, 6, 3, 4, 7, 10, 11, 8, 12]`.
+
+## The key question
+
+> **What do all the cells on one diagonal have in common?**
+
+The sum `r + c`. Diagonal `d` holds exactly the cells with `r + c = d`, from `d = 0` (the top-left corner) to
+`d = m + n − 2` (the bottom-right corner).
+
+## Approach 1: Collect each diagonal, flip every other
+
+For each `d`, collect its cells from the top row down (going down-left). Odd diagonals are read in that order; even
+ones are reversed so they go up-right.
+
+<Complexity time="O(m · n)" space="O(min(m, n))">
+**Time.** Every cell is collected once and reversed at most once: **O(m · n)**.
+
+**Space.** One diagonal at a time, at most min(m, n) cells (not counting the result).
+
+**What it wastes:** the temporary list and the reversals. The zigzag can be walked directly.
+</Complexity>
+
+## Approach 2: Walk and bounce off the edges (optimal)
+
+Keep `r`, `c` and a direction. Going up-right: at the right edge step down, at the top edge step right, and turn
+around either way; otherwise move up-right. Going down-left is the mirror image: bottom edge step right, left edge step
+down. Check the right (or bottom) edge first, because at a corner it's the only way that stays inside.
+
+<Complexity time="O(m · n)" space="O(1)">
+**Time.** One step per cell: **O(m · n)**.
+
+**Space.** Three variables (not counting the result): **O(1)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Collect each diagonal, flip every other | O(m · n) | O(min(m, n)) | Group by r + c |
+| Walk and bounce off the edges | **O(m · n)** | **O(1)** | Move and turn at the edges |
+
+<GrowthChart client:visible series={growth} caption="Operations on an n × n grid: the same order of work; only the extra memory differs." />
+
+## Common mistakes
+
+- **Checking the edges in the wrong order.** At the top-right corner going up, stepping right leaves the grid; check the right edge first.
+- **Mixing up which diagonals go which way.** Diagonal 0 goes up-right, so even diagonals go up-right.
+- **Assuming a square grid.** With m ≠ n, the diagonals start along the top row and then down the right column.
+
+## Related problems
+
+- [Spiral Matrix](/dsa/spiral-matrix/). Another walk that turns at the edges.
+- [Rotate Image](/dsa/rotate-image/). Index arithmetic on a grid.

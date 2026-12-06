@@ -1,0 +1,75 @@
+---
+title: Height Checker
+leetcode: { number: 1051, url: "https://leetcode.com/problems/height-checker/" }
+difficulty: Easy
+topics: [Sorting, Array]
+added: 2026-12-06
+summary: "Count the people standing where the sorted line-up would put someone of a different height. Goes from sorting a copy and comparing, to a counting sort that uses the small range of heights."
+insight: "Heights only go from 1 to 100, so counting how many of each height gives the sorted order without comparing anyone."
+reads: [sorting-which-one-when, sorting-as-a-tool]
+best: { time: "O(n + k)", space: "O(k)" }
+view: focus
+brief: "People in a line should stand in non-decreasing order of height. Return how many positions hold a different height from that sorted order."
+tabs:
+  - { id: sort, name: "Sort a copy", time: "O(n log n)", space: "O(n)" }
+  - { id: count, name: "Counting sort", time: "O(n + k)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+People stand in a line with heights `heights` (each from 1 to 100). They should stand in non-decreasing order of
+height. Return how many positions hold a different height from the sorted order.
+
+For `[3, 1, 4, 1, 5, 2, 4]` the sorted order is `[1, 1, 2, 3, 4, 4, 5]`, and 6 positions differ.
+
+## The key question
+
+> **Do you need a general sort when there are only 100 possible heights?**
+
+No. Count how many people have each height; reading the counts from 1 upwards gives the sorted order. Here `k` is
+the number of possible heights (100).
+
+## Approach 1: Sort a copy, then compare
+
+Sort a copy of the heights and count the positions that differ.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort: **O(n log n)**. The comparison is O(n).
+
+**Space.** The sorted copy: **O(n)**.
+
+**What it wastes:** comparing people with each other, when the small range of heights allows counting instead.
+</Complexity>
+
+## Approach 2: Counting sort over heights 1 to 100 (optimal)
+
+Count each height. Then walk the line: `want` is the smallest height whose count isn't used up, which is what the
+sorted order holds at this position. Compare, and use up one `want`.
+
+<Complexity time="O(n + k)" space="O(k)">
+**Time.** Counting is O(n); `want` only moves up, at most k times: **O(n + k)**.
+
+**Space.** The k counts: **O(k)**, here 101 numbers.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort a copy, then compare | O(n log n) | O(n) | Comparison sort |
+| Counting sort | **O(n + k)** | O(k) | Count each height |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting swaps.** The question counts positions that differ, not how many moves fix them.
+- **Sorting the original.** Compare against a sorted copy; the original order is what you're checking.
+
+## Related problems
+
+- [Sort Colors](/dsa/sort-colors/). Counting sort with three values.
+- [Minimum Absolute Difference](/dsa/minimum-absolute-difference/). Sort first, then compare neighbours.
