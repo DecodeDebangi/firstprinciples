@@ -1,0 +1,95 @@
+---
+title: Find the Kth Smallest Sum of a Matrix With Sorted Rows
+leetcode: { number: 1439, url: "https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/" }
+difficulty: Hard
+topics: [Heap, Matrix]
+added: 2026-12-07
+summary: "Pick one number from each sorted row; find the kth smallest possible total. Goes from building every combination, to keeping only the k smallest sums after each row, to merging each row in with a min-heap."
+insight: "A sum that isn't among the k smallest after some rows can never become one of the k smallest later, since every later row adds at least its smallest number. So keep only k sums per row and merge the next row in with a heap."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(m · k log k)", space: "O(k)" }
+view: focus
+brief: "mat has m rows, each sorted. Choose exactly one number from every row and add them up. Return the kth smallest of all such sums."
+tabs:
+  - { id: all, name: "Every combination", time: "O(nᵐ log nᵐ)", space: "O(nᵐ)" }
+  - { id: keep, name: "Keep k, sort", time: "O(m · kn log kn)", space: "O(kn)" }
+  - { id: heap, name: "Keep k, heap merge", time: "O(m · k log k)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`mat` has `m` rows of `n` numbers, each row sorted from smallest to largest. Pick one number from every row and add
+them up. Of all the ways to do that, return the `k`th smallest total.
+
+For rows `[1, 4, 9]`, `[2, 3, 7]`, `[1, 6, 8]` the smallest totals are 4, 5, 7, 8, 9, 9, …, so with `k = 5` the answer
+is 9.
+
+## The key question
+
+> **Which partial sums can still matter?**
+
+Only the k smallest. Every later row adds at least its first number to every sum, so a sum outside the k smallest now
+stays outside them.
+
+## Approach 1: Every combination
+
+Start from the sum 0 and, row by row, add each of the row's numbers to each sum so far. That gives all nᵐ totals; sort
+them and take the kth.
+
+<Complexity time="O(nᵐ log nᵐ)" space="O(nᵐ)">
+**Time.** There are nᵐ totals, and they're sorted: **O(nᵐ log nᵐ)**.
+
+**Space.** Every total: **O(nᵐ)**.
+
+**What it wastes:** almost all of those totals are far bigger than the kth.
+</Complexity>
+
+## Approach 2: Keep the k smallest, row by row
+
+After each row, sort the sums and keep only the k smallest. The next row then combines just k sums with n numbers.
+
+<Complexity time="O(m · kn log kn)" space="O(kn)">
+**Time.** For each of m rows, k·n sums are built and sorted: **O(m · kn log kn)**.
+
+**Space.** The k·n candidates: **O(kn)**.
+
+**What it wastes:** it builds and sorts k·n candidates to keep only k.
+</Complexity>
+
+## Approach 3: Keep the k smallest, merge with a min-heap (optimal)
+
+The kept sums are sorted, and so is the row. Seed a min-heap with each kept sum plus the row's first number. Pop k
+times; each pop `sums[i] + row[j]` pushes its neighbour `sums[i] + row[j + 1]`. The pops come out in order, so they are
+the new k smallest. This is the [Find K Pairs with Smallest Sums](/dsa/find-k-pairs-with-smallest-sums/) merge, once
+per row.
+
+<Complexity time="O(m · k log k)" space="O(k)">
+**Time.** Per row, k pops and at most k pushes on a heap of at most k: **O(m · k log k)**.
+
+**Space.** The heap and the kept sums: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every combination | O(nᵐ log nᵐ) | O(nᵐ) | Build them all |
+| Keep k, sort | O(m · kn log kn) | O(kn) | Only k partial sums matter |
+| Keep k, heap merge | **O(m · k log k)** | O(k) | Pop just k per row |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Keeping only the single smallest sum per row.** The kth smallest total may come from a partial sum that wasn't the
+  smallest; keep k of them.
+- **Merging with a seen set when it isn't needed.** Seeding one entry per kept sum and moving only along the row never
+  pushes the same pair twice.
+
+## Related problems
+
+- [Find K Pairs with Smallest Sums](/dsa/find-k-pairs-with-smallest-sums/). The two-list merge this repeats.
+- [Kth Smallest Element in a Sorted Matrix](/dsa/kth-smallest-element-in-a-sorted-matrix/). A heap over sorted rows.

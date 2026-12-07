@@ -1,0 +1,81 @@
+---
+title: Maximum Performance of a Team
+leetcode: { number: 1383, url: "https://leetcode.com/problems/maximum-performance-of-a-team/" }
+difficulty: Hard
+topics: [Heap, Greedy, Sorting]
+added: 2026-12-07
+summary: "Pick at most k engineers to maximise total speed times the team's lowest efficiency. Goes from re-sorting for every choice of lowest efficiency to one sort and a min-heap of the k fastest."
+insight: "Fix who has the lowest efficiency by going through engineers from most to least efficient; then you just want the fastest k so far, which a min-heap of speeds keeps."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+brief: "Each engineer has a speed and an efficiency. A team of at most k scores (sum of speeds) × (lowest efficiency in the team). Return the best score, mod 10⁹ + 7."
+tabs:
+  - { id: resort, name: "Re-sort for each minimum", time: "O(n² log n)", space: "O(n)" }
+  - { id: heap, name: "Min-heap of the k fastest", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` engineers; engineer `i` has `speed[i]` and `efficiency[i]`. Choose a team of at least one and at most `k`
+engineers. Its performance is the sum of their speeds times the smallest efficiency among them. Return the largest
+possible performance, mod 10⁹ + 7.
+
+With speeds `[5, 2, 8, 1, 6]`, efficiencies `[3, 7, 2, 9, 4]` and `k = 2`, the best is 33: the engineers with speeds 5
+and 6 give (5 + 6) × 3. Adding the fast engineer with speed 8 would drag the efficiency down to 2.
+
+## The key question
+
+> **If you knew the team's lowest efficiency, who would you pick?**
+
+Everyone at least that efficient is allowed, and you'd take the fastest of them. So try each engineer as the lowest
+member, in order from most to least efficient.
+
+## Approach 1: Re-sort for each minimum
+
+Sort the engineers by efficiency, highest first. For each engineer `p` as the lowest, the others allowed are the ones
+before it; sort their speeds and take the fastest k − 1, plus `p`.
+
+<Complexity time="O(n² log n)" space="O(n)">
+**Time.** For each of the n engineers, sort up to n speeds: **O(n² log n)**.
+
+**Space.** The sorted copies: **O(n)**.
+
+**What it wastes:** each step re-sorts the same engineers plus one new one.
+</Complexity>
+
+## Approach 2: Min-heap of the k fastest (optimal)
+
+Go through the engineers from most to least efficient, keeping the k fastest so far in a min-heap and their total
+speed. Push each engineer's speed; if the heap holds more than k, pop the slowest. The current engineer has the lowest
+efficiency so far, so `total × efficiency` is a valid team score (or an underestimate if they were the one popped).
+Keep the best.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** One sort, then one push and at most one pop per engineer: **O(n log n)**.
+
+**Space.** The sorted order and the heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Re-sort for each minimum | O(n² log n) | O(n) | Pick the fastest from scratch each time |
+| Min-heap of the k fastest | **O(n log n)** | O(n) | Keep the fastest k as you go |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the mod while comparing.** Compare the real scores and take the mod only of the final answer.
+- **Always filling k places.** A smaller team can win, so score the team after every engineer, not only when the heap is
+  full.
+
+## Related problems
+
+- [Single-Threaded CPU](/dsa/single-threaded-cpu/). Sort by one value, pick by another with a heap.
+- [IPO](/dsa/ipo/). Sort by one value, use a heap for the other.

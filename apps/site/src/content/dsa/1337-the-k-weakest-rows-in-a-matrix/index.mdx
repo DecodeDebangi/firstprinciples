@@ -1,0 +1,74 @@
+---
+title: The K Weakest Rows in a Matrix
+leetcode: { number: 1337, url: "https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/" }
+difficulty: Easy
+topics: [Heap, Binary search, Matrix, Sorting]
+added: 2026-12-06
+summary: "Rank the rows of a 0/1 grid by their number of 1s (ties by index) and return the k weakest. Goes from counting and sorting every row to binary search plus a size-k heap."
+insight: "Each row is 1s then 0s, so binary search finds its count. Keep the k weakest in a max-heap whose top is the first to throw out."
+reads: [heaps, binary-search-invariants]
+best: { time: "O(m log n + m log k)", space: "O(k)" }
+view: focus
+brief: "Each row holds 1s followed by 0s. A row is weaker if it has fewer 1s, or the same number and a smaller index. Return the indexes of the k weakest rows, weakest first."
+tabs:
+  - { id: sort, name: "Count and sort", time: "O(m·n + m log m)", space: "O(m)" }
+  - { id: heap, name: "Search + heap", time: "O(m log n + m log k)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+An `m × n` grid holds 1s and 0s, and in every row the 1s all come before the 0s. Row `i` is weaker than row `j` if
+it has fewer 1s, or the same number and `i < j`. Return the indexes of the `k` weakest rows, weakest first.
+
+For rows `1110`, `1000`, `1100`, `1111`, `1000` and `k = 3`, the strengths are 3, 1, 2, 4, 1, so the answer is
+`[1, 4, 2]`.
+
+## The key question
+
+> **Can you count a row's 1s without reading every cell, and avoid sorting every row?**
+
+Yes to both. Each row is sorted, so binary search finds its first 0. And only k rows matter, so a heap of size k
+replaces a full sort.
+
+## Approach 1: Count every row, then sort
+
+Count each row's 1s cell by cell, sort `(count, index)` pairs, and take the first k indexes.
+
+<Complexity time="O(m·n + m log m)" space="O(m)">
+**Time.** O(m·n) to count, O(m log m) to sort.
+
+**Space.** The pairs: **O(m)**.
+</Complexity>
+
+## Approach 2: Binary search the counts, keep k in a heap (optimal)
+
+For each row, binary search for the first 0: that's the count. Push `(count, index)` into a max-heap; if it holds more
+than k, pop the top (the strongest of them). At the end, pop everything and reverse.
+
+<Complexity time="O(m log n + m log k)" space="O(k)">
+**Time.** O(log n) per search and O(log k) per heap step: **O(m log n + m log k)**.
+
+**Space.** The heap: **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count and sort | O(m·n + m log m) | O(m) | Read everything, sort everything |
+| Search + heap | **O(m log n + m log k)** | **O(k)** | Search each row, keep only k |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Ignoring the index tie-break.** In the heap, a larger index must count as stronger when counts are equal.
+- **Returning strongest first.** Popping a max-heap gives the strongest first; reverse it.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). Keeping the top k in a heap.
+- [Binary Search](/dsa/binary-search/). Finding a boundary in a sorted row.

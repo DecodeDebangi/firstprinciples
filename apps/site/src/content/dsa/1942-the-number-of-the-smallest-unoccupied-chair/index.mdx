@@ -1,0 +1,83 @@
+---
+title: The Number of the Smallest Unoccupied Chair
+leetcode: { number: 1942, url: "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/" }
+difficulty: Medium
+topics: [Heap, Sorting]
+added: 2026-12-07
+summary: "Friends arrive at a party and each takes the lowest-numbered free chair; which chair does one given friend get? Goes from scanning the chairs at every arrival to two min-heaps: free chairs, and taken chairs by leave time."
+insight: "Keep the free chairs in a min-heap so the lowest is on top, and the taken chairs in a min-heap by leave time so you know exactly which ones to give back before each arrival."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+brief: "Each friend arrives at a different time and sits on the lowest-numbered chair that is free; when they leave, their chair frees at once. Which chair does the target friend sit on?"
+tabs:
+  - { id: scan, name: "Scan the chairs", time: "O(n²)", space: "O(n)" }
+  - { id: heaps, name: "Two min-heaps", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Chairs are numbered 0, 1, 2, … and there are plenty of them. Friend `i` arrives at `times[i][0]` and leaves at
+`times[i][1]`; no two friends arrive at the same moment. On arrival a friend sits on the lowest-numbered free chair.
+A chair whose owner leaves at time `x` is free for anyone arriving at time `x`. Return the chair of `targetFriend`.
+
+With times `(3, 8)`, `(1, 5)`, `(4, 6)`, `(6, 9)`, `(2, 4)`, friend 3 (arriving at 6) gets chair 0: friends 1, 4 and 0
+take chairs 0, 1, 2; friend 2 arrives at 4 just as friend 4 leaves chair 1, and takes it; by time 6 friends 1 and 2
+have both left, so chairs 0 and 1 are free, and friend 3 takes chair 0.
+
+## The key question
+
+> **At each arrival, which chairs are free, and which is the lowest?**
+
+Answer that without looking at every chair: give back exactly the chairs whose owners have left, and keep the free ones
+ordered.
+
+## Approach 1: Scan the chairs
+
+Handle friends in arrival order. Remember when each chair frees up, and for each arrival scan from chair 0 for the first
+one already free, adding a new chair if none is.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Up to n chairs scanned per arrival: **O(n²)**.
+
+**Space.** One time per chair: **O(n)**.
+
+**What it wastes:** it rechecks chairs that are still busy at every arrival.
+</Complexity>
+
+## Approach 2: Two min-heaps (optimal)
+
+Put chairs 0 to n − 1 in a min-heap `free`. Keep a second min-heap `taken` of `(leave time, chair)`. Before each
+arrival, pop from `taken` every chair whose owner left by now and push it back into `free`. The friend then takes
+`free`'s top.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Sorting the friends is O(n log n), and each friend causes at most one push and one pop on each heap, O(log n) each:
+**O(n log n)**.
+
+**Space.** The two heaps: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan the chairs | O(n²) | O(n) | Look for the first free chair each time |
+| Two min-heaps | **O(n log n)** | O(n) | Free chairs and leave times both on top |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Freeing chairs after the arrival.** A friend leaving at time 4 frees the chair for someone arriving at 4, so
+  release with `leave ≤ arrive` first.
+- **Going by the input order.** Friends must be handled in arrival order, but the answer is about friend
+  `targetFriend` by their original number.
+
+## Related problems
+
+- [Meeting Rooms III](/dsa/meeting-rooms-iii/). Free rooms and busy rooms in two heaps.
+- [Car Pooling](/dsa/car-pooling/). Release everyone who has left before each pick-up.

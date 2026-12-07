@@ -1,0 +1,82 @@
+---
+title: Longest Happy String
+leetcode: { number: 1405, url: "https://leetcode.com/problems/longest-happy-string/" }
+difficulty: Medium
+topics: [Heap, Greedy, String]
+added: 2026-12-07
+summary: "Build the longest string from at most a a's, b b's and c c's with no letter three times in a row. Goes from checking the three letters each time to a max-heap of letters by count."
+insight: "Always place the letter with the most left, unless the string already ends with two of it; then place the next most. A max-heap keeps the letters in that order."
+reads: [heaps, heap-greedy]
+best: { time: "O(a + b + c)", space: "O(1)" }
+view: focus
+brief: "Using at most a a's, b b's and c c's, build the longest string that never has the same letter three times in a row. Any longest one will do."
+tabs:
+  - { id: scan, name: "Check the three letters", time: "O(a + b + c)", space: "O(1)" }
+  - { id: heap, name: "Max-heap of counts", time: "O(a + b + c)", space: "O(1)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have up to `a` letters a, `b` letters b and `c` letters c. Build the longest string you can with them in which no
+letter appears three times in a row (no "aaa", "bbb" or "ccc"). You don't have to use every letter. If several
+strings are longest, return any of them.
+
+With one a, seven b's and one c, the best is 8 letters, such as `bbabbcbb`: each of the other two letters can
+separate one pair of b's from the next, so at most six b's fit, and the seventh is left over.
+
+## The key question
+
+> **Which letter should go next?**
+
+The one with the most left, since it's the hardest to fit in later, unless the string already ends with two of it. Then
+use the next most, which also splits up the big pile.
+
+## Approach 1: Check the three letters each time
+
+Each time, look at the letters from most left to fewest and add the first one that still has copies and isn't already
+the last two letters. Stop when none can go.
+
+<Complexity time="O(a + b + c)" space="O(1)">
+**Time.** Each round adds one letter after checking at most three: **O(a + b + c)**.
+
+**Space.** Three counters, plus the answer itself: **O(1)** extra.
+
+**What it wastes:** nothing for three letters. It re-sorts the letters every round, which only matters if there are
+many letter types.
+</Complexity>
+
+## Approach 2: Max-heap of counts
+
+Keep the letters in a max-heap by how many are left. Pop the top. If the string ends with two of it, pop the next
+letter instead, add one of those, and push both back. Otherwise add one of the top. If the top is blocked and nothing
+else is left, stop.
+
+In the example the heap's top is always b, so the string grows `bb`, then the blocked b lets a in, `bb` again, c, `bb`,
+and the last b is blocked with nothing to separate it: `bbabbcbb`.
+
+<Complexity time="O(a + b + c)" space="O(1)">
+**Time.** Each letter added costs a few heap operations on at most three items: **O(a + b + c)**.
+
+**Space.** The heap holds at most three letters: **O(1)** extra.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Check the three letters | O(a + b + c) | O(1) | Sort three counts each round |
+| Max-heap of counts | O(a + b + c) | O(1) | The most-left letter is on top |
+
+Both do the same amount of work here; the heap version is the one that still works with 26 letter types, where it
+costs O(log 26) per letter instead of a full sort.
+
+## Common mistakes
+
+- **Adding two of the top letter at once.** Adding one at a time lets the counts decide, and is easier to get right.
+- **Dropping the blocked letter.** When the top is blocked, push it back unchanged: it may fit after the next letter.
+
+## Related problems
+
+- [Reorganize String](/dsa/reorganize-string/). No letter twice in a row, with the same max-heap.
+- [Task Scheduler](/dsa/task-scheduler/). Spread out the most frequent item.

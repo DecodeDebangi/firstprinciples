@@ -1,0 +1,98 @@
+---
+title: Query Kth Smallest Trimmed Number
+leetcode: { number: 2343, url: "https://leetcode.com/problems/query-kth-smallest-trimmed-number/" }
+difficulty: Medium
+topics: [Heap, Sorting, String]
+added: 2026-12-07
+summary: "For each query (k, trim), cut every number to its last trim digits and report the index of the kth smallest. Goes from sorting for every query, to a max-heap of the k smallest, to one radix sort that answers every query."
+insight: "Radix sort by the last digit, then the last two, and so on: after pass d the order is exactly the sort by the last d digits (ties by index), so save each pass and every query becomes a lookup."
+reads: [heaps, sorting-as-a-tool]
+best: { time: "O(n · L + q)", space: "O(n · L)" }
+view: focus
+brief: "nums are digit strings of equal length. Each query (k, trim) keeps only the last trim digits of every number and asks for the index of the kth smallest (smaller index first on ties)."
+tabs:
+  - { id: sort, name: "Sort per query", time: "O(q · n log n · L)", space: "O(n)" }
+  - { id: heap, name: "Max-heap of k", time: "O(q · n log k · L)", space: "O(k)" }
+  - { id: radix, name: "Radix sort once", time: "O(n · L + q)", space: "O(n · L)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` holds strings of digits, all the same length `L`. Each query `(k, trim)` cuts every number down to its rightmost
+`trim` digits and asks: which index holds the `k`th smallest of these trimmed numbers? Equal trimmed numbers count the
+smaller index as smaller. Answer every query; the numbers themselves are not changed.
+
+With `nums = ["3071", "9220", "1503", "2245", "8011"]` and queries `(2, 1)`, `(1, 3)`, `(3, 2)` the answer is
+`[0, 4, 1]`. Trimmed to 1 digit they are 1, 0, 3, 5, 1, so the second smallest is the 1 at index 0. Trimmed to 3 they
+are 071, 220, 503, 245, 011, so 011 at index 4 is smallest. Trimmed to 2 they are 71, 20, 03, 45, 11, so the third
+smallest is 20 at index 1.
+
+## The key question
+
+> **Can one sort answer every query?**
+
+Yes, if it's a radix sort from the last digit leftwards: after sorting by the last d digits, the order is exactly what
+a query with `trim = d` needs.
+
+## Approach 1: Trim and sort for each query
+
+For each query, pair every trimmed number with its index, sort (digits first, then index), and take position k − 1.
+Equal-length digit strings compare like the numbers they spell, leading zeros included.
+
+<Complexity time="O(q · n log n · L)" space="O(n)">
+**Time.** Each of q queries sorts n strings of up to L digits: **O(q · n log n · L)**.
+
+**Space.** The pairs for one query: **O(n)**.
+
+**What it wastes:** it sorts everything when only the k smallest matter.
+</Complexity>
+
+## Approach 2: Max-heap of the k smallest
+
+For each query, push every trimmed number into a max-heap and pop whenever it holds more than k. The biggest of the
+k smallest, the top, is the answer.
+
+<Complexity time="O(q · n log k · L)" space="O(k)">
+**Time.** n pushes on a heap of size k per query, each comparison up to L digits: **O(q · n log k · L)**.
+
+**Space.** The heap: **O(k)**.
+
+**What it wastes:** queries with the same trim redo the same work.
+</Complexity>
+
+## Approach 3: Radix sort once (optimal)
+
+Start with the indexes in order. For d = 1 to L, stable-sort them by digit d from the right, using ten buckets, and save
+the order. Because each pass is stable, after pass d the indexes are sorted by their last d digits, ties by index. A
+query `(k, trim)` is then `sortedBy[trim][k − 1]`.
+
+<Complexity time="O(n · L + q)" space="O(n · L)">
+**Time.** L counting-sort passes over n numbers, then O(1) per query: **O(n · L + q)**.
+
+**Space.** One saved order per pass: **O(n · L)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort per query | O(q · n log n · L) | O(n) | Start over each time |
+| Max-heap of k | O(q · n log k · L) | O(k) | Keep only the k smallest |
+| Radix sort once | **O(n · L + q)** | O(n · L) | Every trim's order, built in one sweep |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Turning the strings into numbers.** They can be up to 100 digits long; compare the strings, which is safe because
+  they're all the same length.
+- **An unstable sort.** Ties must go to the smaller index, and radix sort only works if each pass keeps the previous
+  order for ties.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). The size-k heap on its own.
+- [Find the Kth Largest Integer in the Array](/dsa/find-the-kth-largest-integer-in-the-array/). Comparing numbers stored as strings.

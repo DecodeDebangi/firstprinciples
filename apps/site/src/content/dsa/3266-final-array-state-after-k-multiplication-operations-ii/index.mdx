@@ -1,0 +1,88 @@
+---
+title: Final Array State After K Multiplication Operations II
+leetcode: { number: 3266, url: "https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-ii/" }
+difficulty: Hard
+topics: [Heap, Array, Math]
+added: 2026-12-06
+summary: "k times, multiply the smallest number (leftmost on ties) by a multiplier, with k up to a billion and the answer taken mod 10⁹ + 7. Goes from replaying every operation to a heap that runs only until the values settle, then a formula."
+insight: "Once the smallest value times the multiplier passes the largest value, each multiplied number jumps above all the others, so the turns go round in a fixed order. Split the leftover k evenly and use fast powers."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log n · log M + n log k)", space: "O(n)" }
+view: focus
+brief: "Do k operations: each time, multiply the smallest value by multiplier (the first one if several tie). k can be a billion, so return each final value mod 10⁹ + 7."
+tabs:
+  - { id: sim, name: "Replay every operation", time: "O(k log n)", space: "O(n)" }
+  - { id: turns, name: "Round robin", time: "O(n log n · log M + n log k)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Same as [part I](/dsa/final-array-state-after-k-multiplication-operations-i/): `k` times, the smallest value in `nums`
+(the first one on ties) is multiplied by `multiplier`. But now `k` can be up to 10⁹, so the values get astronomically
+large. Return each final value mod 10⁹ + 7.
+
+`[3, 1, 4]` with `k = 7` and `multiplier = 2` ends as `[12, 16, 8]`: 1 → 2 → 4, then the turns go 3, 4, 4, 6, 8,
+round and round.
+
+## The key question
+
+> **When does the order of the turns stop changing?**
+
+As soon as the smallest value times the multiplier is bigger than the largest value. From then on, whichever number is
+multiplied jumps above all the others, so the numbers take turns in a fixed order and the rest is arithmetic.
+
+## Approach 1: Replay every operation
+
+Run part I's heap: pop the smallest `(value, index)`, multiply, push back, `k` times. Keep the values exact, since
+comparing values after taking them mod 10⁹ + 7 would pick the wrong number.
+
+<Complexity time="O(k log n)" space="O(n)">
+**Time.** One pop and one push per operation: **O(k log n)**, and the exact values grow to thousands of digits.
+
+**Space.** The heap: **O(n)**.
+
+**What it wastes:** after the first few rounds, the order never changes again, yet it replays every one of the k
+turns.
+</Complexity>
+
+## Approach 2: Heap until it settles, then round robin (optimal)
+
+Let `big` be the largest value. Use the heap only while the top times `multiplier` is at most `big`. When that fails,
+every value lies in `(big / multiplier, big]`, so multiplying any of them puts it above all the rest. Sort the pairs by
+`(value, index)`: with `k` operations left, each number is multiplied `floor(k / n)` times and the first `k mod n` once
+more. Fast power mod 10⁹ + 7 does each in O(log k). (With `multiplier = 1` nothing changes, so return `nums` at once.)
+
+In the example, `big = 4`. The heap turns 1 into 2 and then into 4; next, 3 × 2 = 6 > 4, so it stops with `[3, 4, 4]`
+and 5 operations left. Each number gets one more, and the first two (3 and the 4 at index 1) one extra:
+`[3·4, 4·4, 4·2] = [12, 16, 8]`.
+
+<Complexity time="O(n log n · log M + n log k)" space="O(n)">
+**Time.** Each number is popped only until it passes `big`, at most log of M (the largest value) times, each pop
+O(log n). The sort is O(n log n) and the fast powers O(n log k): **O(n log n · log M + n log k)**.
+
+**Space.** The heap and the order: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Replay every operation | O(k log n) | O(n) | Do all k turns |
+| Round robin | **O(n log n · log M + n log k)** | O(n) | Heap until the order is fixed, then count |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking values mod 10⁹ + 7 inside the heap.** The heap must compare real sizes; take the mod only at the end.
+- **Forgetting `multiplier = 1`.** Every value times 1 stays at most `big`, so the heap loop would run all k times. The answer is just `nums`.
+- **Giving the extra turns to the wrong numbers.** The first `k mod n` in `(value, index)` order get them, ties by
+  smaller index.
+
+## Related problems
+
+- [Final Array State After K Multiplication Operations I](/dsa/final-array-state-after-k-multiplication-operations-i/). The small-k version.
+- [Maximum Product After K Increments](/dsa/maximum-product-after-k-increments/). Repeatedly grow the smallest, answer mod 10⁹ + 7.

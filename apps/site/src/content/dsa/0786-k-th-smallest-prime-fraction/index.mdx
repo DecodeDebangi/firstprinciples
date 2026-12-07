@@ -1,0 +1,80 @@
+---
+title: K-th Smallest Prime Fraction
+leetcode: { number: 786, url: "https://leetcode.com/problems/k-th-smallest-prime-fraction/" }
+difficulty: Medium
+topics: [Heap, Binary search, Sorting]
+added: 2026-12-07
+summary: "From a sorted list of 1 and primes, every pair makes a fraction smaller number over bigger; find the kth smallest fraction. Goes from listing and sorting them all to a min-heap that walks each denominator's row in order."
+insight: "For a fixed denominator, the fractions grow as the numerator grows, so each denominator is a sorted row. Merge the rows with a min-heap and pop k − 1 times."
+reads: [heaps, heaps-in-practice]
+best: { time: "O(n + k log n)", space: "O(n)" }
+view: focus
+brief: "arr is 1 followed by primes, sorted. Each pair i < j makes the fraction arr[i] / arr[j]. Return the kth smallest fraction as [numerator, denominator]."
+tabs:
+  - { id: sort, name: "List and sort", time: "O(n² log n)", space: "O(n²)" }
+  - { id: heap, name: "Min-heap of rows", time: "O(n + k log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`arr` holds 1 and some primes, sorted and without repeats. For every pair of positions `i < j`, consider the fraction
+`arr[i] / arr[j]`. Return the kth smallest of these fractions as `[arr[i], arr[j]]`.
+
+For `[1, 2, 3, 5, 7]` the ten fractions in order begin 1/7, 1/5, 2/7, 1/3, 2/5, 3/7, …, so with `k = 5` the answer is
+`[2, 5]`.
+
+## The key question
+
+> **Which fraction could be next smallest?**
+
+Group the fractions by denominator. Within one group, a bigger numerator means a bigger fraction, so each group is
+already sorted. The next smallest overall is the smallest of the groups' front fractions.
+
+## Approach 1: List every fraction and sort
+
+Build all n(n − 1)/2 fractions, sort them (compare a/b with c/d as a·d with c·b, avoiding decimals), and take the kth.
+
+<Complexity time="O(n² log n)" space="O(n²)">
+**Time.** About n²/2 fractions, sorted: **O(n² log n)**.
+
+**Space.** Every fraction: **O(n²)**.
+
+**What it wastes:** it puts every fraction in order, though only the first k matter.
+</Complexity>
+
+## Approach 2: Min-heap, one row per denominator (optimal)
+
+Seed a min-heap with each denominator's smallest fraction, `arr[0] / arr[j]`. Pop the smallest k − 1 times; each time
+`arr[i] / arr[j]` is popped, push the next one in its row, `arr[i + 1] / arr[j]`, if `i + 1 < j`. The top is then the
+kth smallest. This is the same idea as merging sorted lists.
+
+<Complexity time="O(n + k log n)" space="O(n)">
+**Time.** Seeding is O(n); each of the k − 1 pops does at most one push, O(log n) each: **O(n + k log n)**.
+
+**Space.** One fraction per row at most: **O(n)**.
+</Complexity>
+
+There is also a binary search on the value of the fraction (count how many fractions are below a guess), which avoids
+the k factor; the heap is the most direct.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| List and sort | O(n² log n) | O(n²) | Order everything |
+| Min-heap of rows | **O(n + k log n)** | O(n) | Merge sorted rows, stop at k |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Comparing with decimals.** Floating-point division can tie or round; compare `a·d` with `c·b` instead.
+- **Pushing a fraction that isn't below 1.** Stop a row when the numerator reaches the denominator's position.
+
+## Related problems
+
+- [Kth Smallest Element in a Sorted Matrix](/dsa/kth-smallest-element-in-a-sorted-matrix/). The same heap over sorted rows.
+- [Find K Pairs with Smallest Sums](/dsa/find-k-pairs-with-smallest-sums/). Merge rows of pair sums.

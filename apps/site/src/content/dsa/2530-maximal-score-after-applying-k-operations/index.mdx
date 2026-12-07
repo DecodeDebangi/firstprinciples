@@ -1,0 +1,72 @@
+---
+title: Maximal Score After Applying K Operations
+leetcode: { number: 2530, url: "https://leetcode.com/problems/maximal-score-after-applying-k-operations/" }
+difficulty: Medium
+topics: [Heap, Greedy, Array]
+added: 2026-12-06
+summary: "k times, add a number to your score and replace it with a third of itself (rounded up); maximise the score. Goes from scanning for the largest each time to a max-heap."
+insight: "Taking the largest number each time is always best, and a max-heap keeps the largest on top even as numbers shrink."
+reads: [heap-greedy, heaps]
+best: { time: "O(n + k log n)", space: "O(n)" }
+view: focus
+brief: "Exactly k times: pick any number, add it to your score, and replace it with ceil(number / 3). Return the highest possible score."
+tabs:
+  - { id: scan, name: "Scan each time", time: "O(k·n)", space: "O(1)" }
+  - { id: heap, name: "Max-heap", time: "O(n + k log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Start with a score of 0. Exactly `k` times, choose any number in `nums`, add it to the score, and replace it with
+`ceil(number / 3)`. Return the highest score you can reach.
+
+`[3, 10, 4, 7]` with `k = 4` scores 25: take 10 (it becomes 4), then 7, then a 4, then the other 4.
+
+## The key question
+
+> **Which number should each operation take?**
+
+The largest one. Numbers only ever shrink, so the largest now is at least as valuable as anything you could take
+later. That makes it a repeated "give me the max" problem.
+
+## Approach 1: Scan for the largest each time
+
+Each operation scans the array for its largest value.
+
+<Complexity time="O(k·n)" space="O(1)">
+**Time.** A full scan per operation: **O(k·n)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Max-heap (optimal)
+
+Heapify `nums` as a max-heap. Each operation pops the top, adds it to the score, and pushes `ceil(top / 3)`.
+
+<Complexity time="O(n + k log n)" space="O(n)">
+**Time.** O(n) to heapify plus O(log n) per operation: **O(n + k log n)**.
+
+**Space.** The heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan each time | O(k·n) | O(1) | Search for the max |
+| Max-heap | **O(n + k log n)** | O(n) | The max is always on top |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Rounding down.** `ceil(10 / 3)` is 4, not 3. In integer arithmetic, use `(x + 2) / 3`.
+- **Score overflow.** With large numbers and k, the score passes 32 bits.
+
+## Related problems
+
+- [Last Stone Weight](/dsa/last-stone-weight/). Repeatedly take the largest from a max-heap.
+- [Final Array State After K Multiplication Operations I](/dsa/final-array-state-after-k-multiplication-operations-i/). Repeatedly take the smallest.

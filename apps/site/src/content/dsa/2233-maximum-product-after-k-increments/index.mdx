@@ -1,0 +1,73 @@
+---
+title: Maximum Product After K Increments
+leetcode: { number: 2233, url: "https://leetcode.com/problems/maximum-product-after-k-increments/" }
+difficulty: Medium
+topics: [Heap, Greedy, Array]
+added: 2026-12-06
+summary: "Spend k +1s on an array to make the product of its numbers as big as possible. Goes from scanning for the smallest each time to a min-heap."
+insight: "Each +1 should go to the current smallest number, since that grows the product the most. A min-heap keeps the smallest on top."
+reads: [heap-greedy, heaps]
+best: { time: "O(n + k log n)", space: "O(n)" }
+view: focus
+brief: "Up to k times, add 1 to any number in nums. Return the largest possible product of all the numbers, mod 10⁹ + 7."
+tabs:
+  - { id: scan, name: "Scan each time", time: "O(k·n)", space: "O(1)" }
+  - { id: heap, name: "Min-heap", time: "O(n + k log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You may add 1 to any number in `nums`, up to `k` times in total. Return the largest product of all the numbers you can
+reach, modulo `10⁹ + 7`.
+
+`[2, 5, 3]` with `k = 4` becomes `[5, 5, 4]`, for a product of 100.
+
+## The key question
+
+> **Which number should each +1 go to?**
+
+The smallest. Raising `a` by one adds (product of the others) to the total, which is largest when `a` is the smallest
+number. So repeat "raise the minimum", a job for a min-heap.
+
+## Approach 1: Scan for the smallest each time
+
+Each +1 scans for the smallest value and raises it.
+
+<Complexity time="O(k·n)" space="O(1)">
+**Time.** A scan per increment: **O(k·n)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+## Approach 2: Min-heap (optimal)
+
+Heapify, then k times pop the minimum and push it back plus one. Finally multiply everything, taking the mod after
+each multiplication.
+
+<Complexity time="O(n + k log n)" space="O(n)">
+**Time.** O(n) to heapify and multiply, O(log n) per increment: **O(n + k log n)**.
+
+**Space.** The heap: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan each time | O(k·n) | O(1) | Search for the min |
+| Min-heap | **O(n + k log n)** | O(n) | The min is always on top |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Overflow.** Multiply with the mod at every step, in a 64-bit type.
+- **Raising the largest.** It feels like it should help most, but it helps least.
+
+## Related problems
+
+- [Maximal Score After Applying K Operations](/dsa/maximal-score-after-applying-k-operations/). Repeatedly take the max.
+- [Final Array State After K Multiplication Operations I](/dsa/final-array-state-after-k-multiplication-operations-i/). Repeatedly change the min.

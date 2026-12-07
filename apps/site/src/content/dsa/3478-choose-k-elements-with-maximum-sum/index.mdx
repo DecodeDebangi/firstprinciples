@@ -1,0 +1,80 @@
+---
+title: Choose K Elements With Maximum Sum
+leetcode: { number: 3478, url: "https://leetcode.com/problems/choose-k-elements-with-maximum-sum/" }
+difficulty: Medium
+topics: [Heap, Sorting]
+added: 2026-12-07
+summary: "For every index i, add up the k largest nums2 values among indexes whose nums1 is smaller than nums1[i]. Goes from collecting and sorting for each index to one pass in nums1 order with a min-heap of the k largest."
+insight: "Visit indexes in increasing nums1. Everything already visited is smaller, so a min-heap of the k largest nums2 seen, with its running total, is the answer; handle equal nums1 values as a group before adding them."
+reads: [heaps, heap-greedy]
+best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+brief: "For each index i, look at every j with nums1[j] < nums1[i], and add up the k largest nums2[j] among them (fewer if there aren't k). Return all n sums."
+tabs:
+  - { id: brute, name: "Collect and sort", time: "O(n² log n)", space: "O(n)" }
+  - { id: heap, name: "Sorted walk + min-heap", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get two arrays of the same length, `nums1` and `nums2`, and a number `k`. For each index `i`, find all indexes `j`
+where `nums1[j]` is strictly less than `nums1[i]`, choose at most `k` of their `nums2[j]` values to make the largest
+sum, and store that sum (0 if there are none) as `answer[i]`.
+
+With `nums1 = [3, 1, 4, 1, 5, 2]`, `nums2 = [6, 8, 2, 5, 7, 9]` and `k = 2`, the answer is `[17, 0, 17, 0, 17, 13]`.
+Index 5 has nums1 = 2; only the two 1s are smaller, with nums2 values 8 and 5, so 13. Index 0 has nums1 = 3, so it may
+also use the 9, and 9 + 8 = 17.
+
+## The key question
+
+> **If you visit indexes from smallest nums1 to largest, what do the earlier ones have in common?**
+
+They're exactly the allowed ones. So the answer at each step is "the k largest nums2 seen so far", which a size-k
+min-heap keeps up to date.
+
+## Approach 1: Collect and sort for each index
+
+For each `i`, gather the `nums2[j]` with a smaller `nums1[j]`, sort them from largest, and add up the first k.
+
+<Complexity time="O(n² log n)" space="O(n)">
+**Time.** For each of n indexes, scan n others and sort up to n values: **O(n² log n)**.
+
+**Space.** The gathered values: **O(n)**.
+
+**What it wastes:** each index re-gathers almost the same set as the one before it.
+</Complexity>
+
+## Approach 2: Sorted walk with a min-heap of the k largest (optimal)
+
+Sort the indexes by `nums1`. Walk through them in groups of equal `nums1`. First give every index in the group the
+current total, since equal values don't count as smaller. Then push the group's `nums2` values into a min-heap, adding
+them to the total, and pop the smallest whenever the heap holds more than k.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort, then one push and at most one pop per index: **O(n log n)**.
+
+**Space.** The order, the heap and the answer: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Collect and sort | O(n² log n) | O(n) | Start over for each index |
+| Sorted walk + min-heap | **O(n log n)** | O(n) | The allowed set only grows |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding an index before answering its equal neighbours.** Two indexes with the same nums1 must not count each other,
+  so answer the whole group before pushing any of it.
+- **Re-adding the heap each time.** Keep a running total; adjust it on every push and pop.
+
+## Related problems
+
+- [Maximum Performance of a Team](/dsa/maximum-performance-of-a-team/). Sort by one array, keep the best k of the other.
+- [Kth Largest Element in a Stream](/dsa/kth-largest-element-in-a-stream/). A size-k min-heap kept up to date.

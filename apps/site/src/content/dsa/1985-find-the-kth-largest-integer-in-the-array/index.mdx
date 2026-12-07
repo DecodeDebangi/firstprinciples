@@ -1,0 +1,71 @@
+---
+title: Find the Kth Largest Integer in the Array
+leetcode: { number: 1985, url: "https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/" }
+difficulty: Medium
+topics: [Heap, Sorting, String]
+added: 2026-12-06
+summary: "Find the kth largest number when the numbers are given as text and may be huge. Goes from sorting everything to a size-k min-heap, comparing by length first."
+insight: "Compare numbers written as text by length first, then digit by digit. Keep the k largest in a min-heap; its top is the answer."
+reads: [heaps, strings-and-characters]
+best: { time: "O(n log k · L)", space: "O(k)" }
+view: focus
+brief: "nums holds whole numbers written as strings (no leading zeros, possibly very long). Return the kth largest, counting duplicates separately."
+tabs:
+  - { id: sort, name: "Sort all", time: "O(n log n · L)", space: "O(n)" }
+  - { id: heap, name: "Heap of k", time: "O(n log k · L)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`nums` holds whole numbers written as strings, without leading zeros and possibly hundreds of digits long. Return the
+`k`th largest as a string. Equal numbers count separately.
+
+In `7, 213, 45, 9, 1000, 45` with `k = 3`, the order is `1000, 213, 45, 45, 9, 7`, so the answer is `45`.
+
+## The key question
+
+> **How do you compare numbers that don't fit in an integer?**
+
+As strings, but not alphabetically: a longer number is bigger, and only equal lengths are compared digit by digit.
+
+## Approach 1: Sort all as numbers
+
+Sort with that comparison, largest first, and take position k.
+
+<Complexity time="O(n log n · L)" space="O(n)">
+**Time.** O(n log n) comparisons of up to L digits each.
+
+**Space.** The sorted copy: **O(n)**.
+</Complexity>
+
+## Approach 2: Min-heap of the k largest (optimal)
+
+Push each number into a min-heap using the same comparison; pop when it holds more than k. The top is the answer.
+
+<Complexity time="O(n log k · L)" space="O(k)">
+**Time.** O(log k) comparisons per number: **O(n log k · L)**.
+
+**Space.** **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort all | O(n log n · L) | O(n) | Order everything |
+| Heap of k | **O(n log k · L)** | **O(k)** | Keep only the k largest |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Comparing strings directly.** `"9" > "1000"` in text order.
+- **Converting to integers.** 100-digit numbers overflow.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). The same heap with ordinary numbers.
+- [Largest Number](/dsa/largest-number/). A custom comparison on numbers as text.

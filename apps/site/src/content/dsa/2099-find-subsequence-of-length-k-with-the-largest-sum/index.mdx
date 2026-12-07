@@ -1,0 +1,72 @@
+---
+title: Find Subsequence of Length K With the Largest Sum
+leetcode: { number: 2099, url: "https://leetcode.com/problems/find-subsequence-of-length-k-with-the-largest-sum/" }
+difficulty: Easy
+topics: [Heap, Sorting, Array]
+added: 2026-12-06
+summary: "Pick k numbers with the largest total, keeping their original order. Goes from sorting every index by value to a min-heap that keeps only the k largest."
+insight: "The best k numbers are simply the k largest. Keep them in a min-heap with their indexes, then sort the indexes to restore the original order."
+reads: [heaps, sorting-as-a-tool]
+best: { time: "O(n log k)", space: "O(k)" }
+view: focus
+brief: "Return any subsequence of nums of length k with the largest possible sum (keep the numbers in their original order)."
+tabs:
+  - { id: sort, name: "Sort indexes", time: "O(n log n)", space: "O(n)" }
+  - { id: heap, name: "Heap of k", time: "O(n log k)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A subsequence keeps some numbers of an array in their original order. Return a subsequence of `nums` of length `k`
+with the largest possible sum.
+
+From `[3, -1, 5, 2, 4, 1]` with `k = 3`, take 3, 5 and 4: `[3, 5, 4]`, sum 12.
+
+## The key question
+
+> **Which k numbers give the biggest sum?**
+
+The k largest, wherever they are. The order only matters when writing the answer, so remember each number's index.
+
+## Approach 1: Sort indexes by value
+
+Sort all indexes by value, largest first; take the first k and sort those indexes back into increasing order.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort: **O(n log n)**.
+
+**Space.** The index list: **O(n)**.
+</Complexity>
+
+## Approach 2: Min-heap of the k largest (optimal)
+
+Push each `(value, index)` into a min-heap and pop whenever it holds more than k. What's left are the k largest; sort
+their indexes and read the numbers.
+
+<Complexity time="O(n log k)" space="O(k)">
+**Time.** O(log k) per number, plus O(k log k) for the final sort: **O(n log k)**.
+
+**Space.** **O(k)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort indexes | O(n log n) | O(n) | Order everything |
+| Heap of k | **O(n log k)** | **O(k)** | Keep only the k largest |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Returning the values sorted.** The answer must follow the original order.
+- **Forgetting the index.** Without it, repeated values can't be put back in the right places.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). The same size-k min-heap.
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). Top k by a different key.

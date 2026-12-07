@@ -1,0 +1,74 @@
+---
+title: Largest Number After Digit Swaps by Parity
+leetcode: { number: 2231, url: "https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/" }
+difficulty: Easy
+topics: [Heap, Sorting]
+added: 2026-12-06
+summary: "Swap digits of the same parity as often as you like to make the largest number. Goes from picking the best digit for each position by scanning to two max-heaps."
+insight: "Each position keeps its parity forever, but the digits within one parity can be arranged in any order. So fill each position with the largest digit left of its parity."
+reads: [heaps, sorting-as-a-tool]
+best: { time: "O(d log d)", space: "O(d)" }
+view: focus
+brief: "You may swap any two digits of num that are both odd or both even, as many times as you like. Return the largest number you can make."
+tabs:
+  - { id: select, name: "Scan each position", time: "O(d²)", space: "O(d)" }
+  - { id: heaps, name: "Two heaps", time: "O(d log d)", space: "O(d)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a positive number `num`, you may swap any two of its digits that are both odd or both even, any number of times.
+Return the largest number you can make.
+
+`385274` becomes `785432`: the odd digits 3, 5, 7 go into the odd positions as 7, 5, 3, and the even digits 8, 2, 4 go
+into the even positions as 8, 4, 2.
+
+## The key question
+
+> **What can each position end up holding?**
+
+Any digit of the same parity as the digit it starts with, and nothing else. So the odd positions share the odd digits
+and the even positions share the even digits, each set arranged largest first.
+
+## Approach 1: Swap in the best digit, position by position
+
+For each position from the left, scan the rest for the largest digit of the same parity and swap it in.
+
+<Complexity time="O(d²)" space="O(d)">
+**Time.** Each of d positions scans the rest: **O(d²)**.
+
+**Space.** The digits: **O(d)**.
+</Complexity>
+
+## Approach 2: Two max-heaps, one per parity (optimal)
+
+Put the odd digits in one max-heap and the even digits in another. Walk the positions and pop from the heap that
+matches each position's parity.
+
+<Complexity time="O(d log d)" space="O(d)">
+**Time.** d pushes and d pops: **O(d log d)**. (Counting digits 0–9 instead gets this to O(d).)
+
+**Space.** The heaps: **O(d)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan each position | O(d²) | O(d) | Selection sort within a parity |
+| Two heaps | **O(d log d)** | O(d) | Largest of the right parity, on demand |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Sorting all digits together.** An odd digit can never move into an even digit's position.
+- **Choosing by position number.** "Odd position" here means a position holding an odd digit, not an odd index.
+
+## Related problems
+
+- [Kth Largest Element in an Array](/dsa/kth-largest-element-in-an-array/). Heaps for "largest first".
+- [Maximal Score After Applying K Operations](/dsa/maximal-score-after-applying-k-operations/). Repeatedly popping the max.

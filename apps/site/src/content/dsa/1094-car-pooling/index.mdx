@@ -1,0 +1,97 @@
+---
+title: Car Pooling
+leetcode: { number: 1094, url: "https://leetcode.com/problems/car-pooling/" }
+difficulty: Medium
+topics: [Heap, Prefix sum, Sorting]
+added: 2026-12-06
+summary: "A car drives one way and picks up trips of people between stops: can it carry them all without ever having more people than seats? Goes from counting every kilometre, to a min-heap of drop-offs, to a difference array."
+insight: "Only pick-ups and drop-offs change the load. Sort by pick-up and keep the riders in a min-heap by drop-off, or just write +people and −people at the two ends and add them up."
+reads: [heaps, heaps-in-practice, prefix-sums]
+best: { time: "O(n + L)", space: "O(L)" }
+view: focus
+brief: "A car drives in one direction. Each trip is (people, from, to): they get on at km from and off at km to. With this many seats, can it take every trip?"
+tabs:
+  - { id: count, name: "Count every km", time: "O(n · L)", space: "O(L)" }
+  - { id: heap, name: "Min-heap of drop-offs", time: "O(n log n)", space: "O(n)" }
+  - { id: diff, name: "Difference array", time: "O(n + L)", space: "O(L)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A car with `capacity` seats drives one way along a road marked in kilometres. Each trip `(people, from, to)` means that
+many people get on at km `from` and get off at km `to`. Return true if the car can take every trip without ever
+carrying more people than it has seats.
+
+With 5 seats and trips `(2, 0, 3)`, `(3, 1, 5)`, `(2, 3, 6)`, `(1, 5, 8)`, the answer is true: 5 people ride from km 1,
+but at km 3 the first 2 get off just as 2 more get on, and at km 5 the 3 get off as 1 gets on. People getting off at a
+km free their seats for people getting on there.
+
+## The key question
+
+> **Where can the number of riders change?**
+
+Only at pick-ups and drop-offs. Look only at those points, not at every kilometre in between.
+
+## Approach 1: Count every kilometre
+
+Keep a counter per kilometre. Each trip adds its people to every kilometre from `from` to `to - 1`. Then check no
+counter passes the capacity.
+
+<Complexity time="O(n · L)" space="O(L)">
+**Time.** Each of the n trips can cover up to L kilometres (L is the last stop): **O(n · L)**.
+
+**Space.** One counter per kilometre: **O(L)**.
+
+**What it wastes:** a long trip touches every kilometre, though the load only changes at its two ends.
+</Complexity>
+
+## Approach 2: Sort by pick-up, min-heap of drop-offs
+
+Go through the trips in pick-up order. Keep the people on board in a min-heap keyed by where they get off. Before each
+pick-up, pop everyone whose drop-off is at or before it. Then add the new people and check the seats.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort is O(n log n); each trip is pushed and popped once, O(log n) each: **O(n log n)**, however long
+the road.
+
+**Space.** The heap: **O(n)**.
+
+**What it wastes:** the sort and the heap. When the stops are small whole numbers, there's no need to order anything.
+</Complexity>
+
+## Approach 3: Difference array (optimal)
+
+Write `+people` at each `from` and `−people` at each `to`. Then walk the road adding these changes up: the running total
+is the number of people riding from that kilometre on. If it ever passes the capacity, return false.
+
+<Complexity time="O(n + L)" space="O(L)">
+**Time.** Two writes per trip, then one pass over L + 1 stops: **O(n + L)**.
+
+**Space.** The change array: **O(L)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count every km | O(n · L) | O(L) | Fill in every kilometre of every trip |
+| Min-heap of drop-offs | O(n log n) | O(n) | Next to get off is on top |
+| Difference array | **O(n + L)** | O(L) | Write only the changes, add them up |
+
+<GrowthChart client:visible series={growth} />
+
+The heap is the one to use when the stops can be huge (say, timestamps), since its cost doesn't depend on L.
+
+## Common mistakes
+
+- **Dropping off after picking up.** People leaving at km x free their seats before others get on at km x, so pop
+  drop-offs `≤ from` first.
+- **Counting km `to` as still riding.** A trip covers `from` up to `to - 1`.
+
+## Related problems
+
+- [Meeting Rooms III](/dsa/meeting-rooms-iii/). A min-heap of when each room frees up.
+- [My Calendar II](/dsa/my-calendar-ii/). Check how many bookings overlap at once.
