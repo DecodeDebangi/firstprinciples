@@ -1,0 +1,75 @@
+---
+title: N-th Tribonacci Number
+leetcode: { number: 1137, url: "https://leetcode.com/problems/n-th-tribonacci-number/" }
+difficulty: Easy
+topics: [Dynamic programming, Recursion, Math]
+added: 2026-12-07
+summary: "Like Fibonacci, but each number is the sum of the three before it. Goes from plain recursion, with three calls per call, to keeping just the last three numbers."
+insight: "Work upwards from 0, 1, 1, keeping only the last three numbers: each new one is their sum."
+reads: [one-dimensional-dp, memoisation-vs-tabulation, recursion]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "trib(0) = 0, trib(1) = 1, trib(2) = 1, and every later number is the sum of the three before it. Return trib(n)."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.84ⁿ)", space: "O(n)" }
+  - { id: threeVars, name: "Three numbers", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+The Tribonacci numbers start 0, 1, 1, and each later one is the sum of the three before it: 0, 1, 1, 2, 4, 7, 13, 24, …
+Return `trib(n)`, counting from `trib(0) = 0`.
+
+For `n = 5`, the answer is 7.
+
+## The key question
+
+> **How much of the past does each number need?**
+
+Only the last three numbers. Anything older is never read again.
+
+## Approach 1: Plain recursion
+
+`trib(n) = trib(n - 1) + trib(n - 2) + trib(n - 3)`, with the first three as base cases.
+
+<Complexity time="O(1.84ⁿ)" space="O(n)">
+**Time.** Three calls per call: the tree grows by a factor of about 1.84 each time n goes up by one: **O(1.84ⁿ)**.
+
+**Space.** The deepest chain of calls: **O(n)**.
+
+**What it wastes:** trib(3) is worked out twice for n = 5, and exponentially often for larger n.
+</Complexity>
+
+## Approach 2: Keep only the last three
+
+Start with `a, b, c = 0, 1, 1`. Each round, slide along: `a, b, c ← b, c, a + b + c`. After `n` rounds, `a` is trib(n).
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** n rounds: **O(n)**.
+
+**Space.** Three numbers: **O(1)**.
+
+**What it wastes:** nothing. (A table of n + 1 entries works too, with O(n) space.)
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.84ⁿ) | O(n) | Recompute the same numbers |
+| Three numbers | **O(n)** | **O(1)** | Slide a window of three along |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Wrong starting values.** It's 0, 1, 1, not 0, 0, 1 or 1, 1, 1.
+- **Updating a, b and c one by one.** Each needs the old values; update them together or use a temporary for the sum.
+
+## Related problems
+
+- [Fibonacci Number](/dsa/fibonacci-number/). The two-term version.
+- [Climbing Stairs](/dsa/climbing-stairs/). The same pattern; with 1, 2 or 3 steps allowed it becomes Tribonacci.

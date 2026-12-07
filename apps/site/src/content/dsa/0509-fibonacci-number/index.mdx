@@ -1,0 +1,93 @@
+---
+title: Fibonacci Number
+leetcode: { number: 509, url: "https://leetcode.com/problems/fibonacci-number/" }
+difficulty: Easy
+topics: [Dynamic programming, Recursion, Math]
+added: 2026-12-07
+summary: "Compute the n-th Fibonacci number, where each number is the sum of the two before it. Goes from plain recursion, which repeats work exponentially, to a table, to keeping just the last two numbers."
+insight: "The recursion asks the same small questions over and over. Answer each once, from the bottom up, and keep only the two most recent answers."
+reads: [memoisation-vs-tabulation, one-dimensional-dp, recursion]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "fib(0) = 0, fib(1) = 1, and every later number is the sum of the two before it. Return fib(n)."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n)", space: "O(n)" }
+  - { id: twoVars, name: "Two numbers", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+The Fibonacci numbers start 0, 1, and each one after is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, …
+Given `n`, return `fib(n)`, counting from `fib(0) = 0`.
+
+For `n = 4`, the answer is 3 (0, 1, 1, 2, **3**).
+
+## The key question
+
+> **How many different questions does the recursion actually ask?**
+
+Only `n + 1`: fib(0) up to fib(n). Plain recursion asks them exponentially many times; dynamic programming asks each
+once.
+
+## Approach 1: Plain recursion
+
+`fib(n) = fib(n - 1) + fib(n - 2)`, with fib(0) = 0 and fib(1) = 1 as base cases.
+
+<Complexity time="O(1.6ⁿ)" space="O(n)">
+**Time.** Each call makes two more, and the tree has about fib(n) leaves, which grows by a factor of about 1.6 each time
+n goes up by one: **O(1.6ⁿ)**.
+
+**Space.** The deepest chain of calls is n long: **O(n)**.
+
+**What it wastes:** fib(2) for n = 4 is worked out twice; for n = 30, fib(2) is worked out over 300,000 times.
+</Complexity>
+
+## Approach 2: Fill a table
+
+`f[i]` holds fib(i). Fill it from `f[0] = 0`, `f[1] = 1` upwards: each entry is the sum of the two before it, which are
+already filled.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One addition per entry: **O(n)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** it keeps every entry, but each step only reads the last two.
+</Complexity>
+
+## Approach 3: Keep only the last two
+
+Hold `a = fib(i)` and `b = fib(i + 1)`. Each round, slide along: `a, b ← b, a + b`. After `n` rounds, `a` is fib(n).
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** n rounds: **O(n)**.
+
+**Space.** Two numbers: **O(1)**.
+
+**What it wastes:** nothing for this problem's size. (Matrix powers can get fib(n) in O(log n) steps.)
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.6ⁿ) | O(n) | Ask the same questions again and again |
+| Table | O(n) | O(n) | Answer each question once |
+| Two numbers | **O(n)** | **O(1)** | Only the last two answers are needed |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Missing a base case.** Both fib(0) and fib(1) must stop the recursion, or fib(1) calls fib(-1).
+- **Updating a before using it.** `a ← b` then `b ← a + b` uses the new `a`; update them together, or keep a temporary.
+- **Off by one in the loop.** Check by hand that n = 0 gives 0 and n = 1 gives 1.
+
+## Related problems
+
+- [Climbing Stairs](/dsa/climbing-stairs/). The same recurrence in disguise.
+- [House Robber](/dsa/house-robber/). A one-dimensional DP that also needs only the last two answers.

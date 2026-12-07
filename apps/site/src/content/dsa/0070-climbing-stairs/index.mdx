@@ -1,0 +1,92 @@
+---
+title: Climbing Stairs
+leetcode: { number: 70, url: "https://leetcode.com/problems/climbing-stairs/" }
+difficulty: Easy
+topics: [Dynamic programming, Recursion, Math]
+added: 2026-12-07
+summary: "Count the ways to climb n stairs taking 1 or 2 steps at a time. Goes from plain recursion to a table to keeping just the last two counts."
+insight: "Every way up starts with a 1-step or a 2-step, so ways(n) = ways(n - 1) + ways(n - 2): the Fibonacci numbers again. Work them out from the bottom."
+reads: [one-dimensional-dp, memoisation-vs-tabulation, recursion]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "You climb a staircase of n steps, taking 1 or 2 steps at a time. In how many different orders can you reach the top?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n)", space: "O(n)" }
+  - { id: twoVars, name: "Two numbers", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A staircase has `n` steps. Each move climbs either 1 step or 2 steps. Return how many different sequences of moves reach
+the top.
+
+For `n = 5` there are 8 ways, such as 1+1+1+1+1, 2+2+1 and 1+2+2.
+
+## The key question
+
+> **What can the first move be?**
+
+A 1-step, leaving `n - 1` stairs, or a 2-step, leaving `n - 2`. Those two groups don't overlap and cover every way, so
+`ways(n) = ways(n - 1) + ways(n - 2)`.
+
+## Approach 1: Plain recursion
+
+Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
+
+<Complexity time="O(1.6ⁿ)" space="O(n)">
+**Time.** Each call makes two more; the count grows like the Fibonacci numbers, about 1.6 times for each extra stair:
+**O(1.6ⁿ)**.
+
+**Space.** The deepest chain of calls: **O(n)**.
+
+**What it wastes:** ways(3) is counted twice for n = 5, and far more often for bigger n.
+</Complexity>
+
+## Approach 2: Fill a table
+
+`ways[0] = 1` (doing nothing is one way), `ways[1] = 1`, and each later entry is the sum of the two before it.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One addition per stair: **O(n)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** it keeps all n entries but reads only the last two.
+</Complexity>
+
+## Approach 3: Keep only the last two
+
+Hold the last two counts and slide them along: `a, b ← b, a + b`.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** **O(n)**.
+
+**Space.** **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.6ⁿ) | O(n) | Recount the same smaller staircases |
+| Table | O(n) | O(n) | Count each staircase once |
+| Two numbers | **O(n)** | **O(1)** | Only the last two counts matter |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Multiplying instead of adding.** The two groups (first move 1 or 2) are separate, so their counts add.
+- **Wrong small cases.** 1 stair has 1 way and 2 stairs have 2; check n = 1 by hand.
+- **Recursing without remembering.** It's correct but far too slow for n = 45.
+
+## Related problems
+
+- [Fibonacci Number](/dsa/fibonacci-number/). The same recurrence, shifted by one.
+- [Min Cost Climbing Stairs](/dsa/min-cost-climbing-stairs/). The same staircase, minimising cost instead of counting.

@@ -1,0 +1,81 @@
+---
+title: Jump Game II
+leetcode: { number: 45, url: "https://leetcode.com/problems/jump-game-ii/" }
+difficulty: Medium
+topics: [Greedy, Dynamic programming, Array]
+added: 2026-12-07
+summary: "Each spot says how far you may jump from it. Find the fewest jumps from the first spot to the last. Goes from computing the fewest jumps to every spot to a one-pass greedy that walks level by level."
+insight: "Group spots by how many jumps they need, like breadth-first search. While walking one group, track the farthest any spot in it reaches: that's where the next group ends."
+reads: [greedy-in-practice, greedy-intervals]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "nums[i] is the longest jump you may make from spot i. Starting at spot 0, return the fewest jumps to reach the last spot (it's always reachable)."
+tabs:
+  - { id: dp, name: "Every spot", time: "O(n²)", space: "O(n)" }
+  - { id: greedy, name: "Levels", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You start at spot 0 of a list `nums`. From spot `i` you may jump forward any distance from 1 to `nums[i]`. Return the
+fewest jumps needed to reach the last spot; it's guaranteed to be reachable.
+
+With `[2, 4, 1, 1, 1, 3, 1, 1]`, three jumps do it: 0 → 1 (spot 1 jumps up to 4) → 5 (which jumps up to 3) → 7.
+
+## The key question
+
+> **Which spots can be reached with exactly one more jump?**
+
+Everything up to the farthest point that any spot in the current group can reach. You never need to know which spot
+you jumped from, only where each group ends.
+
+## Approach 1: Fewest jumps to every spot
+
+`best[i]` is the fewest jumps that reach spot `i`, with `best[0] = 0`. Going left to right, each spot offers
+`best[i] + 1` to every spot within its jump.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each spot can update up to n spots after it: **O(n²)**.
+
+**Space.** The `best` array: **O(n)**.
+
+**What it wastes:** the same spots get offered the same jump count by many different spots.
+</Complexity>
+
+## Approach 2: Jump by levels
+
+Keep `end`, the last spot reachable with the jumps used so far, and `far`, the farthest reachable with one more. Walk
+left to right updating `far`. When you reach `end`, you must jump: count it and move `end` to `far`. Stop before the last
+spot, since you don't jump from it.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Three numbers: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every spot | O(n²) | O(n) | Fewest jumps to each spot |
+| Levels | **O(n)** | O(1) | Each level ends at the previous level's farthest reach |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Always jumping as far as possible.** From spot 0 in the example, jumping 2 lands on a 1; jumping only 1 lands on the
+  4, which goes much further.
+- **Looping to the last spot.** If `i = end` happens at the last spot, you'd count a jump you don't need.
+- **Moving end to i + nums[i].** It must be the farthest over the whole level, not just the spot at the edge.
+
+## Related problems
+
+- [Jump Game](/dsa/jump-game/). Only asks whether the end can be reached.
+- [Word Ladder](/dsa/word-ladder/). Breadth-first search by levels, written out with a queue.

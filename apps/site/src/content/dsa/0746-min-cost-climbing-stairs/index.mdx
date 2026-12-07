@@ -1,0 +1,93 @@
+---
+title: Min Cost Climbing Stairs
+leetcode: { number: 746, url: "https://leetcode.com/problems/min-cost-climbing-stairs/" }
+difficulty: Easy
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Each step has a cost you pay when you leave it, climbing 1 or 2 steps at a time. Find the cheapest way to the top. Goes from plain recursion to a table to two running numbers."
+insight: "The cheapest way to stand on step i comes from step i - 1 or step i - 2, plus that step's cost. Work it out from the bottom, keeping only the last two answers."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "cost[i] is paid when you step off step i, climbing 1 or 2 steps. You may start on step 0 or step 1. Return the cheapest cost to reach the top, just past the last step."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n)", space: "O(n)" }
+  - { id: twoVars, name: "Two numbers", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A staircase has steps `0` to `n - 1`, and the top is just past the last one. Stepping off step `i` costs `cost[i]`, and
+each move climbs 1 or 2 steps. You may start on step 0 or step 1 for free. Return the cheapest total cost to reach the
+top.
+
+With `cost = [3, 1, 4, 2]`, start on step 1 (pay 1), climb 2 to step 3 (pay 2), and climb 1 to the top: 3 in all.
+
+## The key question
+
+> **Where could you have been just before standing on step i?**
+
+On step `i - 1` or step `i - 2`. So the cheapest way to step `i` is the cheaper of those two, plus the cost of leaving
+it.
+
+## Approach 1: Plain recursion
+
+`reach(i) = min(reach(i - 1) + cost[i - 1], reach(i - 2) + cost[i - 2])`, with `reach(0) = reach(1) = 0`. The answer
+is `reach(n)`.
+
+<Complexity time="O(1.6ⁿ)" space="O(n)">
+**Time.** Two calls per call, like the Fibonacci recursion: **O(1.6ⁿ)**.
+
+**Space.** The call stack: **O(n)**.
+
+**What it wastes:** reach(2) is worked out twice for four steps, and far more often for longer staircases.
+</Complexity>
+
+## Approach 2: Fill a table
+
+`best[0] = best[1] = 0`; fill `best[2]` up to `best[n]` with the same rule.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One step per stair: **O(n)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** each entry reads only the two before it.
+</Complexity>
+
+## Approach 3: Keep only the last two
+
+Hold `a` and `b`, the best costs for the last two steps, and slide them along.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** **O(n)**.
+
+**Space.** **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.6ⁿ) | O(n) | Recompute the same steps |
+| Table | O(n) | O(n) | Each step's best once |
+| Two numbers | **O(n)** | **O(1)** | Only the last two bests matter |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Stopping at the last step.** The top is one past it: the answer is `best[n]`, not `best[n - 1]`.
+- **Paying for the step you land on.** You pay when you leave a step, so standing on step 0 or 1 at the start is free.
+- **Always taking the cheaper next step.** Greedy choices can lead to an expensive step later; compare both ways in.
+
+## Related problems
+
+- [Climbing Stairs](/dsa/climbing-stairs/). Counting the ways instead of minimising cost.
+- [House Robber](/dsa/house-robber/). Another choose-from-the-last-two DP.
