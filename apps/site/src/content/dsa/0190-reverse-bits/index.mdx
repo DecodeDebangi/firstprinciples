@@ -1,0 +1,83 @@
+---
+title: Reverse Bits
+leetcode: { number: 190, url: "https://leetcode.com/problems/reverse-bits/" }
+difficulty: Easy
+topics: [Bit manipulation]
+added: 2026-12-07
+summary: "Mirror the 32 bits of a number, so the last bit becomes the first. Goes from moving one bit per round to swapping halves, then quarters, and so on, with masks."
+insight: "Take n's bits from the right end and push each onto the right end of the answer; the order flips by itself. Faster: reversing 32 bits is swapping the two halves, then the halves of each half, down to single bits."
+reads: [binary-and-bits, bit-tricks]
+best: { time: "O(log b)", space: "O(1)" }
+view: focus
+brief: "n is a 32-bit unsigned number. Return the number whose 32 bits are n's bits in reverse order."
+tabs:
+  - { id: oneByOne, name: "Bit by bit", time: "O(b)", space: "O(1)" }
+  - { id: halves, name: "Swap blocks", time: "O(log b)", space: "O(1)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a 32-bit unsigned number `n`, reverse the order of its 32 bits (leading zeros included) and return the number
+they make.
+
+With `n = 251699253`, the bits are `00001111 00000000 10100000 00110101`. Mirrored, they read
+`10101100 00000101 00000000 11110000`, which is `2886009072`.
+
+## The key question
+
+> **How do you flip the order of bits without looking at them one by one?**
+
+Mirroring a row is the same as swapping its two halves and then mirroring each half. Shifts and masks can swap every
+pair of blocks at once.
+
+## Approach 1: Move the bits one at a time
+
+Repeat 32 times: shift `out` left to make room, put `n`'s last bit (`n & 1`) into the gap, and shift `n` right. The
+first bit taken from `n` (its last) has been shifted left 31 times by the end, so it's out's first.
+
+<Complexity time="O(b)" space="O(1)">
+**Time.** One round per bit: **O(b)** for a `b`-bit number, 32 here.
+
+**Space.** Two numbers: **O(1)**.
+
+**What it wastes:** 32 rounds when the bits could move in blocks.
+</Complexity>
+
+## Approach 2: Swap halves, then quarters, …
+
+Swap the two 16-bit halves. Then, inside each half, swap the two 8-bit blocks; then the 4-bit blocks inside each of
+those; then 2-bit, then single bits. Every bit is now mirrored.
+
+Each step swaps all its blocks at once: a mask such as `0x00ff00ff` has 1s in the right block of every pair, so
+`(n >> 8) & mask` slides the left blocks right and `(n & mask) << 8` slides the right blocks left. OR them together.
+
+<Complexity time="O(log b)" space="O(1)">
+**Time.** The block size halves each step: **O(log b)** steps, 5 for 32 bits.
+
+**Space.** **O(1)**.
+
+**What it wastes:** nothing. If the function is called many times, a table of every reversed byte lets you reverse a
+number with four lookups.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Bit by bit | O(b) | O(1) | 32 rounds of take and push |
+| Swap blocks | **O(log b)** | O(1) | 5 rounds of masked swaps |
+
+For a fixed 32 bits both are constant time, so there's no growth chart: the lines would barely differ.
+
+## Common mistakes
+
+- **Stopping when n reaches 0.** The leading zeros must become trailing zeros: always do all 32 rounds.
+- **Signed shifts.** In languages with signed 32-bit integers, `>>` copies the sign bit; use an unsigned shift
+  (`>>>` in Java and JavaScript).
+- **Shifting out before adding the bit.** Shift `out` left first, then OR in the new bit, or the last bit is lost.
+
+## Related problems
+
+- [Number of 1 Bits](/dsa/number-of-1-bits/). Walking through a number's bits.
+- [Counting Bits](/dsa/counting-bits/). Building answers from shifted numbers.

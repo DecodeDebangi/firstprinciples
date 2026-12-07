@@ -1,0 +1,78 @@
+---
+title: XOR Queries of a Subarray
+leetcode: { number: 1310, url: "https://leetcode.com/problems/xor-queries-of-a-subarray/" }
+difficulty: Medium
+topics: [Bit manipulation, Prefix sum, Array]
+added: 2026-12-07
+summary: "Answer many questions of the form: what is the XOR of arr[l] through arr[r]? Goes from XOR-ing each range to prefix XORs, which answer any range in one step."
+insight: "Like prefix sums, but with XOR: pre[i] is the XOR of the first i numbers, and the shared front part cancels, so a range is pre[r + 1] xor pre[l]."
+reads: [prefix-sums, bit-tricks]
+best: { time: "O(n + q)", space: "O(n)" }
+view: focus
+brief: "For each query (l, r), return the XOR of arr[l], arr[l + 1], …, arr[r]."
+tabs:
+  - { id: direct, name: "XOR each range", time: "O(n · q)", space: "O(1)" }
+  - { id: prefix, name: "Prefix XOR", time: "O(n + q)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a list `arr` and a list of queries `(l, r)`, answer each query with the XOR of `arr[l]` through `arr[r]`
+(inclusive). XOR compares numbers bit by bit: 1 where the bits differ, 0 where they match.
+
+With `arr = [5, 2, 7, 1, 6]` and queries (0, 2), (1, 4), (3, 3) and (2, 3), the answers are `[0, 2, 1, 6]`. For
+example, 5 xor 2 xor 7 = 0.
+
+## The key question
+
+> **How can you answer any range in one step?**
+
+XOR undoes itself: `x xor x = 0`. So XOR-ing the first `r + 1` numbers with the first `l` numbers cancels the shared
+part and leaves exactly the range.
+
+## Approach 1: XOR each range
+
+For each query, start at 0 and XOR every number from `l` to `r`.
+
+<Complexity time="O(n · q)" space="O(1)">
+**Time.** A query can cover all n numbers, and there are q queries: **O(n · q)**.
+
+**Space.** One running value: **O(1)** beyond the answers.
+
+**What it wastes:** overlapping queries XOR the same numbers again and again.
+</Complexity>
+
+## Approach 2: Prefix XOR
+
+Build `pre`, where `pre[0] = 0` and `pre[i + 1] = pre[i] xor arr[i]`. Then each query is `pre[r + 1] xor pre[l]`.
+
+<Complexity time="O(n + q)" space="O(n)">
+**Time.** **O(n)** to build the prefixes, then O(1) per query: **O(n + q)**.
+
+**Space.** The prefix array: **O(n)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| XOR each range | O(n · q) | O(1) | Walk every range |
+| Prefix XOR | **O(n + q)** | O(n) | Two prefixes cancel to the range |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using pre[r] instead of pre[r + 1].** `pre[i]` covers the first `i` numbers, so the range up to `r` is `pre[r + 1]`.
+- **Subtracting.** XOR has no carries, so the "difference" of two prefixes is another XOR, not a minus.
+- **Skipping pre[0] = 0.** Without it, queries starting at 0 have nothing to cancel against.
+
+## Related problems
+
+- [Range Sum Query - Immutable](/dsa/range-sum-query-immutable/). The same idea with sums.
+- [Single Number](/dsa/single-number/). XOR cancelling pairs.

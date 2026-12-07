@@ -1,0 +1,82 @@
+---
+title: K-th Symbol in Grammar
+leetcode: { number: 779, url: "https://leetcode.com/problems/k-th-symbol-in-grammar/" }
+difficulty: Medium
+topics: [Bit manipulation, Recursion, Math]
+added: 2026-12-07
+summary: "Rows of 0s and 1s grow by replacing each 0 with 01 and each 1 with 10. Find the k-th symbol of row n without building the row. Goes from building every row to following the symbol up to its parent."
+insight: "Positions 2j - 1 and 2j of a row both come from position j of the row above: the first copies it, the second flips it. Follow k upwards, one row per call."
+reads: [recursion, bit-tricks]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Row 1 is \"0\". Each next row replaces every 0 with \"01\" and every 1 with \"10\". Return the k-th symbol (counting from 1) of row n."
+tabs:
+  - { id: build, name: "Build rows", time: "O(2^n)", space: "O(2^n)" }
+  - { id: parent, name: "Ask the parent", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Row 1 is the single symbol `0`. To get each next row, replace every `0` with `01` and every `1` with `10`. Given `n`
+and `k`, return the `k`-th symbol (counting from 1) of row `n`. Rows can be up to 30, so row `n` can have half a billion
+symbols.
+
+The first rows are `0`, `01`, `0110` and `01101001`. Symbol 6 of row 4 is `0`.
+
+## The key question
+
+> **Where did symbol k of row n come from?**
+
+From symbol `ceil(k / 2)` of row `n - 1`. If `k` is odd it's the first of the pair, a copy; if `k` is even it's the
+second, a flip. So each answer depends on one symbol in the row above.
+
+## Approach 1: Build every row
+
+Start from `"0"` and apply the rule `n - 1` times, then read symbol `k`.
+
+<Complexity time="O(2^n)" space="O(2^n)">
+**Time.** Row `n` has 2^(n - 1) symbols, and building it touches each: **O(2^n)**.
+
+**Space.** The row itself: **O(2^n)**.
+
+**What it wastes:** it builds 2^(n - 1) symbols to read one.
+</Complexity>
+
+## Approach 2: Ask the parent symbol
+
+Recursively find the parent, symbol `ceil(k / 2)` of row `n - 1`. Row 1's only symbol is 0. Coming back down, an odd
+`k` returns the parent unchanged and an even `k` returns it flipped (`1 - p`).
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One call per row: **O(n)**.
+
+**Space.** The call stack, one call per row: **O(n)**. A loop that walks `k` upwards and counts the flips needs only
+O(1).
+
+**What it wastes:** nothing much. In fact each flip is a 1 bit of `k - 1`, so the answer is the number of 1s in `k - 1`,
+mod 2.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Build rows | O(2^n) | O(2^n) | Make the whole row, read one symbol |
+| Ask the parent | **O(n)** | O(n) | Follow one symbol up to row 1 |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Mixing up 0-based and 1-based positions.** With `k` from 1, the parent is `ceil(k / 2)` and odd `k` is the left
+  child. With 0-based `i`, the parent is `floor(i / 2)` and even `i` is the left child.
+- **Flipping on the wrong child.** The first of each pair copies its parent (0 → **0**1, 1 → **1**0).
+- **Building the row for big n.** Row 30 has 536,870,912 symbols.
+
+## Related problems
+
+- [Pow(x, n)](/dsa/powx-n/). Another recursion that halves its input each call.
+- [Number of 1 Bits](/dsa/number-of-1-bits/). The count of 1s that gives the answer directly.

@@ -1,0 +1,81 @@
+---
+title: Longest Subarray With Maximum Bitwise AND
+leetcode: { number: 2419, url: "https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/" }
+difficulty: Medium
+topics: [Bit manipulation, Array]
+added: 2026-12-07
+summary: "Among all subarrays, find the largest possible bitwise AND, and return the length of the longest subarray that reaches it. Goes from AND-ing every subarray to noticing the answer is the longest run of the maximum value."
+insight: "AND never makes a number bigger, so no subarray beats the largest element, and only runs made entirely of that element reach it. The answer is the longest such run."
+reads: [bit-tricks, binary-and-bits]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Find the largest bitwise AND any subarray of nums can have. Return the length of the longest subarray whose AND equals it."
+tabs:
+  - { id: allSubarrays, name: "Every subarray", time: "O(n²)", space: "O(1)" }
+  - { id: longestRun, name: "Longest run", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+The bitwise AND of some numbers keeps a bit only if every one of them has it. Among all non-empty subarrays
+(runs of neighbouring elements) of `nums`, let `k` be the largest AND any of them has. Return the length of the longest
+subarray whose AND is `k`.
+
+With `[3, 5, 2, 5, 5, 1, 5, 4]`, the largest AND is 5 (from any subarray of 5s), and the longest run of 5s has length 2.
+The answer is 2.
+
+## The key question
+
+> **Can AND-ing more numbers ever make the result bigger?**
+
+No. AND only removes bits, so `x & y ≤ x`. A subarray's AND is at most its smallest element, so the best any subarray
+can do is the largest element on its own, and only a run of copies of that element keeps it.
+
+## Approach 1: AND every subarray
+
+For each start `i`, extend to the right, keeping the running AND, and track the largest AND seen and the longest
+subarray that reaches it.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n + 1) / 2 subarrays, each extended in O(1): **O(n²)**.
+
+**Space.** A few numbers: **O(1)**.
+
+**What it wastes:** almost every subarray it tries contains a smaller number, which drags the AND down.
+</Complexity>
+
+## Approach 2: Longest run of the maximum
+
+Find the largest value `top`. Walk once, counting the current run of `top`s and resetting at anything else. Return the
+longest run.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass for the maximum, one for the runs: **O(n)**.
+
+**Space.** **O(1)**.
+
+**What it wastes:** nothing. (It can even be one pass: reset the run and the answer whenever a new maximum appears.)
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every subarray | O(n²) | O(1) | Track each subarray's AND |
+| Longest run | **O(n)** | O(1) | Only runs of the maximum qualify |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Thinking two different numbers can AND to something bigger.** 6 & 5 is 4, not more than either.
+- **Counting all copies of the maximum.** They must be next to each other; a smaller number in between breaks the run.
+- **Forgetting the last run.** Update the answer inside the loop, not only when a run ends.
+
+## Related problems
+
+- [Max Consecutive Ones](/dsa/max-consecutive-ones/). The same longest-run walk.
+- [Maximum Subarray](/dsa/maximum-subarray/). Another subarray problem with a one-pass answer.

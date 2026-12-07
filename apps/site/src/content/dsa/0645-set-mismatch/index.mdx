@@ -1,0 +1,83 @@
+---
+title: Set Mismatch
+leetcode: { number: 645, url: "https://leetcode.com/problems/set-mismatch/" }
+difficulty: Easy
+topics: [Bit manipulation, Hash map, Array]
+added: 2026-12-07
+summary: "A list meant to hold 1 to n once each has one number written twice, so another is missing. Find both. Goes from counting every number to an XOR trick that needs no extra memory."
+insight: "XOR everything in the list with 1 to n: pairs cancel, leaving duplicate xor missing. Any 1 bit of that separates the two, so XOR each side separately to get each one."
+reads: [bit-tricks, binary-and-bits]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "nums should contain each number from 1 to n exactly once, but one number appears twice and another is missing. Return [the duplicate, the missing number]."
+tabs:
+  - { id: counting, name: "Count", time: "O(n)", space: "O(n)" }
+  - { id: xor, name: "XOR split", time: "O(n)", space: "O(1)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A list `nums` of length `n` should contain every number from 1 to `n` once. By mistake one number was written twice,
+replacing another. Return the duplicate and the missing number, in that order.
+
+With `[3, 1, 4, 4, 5]`, 4 appears twice and 2 is missing: the answer is `[4, 2]`.
+
+## The key question
+
+> **How do you find two unknown numbers without remembering what you've seen?**
+
+XOR cancels pairs. XOR-ing the list with 1 to `n` leaves only `duplicate xor missing`, and one bit of that is enough to
+pull the two apart.
+
+## Approach 1: Count each number
+
+Count how often each value from 1 to `n` appears. The value with count 2 is the duplicate; the one with count 0 is
+missing.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** One pass to count, one to scan: **O(n)**.
+
+**Space.** The counts: **O(n)**.
+
+**What it wastes:** memory. Only two numbers are wanted.
+</Complexity>
+
+## Approach 2: XOR, then split by a bit
+
+1. XOR every number in `nums` and every number from 1 to `n`. Every value appears twice except the duplicate (three
+   times, so once after cancelling) and the missing one (once). The result is `x = dup xor missing`, which isn't 0 since
+   they differ.
+2. Take `x`'s lowest 1 bit with `x & -x` (in two's complement, `-x` flips every bit above the lowest 1). The duplicate has
+   this bit and the missing number doesn't, or the other way round.
+3. XOR everything again, but into two piles by that bit. Each pile cancels down to one of the two answers.
+4. Check which one is in `nums`: that's the duplicate.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** A few passes: **O(n)**.
+
+**Space.** A handful of numbers: **O(1)**.
+
+**What it wastes:** nothing in memory; it reads the list a few times.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Count | O(n) | O(n) | Tally each value |
+| XOR split | O(n) | **O(1)** | Pairs cancel; one bit separates the two |
+
+Both take O(n) time, so there's no growth chart: the lines would match. The difference is memory.
+
+## Common mistakes
+
+- **Returning them in the wrong order.** The duplicate comes first.
+- **Using the sum alone.** `sum(1..n) - sum(nums)` gives `missing - dup`, one equation for two unknowns; you need a
+  second fact, such as the sum of squares or the XOR split.
+- **Forgetting the final check.** The two piles give the two numbers, but not which is which.
+
+## Related problems
+
+- [Single Number](/dsa/single-number/). XOR cancelling pairs, with one number left.
+- [Missing Number](/dsa/missing-number/). The same XOR with 1 to n, without a duplicate.

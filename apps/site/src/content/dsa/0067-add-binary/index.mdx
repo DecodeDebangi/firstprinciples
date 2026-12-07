@@ -1,0 +1,80 @@
+---
+title: Add Binary
+leetcode: { number: 67, url: "https://leetcode.com/problems/add-binary/" }
+difficulty: Easy
+topics: [Bit manipulation, Math, String]
+added: 2026-12-07
+summary: "Add two binary numbers given as strings of 0s and 1s, and return the sum as a binary string. Goes from converting to numbers and back, which overflows on long inputs, to column addition with a carry."
+insight: "Add the way you would on paper: right to left, one column at a time. A column's total is 0 to 3; write total mod 2 and carry floor(total / 2)."
+reads: [binary-and-bits, bit-tricks]
+best: { time: "O(max(n, m))", space: "O(max(n, m))" }
+view: focus
+brief: "a and b are binary numbers written as strings of 0s and 1s. Return their sum, also as a binary string."
+tabs:
+  - { id: convert, name: "Convert", time: "O(n + m)", space: "O(n + m)" }
+  - { id: columns, name: "Columns", time: "O(max(n, m))", space: "O(max(n, m))" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Two binary numbers are given as strings, `a` and `b`, made of the characters `0` and `1`. Return their sum as a binary
+string. The strings can be thousands of digits long.
+
+With `a = "1011"` (11) and `b = "111"` (7), the sum is 18, which is `"10010"`.
+
+## The key question
+
+> **How do you add numbers too long to fit in any variable?**
+
+The same way as on paper: one column at a time, from the right, carrying into the next column. Each column only ever
+needs a tiny total.
+
+## Approach 1: Convert to numbers and back
+
+Turn each string into a number (double and add each digit), add them, and write the sum back in binary by taking the
+remainder after dividing by 2 over and over.
+
+<Complexity time="O(n + m)" space="O(n + m)">
+**Time.** Reading both strings and writing the answer: **O(n + m)**.
+
+**Space.** The answer string: **O(n + m)**.
+
+**What it wastes:** correctness, not time. A 64-bit integer holds at most 64 binary digits, so a 100-digit input
+overflows. Big-number libraries hide this, but they do column addition inside.
+</Complexity>
+
+## Approach 2: Column addition with a carry
+
+Walk both strings from the right. In each column, add the carry and whichever digits are left. The column's digit is
+`total mod 2` and the new carry is `floor(total / 2)`. Keep going while either string has digits or a carry is left.
+
+<Complexity time="O(max(n, m))" space="O(max(n, m))">
+**Time.** One step per column, and there are at most max(n, m) + 1: **O(max(n, m))**.
+
+**Space.** The answer: **O(max(n, m))**. (Build it back to front and reverse once if adding to the front of a string is
+slow in your language.)
+
+**What it wastes:** nothing; every column must be looked at.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Works for long inputs? |
+|---|---|---|---|
+| Convert | O(n + m) | O(n + m) | No: overflows past 64 digits |
+| Columns | **O(max(n, m))** | O(max(n, m)) | Yes |
+
+Both take one step per digit, so there's no growth chart: the lines would match. The difference is that only column
+addition works at any length.
+
+## Common mistakes
+
+- **Stopping when both strings run out.** A final carry adds one more digit: `"1" + "1"` is `"10"`.
+- **Adding characters, not digits.** In many languages `'1' + '1'` adds character codes; convert each to 0 or 1 first.
+- **Forgetting the shorter string has run out.** Treat its missing digits as 0.
+
+## Related problems
+
+- [Number of 1 Bits](/dsa/number-of-1-bits/). Reading a number one bit at a time.
+- [Add Two Numbers](/dsa/add-two-numbers/). The same column addition, in base 10, on linked lists.

@@ -1,0 +1,80 @@
+---
+title: Find the Longest Substring Containing Vowels in Even Counts
+leetcode: { number: 1371, url: "https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/" }
+difficulty: Medium
+topics: [Bit manipulation, Prefix sum, Hash map, String]
+added: 2026-12-07
+summary: "Find the longest substring in which each of a, e, i, o and u appears an even number of times. Goes from checking every substring to a five-bit mask of odd and even counts and the first place each mask appears."
+insight: "Track which vowels have appeared an odd number of times as five bits. Two positions with the same mask enclose a stretch where every vowel is even, so remember where each mask first appears."
+reads: [prefix-sums, bit-tricks, how-hash-maps-work]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return the length of the longest substring of s in which each vowel (a, e, i, o, u) appears an even number of times (zero counts as even)."
+tabs:
+  - { id: allSubstrings, name: "Every substring", time: "O(n²)", space: "O(1)" }
+  - { id: prefixMask, name: "First mask", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a lowercase string `s`, return the length of the longest substring (a run of neighbouring letters) in which each
+of the vowels a, e, i, o and u appears an even number of times. A vowel that doesn't appear at all counts as even.
+
+With `s = "beekeepers"`, the answer is 8: `"ekeepers"` has four e's and no other vowels. The whole word has five e's.
+
+## The key question
+
+> **What do you need to remember about a prefix to compare it with a later one?**
+
+Only whether each vowel's count so far is odd or even: five yes/no flags, or one number from 0 to 31. If two prefixes
+have the same flags, every vowel changed an even number of times between them.
+
+## Approach 1: Check every substring
+
+For each start, extend to the right while flipping a vowel's flag each time it appears (XOR with its bit). Whenever all
+flags are 0, the substring qualifies.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n + 1) / 2 substrings, each extended in O(1): **O(n²)**.
+
+**Space.** One mask: **O(1)**.
+
+**What it wastes:** each start recomputes flags that a single pass already knows.
+</Complexity>
+
+## Approach 2: First time each mask appears
+
+Walk once, keeping `mask`, the flags for the prefix so far. Store the first index where each mask appears, with mask 0
+at index -1 (the empty prefix). At each position, if the mask was seen before at `j`, positions `j + 1` to `i` qualify;
+otherwise record `i` as its first appearance. Keeping only the first appearance gives the longest stretch.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass with O(1) work per letter: **O(n)**.
+
+**Space.** At most 32 masks: **O(1)**. An array of 32 works as well as a map.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every substring | O(n²) | O(1) | Flip flags from each start |
+| First mask | **O(n)** | O(1) | Equal masks enclose an even stretch |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting mask 0 at index -1.** Without it, substrings starting at position 0 are never found.
+- **Updating a mask's index when it appears again.** Keep the first one; later ones only give shorter stretches.
+- **Counting vowels instead of their parity.** Only odd or even matters, and five flags fit in one small number.
+
+## Related problems
+
+- [XOR Queries of a Subarray](/dsa/xor-queries-of-a-subarray/). Prefix XORs that cancel.
+- [Subarray Sum Equals K](/dsa/subarray-sum-equals-k/). Prefixes looked up in a hash map.
