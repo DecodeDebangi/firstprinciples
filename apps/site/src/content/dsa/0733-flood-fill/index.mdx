@@ -1,0 +1,83 @@
+---
+title: Flood Fill
+leetcode: { number: 733, url: "https://leetcode.com/problems/flood-fill/" }
+difficulty: Easy
+topics: [Graph, DFS, BFS, Matrix]
+added: 2026-12-07
+summary: "Repaint the region of same-coloured pixels around a starting pixel, like a paint-bucket tool. A depth-first or breadth-first search from the start, painting as it goes."
+insight: "Search outwards from the start through neighbours that still have the old colour, painting each one; painted pixels stop matching, so nothing is visited twice."
+reads: [graphs, searching-grids]
+best: { time: "O(rows × cols)", space: "O(rows × cols)" }
+view: focus
+brief: "An image is a grid of colour numbers. Starting at one pixel, repaint it and every pixel of the same colour connected to it (up, down, left, right) with a new colour."
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(rows × cols)", space: "O(rows × cols)" }
+  - { id: bfs, name: "Breadth-first", time: "O(rows × cols)", space: "O(rows × cols)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`image` is a grid of whole numbers, each a colour. Given a starting pixel `(sr, sc)` and a new `color`, repaint the
+starting pixel and every pixel connected to it through pixels of the same original colour (moving up, down, left or
+right). Return the image.
+
+Starting at row 2, column 1 of the image below (colour 2) with new colour 7 repaints 9 pixels: every 2, since they're all joined
+through the left column and the middle. The 0s and 1s stay as they are.
+
+```
+2 2 0 1        7 7 0 1
+2 0 2 2   →    7 0 7 7
+2 2 2 0        7 7 7 0
+1 0 2 1        1 0 7 1
+```
+
+## The key question
+
+> **How do you reach every connected pixel exactly once?**
+
+Search from the start through neighbours with the old colour, painting each as you go. A painted pixel no longer has the
+old colour, so the search never comes back to it.
+
+## Approach 1: Depth-first
+
+`fill(r, c)` returns if `(r, c)` is outside the image or not the old colour; otherwise it paints it and calls itself on
+the four neighbours. If the new colour equals the old one, return at once: nothing changes, and the fill would never
+stop.
+
+<Complexity time="O(rows × cols)" space="O(rows × cols)">
+**Time.** Each pixel is painted once and looked at from up to four neighbours: **O(rows × cols)**.
+
+**Space.** The recursion can be as deep as the region: **O(rows × cols)**.
+</Complexity>
+
+## Approach 2: Breadth-first
+
+Paint the start and put it in a queue. Take pixels from the front; paint and queue each neighbour that still has the old
+colour.
+
+<Complexity time="O(rows × cols)" space="O(rows × cols)">
+**Time.** Each pixel joins the queue at most once: **O(rows × cols)**.
+
+**Space.** The queue: **O(rows × cols)** in the worst case, but no deep recursion.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Depth-first | **O(rows × cols)** | O(rows × cols) | Recurse into each matching neighbour |
+| Breadth-first | **O(rows × cols)** | O(rows × cols) | Spread out in rings with a queue |
+
+Both touch each pixel a constant number of times, so there's no growth chart: the lines would match.
+
+## Common mistakes
+
+- **Skipping the same-colour check.** If `color` equals the old colour, painted pixels still match and the search loops
+  forever.
+- **Spreading diagonally.** Only the four side neighbours count.
+
+## Related problems
+
+- [Number of Islands](/dsa/number-of-islands/). The same flood, run from every unclaimed cell.
+- [Surrounded Regions](/dsa/surrounded-regions/). A flood from the border.

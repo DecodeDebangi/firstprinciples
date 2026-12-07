@@ -1,0 +1,89 @@
+---
+title: Number of Ways to Arrive at Destination
+leetcode: { number: 1976, url: "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/" }
+difficulty: Medium
+topics: [Shortest path, Graph, Heap, Dynamic programming]
+added: 2026-12-07
+summary: "Count how many different routes from place 0 to place n - 1 take the shortest possible time. Goes from walking every path to Dijkstra's algorithm with a count of fastest ways kept beside each time."
+insight: "Run Dijkstra, and next to each place's best time keep how many fastest paths reach it: a faster route replaces the count, a tie adds to it."
+reads: [dijkstra, graphs]
+best: { time: "O(E log V)", space: "O(V + E)" }
+view: focus
+brief: "Two-way roads join places 0 to n - 1, each taking some time. Count the routes from 0 to n - 1 that take the shortest time (modulo 1,000,000,007)."
+tabs:
+  - { id: brute, name: "Every path", time: "O(V!)", space: "O(V)" }
+  - { id: dijkstra, name: "Dijkstra + counts", time: "O(E log V)", space: "O(V + E)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A city has `n` places, numbered `0` to `n - 1`, joined by two-way roads `(u, v, time)`. Count how many different routes
+from `0` to `n - 1` take the shortest possible time. The count can be huge, so return it modulo `1,000,000,007`.
+
+In the example, the roads are 0–1 (2), 0–2 (1), 2–1 (1), 1–4 (3), 2–3 (3), 3–4 (1) and 2–4 (5). The fastest time to 4
+is 5, and three routes take it: 0 → 1 → 4, 0 → 2 → 1 → 4 and 0 → 2 → 3 → 4. The answer is 3.
+
+## The key question
+
+> **When a road gives a place the same time as its best, what should happen to its count?**
+
+A faster route throws away the old count; a route that ties the best adds its ways to it.
+
+## Approach 1: Walk every path
+
+Walk every route from 0 that never repeats a place. Each time one reaches `n - 1`, compare its time with the best: a
+faster one starts a new count of 1, a tie adds 1, a slower one is ignored.
+
+<Complexity time="O(V!)" space="O(V)">
+**Time.** The number of routes can grow with the factorial of the number of places (and already doubles with each
+"diamond" of two equal roads): **O(V!)** in the worst case.
+
+**Space.** One call per place on the current route: **O(V)**.
+
+**What it wastes:** routes that share a start walk it again and again.
+</Complexity>
+
+## Approach 2: Dijkstra, counting ties
+
+Run Dijkstra's algorithm from 0, and keep `ways[v]` next to `dist[v]`. When place `u` comes out of the heap, its time
+and count are final: every fastest route into `u` arrives from a place closer to 0, and those all came out first. Then
+for each road `u – v` taking `w`:
+
+- `d + w < dist[v]`: a faster route. Set `dist[v] ← d + w` and `ways[v] ← ways[u]`; the old count was for a slower time.
+- `d + w = dist[v]`: a tie. Every fastest route to `u` extends to `v`, so `ways[v] += ways[u]`.
+- otherwise: slower, ignore it.
+
+The answer is `ways[n - 1]`.
+
+<Complexity time="O(E log V)" space="O(V + E)">
+**Time.** Each road is looked at from both ends, and each heap step costs O(log E), which is O(log V): **O(E log V)**.
+
+**Space.** The neighbour lists, the heap and the two arrays: **O(V + E)**.
+
+**What it wastes:** nothing big; each place is finished once.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every path | O(V!) | O(V) | Walk each route, compare at the end |
+| Dijkstra + counts | **O(E log V)** | O(V + E) | Carry a count beside each best time |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding on a faster route.** A faster time makes the old count wrong: replace it, don't add to it.
+- **Counting before a place is final.** Only pass `ways[u]` on once `u` comes out of the heap with its true time; the
+  check `d > dist[u]` skips old entries.
+- **Forgetting the modulo**, or using 32-bit numbers: times can reach about 10^12 on big inputs.
+
+## Related problems
+
+- [Network Delay Time](/dsa/network-delay-time/). Plain Dijkstra, without the counts.
+- [Path With Maximum Probability](/dsa/path-with-maximum-probability/). Dijkstra with a different idea of "best".
+- [Cheapest Flights Within K Stops](/dsa/cheapest-flights-within-k-stops/). Shortest path with a limit on stops.
