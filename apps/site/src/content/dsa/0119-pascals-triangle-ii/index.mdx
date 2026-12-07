@@ -1,0 +1,92 @@
+---
+title: Pascal's Triangle II
+leetcode: { number: 119, url: "https://leetcode.com/problems/pascals-triangle-ii/" }
+difficulty: Easy
+topics: [Dynamic programming, Array, Math]
+added: 2026-12-07
+summary: "Return one row of Pascal's triangle, where each number is the sum of the two above it. Goes from building every row, to updating one row in place from right to left, to computing each entry from the one before."
+insight: "One array is enough: update it from right to left so each entry still reads the old value on its left. Or use the formula: each entry is the previous one times (k - i + 1) / i."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(k)", space: "O(k)" }
+view: focus
+brief: "Pascal's triangle starts with [1]; each row begins and ends with 1, and every inner number is the sum of the two above it. Return row k (counting from 0)."
+tabs:
+  - { id: rows, name: "Every row", time: "O(k²)", space: "O(k²)" }
+  - { id: inPlace, name: "One row", time: "O(k²)", space: "O(k)" }
+  - { id: formula, name: "Formula", time: "O(k)", space: "O(k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Pascal's triangle starts with the row `[1]`. Each next row begins and ends with 1, and every number between is the sum
+of the two numbers just above it. Return row `k`, counting the top row as row 0.
+
+Row 5 is `[1, 5, 10, 10, 5, 1]`.
+
+## The key question
+
+> **How little of the triangle do you need to keep?**
+
+Each row only needs the row above it, and with care that row can be overwritten in place.
+
+## Approach 1: Build every row
+
+Build rows 0 to `k`, each from the one before.
+
+<Complexity time="O(k²)" space="O(k²)">
+**Time.** Row `r` has `r + 1` numbers: about k² / 2 additions: **O(k²)**.
+
+**Space.** All rows are kept: **O(k²)**.
+
+**What it wastes:** every row but the last is thrown away in the end.
+</Complexity>
+
+## Approach 2: One row, right to left
+
+Keep a single array. To turn it into the next row, set `row[i] ← row[i] + row[i - 1]` from the right end leftwards.
+Going right to left matters: `row[i - 1]` hasn't been updated yet, so it still holds the old row's value.
+
+<Complexity time="O(k²)" space="O(k)">
+**Time.** The same additions: **O(k²)**.
+
+**Space.** One row: **O(k)**.
+
+**What it wastes:** it still builds every row on the way.
+</Complexity>
+
+## Approach 3: Each entry from the last
+
+Entry `i` of row `k` is the number of ways to choose `i` items from `k`. Consecutive entries are related by
+`row[i] = row[i - 1] × (k - i + 1) / i`, and the division is always exact. Multiply before dividing.
+
+<Complexity time="O(k)" space="O(k)">
+**Time.** One step per entry: **O(k)**.
+
+**Space.** The answer: **O(k)**.
+
+**What it wastes:** nothing. The products can get large; use 64-bit numbers.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every row | O(k²) | O(k²) | Build the whole triangle |
+| One row | O(k²) | **O(k)** | Overwrite in place, right to left |
+| Formula | **O(k)** | **O(k)** | Each entry from the previous one |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Updating left to right in place.** `row[i - 1]` would already hold the new value, and the sums come out wrong.
+- **Dividing first in the formula.** `row[i - 1] / i` may not be a whole number; multiply by `(k - i + 1)` first.
+- **Counting rows from 1.** Row 0 is `[1]`.
+
+## Related problems
+
+- [Pascal's Triangle](/dsa/pascals-triangle/). Return every row.
+- [Unique Paths](/dsa/unique-paths/). Counting grid paths, which are entries of this triangle.

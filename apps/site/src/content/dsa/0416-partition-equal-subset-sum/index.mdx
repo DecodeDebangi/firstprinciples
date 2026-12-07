@@ -1,0 +1,84 @@
+---
+title: Partition Equal Subset Sum
+leetcode: { number: 416, url: "https://leetcode.com/problems/partition-equal-subset-sum/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Decide whether a list of positive numbers can be split into two groups with equal sums. Goes from trying every take-or-skip choice to a table of which sums can be reached."
+insight: "Two equal groups each add up to half the total, so ask whether some numbers add up to exactly half. Track every reachable sum up to half, adding one number at a time."
+reads: [one-dimensional-dp, recursion]
+best: { time: "O(n · total)", space: "O(total)" }
+view: focus
+brief: "Given positive whole numbers, return true if they can be split into two groups whose sums are equal, and false otherwise. Every number goes in exactly one group."
+tabs:
+  - { id: recursion, name: "Take or skip", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: sums, name: "Reachable sums", time: "O(n · total)", space: "O(total)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of positive whole numbers. Can they be split into two groups, every number in exactly one, so that both
+groups add up to the same amount? Return true or false.
+
+`[2, 3, 5, 6]` adds up to 16, and 2 + 6 = 3 + 5 = 8, so the answer is true. `[1, 2, 4]` adds up to 7, which is odd, so it
+can't be split evenly.
+
+## The key question
+
+> **If the two groups are equal, how much must one of them add up to?**
+
+Exactly half the total. So the question becomes: can some of the numbers add up to `total / 2`? The numbers left over
+make the other half automatically.
+
+## Approach 1: Take or skip
+
+For each number in turn, either take it (the amount still needed drops by it) or skip it. Stop with true when nothing
+is needed, and with false when the numbers run out or the amount needed goes below zero.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Each number doubles the choices, so in the worst case (no answer) all 2ⁿ ways are tried: **O(2ⁿ)**.
+
+**Space.** One call per number on the stack: **O(n)**.
+
+**What it wastes:** different branches reach the same spot. With `[1, 2, 3, 6]`, taking 1 and 2, or taking only 3,
+both arrive at the 6 still needing the same amount, and each works it out from scratch. Only the position and the
+amount still needed matter, and that amount is at most half the total.
+</Complexity>
+
+## Approach 2: Reachable sums
+
+Keep `can[s]` for every `s` from 0 to half: can some of the numbers seen so far add up to `s`? At first only `can[0]` is
+true. For each number `x`, every reachable `s` makes `s + x` reachable. Go from half down to `x`, so `can[s - x]` is
+still the value from before `x` was added; going up would let `x` be used twice.
+
+<Complexity time="O(n · total)" space="O(total)">
+**Time.** For each of n numbers, up to half the total sums are checked: **O(n · total)**.
+
+**Space.** One array of half the total plus one: **O(total)**.
+
+**What it wastes:** the time depends on how big the numbers are, not just how many there are. That's fine here, but
+with huge numbers the table would be huge.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Take or skip | O(2ⁿ) | O(n) |
+| Reachable sums | O(n · total) | O(total) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Not checking for an odd total first.** It can never split evenly.
+- **Going up through the sums.** With `x = 3`, going up marks 3 from 0 and then 6 from 3, using the same 3 twice.
+- **Looking for two groups separately.** Only one group needs to be found; the rest is the other group.
+
+## Related problems
+
+- [Target Sum](/dsa/target-sum/): the same take-or-skip choice, with a plus or minus sign on each number.
+- [Coin Change](/dsa/coin-change/): reachable amounts again, but each coin can be used any number of times.

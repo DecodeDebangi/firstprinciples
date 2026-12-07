@@ -1,0 +1,85 @@
+---
+title: Triangle
+leetcode: { number: 120, url: "https://leetcode.com/problems/triangle/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Walk down a triangle of numbers, stepping to one of the two numbers just below each time, and find the smallest possible sum. Goes from plain recursion to one row filled from the bottom up."
+insight: "The cheapest path from a number is that number plus the cheaper of the two paths below it. Start at the bottom row and work up, overwriting one row."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(n²)", space: "O(n)" }
+view: focus
+brief: "Row r of the triangle has r + 1 numbers. From position c you step to c or c + 1 in the next row. Return the smallest sum of a path from the top to the bottom row."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: bottomUp, name: "Bottom up", time: "O(n²)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A triangle of numbers has one number in its top row, two in the next, and so on. A path starts at the top and moves
+down one row at a time; from position `c` it may step to position `c` or `c + 1` in the row below. Return the smallest
+sum a path can have by the time it reaches the bottom row.
+
+With rows `3`, `4 7`, `9 8 1`, the path 3 → 7 → 1 sums to 11. Taking the smaller number at each step (3 → 4 → 8) gives
+15, so choosing greedily does not work.
+
+## The key question
+
+> **If you already knew the cheapest path from each of the two numbers below you, what would yours be?**
+
+Your number plus the cheaper of the two. The bottom row needs nothing below it, so the answers can be built upwards.
+
+## Approach 1: Plain recursion
+
+`best(r, c) = tri[r][c] + min(best(r + 1, c), best(r + 1, c + 1))`, and on the bottom row `best` is just the number.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Every call above the bottom row makes two more, and a path has n rows, so there are about 2ⁿ calls:
+**O(2ⁿ)**.
+
+**Space.** The call stack is one call per row: **O(n)**.
+
+**What it wastes:** the middle cells are shared by two parents. best(2, 1) runs from best(1, 0) and again from
+best(1, 1), and the repeats double with each extra row, although there are only n(n + 1) / 2 different cells.
+</Complexity>
+
+## Approach 2: From the bottom up
+
+Copy the bottom row into `b`. For each row above, from the second-last up to the top, set
+`b[c] = tri[r][c] + min(b[c], b[c + 1])`. Moving left to right is safe: `b[c]` is read before it's overwritten, and
+`b[c + 1]` still holds the row below. The answer is `b[0]`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each of the n(n + 1) / 2 cells is worked out once: **O(n²)**.
+
+**Space.** One row of n numbers: **O(n)**. (Writing into the triangle itself would need no extra space, but it
+changes the input.)
+
+**What it wastes:** nothing: every cell has to be read at least once.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(2ⁿ) | O(n) |
+| Bottom up | O(n²) | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Choosing the smaller child at each step.** A small number now can lead to large numbers below it.
+- **Starting at the top with a table.** It works, but the answer is then the smallest value in the last row; from the
+  bottom up the answer lands in one place, `b[0]`.
+- **Letting position c step to c - 1.** Only `c` and `c + 1` lie below position `c`.
+
+## Related problems
+
+- [Min Cost Climbing Stairs](/dsa/min-cost-climbing-stairs/): the same "cheaper of two, plus my cost" rule on a line.
+- [Minimum Path Sum](/dsa/minimum-path-sum/): the same rule on a rectangle, moving right or down.
+- [Pascal's Triangle II](/dsa/pascals-triangle-ii/): another triangle filled one row at a time in a single array.

@@ -1,0 +1,86 @@
+---
+title: Unique Paths II
+leetcode: { number: 63, url: "https://leetcode.com/problems/unique-paths-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Matrix]
+added: 2026-12-07
+summary: "Count the routes from the top-left to the bottom-right of a grid, moving only right or down, when some cells hold rocks. Goes from plain recursion to a single row of counts."
+insight: "Paths into a cell = paths into the cell above + paths into the cell to the left, and a rock gets 0. Fill the counts row by row, keeping one row."
+reads: [dp-on-a-grid, one-dimensional-dp]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "In an m × n grid, 0 is open and 1 is a rock. Moving only right or down, count the paths from the top-left cell to the bottom-right cell that avoid every rock."
+tabs:
+  - { id: recursion, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: oneRow, name: "One row", time: "O(m · n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A grid has `m` rows and `n` columns. A `0` is an open cell and a `1` is a rock that no path may enter. Starting in the
+top-left cell and moving only right or down, count the different paths that reach the bottom-right cell. If either
+corner is a rock, the answer is 0.
+
+With rows `0 0 0 0`, `0 1 0 0`, `0 0 1 0`, there are 2 paths. Going down the left side runs into the rock at (2, 2),
+so both paths cross the top row and come down the right side; they differ only in whether they leave the top row at
+column 2 or column 3.
+
+## The key question
+
+> **Where could a path have been just before it entered this cell?**
+
+In the cell above or the cell to the left. So the paths into a cell are the paths into those two, added up, and a rock
+has none.
+
+## Approach 1: Plain recursion
+
+`ways(r, c) = ways(r - 1, c) + ways(r, c - 1)`, with 0 off the grid or on a rock and 1 at the start.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** Each call makes two more, and a chain of calls is up to m + n long: **O(2^(m+n))** in the worst case.
+
+**Space.** The deepest chain of calls: **O(m + n)**.
+
+**What it wastes:** ways(0, 2) is asked for by both ways(0, 3) and ways(1, 2), and repeats multiply as the grid grows,
+though there are only m · n cells.
+</Complexity>
+
+## Approach 2: Keep one row
+
+Go row by row, left to right, in one array `row`. Before `row[c]` changes, it holds the count for the cell above; and
+`row[c - 1]` is already this row's cell to the left. So `row[c] ← row[c] + row[c - 1]`, or 0 on a rock. Start with
+`row[0] = 1` for the single path at the corner.
+
+<Complexity time="O(m · n)" space="O(n)">
+**Time.** One update per cell: **O(m · n)**.
+
+**Space.** One row of n counts: **O(n)**.
+
+**What it wastes:** nothing: every cell has to be looked at to know whether it's a rock.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(2^(m+n)) | O(m + n) |
+| One row | O(m · n) | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Setting the whole first row and first column to 1.** A rock in the first row blocks every cell to its right; the
+  one-row update handles this because a rock writes 0 and later cells add from it.
+- **Forgetting a rock at the start.** Then there are no paths at all; writing 0 at (0, 0) takes care of it.
+- **Skipping the rock instead of writing 0.** In one row, `row[c]` still holds the count from above, and the next
+  cell would add it.
+
+## Related problems
+
+- [Unique Paths](/dsa/unique-paths/): the same count with no rocks.
+- [Minimum Path Sum](/dsa/minimum-path-sum/): the same right-or-down moves, choosing the cheaper side instead of adding.
+- [Triangle](/dsa/triangle/): another path problem filled one row at a time.
