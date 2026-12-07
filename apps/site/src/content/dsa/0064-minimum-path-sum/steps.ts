@@ -37,7 +37,7 @@ function best(r, c)  // cheapest path to (r, c)
       calls++;
       const times = (seen.get(key) ?? 0) + 1; seen.set(key, times);
       if (r === 0 && c === 0) {
-        tree.log({ id, kind: "solution", line: 5, note: String(g[0][0]), vars: { r, c, calls }, message: `best(0, 0) is just the starting cell's cost, ${g[0][0]}.` });
+        tree.log({ title: "Starting cell", id, kind: "solution", line: 5, note: String(g[0][0]), vars: { r, c, calls }, message: `best(0, 0) is just the starting cell's cost, ${g[0][0]}.` });
         return g[0][0];
       }
       if (r === 0 || c === 0) {

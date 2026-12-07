@@ -32,7 +32,7 @@ function search(n: number, sets: boolean, t: Parameters<Approach<Input>["run"]>[
     calls++;
     if (r === n) {
       result.push(solText(cols));
-      t.step({ line: L.record, array: [], board: board(Object.fromEntries(cols.map((c, rr) => [`${rr},${c}`, "found" as Tone]))), grid: answersGrid(result, "solutions", true), vars: { row: r, solutions: result.length },
+      t.step({ title: `Solution ${result.length}`, line: L.record, array: [], board: board(Object.fromEntries(cols.map((c, rr) => [`${rr},${c}`, "found" as Tone]))), grid: answersGrid(result, "solutions", true), vars: { row: r, solutions: result.length },
         message: `All ${n} queens are placed and none attack each other: record solution ${result.length} (the queens' columns, row by row: ${solText(cols)}).` });
       return;
     }
@@ -45,7 +45,7 @@ function search(n: number, sets: boolean, t: Parameters<Approach<Input>["run"]>[
     const ask = !asked && r > 0 && opts.length > 2 ? (asked = true, { ask: { q: `Queens sit at ${cols.map((c, rr) => `(${rr}, ${c})`).join(", ")}. Which columns of row ${r} are safe?`, options: opts, answer: 0 } }) : {};
     const how = sets ? "Each check is three set lookups: the column, r − c and r + c." : `Each check compares the square with all ${cols.length} queen${cols.length === 1 ? "" : "s"} above.`;
     const pre = moved ? `Back up: row ${r - 1}'s queen moves to column ${cols[r - 1]}. ` : "";
-    t.step({ ...ask, line: safe.length ? L.check : L.loop, array: [], board: board(tones), grid: answersGrid(result, "solutions"), vars: { row: r, solutions: result.length },
+    t.step({ title: `Row ${r}: ${safe.length ? `${safe.length} safe` : "dead end"}`, ...ask, line: safe.length ? L.check : L.loop, array: [], board: board(tones), grid: answersGrid(result, "solutions"), vars: { row: r, solutions: result.length },
       message: r === 0 ? `Row 0 is empty, so every column is safe. Put the first queen in column 0, and come back to try the others later.`
         : !safe.length ? `${pre}Row ${r}: every column is attacked by a queen above (red). A dead end: back up and try the next safe column in an earlier row. ${how}`
         : `${pre}Row ${r}: ${hit.length ? `column${hit.length === 1 ? "" : "s"} ${list(hit)} ${hit.length === 1 ? "is" : "are"} attacked; ` : ""}${safe.length === 1 ? `only column ${safe[0]} is safe` : `columns ${list(safe)} are safe, try them in turn`}. ${how}` });

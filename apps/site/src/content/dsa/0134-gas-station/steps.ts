@@ -32,7 +32,7 @@ const everyStart: Approach<Input> = {
       for (; k < n; k++) { t.op(); tank += net[(s + k) % n]; if (tank < 0) break; }
       const ok = k === n;
       const visited = Object.fromEntries(Array.from({ length: Math.min(k + 1, n) }, (_, z) => [(s + z) % n, (ok ? "found" : "visited") as Tone]));
-      t.step({ line: ok ? 13 : 11, array: net, labels, pointers: { start: s }, tones: { ...visited, ...(ok ? {} : { [(s + k) % n]: "miss" as Tone }) }, vars: { start: s, tank }, ...(ok ? { done: "found" as const } : {}),
+      t.step({ title: `Start at ${s}`, line: ok ? 13 : 11, array: net, labels, pointers: { start: s }, tones: { ...visited, ...(ok ? {} : { [(s + k) % n]: "miss" as Tone }) }, vars: { start: s, tank }, ...(ok ? { done: "found" as const } : {}),
         message: ok ? `From ${s} the tank never goes below 0 all the way round. Return ${s}.` : `From ${s}, the tank drops to ${tank} after station ${(s + k) % n}: no lap. ${k + 1} station${k ? "s" : ""} driven.` });
       if (ok) return;
     }

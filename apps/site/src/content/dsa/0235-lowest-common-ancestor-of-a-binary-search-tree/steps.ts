@@ -99,7 +99,7 @@ const splitRec: Approach<Input> = {
       tones[id] = "visited";
       subtree(tr, where === "left" ? n.right : n.left).forEach((k) => (tones[k] = "discard"));
       const next = where === "left" ? n.left : n.right;
-      t.step({ ...qz, line: where === "left" ? 5 : 7, array: [], trees: viewOf(tr, { ...tones, ...mark }, { node: next }), stack: [...calls], stackTitle: "calls waiting", vars: { p, q, node: v },
+      t.step({ title: `Go ${where} of ${v}`, ...qz, line: where === "left" ? 5 : 7, array: [], trees: viewOf(tr, { ...tones, ...mark }, { node: next }), stack: [...calls], stackTitle: "calls waiting", vars: { p, q, node: v },
         message: where === "left" ? `${p} and ${q} are both smaller than ${v}: return whatever lca(${v}'s left child) returns. This call waits for it.` : `${p} and ${q} are both bigger than ${v}: return whatever lca(${v}'s right child) returns. This call waits for it.` });
       id = next;
     }

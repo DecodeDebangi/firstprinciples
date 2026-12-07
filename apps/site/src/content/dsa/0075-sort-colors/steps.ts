@@ -80,16 +80,16 @@ const dutchFlag: Approach<Input> = {
       if (v === 0) {
         [a[lo], a[mid]] = [a[mid], a[lo]];
         lo++; mid++;
-        t.step({ ask, line: 7, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [lo - 1]: "found" }, badge: { at: lo - 1, text: "0 → front" },
+        t.step({ title: "A 0: swap to lo", ask, line: 7, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [lo - 1]: "found" }, badge: { at: lo - 1, text: "0 → front" },
           vars: { lo, mid, hi }, message: "A 0: swap it into the 0 zone at lo. What came back is a 1 (already checked), so mid moves on too." });
       } else if (v === 1) {
         mid++;
-        t.step({ ask, line: 9, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [mid - 1]: "compare" }, badge: { at: mid - 1, text: "1 stays" },
+        t.step({ title: "A 1: move on", ask, line: 9, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [mid - 1]: "compare" }, badge: { at: mid - 1, text: "1 stays" },
           vars: { lo, mid, hi }, message: "A 1 is already in the middle zone. Move mid on." });
       } else {
         [a[mid], a[hi]] = [a[hi], a[mid]];
         hi--;
-        t.step({ ask, line: 12, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [hi + 1]: "found" }, badge: { at: hi + 1, text: "2 → back" },
+        t.step({ title: "A 2: swap to hi", ask, line: 12, array: [...a], pointers: { lo, mid, hi }, range: mid <= hi ? [mid, hi] : null, tones: { ...zones(), [hi + 1]: "found" }, badge: { at: hi + 1, text: "2 → back" },
           vars: { lo, mid, hi }, message: `A 2: swap it into the 2 zone at the back. The value that came back to mid hasn't been checked yet, so mid stays.` });
       }
     }

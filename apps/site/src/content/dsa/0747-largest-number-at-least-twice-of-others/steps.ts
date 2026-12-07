@@ -135,10 +135,10 @@ const onePass: Approach<Input> = {
           message: `${x} is the new largest. The old largest${second < 0 ? " (none yet)" : `, ${second},`} becomes the runner-up.` });
       } else if (x > second) {
         second = x;
-        t.step({ ask: ask(1), badge: { at: i, text: "new runner-up" }, line: 9, array: nums, pointers: { i }, tones: { [best]: "active", [i]: "compare" }, vars: { first, second, best },
+        t.step({ title: `Runner-up ${x}`, ask: ask(1), badge: { at: i, text: "new runner-up" }, line: 9, array: nums, pointers: { i }, tones: { [best]: "active", [i]: "compare" }, vars: { first, second, best },
           message: `${x} isn't the largest but beats the runner-up. New runner-up: ${x}.` });
       } else {
-        t.step({ ask: ask(2), line: 8, array: nums, pointers: { i }, tones: { [best]: "active" }, vars: { first, second: show(second), best },
+        t.step({ title: `${x}: no change`, ask: ask(2), line: 8, array: nums, pointers: { i }, tones: { [best]: "active" }, vars: { first, second: show(second), best },
           message: `${x} is neither the largest nor the runner-up. Nothing changes.` });
       }
     }

@@ -65,7 +65,7 @@ const brute: Approach<P> = {
       for (let s = 0; s < steps; s++) {
         t.op();
         const same = check === curr;
-        t.step({ line: 7, array: [], lists: [g.row({ curr, check }, { [curr]: same ? "found" : "active", ...(same ? {} : { [check]: "compare" }) })], vars: { steps },
+        t.step({ title: same ? "Back again: loop" : `Is it ${g.name(check)}?`, line: 7, array: [], lists: [g.row({ curr, check }, { [curr]: same ? "found" : "active", ...(same ? {} : { [check]: "compare" }) })], vars: { steps },
           message: same ? `check is on ${g.name(check)} after ${s} of ${steps} steps, and so is curr. curr has come back to a node it already passed: there's a loop.`
             : `Is ${g.name(check)} (step ${s + 1} of ${steps}) the same node as curr, ${g.name(curr)}? No.` });
         if (same) {
@@ -77,7 +77,7 @@ const brute: Approach<P> = {
       }
       const nxt = g.next(curr);
       steps++;
-      t.step({ line: 9, array: [], lists: [g.row({ curr: nxt }, nxt >= 0 ? { [nxt]: "active" } : {})], vars: { steps },
+      t.step({ title: `${steps} checked: move on`, line: 9, array: [], lists: [g.row({ curr: nxt }, nxt >= 0 ? { [nxt]: "active" } : {})], vars: { steps },
         message: steps === 1 ? `The head has nothing before it, so there's nothing to check. Move curr to ${g.name(nxt)}.`
           : nxt < 0 ? `None of the ${steps - 1} earlier nodes was curr. Move on: curr.next is none.`
           : `None of the ${steps - 1} earlier nodes was curr. Move curr to ${g.name(nxt)}.` });
@@ -164,7 +164,7 @@ const floyd: Approach<P> = {
       slow = g.next(slow); fast = g.next(f1); round++;
       t.op();
       const met = slow === fast;
-      t.step({
+      t.step({ title: met ? "They meet" : "Move both",
         ...(closing ? { ask: { q: `On the loop, fast is now one node behind slow. Next round slow moves 1 and fast moves 2. What happens?`, options: ["fast lands on slow's node", "fast jumps over slow", "slow pulls further ahead"], answer: 0 } } : {}),
         line: 6, array: [], lists: [g.row({ slow, fast }, met ? { [slow]: "found" } : { [slow]: "active", [fast]: "compare" })], vars: { round },
         message: met ? `slow moved to ${g.name(slow)} and fast jumped two nodes to ${g.name(fast)}: the same node. Only a loop could bring fast back behind slow.`

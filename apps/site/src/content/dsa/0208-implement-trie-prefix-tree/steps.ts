@@ -45,7 +45,7 @@ function startsWith(prefix)
     for (const op of parseOps(ops)) {
       if (op.kind === "insert") {
         t.op(); words.push(op.word); out.push(`insert ${op.word}: done`);
-        t.step({ line: 3, array: [...words], tones: { [words.length - 1]: "found" }, map: results(out), vars: { op: `insert ${op.word}` },
+        t.step({ title: `Add "${op.word}"`, line: 3, array: [...words], tones: { [words.length - 1]: "found" }, map: results(out), vars: { op: `insert ${op.word}` },
           message: `Add "${op.word}" to the end of the list.` });
         continue;
       }

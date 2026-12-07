@@ -37,7 +37,7 @@ function getMin()
       const best = Math.min(...vals), at = vals.indexOf(best);
       const ask = !asked && vals.length > 2 ? (asked = true, { ask: { q: `getMin on a plain stack of ${vals.length} values: how many does it look at?`, options: [`All ${vals.length}`, "Just the top one", "Half of them"], answer: 0 } }) : {};
       out.push(`getMin → ${best}`);
-      t.step({ ...ask, line: 11, array: [], hideStage: true, ...grid({ ...Object.fromEntries(vals.map((_, k) => [`0,${k}`, "visited" as Tone])), [`0,${at}`]: "found" }), vars: { op: "getMin", answer: best },
+      t.step({ title: `getMin: ${best}`, ...ask, line: 11, array: [], hideStage: true, ...grid({ ...Object.fromEntries(vals.map((_, k) => [`0,${k}`, "visited" as Tone])), [`0,${at}`]: "found" }), vars: { op: "getMin", answer: best },
         message: `getMin looks at all ${vals.length} values to find ${best}: O(n) every time it's asked.` });
     }
     t.step({ line: 12, array: [], hideStage: true, ...grid(), vars: { results: out.join(", ") || "none" }, done: "found",

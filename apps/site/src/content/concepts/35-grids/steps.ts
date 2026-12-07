@@ -138,7 +138,7 @@ export function transposeSteps(g: number[][], t: T, line: number, extraVars: Rec
       const [a, b] = [g[r][c], g[c][r]];
       [g[r][c], g[c][r]] = [b, a];
       done[key(r, c)] = "settled"; done[key(c, r)] = "settled";
-      t.step({ ...ask, line, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...done, [key(r, c)]: "found", [key(c, r)]: "found" } }, vars: { ...extraVars, r, c },
+      t.step({ title: `Swap ${a} and ${b}`, ...ask, line, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...done, [key(r, c)]: "found", [key(c, r)]: "found" } }, vars: { ...extraVars, r, c },
         message: `Swap grid[${r}][${c}] = ${a} with grid[${c}][${r}] = ${b}: the mirror cells across the diagonal. Now ${b} is at (${r}, ${c}) and ${a} is at (${c}, ${r}).` });
     }
   }

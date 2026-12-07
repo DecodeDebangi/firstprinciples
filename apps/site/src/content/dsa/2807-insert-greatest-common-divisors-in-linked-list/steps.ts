@@ -36,7 +36,7 @@ function walk(t: Parameters<Approach<P>["run"]>[1], values: number[], gcdOf: (a:
     t.step({ ...ask, line: lines.compute, array: [], lists: [row(values, gcds, i, { curr: `n${i}` }, { [`n${i}`]: "active", [`n${i + 1}`]: "active" })], vars: r.vars,
       message: r.note });
     t.op(2);
-    t.step({ line: lines.link, array: [], lists: [row(values, gcds, i + 1, { curr: i + 2 < values.length ? `n${i + 1}` : `n${i + 1}` }, { [`g${i}`]: "found" })], vars: { gcd: r.g },
+    t.step({ title: `Insert ${r.g}`, line: lines.link, array: [], lists: [row(values, gcds, i + 1, { curr: i + 2 < values.length ? `n${i + 1}` : `n${i + 1}` }, { [`g${i}`]: "found" })], vars: { gcd: r.g },
       message: `Make a node holding ${r.g} and link it between the ${a} and the ${b}: it points to the ${b}, and the ${a} points to it. Then move curr on to the ${b}, skipping the new node.` });
   }
   t.step({ line: lines.ret, array: [], lists: [row(values, gcds, gcds.length, {}, Object.fromEntries([...values.map((_, i) => [`n${i}`, "settled" as Tone]), ...gcds.map((_, i) => [`g${i}`, "settled" as Tone])]))], vars: {}, done: "found",

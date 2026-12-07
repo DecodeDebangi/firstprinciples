@@ -50,7 +50,7 @@ function canSplit(i)  // can s[i..end] be split?
       if (i === s.length) { tree.log({ id, kind: "solution", line: 5, note: "✓", vars: { i }, message: `Nothing is left: every letter is covered by words. Return true.` }); return true; }
       const fits = ws.filter((w) => s.startsWith(w, i));
       t.op(ws.length);
-      tree.log({ id, kind: fits.length ? (again ? "prune" : "call") : "prune", line: fits.length ? 7 : 10, note: rest, vars: { i, rest },
+      tree.log({ title: `Rest "${rest}"`, id, kind: fits.length ? (again ? "prune" : "call") : "prune", line: fits.length ? 7 : 10, note: rest, vars: { i, rest },
         message: `${again ? `"${rest}" again: checked from scratch a second time. ` : ""}"${rest}" ${fits.length ? `starts with ${fits.map((w) => `"${w}"`).join(" and ")}: try ${fits.length === 1 ? "it" : "each"}.` : "doesn't start with any word: a dead end, return false."}` });
       for (const w of fits) if (go(id, i + w.length, w)) return true;
       return false;

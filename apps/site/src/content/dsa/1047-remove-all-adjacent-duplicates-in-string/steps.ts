@@ -34,7 +34,7 @@ const rescan: Approach<Input> = {
         return;
       }
       const ask = !asked && i > 0 ? (asked = true, { ask: { q: `"${a[i]}${a[i + 1]}" at ${i} and ${i + 1} is deleted. Which letters become neighbours?`, options: [`'${a[i - 1]}' and '${a[i + 2] ?? "nothing"}'`, `'${a[i]}' and '${a[i + 1]}'`, "None: the string ends there"].filter((o, k, arr) => arr.indexOf(o) === k), answer: 0 } }) : {};
-      t.step({ ...ask, line: 6, array: [...a], tones: { [i]: "miss", [i + 1]: "miss" }, vars: { i },
+      t.step({ title: `Delete '${a[i]}${a[i + 1]}'`, ...ask, line: 6, array: [...a], tones: { [i]: "miss", [i + 1]: "miss" }, vars: { i },
         message: `'${a[i]}' and '${a[i + 1]}' at ${i} and ${i + 1} are equal: delete both.${i > 0 && i + 2 < a.length ? ` Now '${a[i - 1]}' and '${a[i + 2]}' are neighbours.` : ""}` });
       t.op(a.length - i);
       a = [...a.slice(0, i), ...a.slice(i + 2)];

@@ -73,7 +73,7 @@ const insertFront: Approach<Input> = {
       const front = L.next[prev]!;
       const ask = !asked && k > 0 ? (asked = true, { ask: { q: `The stretch now starts ${walk(L, L.next[prev]).slice(0, k + 2).map((x) => L.val[x]).join(" → ")}. Which node moves to the front next?`, options: [...new Set([String(L.val[move]), String(L.val[front]), String(L.val[cur])])], answer: 0 } }) : {};
       L.next[cur] = L.next[move]; L.next[move] = front; L.next[prev] = move;
-      t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 11, array: [], lists: row({ prev, cur, move }, { ...base(), [move]: "found", [cur]: "active" }), vars: { move: L.val[move] },
+      t.step({ title: `Unhook ${L.val[move]}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 11, array: [], lists: row({ prev, cur, move }, { ...base(), [move]: "found", [cur]: "active" }), vars: { move: L.val[move] },
         message: `Unhook ${L.val[move]} (the node after cur) and put it right after prev, in front of ${L.val[front]}. Three links change. cur itself never moves: nodes jump in front of it, so it ends up one place further back.` });
     }
     const out = walk(L, L.next[D]);

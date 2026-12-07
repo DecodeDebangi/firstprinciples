@@ -95,7 +95,7 @@ function canSplit(w)  // into words in the trie
       }
       const can = ok[w.length] && tr.nodes.length > 1;
       if (can) out.push(w);
-      if (t.record) t.step({ line: can ? 6 : 7, array: [], trees: tr.view(), grid: grid(w, ok), vars: { word: w, found: list(out) },
+      if (t.record) t.step({ title: `Check "${w}"`, line: can ? 6 : 7, array: [], trees: tr.view(), grid: grid(w, ok), vars: { word: w, found: list(out) },
         message: tr.nodes.length === 1 ? `"${w}" is the shortest: nothing to make it from. Add it to the trie.` : can ? `The end of "${w}" can be reached: it's made of shorter words. Add it to the answer, and to the trie.` : `The end of "${w}" can't be reached. Add it to the trie for longer words.` });
       tr.insert(w); t.op(w.length);
     }

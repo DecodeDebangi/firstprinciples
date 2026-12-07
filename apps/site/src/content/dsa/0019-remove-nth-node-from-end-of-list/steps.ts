@@ -81,7 +81,7 @@ const twoPass: Approach<P> = {
     }
     const k = length - input.n;
     let prev = 0;
-    t.step({ ask: { q: `length is ${length} and n is ${input.n}. How many steps from the dummy to the node just before the one to remove?`, options: [`${k} (length − n)`, `${input.n} (n)`, `${k + 1} (length − n + 1)`].filter((o, i, a) => a.findIndex((x) => x.split(" ")[0] === o.split(" ")[0]) === i), answer: 0 },
+    t.step({ title: "Find the node before", ask: { q: `length is ${length} and n is ${input.n}. How many steps from the dummy to the node just before the one to remove?`, options: [`${k} (length − n)`, `${input.n} (n)`, `${k + 1} (length − n + 1)`].filter((o, i, a) => a.findIndex((x) => x.split(" ")[0] === o.split(" ")[0]) === i), answer: 0 },
       line: 9, array: [], lists: [s.row({ prev }, { 0: "active" })], vars: { length, n: input.n },
       message: `The ${ord(input.n)} from the end is node ${k + 1} from the front. To unlink it you stand on the node before it, ${k} step${k === 1 ? "" : "s"} from the dummy. Start prev on the dummy, so that even removing the head works the same way.` });
     for (let i = 0; i < k; i++) {

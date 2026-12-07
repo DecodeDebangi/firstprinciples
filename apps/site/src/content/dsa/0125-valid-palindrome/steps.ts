@@ -102,7 +102,7 @@ const twoPointers: Approach<Input> = {
           done: "notfound", message: `"${a}" and "${b}" differ. Not a palindrome.` });
         return;
       } else {
-        t.step({ ...base, ask: ask(2), line: 11, pointers: { i, j }, tones: { ...tones, [i]: "found", [j]: "found" }, badge: { at: i, text: `${a.toLowerCase()} = ${b.toLowerCase()}` },
+        t.step({ title: `"${a}" = "${b}"`, ...base, ask: ask(2), line: 11, pointers: { i, j }, tones: { ...tones, [i]: "found", [j]: "found" }, badge: { at: i, text: `${a.toLowerCase()} = ${b.toLowerCase()}` },
           message: `"${a}" and "${b}" match (ignoring case). Move both inward.` });
         tones[i] = "settled"; tones[j] = "settled";
         i++; j--;

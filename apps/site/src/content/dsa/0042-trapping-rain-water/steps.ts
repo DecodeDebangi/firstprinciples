@@ -119,7 +119,7 @@ const twoPointers: Approach<Input> = {
       const i = left ? lo : hi;
       if (left) { L = Math.max(L, h[lo]); w[lo] = L - h[lo]; } else { R = Math.max(R, h[hi]); w[hi] = R - h[hi]; }
       const m = left ? L : R;
-      t.step({ ...q, line: left ? 7 : 11, array: h, pointers: { lo, hi }, tones: { [i]: w[i] ? "found" : "active", [left ? hi : lo]: "compare" }, grid: waterGrid(w, { [`0,${i}`]: "found" }), vars: { leftMax: L, rightMax: R, water: sum(w) },
+      t.step({ title: `Settle bar ${i}`, ...q, line: left ? 7 : 11, array: h, pointers: { lo, hi }, tones: { [i]: w[i] ? "found" : "active", [left ? hi : lo]: "compare" }, grid: waterGrid(w, { [`0,${i}`]: "found" }), vars: { leftMax: L, rightMax: R, water: sum(w) },
         message: `${h[lo]} ${left ? "<" : "≥"} ${h[hi]}: settle bar ${i} on the ${left ? "left" : "right"}. The tallest on its side so far is ${m}, so it holds ${m} − ${h[i]} = ${w[i]}.` });
       if (left) lo++; else hi--;
     }

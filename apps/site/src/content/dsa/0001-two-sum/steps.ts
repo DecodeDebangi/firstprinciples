@@ -41,7 +41,7 @@ const bruteForce: Approach<Input> = {
           });
           return;
         }
-        t.step({
+        t.step({ title: `Pair ${i}, ${j}`,
           badge: { at: j, text: `${nums[i]} + ${nums[j]} = ${sum}` },
           line: 5, array: nums, pointers: { i, j }, tones: { [i]: "active", [j]: "compare" },
           vars: { i, j, sum, target },
@@ -133,7 +133,7 @@ const hashMap: Approach<Input> = {
       const x = nums[i];
       const need = target - x;
       const ask = (yes: boolean) => ({ q: `need = ${need}. Is ${need} already in seen?`, options: ["Yes: return the pair", `No: store ${x} → ${i} and move on`], answer: yes ? 0 : 1 });
-      t.step({
+      t.step({ title: `x = ${x}: need ${need}`,
         badge: { at: i, text: `need ${need}` },
         line: 4, array: nums, pointers: { i }, tones: { [i]: "active" }, vars: { i, x, need, target },
         map: { title, entries: entries() },

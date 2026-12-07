@@ -32,7 +32,7 @@ const everySub: Approach<Input> = {
       if (better) { best = s.length; bestS = s; }
       const ask = !asked && s.length === 2 ? (asked = true, { ask: { q: `Is "${s}" a subsequence of "${b}" (its letters in order, skipping any)?`, options: ["Yes", "No"], answer: ok ? 0 : 1 } }) : {};
       const tones = Object.fromEntries(chars.map((_, i) => [i, ((mask >> (m - 1 - i)) & 1 ? (ok ? "found" : "compare") : "discard") as Tone]));
-      t.step({ ...ask, line: better ? 5 : 4, array: chars, tones, vars: { s: `"${s}"`, best },
+      t.step({ title: s === "" ? "Empty" : `Try "${s}"`, ...ask, line: better ? 5 : 4, array: chars, tones, vars: { s: `"${s}"`, best },
         message: s === "" ? `The empty subsequence always fits.` : ok ? `"${s}" also appears in order in "${b}"${better ? `: the longest so far, ${best}` : ""}.` : `"${s}" doesn't appear in order in "${b}".` });
     }
     t.step({ line: 6, array: chars, vars: { best, example: `"${bestS}"` }, done: "found",

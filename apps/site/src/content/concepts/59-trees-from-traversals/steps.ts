@@ -168,7 +168,7 @@ export function buildFrom(kind: Kind, useMap: boolean): Approach<PairInput> {
           : `${kind === "pre-in" ? "In pre-order every node comes before its subtrees, so reading preorder from the left" : "In post-order every node comes after its subtrees, so reading postorder from the right"} gives the roots in the order to build them. In ${sn}, everything left of a root is in its left subtree and everything right of it in its right subtree.` });
       if (useMap) {
         split.forEach((v, j) => { t.op(); where.set(v, j); });
-        t.step({ line: 4, array: [], trees: view(), grid: { title: `${rn} · ${sn}`, rows: [roots, split], rowLabels: [short(rn), short(sn)], dense: roots.length > 8 }, vars: { "map entries": where.size },
+        t.step({ title: "Note positions", line: 4, array: [], trees: view(), grid: { title: `${rn} · ${sn}`, rows: [roots, split], rowLabels: [short(rn), short(sn)], dense: roots.length > 8 }, vars: { "map entries": where.size },
           message: `First note where each value sits in ${sn}, so finding a root's position later is one lookup instead of a scan.` });
       }
       const go = (lo: number, hi: number, parent: string | null, side: "left" | "right" | null) => {
@@ -198,7 +198,7 @@ export function buildFrom(kind: Kind, useMap: boolean): Approach<PairInput> {
           return;
         }
         if (useMap) { t.op(); k = where.get(v)!; } else { k = lo; while (split[k] !== v) { t.op(); k++; } t.op(); }
-        t.step({ ...q, line: L.split, array: [], trees: view({ [n.id]: "found" }, n.id), grid: grid(lo, hi, k, used), vars: { lo, hi, root: v, k },
+        t.step({ title: `Root ${v}`, ...q, line: L.split, array: [], trees: view({ [n.id]: "found" }, n.id), grid: grid(lo, hi, k, used), vars: { lo, hi, root: v, k },
           message: `${v} is the next root in ${rn}. ${useMap ? `The map says it's at position ${k} of ${sn}` : `Scanning ${sn} from position ${lo} finds it at ${k} after ${k - lo + 1} look${k === lo ? "" : "s"}`}: ${k > lo ? `${split.slice(lo, k).join(", ")} go${k - lo === 1 ? "es" : ""} left` : "nothing goes left"}, ${k < hi ? `${split.slice(k + 1, hi + 1).join(", ")} go${hi - k === 1 ? "es" : ""} right` : "nothing goes right"}.${kind === "in-post" && !toldRight ? (toldRight = true, " Postorder read backwards gives the right subtree's roots first, so build the right side first.") : ""}` });
         if (kind === "in-post") { go(k + 1, hi, n.id, "right"); go(lo, k - 1, n.id, "left"); }
         else { go(lo, k - 1, n.id, "left"); go(k + 1, hi, n.id, "right"); }

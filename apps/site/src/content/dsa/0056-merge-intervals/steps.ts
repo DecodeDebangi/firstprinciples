@@ -65,7 +65,7 @@ const sortSweep: Approach<Input> = {
       const last = out[out.length - 1], joins = !!last && s <= last[1], lastEnd = last?.[1];
       const q = !asked && last ? (asked = true, { ask: { q: `The last merged interval is [${last.join(", ")}] and the next is [${s}, ${e}]. What happens?`, options: [`It overlaps: extend to [${last[0]}, ${Math.max(last[1], e)}]`, `It starts a new interval`], answer: joins ? 0 : 1 } }) : {};
       if (joins) last[1] = Math.max(last[1], e); else out.push([s, e]);
-      t.step({ ...q, line: joins ? 7 : 9, array: [], hideStage: true, ...view(k, joins ? "found" : "active"), vars: { s, e },
+      t.step({ title: `[${s}, ${e}]: ${joins ? "merge" : "new"}`, ...q, line: joins ? 7 : 9, array: [], hideStage: true, ...view(k, joins ? "found" : "active"), vars: { s, e },
         message: joins ? `[${s}, ${e}] starts at ${s} ≤ ${lastEnd}, where the last merged interval ends: it overlaps, so that interval becomes [${last.join(", ")}].` : `[${s}, ${e}] starts after the last merged interval ends: it begins a new one.` });
     });
     t.step({ line: 10, array: [], hideStage: true, grid: timeline(out.map((iv) => ({ iv, tone: "settled" as Tone })), "merged"), vars: { result: show(out) }, done: "found",

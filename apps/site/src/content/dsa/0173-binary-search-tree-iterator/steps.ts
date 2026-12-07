@@ -81,7 +81,7 @@ const stack: Approach<Input> = {
     t.step({ line: 3, array: [], trees: viewOf(tr), stack: [], stackTitle: "stack (top first)", grid: outGrid(out), vars: { "stack size": 0 },
       message: "Instead of storing every value, keep only the nodes still waiting: the path down the left side. The smallest value is always on top." });
     const first = pushLeft(tr.root);
-    t.step({ line: 7, array: [], trees: viewOf(tr, tones()), stack: frames(), stackTitle: "stack (top first)", grid: outGrid(out), vars: { "stack size": st.length },
+    t.step({ title: "Push the left path", line: 7, array: [], trees: viewOf(tr, tones()), stack: frames(), stackTitle: "stack (top first)", grid: outGrid(out), vars: { "stack size": st.length },
       message: `Push the root and keep going left: ${first.map(v).join(", ")}. The last one pushed, ${v(first[first.length - 1])}, is the smallest value in the tree.` });
     for (const c of parseCalls(calls)) {
       if (c === "hasNext") {

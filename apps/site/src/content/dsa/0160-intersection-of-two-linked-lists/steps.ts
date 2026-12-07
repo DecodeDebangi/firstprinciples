@@ -64,7 +64,7 @@ const brute: Approach<P> = {
       for (const b of g.B) {
         t.op();
         const same = a.id === b.id;
-        t.step({ line: 6, array: [], lists: views(g, { a: a.id }, { b: b.id }, { [a.id]: same ? "found" : "active" }, { [b.id]: same ? "found" : "compare" }), vars: { "a.val": a.val, "b.val": b.val },
+        t.step({ title: same ? "Same node" : "Compare a and b", line: 6, array: [], lists: views(g, { a: a.id }, { b: b.id }, { [a.id]: same ? "found" : "active" }, { [b.id]: same ? "found" : "compare" }), vars: { "a.val": a.val, "b.val": b.val },
           message: same ? `a and b are the same node: ${name(a, g)}. That's where the lists meet.`
             : a.val === b.val ? `A's ${a.val} and B's ${b.val} hold the same value, but they're different nodes, so this isn't the meeting point.`
             : `${name(a, g)} vs ${name(b, g)}: different nodes.` });
@@ -154,7 +154,7 @@ const twoPointers: Approach<P> = {
     while (pathA[i][1] !== pathB[i][1]) {
       const switching = pathA[i][1] === "end" && pathA[i][0] === "A";
       t.op(); t.op(); i++;
-      t.step({
+      t.step({ title: switching ? "a switches lists" : "b switches lists",
         ...(switching ? { ask: { q: "a has reached none at the end of A. Where does it go next?", options: ["To headB, the start of the other list", "Back to headA", "It stops"], answer: 0 } } : {}),
         line: 4, array: [], lists: draw(i), vars: { round: i },
         message: switching ? `a reached the end of A, so it jumps to headB. From now on it walks B, and b will do the same with A when it runs out.`

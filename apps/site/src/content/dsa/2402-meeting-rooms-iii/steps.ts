@@ -41,7 +41,7 @@ const scan: Approach<Input> = {
       if (room < 0) { room = endAt.indexOf(Math.min(...endAt)); t.op(n); const st = endAt[room]; endAt[room] = st + e - s; msg = `${s}–${e}: every room is busy. Room ${room} frees up first, at ${st}, so the meeting runs ${st}–${endAt[room]}.`; log[room].push(`${st}–${endAt[room]}`); }
       else { endAt[room] = e; msg = `${s}–${e}: room ${room} is the lowest free room.`; log[room].push(`${s}–${e}`); }
       count[room]++;
-      if (t.record) t.step({ line: 11, array: labels(M), tones: { [k]: "active" }, map: roomsPanel(count, log), vars: { "rooms free at": endAt.join(", ") }, message: msg });
+      if (t.record) t.step({ title: `Meeting ${s}–${e}`, line: 11, array: labels(M), tones: { [k]: "active" }, map: roomsPanel(count, log), vars: { "rooms free at": endAt.join(", ") }, message: msg });
     });
     if (t.record) t.step({ line: 12, array: labels(M), map: roomsPanel(count, log), vars: { answer: best(count) }, done: "found", message: `Room ${best(count)} held the most meetings. Every meeting checked every room: O(m · n) after sorting.` });
   },

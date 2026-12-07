@@ -60,7 +60,7 @@ const removePairs: Approach<Input> = {
             : `A whole pass deleted nothing, but ${cur.length} character${cur.length > 1 ? "s are" : " is"} left. Those can never be matched, so it's invalid.` });
         return;
       }
-      t.step({ ...view(cur), line: 6, vars: { pass, length: cur.length },
+      t.step({ title: `Pass ${pass}`, ...view(cur), line: 6, vars: { pass, length: cur.length },
         message: cur.length === 0
           ? `Pass ${pass} emptied the string. The loop still runs one more pass, finds nothing to delete, and only then stops.`
           : `Pass ${pass} shrank the string from ${start.length} to ${cur.length} characters. Deleting may have brought new pairs together, so scan again.` });
@@ -114,7 +114,7 @@ const stackApproach: Approach<Input> = {
         }
         const j = stack.pop()!;
         matched.add(i).add(j);
-        t.step({ ask: ask(1), badge: { at: i, text: `${top}${ch} ✓ pop` }, array: chars, line: 8, pointers: { i }, tones: tonesFor({ [i]: "found", [j]: "found" }), stack: frames(), stackTitle,
+        t.step({ title: `Close "${ch}"`, ask: ask(1), badge: { at: i, text: `${top}${ch} ✓ pop` }, array: chars, line: 8, pointers: { i }, tones: tonesFor({ [i]: "found", [j]: "found" }), stack: frames(), stackTitle,
           vars: { ch, top, needs: match[ch] },
           message: `"${ch}" matches the "${top}" on top (from i=${j}). Pop it: that pair is closed.` });
       } else {

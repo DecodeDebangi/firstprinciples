@@ -50,7 +50,7 @@ const rebuild: Approach<Input> = {
     t.step({ line: 2, array: arr.map((id) => L.val[id]), lists: [chain(L, head, { label: "list" })], vars: { nodes: arr.length },
       message: `The array holds all ${arr.length} nodes: O(n) extra memory before any swapping.` });
     for (let i = 0; i + 1 < arr.length; i += 2) { t.op(); [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]; }
-    t.step({ line: 4, array: arr.map((id) => L.val[id]), tones: Object.fromEntries(arr.map((_, i) => [i, (i + 1 < arr.length || arr.length % 2 === 0 ? "active" : "settled") as Tone])), lists: [chain(L, head, { label: "list" })], vars: {},
+    t.step({ title: "Swap pairs", line: 4, array: arr.map((id) => L.val[id]), tones: Object.fromEntries(arr.map((_, i) => [i, (i + 1 < arr.length || arr.length % 2 === 0 ? "active" : "settled") as Tone])), lists: [chain(L, head, { label: "list" })], vars: {},
       message: `Swap each pair of positions in the array.${arr.length % 2 ? ` The last node, ${L.val[arr[arr.length - 1]]}, has no partner and stays put.` : ""}` });
     arr.forEach((id, i) => { t.op(); L.next[id] = arr[i + 1] ?? null; });
     t.step({ line: 8, array: arr.map((id) => L.val[id]), lists: [chain(L, arr[0] ?? null, { label: "list", pointers: { head: arr[0] ?? null }, tones: Object.fromEntries(arr.map((id) => [id, "settled" as Tone])) })], vars: {}, done: "found",

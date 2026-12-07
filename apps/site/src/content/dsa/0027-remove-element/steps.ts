@@ -98,7 +98,7 @@ const swapEnd: Approach<Input> = {
         const ask = !asked && n - 1 > i ? (asked = true, { ask: { q: `nums[${i}] = ${val} must go. nums[${n - 1}] = ${nums[n - 1]} is pulled in to cover it. Does i move on afterwards?`, options: ["No: the value pulled in hasn't been checked yet", "Yes: move to the next position"], answer: 0 } }) : {};
         const from = n - 1;
         nums[i] = nums[n - 1]; n--;
-        t.step({ ...ask, line: 7, array: [...nums], pointers: { i, ...(n > 0 ? { end: Math.max(0, n - 1) } : {}) }, range: n > 0 ? [0, n - 1] : null, tones: { ...front(i), [i]: from === i ? "discard" : "found" }, ...(from !== i ? { move: { from, to: i } } : {}), vars: { val, n },
+        t.step({ title: `Remove nums[${i}]`, ...ask, line: 7, array: [...nums], pointers: { i, ...(n > 0 ? { end: Math.max(0, n - 1) } : {}) }, range: n > 0 ? [0, n - 1] : null, tones: { ...front(i), [i]: from === i ? "discard" : "found" }, ...(from !== i ? { move: { from, to: i } } : {}), vars: { val, n },
           message: from === i ? `nums[${i}] = ${val} is the last counted value: just shrink n to ${n}.` : `nums[${i}] = ${val}: copy the last value, ${nums[i]}, over it and shrink n to ${n}. Stay on i: ${nums[i]} hasn't been checked.` });
       } else {
         i++;

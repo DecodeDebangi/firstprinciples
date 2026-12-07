@@ -75,7 +75,7 @@ const bsearch: Approach<Input> = {
       for (let j = lo; j < Math.min(lo + 3, items.length); j++) { t.op(p.length); if (items[j].startsWith(p)) picks.push(items[j]); }
       out.push(picks);
       const ask = t.record && asked < 1 && lo < items.length ? (asked++, { ask: { q: `"${p}" would be inserted at position ${lo}, before ${items[lo]}. Where are the products that start with "${p}"?`, options: [`From position ${lo} on, in one block`, "Anywhere in the list", `Before position ${lo}`], answer: 0 } }) : {};
-      if (t.record) t.step({ ...ask, line: 11, array: items, pointers: lo < items.length ? { i: lo } : {}, tones: Object.fromEntries(items.flatMap((it, j): [number, Tone][] => (picks.includes(it) ? [[j, "found"]] : j >= lo && j < lo + 3 ? [[j, "discard"]] : []))), ...wordPanel(w, k - 1), map: resultsMap(w, out), vars: { prefix: p, i: lo },
+      if (t.record) t.step({ title: `Search "${p}"`, ...ask, line: 11, array: items, pointers: lo < items.length ? { i: lo } : {}, tones: Object.fromEntries(items.flatMap((it, j): [number, Tone][] => (picks.includes(it) ? [[j, "found"]] : j >= lo && j < lo + 3 ? [[j, "discard"]] : []))), ...wordPanel(w, k - 1), map: resultsMap(w, out), vars: { prefix: p, i: lo },
         message: `"${p}": binary search lands at position ${lo}${lo < items.length ? ` (${items[lo]})` : ", past the end"}. ${picks.length ? `Of the next three, ${picks.join(", ")} start${picks.length === 1 ? "s" : ""} with "${p}".` : `Nothing there starts with "${p}".`}` });
     }
     if (t.record) t.step({ line: 12, array: items, map: resultsMap(w, out), vars: { out: out.map(list).join(" ") }, done: "found",

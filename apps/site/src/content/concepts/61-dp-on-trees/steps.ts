@@ -73,7 +73,7 @@ function both(node)  // (best if robbed, if not)
       const robbed = v(tr, id) + ls + rs, skipped = Math.max(lr, ls) + Math.max(rr, rs);
       const q = asked < 2 && (n.left || n.right) ? (asked++, { ask: { q: `${v(tr, id)}'s children report (robbed, skipped) as ${n.left ? `(${lr}, ${ls})` : "nothing"} and ${n.right ? `(${rr}, ${rs})` : "nothing"}. If ${v(tr, id)} is robbed, what's the best?`, options: [...new Set([String(robbed), String(v(tr, id) + Math.max(lr, ls) + Math.max(rr, rs)), String(v(tr, id))])], answer: 0 } }) : {};
       notes[id] = `${robbed}/${skipped}`; done.push(id);
-      t.step({ ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: view(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, notes, id), vars: { node: v(tr, id), robbed, skipped },
+      t.step({ title: `Rob or skip ${v(tr, id)}`, ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: view(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, notes, id), vars: { node: v(tr, id), robbed, skipped },
         message: `${v(tr, id)}: robbed means its children aren't, so ${v(tr, id)} + ${ls} + ${rs} = ${robbed}. Skipped means each child can do whichever is better: ${Math.max(lr, ls)} + ${Math.max(rr, rs)} = ${skipped}. Report ${robbed}/${skipped}.` });
       return [robbed, skipped];
     };
@@ -102,7 +102,7 @@ export const camBrute: Approach<RootInput> = {
       pick(0, []);
       if (hit) { t.step({ line: 5, array: [], trees: view(tr, Object.fromEntries(ids.map((d) => [d, ((hit as string[]).includes(d) ? "found" : "settled") as Tone]))), vars: { cameras: k, "sets tried": tried }, done: "found",
         message: `With ${k} camera${k === 1 ? "" : "s"}, after trying ${tried} set${tried === 1 ? "" : "s"} of that size, this one watches every node. Each size can mean up to C(n, k) sets: exponential.` }); return; }
-      t.step({ line: 4, array: [], trees: view(tr, {}), vars: { cameras: k, "sets tried": tried }, message: `All ${tried} ways to place ${k} camera${k === 1 ? "" : "s"} leave some node unwatched. Try ${k + 1}.` });
+      t.step({ title: `${k} camera${k === 1 ? "" : "s"}: not enough`, line: 4, array: [], trees: view(tr, {}), vars: { cameras: k, "sets tried": tried }, message: `All ${tried} ways to place ${k} camera${k === 1 ? "" : "s"} leave some node unwatched. Try ${k + 1}.` });
     }
   },
 };
@@ -136,12 +136,12 @@ function state(node)
       const q = asked < 3 && (n.left || n.right) ? (asked++, { ask: { q: `This node's children report: ${n.left ? l : "none (counts as covered)"} and ${n.right ? r : "none (counts as covered)"}. What does it report?`, options: ["camera: it must watch a needy child", "covered: a child's camera watches it", "needs: nothing watches it yet"], answer: s === "camera" ? 0 : s === "covered" ? 1 : 2 } }) : {};
       if (s === "camera") cams++;
       notes[id] = s; tones[id] = s === "camera" ? "found" : s === "covered" ? "settled" : "miss";
-      t.step({ ...q, line: s === "camera" ? 12 : s === "covered" ? 14 : 15, array: [], trees: view(tr, { ...tones }, notes, id), vars: { cameras: cams },
+      t.step({ title: `Report ${s}`, ...q, line: s === "camera" ? 12 : s === "covered" ? 14 : 15, array: [], trees: view(tr, { ...tones }, notes, id), vars: { cameras: cams },
         message: s === "camera" ? `A child needs watching, so put a camera here (${cams} so far). It also covers this node's parent.` : s === "covered" ? "A child has a camera, so this node is watched. Report covered." : `${n.left || n.right ? "Its children are covered but nothing watches this node" : "A leaf: nothing below watches it, and a camera here would be wasted"}. Report needs: its parent will take care of it.` });
       return s;
     };
     if (go(tr.root) === "needs") { cams++; tones[tr.root!] = "found"; notes[tr.root!] = "camera";
-      t.step({ line: 4, array: [], trees: view(tr, tones, notes), vars: { cameras: cams }, message: `The root still needs watching and has no parent: give it a camera.` }); }
+      t.step({ title: "Camera at the root", line: 4, array: [], trees: view(tr, tones, notes), vars: { cameras: cams }, message: `The root still needs watching and has no parent: give it a camera.` }); }
     // By the end every node is watched: show cameras green and everything else as settled.
     const final = Object.fromEntries(all(tr).map((id) => [id, (tones[id] === "found" ? "found" : "settled") as Tone]));
     t.step({ line: 5, array: [], trees: view(tr, final, notes), vars: { cameras: cams }, done: "found", message: `${cams} camera${cams === 1 ? "" : "s"} (green) watch every node. One bottom-up walk: O(n).` });
@@ -175,7 +175,7 @@ function arm(node, v)  // longest run of v down
       const both = arm(tr.by.get(id)!.left, v(tr, id)) + arm(tr.by.get(id)!.right, v(tr, id));
       if (both > best) { best = both; at = id; }
       notes[id] = String(both);
-      t.step({ line: 6, array: [], trees: view(tr, { ...Object.fromEntries(seen.map((s) => [s, "compare" as Tone])), [id]: "active" }, notes, id), vars: { top: v(tr, id), path: both, best },
+      t.step({ title: `Top ${v(tr, id)}`, line: 6, array: [], trees: view(tr, { ...Object.fromEntries(seen.map((s) => [s, "compare" as Tone])), [id]: "active" }, notes, id), vars: { top: v(tr, id), path: both, best },
         message: `Top ${v(tr, id)}: same-value arms of total length ${both}. Measuring them walked ${seen.length} node${seen.length === 1 ? "" : "s"} again.` });
     }
     t.step({ line: 7, array: [], trees: view(tr, at ? { [at]: "found" } : {}, notes), vars: { best }, done: "found", message: `The longest is ${best} edge${best === 1 ? "" : "s"}. But arms were re-measured from every node above them: O(n²) for a chain of equal values.` });
@@ -237,7 +237,7 @@ export const coinEach: Approach<RootInput> = {
       const s = sub(tr, id); s.forEach(() => t.op());
       const extra = s.reduce((a, k) => a + v(tr, k), 0) - s.length;
       moves += Math.abs(extra); notes[id] = extra > 0 ? `+${extra}` : String(extra);
-      t.step({ line: 5, array: [], trees: view(tr, { ...Object.fromEntries(s.map((k) => [k, "compare" as Tone])), [id]: "active" }, notes, id), vars: { extra, moves },
+      t.step({ title: `Edge above ${id === tr.root ? "the root" : v(tr, id)}`, line: 5, array: [], trees: view(tr, { ...Object.fromEntries(s.map((k) => [k, "compare" as Tone])), [id]: "active" }, notes, id), vars: { extra, moves },
         message: `Below the edge above ${id === tr.root ? "the root" : `this node (${v(tr, id)} coins)`}: ${s.reduce((a, k) => a + v(tr, k), 0)} coins for ${s.length} node${s.length === 1 ? "" : "s"}, so ${Math.abs(extra)} coin${Math.abs(extra) === 1 ? "" : "s"} cross${Math.abs(extra) === 1 ? "es" : ""} it ${extra > 0 ? "going up" : extra < 0 ? "coming down" : "(none)"}. Counting meant re-reading ${s.length} node${s.length === 1 ? "" : "s"}.` });
     }
     t.step({ line: 6, array: [], trees: view(tr, {}, notes), vars: { moves }, done: "found", message: `${moves} moves. But each subtree was counted from scratch for every edge above it: O(n²) on a chain.` });
@@ -267,7 +267,7 @@ function excess(node)  // coins to send up (or pull)
       const q = asked < 2 && (n.left || n.right) ? (asked++, { ask: { q: `${v(tr, id)} coin${v(tr, id) === 1 ? "" : "s"} here; the children report excess ${n.left ? l : 0} and ${n.right ? r : 0}. What does this node report?`, options: [...new Set([String(e), String(v(tr, id) + l + r), String(e + 2)])], answer: 0 } }) : {};
       moves += Math.abs(l) + Math.abs(r);
       notes[id] = e > 0 ? `+${e}` : String(e);
-      t.step({ ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: view(tr, { [id]: "found" }, notes, id), vars: { excess: e, moves },
+      t.step({ title: `Excess ${e}`, ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: view(tr, { [id]: "found" }, notes, id), vars: { excess: e, moves },
         message: `${v(tr, id)} coin${v(tr, id) === 1 ? "" : "s"} + ${l} + ${r} from the children − 1 to keep = ${e}. ${Math.abs(l) + Math.abs(r)} coin${Math.abs(l) + Math.abs(r) === 1 ? "" : "s"} crossed its children's edges: ${moves} moves so far.` });
       return e;
     };

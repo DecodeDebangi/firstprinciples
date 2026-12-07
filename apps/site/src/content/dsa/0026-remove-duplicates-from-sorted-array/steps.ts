@@ -32,7 +32,7 @@ const withList: Approach<Input> = {
       t.op();
       const fresh = d.length === 0 || x !== d[d.length - 1];
       if (fresh) d.push(x);
-      t.step({ line: fresh ? 5 : 4, array: [...nums], pointers: { i }, tones: { [i]: fresh ? "found" : "discard" }, grid: grid(), vars: {},
+      t.step({ title: `${x}: ${fresh ? "keep" : "skip"}`, line: fresh ? 5 : 4, array: [...nums], pointers: { i }, tones: { [i]: fresh ? "found" : "discard" }, grid: grid(), vars: {},
         message: fresh ? `${x} is new${d.length > 1 ? ` (the last kept was ${d[d.length - 2]})` : ""}: keep it.` : `${x} is the same as the last kept value: a duplicate, skip it.` });
     });
     d.forEach((x, i) => { t.op(); nums[i] = x; });
@@ -63,7 +63,7 @@ const twoPointers: Approach<Input> = {
       const last = nums[w - 1];
       if (nums[r] === last) {
         const ask = !asked ? (asked = true, { ask: { q: `nums[${r}] = ${nums[r]} and the last kept value, nums[${w - 1}], is ${last}. Keep it?`, options: ["No: it's a duplicate", "Yes"], answer: 0 } }) : {};
-        t.step({ ...ask, line: 4, array: [...nums], pointers: { r, w: Math.min(w, nums.length - 1) }, tones: { ...front(w), [r]: "discard", [w - 1]: "compare" }, vars: { w },
+        t.step({ title: `Skip nums[${r}]`, ...ask, line: 4, array: [...nums], pointers: { r, w: Math.min(w, nums.length - 1) }, tones: { ...front(w), [r]: "discard", [w - 1]: "compare" }, vars: { w },
           message: `nums[${r}] = ${nums[r]} equals the last kept value, nums[${w - 1}] = ${last}: a duplicate. Skip it.` });
         continue;
       }

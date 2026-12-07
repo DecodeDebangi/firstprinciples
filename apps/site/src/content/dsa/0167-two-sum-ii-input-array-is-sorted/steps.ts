@@ -69,7 +69,7 @@ const binary: Approach<Input> = {
       const need = target - a[i];
       let lo = i + 1, hi = n - 1;
       if (lo > hi) break;
-      t.step({ line: 4, array: a, pointers: { i, lo, hi }, tones: { [i]: "active" }, range: [lo, hi], vars: { i, need, target },
+      t.step({ title: `Need ${need}`, line: 4, array: a, pointers: { i, lo, hi }, tones: { [i]: "active" }, range: [lo, hi], vars: { i, need, target },
         message: `numbers[${i}] = ${a[i]} needs ${target} − ${a[i]} = ${need}. Search for ${need} to its right.` });
       while (lo <= hi) {
         const mid = (lo + hi) >> 1;

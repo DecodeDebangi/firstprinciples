@@ -49,7 +49,7 @@ const arrays: Approach<P> = {
         message: `The ${vals[i]} is ${ord(pos)}, an ${odd ? "odd" : "even"} position: add it to ${odd ? "odds" : "evens"}.` });
     }
     const order = [...odds, ...evens];
-    t.step({ line: 11, array: [], lists: [row(0)], map: panel(), vars: {},
+    t.step({ title: "Write values back", line: 11, array: [], lists: [row(0)], map: panel(), vars: {},
       message: vals.length ? `Now walk the list again and overwrite its values in the new order: ${order.join(", ")}.` : "The list is empty: nothing to write back." });
     for (let i = 0; i < vals.length; i++) {
       t.op();
@@ -116,7 +116,7 @@ const chains: Approach<P> = {
       round++;
       const ask = round === 1 ? { ask: { q: `odd is on the ${values[O[O.length - 1]]}, even is on the ${values[evenId]}. Which node joins the odd chain next?`, options: ["even.next, the node after even", "even itself", "two nodes after even"], answer: 0 } } : {};
       const take = r; O.push(r); r++;
-      t.step({ ...ask, line: 8, array: [], lists: draw({ [take]: "active" }, false), vars: { round },
+      t.step({ title: `Link odd to ${values[take]}`, ...ask, line: 8, array: [], lists: draw({ [take]: "active" }, false), vars: { round },
         message: `The next odd-position node is even.next, the ${values[take]} (${ord(take + 1)}). Link odd to it and move odd there. even.next still points at the ${values[take]} for a moment; the next line fixes that.` });
       if (r < n) {
         const take2 = r; E.push(r); r++;
@@ -124,7 +124,7 @@ const chains: Approach<P> = {
           message: `The node after the new odd, the ${values[take2]} (${ord(take2 + 1)}), is the next even one. Link even to it and move even there.` });
       } else {
         evenNone = true;
-        t.step({ line: 10, array: [], lists: draw(), vars: { round },
+        t.step({ title: "Close the even chain", line: 10, array: [], lists: draw(), vars: { round },
           message: `odd.next is none (the ${values[take]} was the last node), so even.next becomes none and even moves to none.` });
       }
     }

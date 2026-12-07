@@ -153,7 +153,7 @@ const linked: Approach<Input> = {
       let at = "dummy";
       for (let i = 0; i < index; i++) {
         t.op(); at = list[i].id;
-        t.step({ line, array: [], lists: [row(list, { pointers: { [ptr]: at }, tones: { [at]: "compare" } })], grid: returned(out), vars: { size: list.length, op: label },
+        t.step({ title: `Walk ${ptr} forward`, line, array: [], lists: [row(list, { pointers: { [ptr]: at }, tones: { [at]: "compare" } })], grid: returned(out), vars: { size: list.length, op: label },
           message: `Walk ${ptr} one node forward (${i + 1} of ${index}).` });
       }
       return at;
@@ -187,7 +187,7 @@ const linked: Approach<Input> = {
       const index = o.name === "addAtHead" ? 0 : o.name === "addAtTail" ? list.length : o.args[0];
       const val = o.name === "addAtIndex" ? o.args[1] : o.args[0];
       if (index < 0 || index > list.length) { t.step({ line: 16, array: [], lists: [row(list)], grid: returned(out), vars: { size: list.length, op: label }, message: `${label}: index ${index} is past the end (size ${list.length}), so nothing happens.` }); continue; }
-      t.step({ line: 17, array: [], lists: [row(list, { pointers: { prev: "dummy" }, tones: { dummy: "compare" } })], grid: returned(out), vars: { size: list.length, op: label },
+      t.step({ title: label, line: 17, array: [], lists: [row(list, { pointers: { prev: "dummy" }, tones: { dummy: "compare" } })], grid: returned(out), vars: { size: list.length, op: label },
         message: `${label}${o.name !== "addAtIndex" ? ` is addAtIndex(${index}, ${val})` : ""}: walk prev to the node before index ${index}${index === 0 ? ". That's the dummy itself, so no walking at all" : ""}.` });
       const prev = walk(index, 19, "prev", label);
       const node: N = { id: `v${next++}`, val };

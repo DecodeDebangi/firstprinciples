@@ -67,7 +67,7 @@ export const flatInPlace: Approach<RootInput> = {
         const q = asked < 2 ? (asked++, { ask: { q: `${n.val} has a left subtree. Where does its right subtree${n.right ? ` (starting at ${v(tr, n.right)})` : ""} go?`, options: [`Under ${v(tr, last)}, the rightmost node of the left subtree`, `Under ${v(tr, n.left)}, the left child`], answer: 0 } }) : {};
         const qq = q.ask && q.ask.options[0] !== q.ask.options[1] ? q : {};
         tr.by.get(last)!.right = n.right; n.right = n.left; n.left = null;
-        t.step({ ...qq, line: 8, array: [], trees: view(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), ...Object.fromEntries(path.map((p) => [p, "compare" as Tone])), [id]: "found" }, {}, id), vars: { node: n.val, rightmost: v(tr, last) },
+        t.step({ title: `Splice at ${n.val}`, ...qq, line: 8, array: [], trees: view(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), ...Object.fromEntries(path.map((p) => [p, "compare" as Tone])), [id]: "found" }, {}, id), vars: { node: n.val, rightmost: v(tr, last) },
           message: `${n.val}: the rightmost node of its left subtree is ${v(tr, last)}. Hang ${n.val}'s old right subtree under ${v(tr, last)}, then move the left subtree over to the right. Nothing is stored.` });
       }
       done.push(id);
@@ -155,7 +155,7 @@ function levelAbove(general: boolean): Approach<RootInput> {
         kids.forEach((c, i) => { t.op(); next.set(c, kids[i + 1] ?? null); });
         const last = row[row.length - 1], firstRight = tr.by.get(row[0])!.right;
         const q = general ? (asked < 2 && kids.length > 1 ? (asked++, { ask: { q: `Walking ${row.map((x) => v(tr, x)).join(" → ")}, their children get linked in order. Which one becomes the head of the level below?`, options: [String(v(tr, kids[0])), String(v(tr, kids[kids.length - 1]))], answer: 0 } }) : {}) : asked < 2 && row.length > 1 && firstRight ? (asked++, { ask: { q: `${v(tr, row[0])}'s right child is ${v(tr, firstRight)}, and ${v(tr, row[0])}.next is ${v(tr, row[1])}. Where does ${v(tr, firstRight)}.next point?`, options: [String(v(tr, tr.by.get(row[1])!.left!)), String(v(tr, tr.by.get(row[0])!.left!))], answer: 0 } }) : {};
-        t.step({ ...q, line: general ? 10 : 9, array: [], trees: view(tr, { ...Object.fromEntries(row.map((x) => [x, "side-a" as Tone])), ...Object.fromEntries(kids.map((c) => [c, "found" as Tone])) }, noteNext(tr, next)), vars: { "walking": row.map((x) => v(tr, x)).join(" → "), linked: kids.map((c) => v(tr, c)).join(" → ") },
+        t.step({ title: "Link the level below", ...q, line: general ? 10 : 9, array: [], trees: view(tr, { ...Object.fromEntries(row.map((x) => [x, "side-a" as Tone])), ...Object.fromEntries(kids.map((c) => [c, "found" as Tone])) }, noteNext(tr, next)), vars: { "walking": row.map((x) => v(tr, x)).join(" → "), linked: kids.map((c) => v(tr, c)).join(" → ") },
           message: `Walk ${row.map((x) => v(tr, x)).join(" → ")} by its next pointers, linking their children in order: ${kids.map((c) => v(tr, c)).join(" → ")}.${!general && row.length > 1 ? " A right child reaches across to the next node's left child." : ""}${last ? "" : ""}` });
         head = kids[0];
       }

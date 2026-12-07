@@ -33,7 +33,7 @@ const walkK: Approach<Input> = {
       t.op();
       if (cur * 10 <= n) cur *= 10; else { while (cur % 10 === 9 || cur + 1 > n) { t.op(); cur = Math.floor(cur / 10); } cur += 1; }
       seen.push(nid(cur));
-      if (t.record) t.step({ line: 9, array: [], trees: numberTree(n, { ...Object.fromEntries(seen.map((x) => [x, "settled" as Tone])), [nid(cur)]: "found" }), vars: { cur, step: s + 1 }, message: `Number ${s + 1} in dictionary order is ${cur}.` });
+      if (t.record) t.step({ title: `Number ${s + 1}: ${cur}`, line: 9, array: [], trees: numberTree(n, { ...Object.fromEntries(seen.map((x) => [x, "settled" as Tone])), [nid(cur)]: "found" }), vars: { cur, step: s + 1 }, message: `Number ${s + 1} in dictionary order is ${cur}.` });
     }
     if (t.record) t.step({ line: 10, array: [], trees: numberTree(n, { [nid(cur)]: "found" }), vars: { answer: cur }, done: "found", message: `The ${k}th is ${cur}. That took k steps: O(k), which is up to n, too slow when n is in the billions.` });
   },

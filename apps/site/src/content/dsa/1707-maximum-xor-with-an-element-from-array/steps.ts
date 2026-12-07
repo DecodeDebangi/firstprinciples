@@ -68,7 +68,7 @@ const offline: Approach<Input> = {
     for (const qi of order) {
       const q = qs[qi]; const added: number[] = [];
       while (k < sorted.length && sorted[k] <= q.m) { tr.add(sorted[k]); t.op(B); added.push(sorted[k]); k++; }
-      if (!tr.owner.size) { out[qi] = -1; if (t.record) t.step({ line: 10, array: sorted, map: outMap(qs, out), trees: tr.bview(), vars: { x: q.x, m: q.m, answer: -1 }, message: `m = ${q.m}: no number is that small yet, so the trie is empty. −1.` }); continue; }
+      if (!tr.owner.size) { out[qi] = -1; if (t.record) t.step({ title: `Query m = ${q.m}`, line: 10, array: sorted, map: outMap(qs, out), trees: tr.bview(), vars: { x: q.x, m: q.m, answer: -1 }, message: `m = ${q.m}: no number is that small yet, so the trie is empty. −1.` }); continue; }
       const r = tr.best(q.x, t);
       out[qi] = r.xor;
       const ask = t.record && asked < 1 && added.length ? (asked++, { ask: { q: `The next limit is m = ${q.m}. Which numbers join the trie now?`, options: [`${added.join(", ")}: the sorted numbers up to ${q.m}`, "All of them", "None"], answer: 0 } }) : {};

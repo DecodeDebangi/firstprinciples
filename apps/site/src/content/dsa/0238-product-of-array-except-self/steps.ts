@@ -38,7 +38,7 @@ const bruteForce: Approach<Input> = {
       let p = 1;
       for (let j = 0; j < n; j++) if (j !== i) { t.op(); p *= a[j]; }
       out[i] = p;
-      t.step({ line: 9, array: a, pointers: { i }, tones: sides(n, i), badge: { at: i, text: `= ${p}` }, grid: grid({ [`0,${i}`]: "found" }),
+      t.step({ title: `All but nums[${i}]`, line: 9, array: a, pointers: { i }, tones: sides(n, i), badge: { at: i, text: `= ${p}` }, grid: grid({ [`0,${i}`]: "found" }),
         vars: { i, p }, message: `Everything except nums[${i}] multiplies to ${p}: ${n - 1} multiplications, most of them repeated from the last position.` });
     }
     t.step({ line: 10, array: a, grid: grid(Object.fromEntries(out.map((_, k) => [`0,${k}`, "settled" as Tone]))), vars: { i: null, p: null }, done: "found",
@@ -68,13 +68,13 @@ const twoArrays: Approach<Input> = {
     for (let i = 1; i < n; i++) {
       t.op();
       left[i] = left[i - 1] * a[i - 1];
-      t.step({ line: 5, array: a, pointers: { i }, tones: { [i - 1]: "side-a", [i]: "compare" }, grid: grid({ [`0,${i}`]: "found", [`0,${i - 1}`]: "compare" }),
+      t.step({ title: `left[${i}] = ${left[i]}`, line: 5, array: a, pointers: { i }, tones: { [i - 1]: "side-a", [i]: "compare" }, grid: grid({ [`0,${i}`]: "found", [`0,${i - 1}`]: "compare" }),
         vars: { i }, message: `left[${i}] = left[${i - 1}] × nums[${i - 1}] = ${left[i - 1]} × ${a[i - 1]} = ${left[i]}.` });
     }
     for (let i = n - 2; i >= 0; i--) {
       t.op();
       right[i] = right[i + 1] * a[i + 1];
-      t.step({ line: 7, array: a, pointers: { i }, tones: { [i + 1]: "side-b", [i]: "compare" }, grid: grid({ [`1,${i}`]: "found", [`1,${i + 1}`]: "compare" }),
+      t.step({ title: `right[${i}] = ${right[i]}`, line: 7, array: a, pointers: { i }, tones: { [i + 1]: "side-b", [i]: "compare" }, grid: grid({ [`1,${i}`]: "found", [`1,${i + 1}`]: "compare" }),
         vars: { i }, message: `right[${i}] = right[${i + 1}] × nums[${i + 1}] = ${right[i + 1]} × ${a[i + 1]} = ${right[i]}.` });
     }
     for (let i = 0; i < n; i++) {

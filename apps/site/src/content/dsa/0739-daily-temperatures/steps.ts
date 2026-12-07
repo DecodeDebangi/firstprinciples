@@ -107,7 +107,7 @@ const monoStack: Approach<Input> = {
       const blocker = stack.length ? stack[stack.length - 1] : null;
       stack.push(i);
       const shape = !told && stack.length >= 3 ? (told = true, " The pile narrows toward the top: cooler days always sit higher, which is why it's called a monotonic stack.") : "";
-      t.step({ ...(asked || !ask ? {} : { ask }), line: 8, array: a, pointers: { i }, tones: { [i]: "active" },
+      t.step({ title: `Day ${i}: wait`, ...(asked || !ask ? {} : { ask }), line: 8, array: a, pointers: { i }, tones: { [i]: "active" },
         scene: scene(a, ans, { pile: pile(), tones: { [i]: "active" }, tags: { today: i }, ...(blocker !== null ? { say: { at: i, text: `${a[i]} ≤ ${a[blocker]}` } } : {}) }), vars: { i },
         message: blocker !== null
           ? `${a[i]}° isn't warmer than ${a[blocker]}° on top, so it stops there. Day ${i} waits on top.${shape}`

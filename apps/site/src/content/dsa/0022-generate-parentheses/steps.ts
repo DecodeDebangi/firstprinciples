@@ -96,7 +96,7 @@ const rules: Approach<Input> = {
       const ask = !asked && s && !(canOpen && canClose) ? (asked = true, { ask: { q: `"${s}" uses ${open} "(" and ${close} ")", with n = ${n}. What can come next?`, options, answer } }) : {};
       const why = [canOpen ? `a "(" (only ${open} of ${n} used)` : "", canClose ? `a ")" (${open - close} open to match)` : ""].filter(Boolean).join(" or ");
       const no = !canOpen ? ` No "(": all ${n} are used.` : !canClose ? ` No ")": ${open === 0 ? "nothing is open yet" : "every open one is already matched"}.` : "";
-      tree.log({ id, kind: "call", line: canOpen ? 7 : 9, note: s || "start", vars, ...ask, message: `${s ? `"${s}"` : "Empty"}: add ${why}.${no}` });
+      tree.log({ title: `${s ? `"${s}"` : "Empty"}: ${canOpen && canClose ? "either" : canOpen ? "only (" : "only )"}`, id, kind: "call", line: canOpen ? 7 : 9, note: s || "start", vars, ...ask, message: `${s ? `"${s}"` : "Empty"}: add ${why}.${no}` });
       if (canOpen) go(id, s + "(", open + 1, close);
       if (canClose) go(id, s + ")", open, close + 1);
     };

@@ -41,7 +41,7 @@ function peek()
       const v = main[main.length - 1];
       if (o.kind === "pop") main.pop();
       res.push(`${o.kind} → ${v}`);
-      t.step({ line: o.kind === "pop" ? 9 : 11, array: [], hideStage: true, ...grid(o.kind === "peek" ? { [`0,${main.length - 1}`]: "compare" } : {}), vars: { op: o.kind, value: v },
+      t.step({ title: `${o.kind}: ${v}`, line: o.kind === "pop" ? 9 : 11, array: [], hideStage: true, ...grid(o.kind === "peek" ? { [`0,${main.length - 1}`]: "compare" } : {}), vars: { op: o.kind, value: v },
         message: `${o.kind}: the top of main is the oldest value, ${v}. O(1).` });
     }
     t.step({ line: 9, array: [], hideStage: true, ...grid(), vars: { results: res.join(", ") || "none" }, done: "found",

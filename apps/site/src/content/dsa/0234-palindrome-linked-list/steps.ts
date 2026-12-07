@@ -43,7 +43,7 @@ const mirror: Approach<P> = {
       for (let k = 0; k < j; k++) t.op();
       t.op();
       const same = values[i] === values[j];
-      t.step({ line: 8, array: [], lists: [plain(values, { left: i, right: j }, { [i]: same ? "found" : "miss", [j]: same ? "found" : "miss", ...Object.fromEntries(Array.from({ length: i }, (_, k) => [[k, "settled"], [n - 1 - k, "settled"]]).flat()) })], vars: { i, steps: j },
+      t.step({ title: `Mirror of ${values[i]}`, line: 8, array: [], lists: [plain(values, { left: i, right: j }, { [i]: same ? "found" : "miss", [j]: same ? "found" : "miss", ...Object.fromEntries(Array.from({ length: i }, (_, k) => [[k, "settled"], [n - 1 - k, "settled"]]).flat()) })], vars: { i, steps: j },
         message: same ? `Walk right ${j} step${j === 1 ? "" : "s"} from the head to the mirror of the ${values[i]}. It's ${values[j]}: ${values[i]} = ${values[j]}, so this pair matches.`
           : `Walk right ${j} step${j === 1 ? "" : "s"} from the head to the mirror of the ${values[i]}. It's ${values[j]}: ${values[i]} ≠ ${values[j]}, so the list isn't a palindrome.` });
       if (!same) {
@@ -88,7 +88,7 @@ const array: Approach<P> = {
     while (i < j) {
       t.op();
       const same = values[i] === values[j];
-      t.step({ line: 9, array: [...values], pointers: { i, j }, tones: { ...done, [i]: same ? "found" : "miss", [j]: same ? "found" : "miss" }, vars: { i, j },
+      t.step({ title: `vals[${i}] vs vals[${j}]`, line: 9, array: [...values], pointers: { i, j }, tones: { ...done, [i]: same ? "found" : "miss", [j]: same ? "found" : "miss" }, vars: { i, j },
         badge: { at: i, text: `${values[i]} ${same ? "=" : "≠"} ${values[j]}` },
         message: same ? `vals[${i}] = ${values[i]} and vals[${j}] = ${values[j]} match: move both inwards.` : `vals[${i}] = ${values[i]} but vals[${j}] = ${values[j]}: not a palindrome. Return false.` });
       if (!same) {

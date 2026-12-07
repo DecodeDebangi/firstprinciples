@@ -66,7 +66,7 @@ function addTwoNumbers(l1, l2)
         t.op();
         num += d[i] * place;
         const vis = Object.fromEntries(Array.from({ length: i + 1 }, (_, k) => [k, (k === i ? "active" : "visited") as Tone]));
-        t.step({ line: 5, array: [], lists: name === "l1" ? rows(i, null, vis) : rows(null, i, { }, vis), vars: { num, place },
+        t.step({ title: `${name}: digit ${d[i]}`, line: 5, array: [], lists: name === "l1" ? rows(i, null, vis) : rows(null, i, { }, vis), vars: { num, place },
           message: `${name}: the ${d[i]} is worth ${d[i]} × ${place} = ${d[i] * place}. num is now ${num}.` });
         place *= 10;
       }

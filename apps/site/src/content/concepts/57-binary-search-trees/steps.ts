@@ -83,7 +83,7 @@ export const search: Approach<SearchInput> = {
       const out = subtree(tr, other);
       out.forEach((k) => (tones[k] = "discard"));
       ruled += out.length;
-      t.step({ ...q, line: d === "left" ? 5 : 7, array: [], trees: viewOf(tr, { ...tones, ...(next ? { [next]: "compare" } : {}) }, { node: next }), vars: { val, node: next ? num(tr.by.get(next)!) : "none", "nodes ruled out": ruled },
+      t.step({ title: `${val} ${val < v ? "<" : ">"} ${v}: go ${d}`, ...q, line: d === "left" ? 5 : 7, array: [], trees: viewOf(tr, { ...tones, ...(next ? { [next]: "compare" } : {}) }, { node: next }), vars: { val, node: next ? num(tr.by.get(next)!) : "none", "nodes ruled out": ruled },
         message: `${val} ${val < v ? "<" : ">"} ${v}, so it can only be on the ${d}.${out.length ? ` The ${sizeWord(out.length)} on the ${d === "left" ? "right" : "left"} ${out.length === 1 ? "is" : "are"} ruled out without a look.` : ""}${next ? "" : ` There's nothing on the ${d}.`}` });
       id = next;
     }

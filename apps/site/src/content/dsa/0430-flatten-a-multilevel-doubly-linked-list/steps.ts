@@ -149,7 +149,7 @@ const splice: Approach<P> = {
       }
       const child = nodes[curr].child;
       let tail = child;
-      t.step({ line: 6, array: [], lists: draw(nodes, head, { curr, child, tail }, tn({ [curr]: "active", [child]: "compare" })), vars: {},
+      t.step({ title: `Child list at ${nodes[curr].val}`, line: 6, array: [], lists: draw(nodes, head, { curr, child, tail }, tn({ [curr]: "active", [child]: "compare" })), vars: {},
         message: `The ${nodes[curr].val} has a child list starting at the ${nodes[child].val}. To splice it in, we also need its last node, so that the last node can point on to ${nodes[curr].next >= 0 ? `the ${nodes[nodes[curr].next].val}` : "none"}.` });
       while (nodes[tail].next >= 0) {
         t.op();

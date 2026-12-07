@@ -68,7 +68,7 @@ const kadane: Approach<Input> = {
       if (extend) cur = cur + x; else { cur = x; start = i; }
       const better = cur > best;
       if (better) { best = cur; bi = start; bj = i; }
-      t.step({ ask, line: 4, array: a, pointers: { i }, range: [start, i], tones: { [i]: extend ? "compare" : "active" },
+      t.step({ title: extend ? `Extend to ${cur}` : `Restart at ${x}`, ask, line: 4, array: a, pointers: { i }, range: [start, i], tones: { [i]: extend ? "compare" : "active" },
         badge: { at: i, text: extend ? `${before} + ${x} = ${cur}` : `restart at ${x}` }, vars: { cur, best },
         message: extend
           ? `${before} isn't negative, so carrying it helps: extend to ${cur}.${better ? " New best." : ""}`

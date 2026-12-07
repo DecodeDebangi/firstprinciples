@@ -39,7 +39,7 @@ const merged: Approach<Input> = {
         if (!best || cand[1] - cand[0] < best[1] - best[0] || (cand[1] - cand[0] === best[1] - best[0] && cand[0] < best[0])) best = cand;
         if (--cnt[all[lo].li] === 0) have--; lo++;
       }
-      if (t.record && have === k - 1 && best) t.step({ line: 9, array: all.map((x) => `${x.v}·${x.li}`), range: [Math.max(0, lo - 1), hi], vars: { best: `[${best[0]}, ${best[1]}]` }, message: `Up to ${all[hi].v}, the window covers every list; shrinking from the left, the tightest is [${best[0]}, ${best[1]}] so far.` });
+      if (t.record && have === k - 1 && best) t.step({ title: `Window to ${all[hi].v}`, line: 9, array: all.map((x) => `${x.v}·${x.li}`), range: [Math.max(0, lo - 1), hi], vars: { best: `[${best[0]}, ${best[1]}]` }, message: `Up to ${all[hi].v}, the window covers every list; shrinking from the left, the tightest is [${best[0]}, ${best[1]}] so far.` });
     }
     if (t.record) t.step({ line: 11, array: all.map((x) => `${x.v}·${x.li}`), vars: { answer: `[${best![0]}, ${best![1]}]` }, done: "found", message: `[${best![0]}, ${best![1]}]. Sorting all N values dominates: O(N log N).` });
   },

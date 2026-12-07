@@ -71,7 +71,7 @@ const prefix: Approach<Input> = {
     for (let i = 0; i < nums.length; i++) {
       t.op();
       p[i + 1] = (p[i] as number) + nums[i];
-      t.step({ line: 5, array: nums, pointers: { i }, tones: { [i]: "active" }, grid: prefixGrid(p, { [i + 1]: "found" }), vars: { i },
+      t.step({ title: `prefix[${i + 1}] = ${p[i + 1]}`, line: 5, array: nums, pointers: { i }, tones: { [i]: "active" }, grid: prefixGrid(p, { [i + 1]: "found" }), vars: { i },
         message: `prefix[${i + 1}] = prefix[${i}] + nums[${i}] = ${p[i]} + ${nums[i]} = ${p[i + 1]}.` });
     }
     let asked = false;

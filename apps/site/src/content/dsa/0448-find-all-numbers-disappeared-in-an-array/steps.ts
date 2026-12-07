@@ -29,7 +29,7 @@ const search: Approach<Input> = {
       let at = -1;
       for (let i = 0; i < n; i++) { t.op(); if (nums[i] === v) { at = i; break; } }
       if (at < 0) missing.push(v);
-      t.step({ line: at < 0 ? 6 : 5, array: nums, tones: at < 0 ? Object.fromEntries(nums.map((_, i) => [i, "discard" as Tone])) : { ...Object.fromEntries(Array.from({ length: at }, (_, i) => [i, "compare" as Tone])), [at]: "found" }, vars: { v, missing: missing.join(", ") || "none yet" },
+      t.step({ title: `Search for ${v}`, line: at < 0 ? 6 : 5, array: nums, tones: at < 0 ? Object.fromEntries(nums.map((_, i) => [i, "discard" as Tone])) : { ...Object.fromEntries(Array.from({ length: at }, (_, i) => [i, "compare" as Tone])), [at]: "found" }, vars: { v, missing: missing.join(", ") || "none yet" },
         message: at < 0 ? `${v}: scanned all ${n} positions and it isn't there. It's missing.` : `${v}: found at position ${at} after ${at + 1} check${at ? "s" : ""}.` });
     }
     t.step({ line: 7, array: nums, vars: { missing: missing.join(", ") || "none" }, done: "found",

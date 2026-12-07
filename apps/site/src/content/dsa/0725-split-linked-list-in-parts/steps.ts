@@ -72,7 +72,7 @@ const withArray: Approach<P> = {
     const grid = { title: "nodes (by position)", rows: [n ? values : ["(empty)"]], colLabels: n ? values.map((_, i) => i) : undefined };
     t.step({ line: 7, array: [], lists: rows(values, [], 0), grid, vars: { n },
       message: `Copy a reference to every node into an array, so any position can be reached at once. That also gives the length: n = ${n}.` });
-    t.step({ ...sizeAsk(n, k), line: 8, array: [], lists: rows(values, [], 0), grid, vars: { n, size: Math.floor(n / k), extra: n % k }, message: explainSizes(n, k) });
+    t.step({ title: "Part sizes", ...sizeAsk(n, k), line: 8, array: [], lists: rows(values, [], 0), grid, vars: { n, size: Math.floor(n / k), extra: n % k }, message: explainSizes(n, k) });
     const parts: [number, number][] = [];
     let start = 0;
     for (let i = 0; i < k; i++) {
@@ -117,7 +117,7 @@ const countAndCut: Approach<P> = {
     t.op(n);
     t.step({ line: 6, array: [], lists: rows(values, [], 0, { curr: n }), vars: { n },
       message: `Walk the list once just to count it: n = ${n}. To split evenly you need to know the total first.` });
-    t.step({ ...sizeAsk(n, k), line: 7, array: [], lists: rows(values, [], 0, n ? { curr: 0 } : {}), vars: { n, size: Math.floor(n / k), extra: n % k }, message: explainSizes(n, k) });
+    t.step({ title: "Part sizes", ...sizeAsk(n, k), line: 7, array: [], lists: rows(values, [], 0, n ? { curr: 0 } : {}), vars: { n, size: Math.floor(n / k), extra: n % k }, message: explainSizes(n, k) });
     const parts: [number, number][] = [];
     let start = 0;
     for (let i = 0; i < k; i++) {
@@ -130,11 +130,11 @@ const countAndCut: Approach<P> = {
       }
       t.op(len);
       const last = start + len - 1;
-      t.step({ line: 15, array: [], lists: rows(values, parts, start, { curr: last }, { [last]: "active", ...Object.fromEntries(Array.from({ length: len - 1 }, (_, q) => [start + q, "compare" as Tone])) }), vars: { i, len },
+      t.step({ title: `Part ${i + 1}`, line: 15, array: [], lists: rows(values, parts, start, { curr: last }, { [last]: "active", ...Object.fromEntries(Array.from({ length: len - 1 }, (_, q) => [start + q, "compare" as Tone])) }), vars: { i, len },
         message: `Part ${i + 1} starts at the ${values[start]} and is ${len} long, so walk curr ${len - 1} step${len - 1 === 1 ? "" : "s"} to its last node, the ${values[last]}.` });
       parts.push([start, len]);
       start += len;
-      t.step({ line: 19, array: [], lists: rows(values, parts, start, start < n ? { curr: start } : {}, {}, k), vars: { i, len },
+      t.step({ title: `Cut after ${values[last]}`, line: 19, array: [], lists: rows(values, parts, start, start < n ? { curr: start } : {}, {}, k), vars: { i, len },
         message: `Cut: remember the node after it, set the ${values[last]}'s next to none, and continue from ${start < n ? `the ${values[start]}` : "none"}.` });
     }
     t.step({ line: 20, array: [], lists: rows(values, parts, n, {}, {}, k), vars: {}, done: "found",

@@ -34,7 +34,7 @@ const pairs: Approach<Input> = {
       let by = "";
       for (const b of f) { t.op(Math.min(a.length, b.length + 1)); if (!by && a.startsWith(b + "/")) by = b; }
       if (!by) out.push(a);
-      if (t.record) t.step({ line: by ? 7 : 9, array: f, tones: { [i]: by ? "discard" : "found" }, vars: { folder: a, out: list(out) }, message: by ? `"${a}" is inside "${by}": drop it.` : `"${a}" isn't inside any other folder: keep it.` });
+      if (t.record) t.step({ title: `"${a}": ${by ? "drop" : "keep"}`, line: by ? 7 : 9, array: f, tones: { [i]: by ? "discard" : "found" }, vars: { folder: a, out: list(out) }, message: by ? `"${a}" is inside "${by}": drop it.` : `"${a}" isn't inside any other folder: keep it.` });
     });
     if (t.record) t.step({ line: 10, array: f, vars: { out: list(out) }, done: "found", message: `${list(out)}. Every pair was compared: O(n² · L).` });
   },
@@ -84,7 +84,7 @@ function collect(node, path)
           out.push(here); kept.push(c);
           const below: string[] = []; const walk = (x: string) => { for (const y of nodes.find((z) => z.id === x)!.kids!) { below.push(y); walk(y); } }; walk(c); skipped.push(...below);
           const ask = t.record && asked < 1 && below.some((b) => folder.has(b)) ? (asked++, { ask: { q: `"${here}" is a listed folder, and there are listed folders under it. What happens to them?`, options: ["They're skipped: they're sub-folders", "They're kept too", "They replace it"], answer: 0 } }) : {};
-          if (t.record) t.step({ ...ask, line: 11, array: f, trees: view({ ...Object.fromEntries(kept.map((x) => [x, "found" as Tone])), ...Object.fromEntries(skipped.map((x) => [x, "discard" as Tone])) }), vars: { out: list(out) },
+          if (t.record) t.step({ title: `Keep "${here}"`, ...ask, line: 11, array: f, trees: view({ ...Object.fromEntries(kept.map((x) => [x, "found" as Tone])), ...Object.fromEntries(skipped.map((x) => [x, "discard" as Tone])) }), vars: { out: list(out) },
             message: `"${here}" is a listed folder: keep it, and don't look inside${below.length ? `: ${below.length} node${below.length === 1 ? "" : "s"} below it can only be sub-folders` : ""}.` });
         } else collect(c, here);
       }

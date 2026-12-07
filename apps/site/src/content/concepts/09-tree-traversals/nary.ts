@@ -212,7 +212,7 @@ function visit(node, depth)
       const ask = asked < 2 && d > 0 ? (asked++, { ask: { q: `${val(tr, id)} is at depth ${d}, and out has ${out.length} level${out.length === 1 ? "" : "s"} so far. What happens?`, options: first ? [`Start a new level and put ${val(tr, id)} in it`, `Add ${val(tr, id)} to level ${d - 1}`] : [`Add ${val(tr, id)} to the end of level ${d}`, "Start a new level"], answer: 0 } }) : {};
       if (first) out.push([]);
       out[d].push(val(tr, id)); done.push(id);
-      t.step({ ...ask, line: first ? 9 : 10, array: [], trees: view(tr, { ...settled(done), [id]: "found" }, { [id]: `depth ${d}` }, id), vars: { node: val(tr, id), depth: d, out: fmt() },
+      t.step({ title: `Depth ${d}: ${val(tr, id)}`, ...ask, line: first ? 9 : 10, array: [], trees: view(tr, { ...settled(done), [id]: "found" }, { [id]: `depth ${d}` }, id), vars: { node: val(tr, id), depth: d, out: fmt() },
         message: first ? `${val(tr, id)} is the first node seen at depth ${d}: start level ${d} with it.` : `${val(tr, id)} is at depth ${d}: add it to the end of level ${d}.` });
       for (const c of kids(tr, id)) go(c, d + 1);
     };

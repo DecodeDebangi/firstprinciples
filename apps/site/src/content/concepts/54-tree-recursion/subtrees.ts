@@ -54,7 +54,7 @@ function same(a, b)
       const seen: string[] = [];
       const same = (a: string | null, b: string | null): boolean => { t.op(); if (!a || !b) return a === b; seen.push(a); return R.by.get(a)!.val === S.by.get(b)!.val && same(R.by.get(a)!.left, S.by.get(b)!.left) && same(R.by.get(a)!.right, S.by.get(b)!.right); };
       const ok = same(x, S.root);
-      t.step({ line: ok ? 4 : 3, array: [], trees: trees({ ...Object.fromEntries(seen.map((s) => [s, (ok ? "found" : "compare") as Tone])), [x]: ok ? "found" : "active" }, ok ? Object.fromEntries(S.nodes.map((n) => [n.id, "found" as Tone])) : {}, x), vars: { at: v(R, x), compared: seen.length },
+      t.step({ title: `Compare at ${v(R, x)}`, line: ok ? 4 : 3, array: [], trees: trees({ ...Object.fromEntries(seen.map((s) => [s, (ok ? "found" : "compare") as Tone])), [x]: ok ? "found" : "active" }, ok ? Object.fromEntries(S.nodes.map((n) => [n.id, "found" as Tone])) : {}, x), vars: { at: v(R, x), compared: seen.length },
         message: ok ? `The subtree at ${v(R, x)} matches subRoot node for node. Return true.` : `At ${v(R, x)}: compared ${seen.length} node${seen.length === 1 ? "" : "s"} before finding a difference.` });
       if (ok) { t.step({ line: 4, array: [], trees: trees({ [x]: "found" }, Object.fromEntries(S.nodes.map((n) => [n.id, "found" as Tone]))), vars: { answer: "true" }, done: "found", message: `Found. In the worst case every node of root starts a comparison of up to every node of subRoot: O(m · n).` }); return; }
     }
@@ -82,7 +82,7 @@ function name(node, ids)  // 0 for none
     let asked = 0;
     t.step({ line: 2, array: [], trees: [tv(R, "root", {}), tv(S, "subRoot", {})], vars: {}, message: "Name every distinct subtree with a number. A subtree's name depends only on its left child's name, its value and its right child's name, so two subtrees get the same name exactly when they match. Then one lookup per node replaces a whole comparison." });
     const want = idOf(S, S.root, table, sIds, () => t.op());
-    t.step({ line: 3, array: [], trees: [tv(R, "root", {}), tv(S, "subRoot", Object.fromEntries(S.nodes.map((n) => [n.id, "settled" as Tone])), notes(sIds))], map: { title: "ids: (left, value, right) → id", entries: [...table.entries()].map(([k, x]) => [`(${k})`, `#${x}`] as [string, string]) }, vars: { "subRoot is": `#${want}` },
+    t.step({ title: "Name subRoot", line: 3, array: [], trees: [tv(R, "root", {}), tv(S, "subRoot", Object.fromEntries(S.nodes.map((n) => [n.id, "settled" as Tone])), notes(sIds))], map: { title: "ids: (left, value, right) → id", entries: [...table.entries()].map(([k, x]) => [`(${k})`, `#${x}`] as [string, string]) }, vars: { "subRoot is": `#${want}` },
       message: `Name subRoot's subtrees bottom-up: subRoot itself is #${want}.` });
     let found: string | null = null;
     const walk = (id: string | null): number => {
@@ -129,7 +129,7 @@ export const dupStrings: Approach<RootInput> = {
       count.set(s, (count.get(s) ?? 0) + 1);
       if (count.get(s) === 2) out.push(x);
       notes[x] = `×${count.get(s)}`;
-      t.step({ line: count.get(s) === 2 ? 8 : 6, array: [], trees: [tv(tr, "tree", { ...Object.fromEntries(sub(tr, x).map((k) => [k, "compare" as Tone])), [x]: count.get(s)! > 1 ? "found" : "active" }, notes, x)], vars: { "written out": s, "characters": s.length },
+      t.step({ title: `Subtree at ${v(tr, x)}`, line: count.get(s) === 2 ? 8 : 6, array: [], trees: [tv(tr, "tree", { ...Object.fromEntries(sub(tr, x).map((k) => [k, "compare" as Tone])), [x]: count.get(s)! > 1 ? "found" : "active" }, notes, x)], vars: { "written out": s, "characters": s.length },
         message: `The subtree at ${v(tr, x)} is ${s}, written out in full (${size} node${size === 1 ? "" : "s"}). ${count.get(s) === 2 ? "Seen before: a duplicate." : count.get(s)! > 2 ? "Seen before, already reported." : "First time seen."}` });
     }
     t.step({ line: 9, array: [], trees: [tv(tr, "tree", Object.fromEntries(out.map((x) => [x, "found" as Tone])), notes)], vars: { duplicates: out.map((x) => ser(tr, x)).join("  ") || "none" }, done: "found",

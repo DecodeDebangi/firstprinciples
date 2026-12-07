@@ -110,7 +110,7 @@ const splice: Approach<Input> = {
         message: `Compare the heads: ${a.val} ${takeA ? "≤" : ">"} ${b.val}.` });
       const n = takeA ? A.shift()! : B.shift()!;
       merged.push(n);
-      t.step({ line: takeA ? 5 : 8, array: [], lists: rows({}, {}, { [n.id]: "found" }), vars: { merged: merged.length },
+      t.step({ title: `Splice ${n.val}`, line: takeA ? 5 : 8, array: [], lists: rows({}, {}, { [n.id]: "found" }), vars: { merged: merged.length },
         message: `Splice ${n.val} onto the end of merged and advance ${takeA ? "list1" : "list2"}. No new node is created; the existing one is relinked.` });
     }
     const rest = A.length ? A : B;

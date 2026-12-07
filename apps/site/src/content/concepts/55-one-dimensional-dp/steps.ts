@@ -36,7 +36,7 @@ export function robSteps(t: T, nums: number[]) {
   t.step({ line: 3, array: [], grid: dpGrid(nums, [...dp], { "1,0": "found", "0,0": "compare" }), vars: { "dp[0]": nums[0] }, message: `With only position 0, take it: dp[0] = ${nums[0]}.` });
   if (n > 1) {
     t.op(); dp[1] = Math.max(nums[0], nums[1]);
-    t.step({ line: 5, array: [], grid: dpGrid(nums, [...dp], { "1,1": "found", "0,0": "compare", "0,1": "compare" }), vars: { "dp[1]": dp[1] }, message: `Positions 0 and 1 are neighbours, so take the bigger: dp[1] = max(${nums[0]}, ${nums[1]}) = ${dp[1]}.` });
+    t.step({ title: "Positions 0 and 1", line: 5, array: [], grid: dpGrid(nums, [...dp], { "1,1": "found", "0,0": "compare", "0,1": "compare" }), vars: { "dp[1]": dp[1] }, message: `Positions 0 and 1 are neighbours, so take the bigger: dp[1] = max(${nums[0]}, ${nums[1]}) = ${dp[1]}.` });
   }
   for (let i = 2; i < n; i++) {
     t.op();
@@ -82,7 +82,7 @@ export function lisSteps(t: T, nums: number[]) {
     const val = best + 1;
     const ask = !asked && smaller.length > 1 ? (asked = true, { ask: { q: `Before ${nums[i]}, the smaller numbers have dp values ${smaller.map((j) => dp[j]).join(", ")}. What's dp[${i}]?`, options: [...new Set([val, smaller.length + 1, best].map(String))], answer: 0 } }) : {};
     dp[i] = val;
-    t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 6, array: [], grid: dpGrid(nums, [...dp], { ...Object.fromEntries(Array.from({ length: i }, (_, j) => [`0,${j}`, (nums[j] < nums[i] ? "compare" : "discard") as Tone])), ...(from !== undefined ? { [`1,${from}`]: "compare" } : {}), [`1,${i}`]: "found", [`0,${i}`]: "active" }), vars: { i, "nums[i]": nums[i], [`dp[${i}]`]: val },
+    t.step({ title: `Ending at ${nums[i]}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 6, array: [], grid: dpGrid(nums, [...dp], { ...Object.fromEntries(Array.from({ length: i }, (_, j) => [`0,${j}`, (nums[j] < nums[i] ? "compare" : "discard") as Tone])), ...(from !== undefined ? { [`1,${from}`]: "compare" } : {}), [`1,${i}`]: "found", [`0,${i}`]: "active" }), vars: { i, "nums[i]": nums[i], [`dp[${i}]`]: val },
       message: smaller.length ? `${nums[i]}: earlier smaller numbers are ${smaller.map((j) => nums[j]).join(", ")} (blue). The longest run ending at one of them is ${best}${from !== undefined ? ` (at ${nums[from]})` : ""}, so dp[${i}] = ${best} + 1 = ${val}.` : `${nums[i]}: nothing earlier is smaller, so the best run ending here is just ${nums[i]}: dp[${i}] = 1.` });
   }
   const ans = Math.max(...dp), at = dp.indexOf(ans);

@@ -97,7 +97,7 @@ const table: Approach<Input> = {
       t.op();
       if (i === 0 || j === 0) {
         dp[i][j] = i + j; done[`${i},${j}`] = "visited";
-        if (i === 0 && j === n || j === 0 && i === m) t.step({ line: 7, array: [], hideStage: true, grid: stringTable(title, a, b, dp, done), vars: { i, j },
+        if (i === 0 && j === n || j === 0 && i === m) t.step({ title: i === 0 ? "Row 0" : "Column 0", line: 7, array: [], hideStage: true, grid: stringTable(title, a, b, dp, done), vars: { i, j },
           message: `${i === 0 ? `Row 0: building j letters from nothing takes j inserts` : `Column 0: turning i letters into nothing takes i deletes`}.` });
         continue;
       }

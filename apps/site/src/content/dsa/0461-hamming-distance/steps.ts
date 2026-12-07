@@ -68,7 +68,7 @@ const xorCount: Approach<Input> = {
       const low = 7 - Math.log2(z & -z);
       z &= z - 1;
       count++;
-      t.step({ line: 5, array: [], hideStage: true, ...grid(z, { ...ones(z), [`2,${low}`]: "found" }), vars: { z, count },
+      t.step({ title: `Drop a 1 (${count})`, line: 5, array: [], hideStage: true, ...grid(z, { ...ones(z), [`2,${low}`]: "found" }), vars: { z, count },
         message: `z & (z − 1) removes the lowest 1 (the ${2 ** (7 - low)}s place): ${count} difference${count > 1 ? "s" : ""} counted.` });
     }
     t.step({ line: 7, array: [], hideStage: true, ...grid(x ^ y), vars: { count }, done: "found",

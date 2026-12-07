@@ -57,7 +57,7 @@ const oneAtATime: Approach<P> = {
       t.step({ line: 8, array: [], lists: [row(values, order, { head: order[0], prev, last }, { [prev]: "active", [last]: "compare" })], vars: { round: r },
         message: `Round ${r} of ${k}: walk ${n - 2} step${n - 2 === 1 ? "" : "s"} to the ${values[prev]}, the second-to-last node. The last node is the ${values[last]}.` });
       order = [last, ...order.slice(0, n - 1)];
-      t.step({ line: 11, array: [], lists: [row(values, order, { head: last }, { [last]: "found" })], vars: { round: r },
+      t.step({ title: `Round ${r}: move ${values[last]}`, line: 11, array: [], lists: [row(values, order, { head: last }, { [last]: "found" })], vars: { round: r },
         message: `Cut the ${values[last]} off the end and put it in front: ${show(values, order)}.${r === n ? ` That's ${n} rounds, and the list is back where it started.` : ""}` });
     }
     t.step({ line: 12, array: [], lists: [row(values, order, { head: order[0] }, Object.fromEntries(order.map((i) => [i, "settled" as Tone])))], vars: { k }, done: "found",
@@ -101,7 +101,7 @@ const ring: Approach<P> = {
     const k = k0 % n;
     t.op();
     const wrong = [n - k, k0 + n, k + 1, k + 2].filter((x, i, a) => x !== k && a.indexOf(x) === i).slice(0, 2);
-    t.step({ ask: { q: `n is ${n} and k is ${k0}. Rotating by ${k0} is the same as rotating by…`, options: [`${k} (${k0} % ${n})`, ...wrong.map(String)], answer: 0 },
+    t.step({ title: `k = ${k}`, ask: { q: `n is ${n} and k is ${k0}. Rotating by ${k0} is the same as rotating by…`, options: [`${k} (${k0} % ${n})`, ...wrong.map(String)], answer: 0 },
       line: 9, array: [], lists: [row(values, order, { head: 0, tail })], vars: { n, k },
       message: k0 >= n ? `Rotating by ${n} brings every node back where it started, so only the remainder matters: ${k0} % ${n} = ${k}.` : `${k0} is less than n, so k stays ${k}.` });
     if (k === 0) {
@@ -110,10 +110,10 @@ const ring: Approach<P> = {
       return;
     }
     const ringRow = (pointers: Record<string, number>, tones: Record<number, Tone> = {}) => ({ ...row(values, order, pointers, tones), nodes: order.map((i) => ({ id: `n${i}`, val: values[i] })), arrows: order.slice(1).map(() => "right" as const), skips: [{ from: `n${n - 1}`, to: "n0" }] });
-    t.step({ line: 11, array: [], lists: [ringRow({ head: 0, tail })], vars: { n, k },
+    t.step({ title: "Close the ring", line: 11, array: [], lists: [ringRow({ head: 0, tail })], vars: { n, k },
       message: `Point the tail back at the head, closing the list into a ring. Now "rotating" is just choosing where to cut it: the new head is the ${values[n - k]}, ${k} node${k === 1 ? "" : "s"} from the end.` });
     let nt = 0;
-    t.step({ line: 12, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 },
+    t.step({ title: "Find the new tail", line: 12, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 },
       message: `The node just before the new head becomes the new tail. It's n − k − 1 = ${n - k - 1} step${n - k - 1 === 1 ? "" : "s"} from the head.` });
     for (let s = 0; s < n - k - 1; s++) {
       t.op(); nt++;

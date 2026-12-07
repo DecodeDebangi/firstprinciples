@@ -81,7 +81,7 @@ const iterative: Approach<Input> = {
       }
       const left = Math.max(0, hi - lo + 1);
       if (left > 0) {
-        t.step({ line: 3, array: nums, pointers: { lo, hi }, range: [lo, hi], vars: { lo, hi, mid: null, target }, message: `One comparison cut ${size} candidates down to ${left}.` });
+        t.step({ title: `Cut to ${left}`, line: 3, array: nums, pointers: { lo, hi }, range: [lo, hi], vars: { lo, hi, mid: null, target }, message: `One comparison cut ${size} candidates down to ${left}.` });
       }
     }
     t.step({ line: 11, array: nums, pointers: { lo, hi }, range: null, tones: Object.fromEntries(nums.map((_, i) => [i, "discard" as const])), vars: { lo, hi, target }, done: "notfound", message: `lo (${lo}) passed hi (${hi}), so no candidates are left. ${target} isn't in the list: return -1.` });
@@ -131,7 +131,7 @@ function go(nums, target, lo, hi)
       }
       stack.pop();
       if (stack.length > 0) {
-        t.step({ line, array: nums, pointers: result >= 0 ? { mid: result } : {}, tones: result >= 0 ? { [result]: "found" } : {}, stack: [...stack], vars: { returned: result, target }, message: `A call finished and returned ${result} to the one waiting under it. Stack depth is now ${stack.length}.` });
+        t.step({ title: `Return ${result}`, line, array: nums, pointers: result >= 0 ? { mid: result } : {}, tones: result >= 0 ? { [result]: "found" } : {}, stack: [...stack], vars: { returned: result, target }, message: `A call finished and returned ${result} to the one waiting under it. Stack depth is now ${stack.length}.` });
       }
       return result;
     };

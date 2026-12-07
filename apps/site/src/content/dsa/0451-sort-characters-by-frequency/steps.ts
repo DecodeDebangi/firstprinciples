@@ -49,7 +49,7 @@ const heap: Approach<Input> = {
       const top = H.peek()!;
       const ask = t.record && asked < 1 && H.size > 1 ? (asked++, { ask: { q: `Which character comes out of the heap next?`, options: [...new Set(H.items.map((i) => i.ch))].sort((a, b) => (a === top.ch ? -1 : b === top.ch ? 1 : 0)).slice(0, 3), answer: 0 } }) : {};
       const x = H.pop()!; out += x.ch.repeat(x.n); t.op(x.n);
-      if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 7, array: [...out], trees: view(), map: countPanel(c, x.ch), vars: { popped: `${x.ch} × ${x.n}`, out: `"${out}"` }, message: `Pop "${x.ch}" (${x.n} time${x.n === 1 ? "" : "s"}) and write it ${x.n} time${x.n === 1 ? "" : "s"}.` });
+      if (t.record) t.step({ title: `Pop "${x.ch}"`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 7, array: [...out], trees: view(), map: countPanel(c, x.ch), vars: { popped: `${x.ch} × ${x.n}`, out: `"${out}"` }, message: `Pop "${x.ch}" (${x.n} time${x.n === 1 ? "" : "s"}) and write it ${x.n} time${x.n === 1 ? "" : "s"}.` });
     }
     if (t.record) t.step({ line: 8, array: [...out], map: countPanel(c), vars: { out: `"${out}"` }, done: "found", message: `"${out}". Counting is O(n); the heap orders only the d different characters: O(n + d log d).` });
   },

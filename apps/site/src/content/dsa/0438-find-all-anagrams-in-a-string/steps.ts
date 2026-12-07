@@ -50,7 +50,7 @@ const recount: Approach<Input> = {
       const have = countOf(s.slice(i, i + m)), ok = same(have, need);
       if (ok) res.push(i);
       const ask = !asked && i > 0 ? (asked = true, { ask: { q: `Window ${i} is "${s.slice(i, i + m)}". Is it a rearrangement of "${p}"?`, options: ["Yes: the counts match", "No: the counts differ"], answer: ok ? 0 : 1 } }) : {};
-      t.step({ ...ask, line: ok ? 8 : 7, array: a, range: [i, i + m - 1], tones: Object.fromEntries(Array.from({ length: m }, (_, k) => [i + k, (ok ? "found" : "compare") as Tone])), map: panel(have, need, ok ? undefined : firstDiff(have, need)), vars: { i, result: res.join(", ") || "none yet" },
+      t.step({ title: `Window at ${i}`, ...ask, line: ok ? 8 : 7, array: a, range: [i, i + m - 1], tones: Object.fromEntries(Array.from({ length: m }, (_, k) => [i + k, (ok ? "found" : "compare") as Tone])), map: panel(have, need, ok ? undefined : firstDiff(have, need)), vars: { i, result: res.join(", ") || "none yet" },
         message: ok ? `"${s.slice(i, i + m)}" has the same counts: add ${i}. Counting it cost ${m} steps, plus 26 to compare.` : `"${s.slice(i, i + m)}": the counts differ (look at '${firstDiff(have, need)}'). Counting it cost ${m} steps, plus 26 to compare.` });
     }
     t.step({ line: 9, array: a, vars: { result: res.join(", ") || "none" }, done: res.length ? "found" : "notfound",
@@ -85,14 +85,14 @@ const sliding: Approach<Input> = {
       const ok = same(have, need);
       if (ok) res.push(i);
       const ask = asks < 2 && i > 0 ? (asks++, { ask: { q: `Window ${i} is "${s.slice(i, i + m)}". Do its counts match p's?`, options: ["Yes: add its start", "No: slide on"], answer: ok ? 0 : 1 } }) : {};
-      t.step({ ...ask, line: ok ? 8 : 7, array: a, range: [i, i + m - 1], tones: Object.fromEntries(Array.from({ length: m }, (_, k) => [i + k, (ok ? "found" : "compare") as Tone])), map: panel(have, need, ok ? undefined : firstDiff(have, need)), vars: { i, result: res.join(", ") || "none yet" },
+      t.step({ title: `Window at ${i}`, ...ask, line: ok ? 8 : 7, array: a, range: [i, i + m - 1], tones: Object.fromEntries(Array.from({ length: m }, (_, k) => [i + k, (ok ? "found" : "compare") as Tone])), map: panel(have, need, ok ? undefined : firstDiff(have, need)), vars: { i, result: res.join(", ") || "none yet" },
         message: ok ? `"${s.slice(i, i + m)}" matches p's counts: add ${i}.` : `"${s.slice(i, i + m)}": the counts differ (look at '${firstDiff(have, need)}').` });
       if (i + m < a.length) {
         t.op(2);
         const out = a[i], inn = a[i + m];
         have.set(out, have.get(out)! - 1);
         have.set(inn, (have.get(inn) ?? 0) + 1);
-        t.step({ line: 11, array: a, range: [i + 1, i + m], tones: { [i]: "discard", [i + m]: "active" }, map: panel(have, need, inn), vars: { i, result: res.join(", ") || "none yet" },
+        t.step({ title: `Slide: −'${out}' +'${inn}'`, line: 11, array: a, range: [i + 1, i + m], tones: { [i]: "discard", [i + m]: "active" }, map: panel(have, need, inn), vars: { i, result: res.join(", ") || "none yet" },
           message: `Slide: '${out}' leaves (have['${out}'] − 1) and '${inn}' arrives (have['${inn}'] + 1). Two updates, however long p is.` });
       }
     }

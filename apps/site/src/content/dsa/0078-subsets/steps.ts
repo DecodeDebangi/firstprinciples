@@ -44,7 +44,7 @@ const iterative: Approach<Input> = {
         for (let c = 0; c <= result[j].length; c++) t.op(); // copying a subset costs its length, plus the new item
         result.push([...result[j], x]);
       }
-      t.step({ ...(ask.options.length > 1 ? { ask } : {}), line: 4, array: nums, pointers: { x: i }, tones: { [i]: "active" }, grid: resultGrid(result, before), vars: { x, count: result.length },
+      t.step({ title: `Add ${x} to copies`, ...(ask.options.length > 1 ? { ask } : {}), line: 4, array: nums, pointers: { x: i }, tones: { [i]: "active" }, grid: resultGrid(result, before), vars: { x, count: result.length },
         message: `Copy each of the ${before} subsets and add ${x} to the copy. The old ones are the subsets without ${x}; the new ones are those with it. ${before} → ${result.length}.` });
     });
     t.step({ line: 5, array: nums, grid: resultGrid(result), vars: { count: result.length }, done: "found",

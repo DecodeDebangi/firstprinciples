@@ -97,7 +97,7 @@ export function tankSteps({ gas, cost }: GasInput, t: T, lines: { add: number; r
     tank += net[i]; total += net[i];
     if (tank < 0) {
       const q = !asked ? (asked = true, { ask: { q: `Starting at ${start}, the tank drops to ${tank} after station ${i}. Could any station from ${start} to ${i} be the start?`, options: ["No: try starting at the next station", "Yes: try the next one in that stretch", "Only station 0"], answer: 0 } }) : {};
-      t.step({ ...q, line: lines.restart, array: net, labels: net.map((_, k) => `st ${k}`), range: [start, i], tones: { ...Object.fromEntries(Array.from({ length: i - start + 1 }, (_, k) => [start + k, "miss" as Tone])) }, vars: { start, tank, total },
+      t.step({ title: `Dry after ${i}`, ...q, line: lines.restart, array: net, labels: net.map((_, k) => `st ${k}`), range: [start, i], tones: { ...Object.fromEntries(Array.from({ length: i - start + 1 }, (_, k) => [start + k, "miss" as Tone])) }, vars: { start, tank, total },
         message: `The tank goes below 0 after station ${i}. Every station from ${start} to ${i} would arrive here with even less gas (they'd skip the surplus gathered before them), so none can be the start. Try starting at ${i + 1}, with an empty tank.` });
       start = i + 1; tank = 0;
       continue;

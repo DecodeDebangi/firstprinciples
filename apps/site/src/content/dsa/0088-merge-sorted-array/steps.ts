@@ -79,7 +79,7 @@ const fromBack: Approach<Input> = {
       if (takeA) {
         arr[k] = arr[i];
         placed.add(k);
-        t.step({ ask, line: 5, array: [...arr], pointers: ptr(), tones: { ...settled(), [i]: "discard", [k]: "found" }, badge: { at: k, text: `${arr[k]} > ${B[j]}` },
+        t.step({ title: `Move ${arr[k]}`, ask, line: 5, array: [...arr], pointers: ptr(), tones: { ...settled(), [i]: "discard", [k]: "found" }, badge: { at: k, text: `${arr[k]} > ${B[j]}` },
           grid: grid({ [`0,${j}`]: "compare" }), vars: { i, j, k }, message: `${arr[k]} > ${B[j]}: move ${arr[k]} from slot ${i} to slot ${k}.` });
         arr[i] = EMPTY;
         i--;

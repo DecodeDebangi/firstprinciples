@@ -24,7 +24,7 @@ const pairs: Approach<Input> = {
     if (t.record) t.step({ line: 2, array: nums, vars: { best }, message: "XOR every pair and keep the largest." });
     for (let i = 0; i < nums.length; i++) {
       for (let j = i + 1; j < nums.length; j++) { t.op(); if ((nums[i] ^ nums[j]) > best) { best = nums[i] ^ nums[j]; at = [i, j]; } }
-      if (t.record && i < nums.length - 1) t.step({ line: 5, array: nums, tones: { ...Object.fromEntries(nums.flatMap((_, j): [number, Tone][] => (j > i ? [[j, "compare"]] : []))), [i]: "active" }, vars: { i, best, pair: `${nums[at[0]]} xor ${nums[at[1]]}` },
+      if (t.record && i < nums.length - 1) t.step({ title: `Pairs with ${nums[i]}`, line: 5, array: nums, tones: { ...Object.fromEntries(nums.flatMap((_, j): [number, Tone][] => (j > i ? [[j, "compare"]] : []))), [i]: "active" }, vars: { i, best, pair: `${nums[at[0]]} xor ${nums[at[1]]}` },
         message: `${nums[i]} against the ${nums.length - 1 - i} number${nums.length - 1 - i === 1 ? "" : "s"} after it. Best so far: ${nums[at[0]]} xor ${nums[at[1]]} = ${best}.` });
     }
     if (t.record) t.step({ line: 6, array: nums, tones: { [at[0]]: "found", [at[1]]: "found" }, vars: { answer: best }, done: "found", message: `${best}, from ${nums[at[0]]} xor ${nums[at[1]]}. Every pair: O(n²).` });

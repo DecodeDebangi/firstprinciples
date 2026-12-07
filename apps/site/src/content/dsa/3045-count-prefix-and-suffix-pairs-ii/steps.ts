@@ -29,7 +29,7 @@ const pairs: Approach<Input> = {
     w.forEach((b, j) => {
       const hit: string[] = [];
       for (let i = 0; i < j; i++) { t.op(w[i].length * 2); if (both(w[i], b)) { total++; hit.push(w[i]); } }
-      if (t.record) t.step({ line: 6, array: w, tones: { [j]: "active", ...Object.fromEntries(w.map((x, i) => [i, x]).filter(([i, x]) => (i as number) < j && hit.includes(x as string)).map(([i]) => [i as number, "found" as Tone])) }, vars: { word: b, total },
+      if (t.record) t.step({ title: `Check "${b}"`, line: 6, array: w, tones: { [j]: "active", ...Object.fromEntries(w.map((x, i) => [i, x]).filter(([i, x]) => (i as number) < j && hit.includes(x as string)).map(([i]) => [i as number, "found" as Tone])) }, vars: { word: b, total },
         message: j === 0 ? `"${b}" is first: nothing earlier to check.` : `"${b}": checked the ${j} earlier word${j === 1 ? "" : "s"}; ${hit.length ? `${hit.map((h) => `"${h}"`).join(" and ")} both start and end it` : "none both starts and ends it"}.` });
     });
     if (t.record) t.step({ line: 7, array: w, vars: { total }, done: "found", message: `${total} pair${total === 1 ? "" : "s"}. Every pair was checked: O(n² · L).` });

@@ -66,7 +66,7 @@ const fromHalf: Approach<Input> = {
       ans[i] = (ans[h] as number) + last;
       const ask = asks < 2 && i >= 3 ? (asks++, { ask: { q: `ans[${h}] = ${ans[h]}, and ${i} is ${last ? "odd" : "even"} (i & 1 = ${last}). What is ans[${i}]?`, options: [String(ans[i]), String((ans[h] as number) + 1 - last), String((ans[h] as number) + 2)].filter((o, k, arr) => arr.indexOf(o) === k), answer: 0 } }) : {};
       done[i] = "settled";
-      t.step({ ...ask, line: 4, array: [...ans], labels: L, pointers: { "i >> 1": h, i }, tones: { ...done, [h]: "compare", [i]: "found" }, vars: { i, "i >> 1": h, "i & 1": last },
+      t.step({ title: `ans[${i}] = ${ans[i]}`, ...ask, line: 4, array: [...ans], labels: L, pointers: { "i >> 1": h, i }, tones: { ...done, [h]: "compare", [i]: "found" }, vars: { i, "i >> 1": h, "i & 1": last },
         message: `${bin(i, 4)} is ${bin(h, 4)} (that's ${h}) with a ${last} added on the end. So ans[${i}] = ans[${h}] + ${last} = ${ans[i]}.` });
     }
     t.step({ line: 5, array: [...ans], labels: L, tones: done, vars: { n }, done: "found",

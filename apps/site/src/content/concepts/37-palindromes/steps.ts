@@ -96,7 +96,7 @@ export function expandSteps(t: T, a: string[], lo: number, hi: number, opts: {
       message: lo === hi ? `A single character, '${a[lo]}', is a palindrome on its own. Try one wider on each side.` : `'${a[lo]}' = '${a[hi]}', so ${lo}..${hi}, "${a.slice(lo, hi + 1).join("")}", is a palindrome too. Try one wider.` });
     lo--; hi++;
   }
-  t.step({ line: line.end, array: a, range: [lo + 1, hi - 1], tones: {}, ...extra(lo + 1, hi - 1),
+  t.step({ title: `${lo < 0 ? "Start" : "End"} reached`, line: line.end, array: a, range: [lo + 1, hi - 1], tones: {}, ...extra(lo + 1, hi - 1),
     message: `The ${lo < 0 ? "start" : "end"} of the string is reached: "${a.slice(lo + 1, hi).join("")}" is as wide as it can get around this centre.` });
   return [lo + 1, hi - 1];
 }

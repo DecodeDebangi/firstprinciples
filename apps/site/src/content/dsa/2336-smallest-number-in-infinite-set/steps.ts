@@ -42,7 +42,7 @@ const scanUp: Approach<Input> = {
     for (const o of parseOps(ops) as Op[]) {
       if (o.kind === "pop") {
         let x = 1; t.op(); while (removed.has(x)) { t.op(); x++; } removed.add(x); out.push(x);
-        if (t.record) t.step({ line: 8, array: [], grid: strip(removed, { [`0,${x - 1}`]: "found" }), map: results(out), vars: { op: "pop", returned: x }, message: `pop: count up from 1 past ${x - 1} taken number${x - 1 === 1 ? "" : "s"}; ${x} is the smallest still in. Take it out.` });
+        if (t.record) t.step({ title: `pop: ${x}`, line: 8, array: [], grid: strip(removed, { [`0,${x - 1}`]: "found" }), map: results(out), vars: { op: "pop", returned: x }, message: `pop: count up from 1 past ${x - 1} taken number${x - 1 === 1 ? "" : "s"}; ${x} is the smallest still in. Take it out.` });
       } else {
         t.op(); const had = removed.delete(o.x);
         if (t.record) t.step({ line: 10, array: [], grid: strip(removed, had ? { [`0,${o.x - 1}`]: "found" } : {}), map: results(out), vars: { op: `add ${o.x}` }, message: had ? `add ${o.x}: put it back.` : `add ${o.x}: it was never taken out, so nothing changes.` });
@@ -82,12 +82,12 @@ const heap: Approach<Input> = {
         const ask = t.record && asked < 1 && fromHeap ? (asked++, { ask: { q: `The heap holds ${H.items.map((i) => i.val).join(", ")}, and next is ${next}. What does pop return?`, options: [...new Set([String(H.peek()!.val), String(next), String(Math.max(...H.items.map((i) => i.val)))])], answer: 0 } }) : {};
         if (fromHeap) { x = H.pop()!.val; inHeap.delete(x); } else { t.op(); x = next++; }
         out.push(x);
-        if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: fromHeap ? 8 : 10, array: [], grid: strip(removed(), { [`0,${x - 1}`]: "found" }), trees: view(), map: results(out), vars: { op: "pop", returned: x, next },
+        if (t.record) t.step({ title: `pop: ${x}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: fromHeap ? 8 : 10, array: [], grid: strip(removed(), { [`0,${x - 1}`]: "found" }), trees: view(), map: results(out), vars: { op: "pop", returned: x, next },
           message: fromHeap ? `pop: the heap has a number that came back, ${x}, smaller than next: return it.` : `pop: the heap is empty, so return next, ${x}, and move next on to ${next}.` });
       } else {
         t.op(); const push = o.x < next && !inHeap.has(o.x);
         if (push) { H.push({ id: `h${o.x}`, val: o.x }); inHeap.add(o.x); }
-        if (t.record) t.step({ line: 13, array: [], grid: strip(removed(), push ? { [`0,${o.x - 1}`]: "found" } : {}), trees: view(), map: results(out), vars: { op: `add ${o.x}`, next },
+        if (t.record) t.step({ title: `add ${o.x}`, line: 13, array: [], grid: strip(removed(), push ? { [`0,${o.x - 1}`]: "found" } : {}), trees: view(), map: results(out), vars: { op: `add ${o.x}`, next },
           message: push ? `add ${o.x}: it's below next and not in the heap, so it goes into the heap.` : o.x >= next ? `add ${o.x}: it's ≥ next, so it was never taken out. Nothing to do.` : `add ${o.x}: it's already back in the heap. Nothing to do.` });
       }
     }

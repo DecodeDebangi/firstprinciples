@@ -39,7 +39,7 @@ const pairs: Approach<Input> = {
         const ss = a[i] === a[j], st = w[i] === w[j], bad = ss !== st;
         const ask = !asked && (bad || (ss && st))
           ? (asked = true, { ask: { q: `Positions ${i} and ${j}: s has '${a[i]}' and '${a[j]}', t has '${w[i]}' and '${w[j]}'. Do they agree?`, options: ["Yes: both repeat, or both differ", "No: only one of them repeats"], answer: bad ? 1 : 0 } }) : {};
-        t.step({ ...ask, line: bad ? 7 : 6, array: a, labels, pointers: { i, j }, tones: { [i]: bad ? "miss" : "compare", [j]: bad ? "miss" : "compare" }, vars: { i, j, sameS: ss, sameT: st },
+        t.step({ title: `Positions ${i}, ${j}`, ...ask, line: bad ? 7 : 6, array: a, labels, pointers: { i, j }, tones: { [i]: bad ? "miss" : "compare", [j]: bad ? "miss" : "compare" }, vars: { i, j, sameS: ss, sameT: st },
           ...(bad ? { done: "notfound" as const } : {}),
           message: bad
             ? `s[${i}] ${ss ? "=" : "≠"} s[${j}], but t[${i}] ${st ? "=" : "≠"} t[${j}]. The shapes differ: return false.`

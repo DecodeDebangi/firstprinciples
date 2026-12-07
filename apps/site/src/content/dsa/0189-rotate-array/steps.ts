@@ -63,7 +63,7 @@ const extraArray: Approach<Input> = {
       const to = (i + k) % n;
       out[to] = a[i];
       const ask = !asked && i + k >= n ? (asked = true, { ask: { q: `nums[${i}] = ${a[i]}. Where does it go: (${i} + ${k}) % ${n} = ?`, options: [String(to), String(i + k), String(i)].filter((o, q, arr) => arr.indexOf(o) === q), answer: 0 } }) : {};
-      t.step({ ...("ask" in ask && (ask as { ask: { options: string[] } }).ask.options.length > 1 ? ask : {}), line: 5, array: [...a], pointers: { i }, tones: { [i]: "active" }, grid: grid(to), vars: { i, "new place": to },
+      t.step({ title: `nums[${i}] → ${to}`, ...("ask" in ask && (ask as { ask: { options: string[] } }).ask.options.length > 1 ? ask : {}), line: 5, array: [...a], pointers: { i }, tones: { [i]: "active" }, grid: grid(to), vars: { i, "new place": to },
         message: `nums[${i}] = ${a[i]} goes to (${i} + ${k}) % ${n} = ${to}.${i + k >= n ? " It wrapped round past the end." : ""}` });
     }
     for (let i = 0; i < n; i++) { t.op(); a[i] = out[i] as number; }
@@ -101,7 +101,7 @@ const reversals: Approach<Input> = {
     if (k === 0) { t.step({ line: 3, array: [...a], tones: all(n), vars: { k }, done: "found", message: "k % n is 0: nothing to do." }); return; }
     const A = Object.fromEntries(Array.from({ length: k }, (_, i) => [i, "side-a" as Tone])), B = Object.fromEntries(Array.from({ length: n - k }, (_, i) => [k + i, "side-b" as Tone]));
     reverse(t, a, 0, n - 1, 4, "the whole array", {});
-    t.step({ line: 4, array: [...a], tones: { ...A, ...B }, vars: { k },
+    t.step({ title: "Reverse everything", line: 4, array: [...a], tones: { ...A, ...B }, vars: { k },
       message: `Now the last ${k} values are at the front, and the others after them: the right groups, but each one backwards.` });
     reverse(t, a, 0, k - 1, 5, `the first ${k}`, B);
     reverse(t, a, k, n - 1, 6, `the last ${n - k}`, A);

@@ -93,7 +93,7 @@ const circular: Approach<Input> = {
       const q = !asked && lap2 && top0 !== null ? (asked = true, { ask: { q: `Second lap: ${x} (index ${k}) comes round again, and ${a[top0]} (index ${top0}) is waiting on top. What happens?`, options: ["It answers the waiting value, and isn't pushed", "It's pushed again to wait", "Nothing: the second lap only reads"], answer: 0 } }) : {};
       if (!lap2) st.push(i);
       const msg = got.length ? `${x} > ${got.map((j) => a[j]).join(" and ")}: ${got.map((j) => `index ${j}'s next greater is ${x}`).join(", ")}.` : top0 === null ? `Nothing is waiting yet.` : `${x} isn't bigger than ${a[top0]} on top, so it answers nothing.`;
-      t.step({ ...q, line: got.length ? 8 : 10, array: a, pointers: { [lap2 ? "lap 2" : "i"]: k }, tones: { ...waiting(st), ...Object.fromEntries(got.map((j) => [j, "found" as Tone])), [k]: lap2 ? "compare" : "active" },
+      t.step({ title: `Index ${k}${lap2 ? " (lap 2)" : ""}`, ...q, line: got.length ? 8 : 10, array: a, pointers: { [lap2 ? "lap 2" : "i"]: k }, tones: { ...waiting(st), ...Object.fromEntries(got.map((j) => [j, "found" as Tone])), [k]: lap2 ? "compare" : "active" },
         grid: grid(Object.fromEntries(got.map((j) => [`0,${j}`, "found" as Tone]))), stack: fr(), stackTitle: "waiting (top first)", vars: { i, "i mod n": k, x },
         message: lap2 ? `Lap 2, index ${k}: ${msg} Nothing is pushed on this lap.` : `${msg} Push index ${k} to wait.` });
     }
@@ -136,7 +136,7 @@ const histogram: Approach<Input> = {
         const q = !asked && w > 1 ? (asked = true, { ask: { q: `Bar ${j} (height ${h[j]}) is popped by ${i < n ? `bar ${i} (height ${x})` : "the end"}${st.length ? `, and bar ${st[st.length - 1]} is now on top` : ", and the stack is now empty"}. How wide is its rectangle?`, options: [...new Set([`${w}`, `${i - j}`, "1"])], answer: 0 } }) : {};
         const better = area > best;
         if (better) { best = area; bestAt = [left, i - 1]; }
-        t.step({ ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 9, array: h, pointers: i < n ? { i } : {}, range: [left, i - 1],
+        t.step({ title: `Pop bar ${j}`, ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 9, array: h, pointers: i < n ? { i } : {}, range: [left, i - 1],
           tones: { ...waiting(st), [j]: better ? "found" : "compare", ...(i < n ? { [i]: "active" } : {}) }, badge: { at: j, text: `${h[j]} × ${w} = ${area}` },
           stack: fr(), stackTitle: "bars (top first)", vars: { i, popped: j, left, width: w, area, best },
           message: `${i < n ? `${x} ≤ ${h[j]}` : "The end acts as a bar of height 0"}: pop bar ${j}. ${st.length ? `Bar ${left - 1} under it is shorter, so the rectangle starts at ${left}` : "Nothing under it is shorter, so it reaches back to 0"} and ends at ${i - 1}: ${h[j]} × ${w} = ${area}.${better ? " The best so far." : ` Not better than ${best}.`}` });

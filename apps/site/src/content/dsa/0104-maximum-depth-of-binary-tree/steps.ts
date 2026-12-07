@@ -35,7 +35,7 @@ const recursive: Approach<Input> = {
       const n = by.get(id)!;
       t.op();
       stack.push(`maxDepth(${n.val})`);
-      t.step({ line: 4, array: [], trees: view({ ...settled(), [id]: "active" }, id), stack: [...stack], vars: { node: n.val },
+      t.step({ title: `Left of ${n.val}`, line: 4, array: [], trees: view({ ...settled(), [id]: "active" }, id), stack: [...stack], vars: { node: n.val },
         message: `At ${n.val}: first find the depth of its left subtree.` });
       const l = go(n.left);
       const r = go(n.right);

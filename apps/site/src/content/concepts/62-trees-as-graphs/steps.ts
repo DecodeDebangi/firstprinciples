@@ -63,7 +63,7 @@ function pathDistances(mode: "k" | "time"): Approach<StartInput> {
         if (mode === "k" && d === k) out.push(v(tr, x));
         best = Math.max(best, d);
         const hit = mode === "k" ? d === k : d === best;
-        t.step({ line: mode === "k" ? (d === k ? 9 : 8) : 8, array: [], trees: view(tr, { ...Object.fromEntries(xp.map((p) => [p, "compare" as Tone])), [s]: "active", [x]: hit ? "found" : "visited" }, notes, x), vars: mode === "k" ? { node: v(tr, x), distance: d, found: out.join(", ") || "none" } : { node: v(tr, x), distance: d, best },
+        t.step({ title: `Distance to ${v(tr, x)}`, line: mode === "k" ? (d === k ? 9 : 8) : 8, array: [], trees: view(tr, { ...Object.fromEntries(xp.map((p) => [p, "compare" as Tone])), [s]: "active", [x]: hit ? "found" : "visited" }, notes, x), vars: mode === "k" ? { node: v(tr, x), distance: d, found: out.join(", ") || "none" } : { node: v(tr, x), distance: d, best },
           message: `${v(tr, x)}: its root path shares ${shared} node${shared === 1 ? "" : "s"} with ${start}'s, so the distance is ${sp.length - shared} up + ${xp.length - shared} down = ${d}.${mode === "k" ? (d === k ? " Exactly k: keep it." : "") : ""} That meant searching from the root again.` });
       }
       t.step({ line: mode === "k" ? 10 : 9, array: [], trees: view(tr, mode === "k" ? Object.fromEntries(tr.nodes.filter((n) => out.includes(n.val as number)).map((n) => [n.id, "found" as Tone])) : {}, notes), vars: mode === "k" ? { answer: out.join(", ") || "none" } : { answer: best }, done: "found",
@@ -157,7 +157,7 @@ export const goodPaths: Approach<RootInput> = {
       const top = Math.max(...p.map((q) => v(tr, q))), good = top <= v(tr, x);
       if (good) count++;
       tones[x] = good ? "found" : "miss";
-      t.step({ line: good ? 6 : 5, array: [], trees: view(tr, { ...tones, ...Object.fromEntries(p.slice(0, -1).map((q) => [q, "compare" as Tone])) }, {}, x), vars: { node: v(tr, x), "path max": top, count },
+      t.step({ title: `${v(tr, x)}: ${good ? "good" : "not good"}`, line: good ? 6 : 5, array: [], trees: view(tr, { ...tones, ...Object.fromEntries(p.slice(0, -1).map((q) => [q, "compare" as Tone])) }, {}, x), vars: { node: v(tr, x), "path max": top, count },
         message: good ? `${v(tr, x)}: nothing above it is bigger (the largest is ${top}). Good.` : `${v(tr, x)}: ${top} above it is bigger. Not good.` });
     }
     t.step({ line: 7, array: [], trees: view(tr, tones), vars: { count }, done: "found", message: `${count} good node${count === 1 ? "" : "s"}. But each node re-read its whole path from the root: O(n · h).` });

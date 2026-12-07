@@ -26,7 +26,7 @@ const pairs: Approach<Input> = {
     if (t.record) t.step({ line: 2, array: [], trees: viewOf(tr), vars: { best: "∞" }, message: "The direct way ignores the order: compare every value with every other and keep the smallest gap." });
     ids.forEach((a, i) => {
       for (let j = i + 1; j < ids.length; j++) { t.op(); const d = Math.abs(num(tr.by.get(a)!) - num(tr.by.get(ids[j])!)); if (d < best) { best = d; bestPair = [a, ids[j]]; } }
-      if (t.record && i < ids.length - 1) t.step({ line: 5, array: [], trees: viewOf(tr, { ...Object.fromEntries(ids.slice(i + 1).map((x) => [x, "compare" as Tone])), [a]: "active", [bestPair[0]]: "found", [bestPair[1]]: "found" }), vars: { node: num(tr.by.get(a)!), compared: ids.length - 1 - i, best },
+      if (t.record && i < ids.length - 1) t.step({ title: `Pairs with ${num(tr.by.get(a)!)}`, line: 5, array: [], trees: viewOf(tr, { ...Object.fromEntries(ids.slice(i + 1).map((x) => [x, "compare" as Tone])), [a]: "active", [bestPair[0]]: "found", [bestPair[1]]: "found" }), vars: { node: num(tr.by.get(a)!), compared: ids.length - 1 - i, best },
         message: `Compare ${num(tr.by.get(a)!)} with the ${ids.length - 1 - i} value${ids.length - 1 - i === 1 ? "" : "s"} after it. Smallest gap so far: ${best}, between ${num(tr.by.get(bestPair[0])!)} and ${num(tr.by.get(bestPair[1])!)}.` });
     });
     if (t.record) t.step({ line: 6, array: [], trees: viewOf(tr, { [bestPair[0]]: "found", [bestPair[1]]: "found" }), vars: { answer: best }, done: "found",

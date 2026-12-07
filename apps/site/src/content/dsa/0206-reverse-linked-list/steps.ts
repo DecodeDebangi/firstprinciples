@@ -55,7 +55,7 @@ const copyRebuild: Approach<Input> = {
     for (let i = 0; i < vals.length; i++) {
       t.op();
       copied.push(String(vals[i]));
-      t.step({ line: 4, array: [], lists: [{ label: "head", ...row(vals, next, { head: nid(i) }, { [nid(i)]: "compare" }) }], stack: [...copied], stackTitle: "vals",
+      t.step({ title: `Copy ${vals[i]}`, line: 4, array: [], lists: [{ label: "head", ...row(vals, next, { head: nid(i) }, { [nid(i)]: "compare" }) }], stack: [...copied], stackTitle: "vals",
         vars: { copied: copied.length }, message: `Copy ${vals[i]} into vals and move to the next node.` });
     }
     const built: number[] = [];
@@ -69,7 +69,7 @@ const copyRebuild: Approach<Input> = {
     for (let k = vals.length - 1; k >= 0; k--) {
       t.op();
       built.push(vals[k]);
-      t.step({ line: 8, array: [], lists: [{ label: "head", ...row(vals, next, {}) }, out({ [`m${built.length - 1}`]: "active" })], stack: [...copied], stackTitle: "vals",
+      t.step({ title: `New node ${vals[k]}`, line: 8, array: [], lists: [{ label: "head", ...row(vals, next, {}) }, out({ [`m${built.length - 1}`]: "active" })], stack: [...copied], stackTitle: "vals",
         vars: { copied: copied.length }, message: `Create a new node ${vals[k]} and hang it off tail.` });
     }
     t.step({ line: 10, array: [], lists: [{ label: "head", ...row(vals, next, {}) }, out(Object.fromEntries(built.map((_, k) => [`m${k}`, "settled" as const])))],
@@ -151,7 +151,7 @@ const recursive: Approach<Input> = {
         stack.pop();
         return id;
       }
-      t.step({ line: 4, array: [], lists: [row(vals, next, { head: id }, { [id]: "active" })], stack: [...stack], vars: { head: v(id) },
+      t.step({ title: `Reverse after ${v(id)}`, line: 4, array: [], lists: [row(vals, next, { head: id }, { [id]: "active" })], stack: [...stack], vars: { head: v(id) },
         message: `First reverse everything after ${v(id)}. This call waits on the stack.` });
       const newHead = go(i + 1);
       const nx = nid(i + 1);

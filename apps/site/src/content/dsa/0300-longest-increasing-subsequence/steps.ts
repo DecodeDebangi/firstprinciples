@@ -65,7 +65,7 @@ const tails: Approach<Input> = {
       const grow = lo === tl.length, old = tl[lo];
       const ask = !asked && tl.length > 1 ? (asked = true, { ask: { q: `tails is ${tl.join(", ")} and the next number is ${x}. What happens?`, options: grow ? [`Append ${x}`, `Replace ${tl[tl.length - 1]}`] : [`Replace ${old} with ${x}`, `Append ${x}`], answer: 0 } }) : {};
       if (grow) tl.push(x); else tl[lo] = x;
-      t.step({ ...ask, line: grow ? 6 : 8, array: [...tl], pointers: { k: lo }, tones: { [lo]: grow ? "found" : "active" }, grid: { title: "nums", rows: [nums], tones: { [`0,${i}`]: "active" } }, vars: { x, k: lo, length: tl.length },
+      t.step({ title: `Place ${x}`, ...ask, line: grow ? 6 : 8, array: [...tl], pointers: { k: lo }, tones: { [lo]: grow ? "found" : "active" }, grid: { title: "nums", rows: [nums], tones: { [`0,${i}`]: "active" } }, vars: { x, k: lo, length: tl.length },
         message: grow && tl.length === 1 ? `tails is empty, so ${x} starts a run of length 1.` : grow ? `${x} is bigger than every ending in tails${tl.length > 1 ? ` (the last was ${tl[tl.length - 2]})` : ""}: it extends the longest run. Append it; runs of length ${tl.length} now exist.` : `${x} beats ending ${old} for runs of length ${lo + 1}: a run of that length can end with ${x} instead, which leaves more room. Replace ${old}.` });
     });
     t.step({ line: 9, array: [...tl], grid: { title: "nums", rows: [nums] }, vars: { answer: tl.length }, done: "found",

@@ -87,7 +87,7 @@ const buildRows: Approach<Input> = {
           message: `row[${c}] = ${prev[c - 1]} + ${prev[c]} = ${row[c]}: the two numbers just above it. One addition.` });
       }
       rows.push(row as number[]);
-      t.step({ line: 8, array: [...row], tones: Object.fromEntries(row.map((_, k) => [k, "found" as const])), grid: { title: TITLE, rows: [...rows] },
+      t.step({ title: `Row ${r} done`, line: 8, array: [...row], tones: Object.fromEntries(row.map((_, k) => [k, "found" as const])), grid: { title: TITLE, rows: [...rows] },
         vars: { r, c: null }, message: `Row ${r} is done and becomes "the row above" for the next one.` });
     }
     t.step({ line: 9, array: rows[rows.length - 1], grid: { title: TITLE, rows }, vars: { r: null, c: null }, done: "found",

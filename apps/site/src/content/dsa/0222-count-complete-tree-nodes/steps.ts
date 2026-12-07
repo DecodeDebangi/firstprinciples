@@ -64,13 +64,13 @@ const countFast: Approach<Input> = {
       for (let x: string | null = id; x; x = tr.by.get(x)!.left) { t.op(); L.push(x); }
       for (let x: string | null = id; x; x = tr.by.get(x)!.right) { t.op(); R.push(x); }
       const l = L.length, r = R.length;
-      if (t.record) t.step({ line: 5, array: [], trees: view(tr, { ...done, ...tone(L, "side-a"), ...tone(R, "compare"), [id]: "active" }, notes, id), vars: { node: n.val, l, r },
+      if (t.record) t.step({ title: `Edges of ${n.val}`, line: 5, array: [], trees: view(tr, { ...done, ...tone(L, "side-a"), ...tone(R, "compare"), [id]: "active" }, notes, id), vars: { node: n.val, l, r },
         message: `From ${n.val}, going only left passes ${l} node${l === 1 ? "" : "s"}; going only right passes ${r}.` });
       if (l === r) {
         const size = 2 ** l - 1, sub = all(tr, id);
         const q = t.record && asked < 2 && l > 1 ? (asked++, { ask: { q: `Both edges from ${n.val} are ${l} long. How many nodes are in its subtree?`, options: [String(size), String(2 ** l), String(l * l + 1)], answer: 0 } }) : {};
         Object.assign(done, tone(sub, "found")); notes[id] = `${size}`;
-        if (t.record) t.step({ ...q, line: 7, array: [], trees: view(tr, { ...done }, notes, id), vars: { node: n.val, l, r, size },
+        if (t.record) t.step({ title: `Perfect at ${n.val}`, ...q, line: 7, array: [], trees: view(tr, { ...done }, notes, id), vars: { node: n.val, l, r, size },
           message: l === 1 ? `Equal: ${n.val} is a leaf, so its subtree is just 1 node.` : `Equal, so the subtree at ${n.val} is perfect: its ${l} full levels hold 1 + 2 + … = 2^${l} − 1 = ${size} nodes, counted without visiting them.` });
         return size;
       }

@@ -155,7 +155,7 @@ function update(node, i, val)
           t.op();
           const s = path[k], old = s.sum;
           s.sum = s.lo === s.hi ? o.v : s.left!.sum + s.right!.sum;
-          if (t.record) t.step({ line: s.lo === s.hi ? 20 : 26, array: [], grid: numsGrid(a, { [`0,${o.i}`]: "found" }), trees: view({ ...Object.fromEntries(path.slice(0, k).map((p) => [p.id, "compare" as Tone])), ...Object.fromEntries(path.slice(k + 1).map((p) => [p.id, "settled" as Tone])), [s.id]: "active" }, s.id), vars: { op: opText(o), node: `${s.lo}–${s.hi}`, sum: `${old} → ${s.sum}`, answers: answers(out) },
+          if (t.record) t.step({ title: s.lo === s.hi ? `Leaf ${o.i}` : `Update ${s.lo}–${s.hi}`, line: s.lo === s.hi ? 20 : 26, array: [], grid: numsGrid(a, { [`0,${o.i}`]: "found" }), trees: view({ ...Object.fromEntries(path.slice(0, k).map((p) => [p.id, "compare" as Tone])), ...Object.fromEntries(path.slice(k + 1).map((p) => [p.id, "settled" as Tone])), [s.id]: "active" }, s.id), vars: { op: opText(o), node: `${s.lo}–${s.hi}`, sum: `${old} → ${s.sum}`, answers: answers(out) },
             message: s.lo === s.hi ? `The leaf for position ${o.i} becomes ${o.v}.` : `${s.lo}–${s.hi} adds up its two children again: ${s.left!.sum} + ${s.right!.sum} = ${s.sum}.` });
         }
       }

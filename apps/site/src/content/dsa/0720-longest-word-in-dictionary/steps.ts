@@ -44,7 +44,7 @@ const prefixSet: Approach<Input> = {
       const ok = !missing, wins = ok && better(w, best);
       const ask = !asked && w.length > 2 ? (asked = true, { ask: { q: `Can "${w}" be built one letter at a time?`, options: [missing ? `No: "${missing}" isn't a word` : "Yes: every beginning is a word", missing ? "Yes: every beginning is a word" : "No: a beginning is missing"], answer: 0 } }) : {};
       if (wins) best = w;
-      t.step({ ...ask, line: missing ? 8 : wins ? 11 : 10, array: ws, pointers: { w: i }, tones: { [i]: missing ? "miss" : wins ? "found" : "compare" }, vars: { w, best: `"${best}"` },
+      t.step({ title: `Check "${w}"`, ...ask, line: missing ? 8 : wins ? 11 : 10, array: ws, pointers: { w: i }, tones: { [i]: missing ? "miss" : wins ? "found" : "compare" }, vars: { w, best: `"${best}"` },
         message: missing ? `"${w}" can't be built: "${missing}" isn't in the list.` : wins ? `Every beginning of "${w}" is a word, and it beats the best so far: best = "${w}".` : `"${w}" can be built, but it isn't better than "${best}".` });
     });
     t.step({ line: 12, array: ws, vars: { best: `"${best}"` }, done: "found",

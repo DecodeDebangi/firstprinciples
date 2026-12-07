@@ -64,7 +64,7 @@ const keys: Approach<Input> = {
     words.forEach((w, i) => {
       const made: string[] = [];
       for (let k = 0; k <= w.length; k++) { const key = w.slice(k) + "#" + w; made.push(key); for (let j = 1; j <= key.length; j++) { t.op(); store.set(key.slice(0, j), i); } const at = keyList.findIndex(([x]) => x === key); if (at >= 0) keyList[at][1] = i; else keyList.push([key, i]); }
-      if (t.record) t.step({ line: 7, array: words, tones: { [i]: "active" }, map: { title: "keys in the trie → index", entries: keyList.map(([k, v]) => [k, String(v)] as [string, string]) }, vars: { word: w, keys: made.length },
+      if (t.record) t.step({ title: `Add "${w}"`, line: 7, array: words, tones: { [i]: "active" }, map: { title: "keys in the trie → index", entries: keyList.map(([k, v]) => [k, String(v)] as [string, string]) }, vars: { word: w, keys: made.length },
         message: `"${w}" (position ${i}) adds ${made.length} keys: ${made.join(", ")}. Every node on their paths records index ${i}; later words overwrite it, so a node always holds the largest index that reaches it.` });
     });
     for (const q of qs) {

@@ -190,7 +190,7 @@ export const trimRec: Approach<RangeInput> = {
         const dropped = [id, ...subtree(tr, kind === "low" ? n.left : n.right)];
         dropped.forEach((d) => (gone[d] = "discard"));
         const next = kind === "low" ? n.right : n.left;
-        t.step({ ...q, line: kind === "low" ? 5 : 7, array: [], trees: viewOf(tr, { ...gone, ...(next ? { [next]: "active" } : {}) }, { node: id }), vars: { x },
+        t.step({ title: `Trim ${x}`, ...q, line: kind === "low" ? 5 : 7, array: [], trees: viewOf(tr, { ...gone, ...(next ? { [next]: "active" } : {}) }, { node: id }), vars: { x },
           message: kind === "low" ? `${x} < ${low}: ${x} and its left subtree are all too small. Drop ${dropped.length === 1 ? "it" : `those ${dropped.length} nodes`} without looking inside, and put the trimmed right subtree in ${x}'s place.` : `${x} > ${high}: ${x} and its right subtree are all too big. Drop ${dropped.length === 1 ? "it" : `those ${dropped.length} nodes`} without looking inside, and put the trimmed left subtree in ${x}'s place.` });
         go(next, attach);
         return;
@@ -328,7 +328,7 @@ export const rangePrune: Approach<RangeInput> = {
       const skipped = kind === "low" ? subtree(tr, n.left) : kind === "high" ? subtree(tr, n.right) : [];
       skipped.forEach((s) => (tones[s] = "discard"));
       tones[id] = kind === "in" ? "found" : "visited";
-      t.step({ ...q, line: kind === "low" ? 5 : kind === "high" ? 7 : 8, array: [], trees: viewOf(tr, { ...tones }, { node: id }), vars: { x, sum },
+      t.step({ title: `Visit ${x}`, ...q, line: kind === "low" ? 5 : kind === "high" ? 7 : 8, array: [], trees: viewOf(tr, { ...tones }, { node: id }), vars: { x, sum },
         message: kind === "in" ? `${x} is in range: add it (sum ${sum}) and visit both sides.` : `${x} ${kind === "low" ? `< ${low}: its left subtree is even smaller` : `> ${high}: its right subtree is even bigger`}${skipped.length ? `, so ${skipped.length} node${skipped.length === 1 ? " is" : "s are"} skipped unseen` : ""}.` });
       if (kind === "low") go(n.right);
       else if (kind === "high") go(n.left);
@@ -361,7 +361,7 @@ export const greaterEach: Approach<RootInput> = {
       old.forEach(() => t.op());
       const s = old.filter((y) => y >= x).reduce((a, b) => a + b, 0);
       notes[id] = String(s); done.push(id);
-      t.step({ line: 4, array: [], trees: viewOf(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, { node: id }, notes), vars: { x, "new value": s },
+      t.step({ title: `Sum for ${x}`, line: 4, array: [], trees: viewOf(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, { node: id }, notes), vars: { x, "new value": s },
         message: `${x}: add up ${old.filter((y) => y >= x).join(" + ")} = ${s}. That reads all ${old.length} values again.` });
     }
     tr.nodes.forEach((n) => (n.val = Number(notes[n.id])));
@@ -393,7 +393,7 @@ function walk(node)  // right, node, left
       const x = num(n);
       const q = asked < 2 ? (asked++, { ask: { q: `The running total is ${total} and this node holds ${x}. What's its new value?`, options: [...new Set([String(total + x), String(total), String(x)])], answer: 0 } }) : {};
       total += x; n.val = total; done.push(id);
-      t.step({ ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: viewOf(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, { node: id }), vars: { old: x, total },
+      t.step({ title: `Add ${x}`, ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 10, array: [], trees: viewOf(tr, { ...Object.fromEntries(done.map((d) => [d, "settled" as Tone])), [id]: "found" }, { node: id }), vars: { old: x, total },
         message: `Everything bigger than ${x} has been added already. Add ${x}: the total is ${total}, which becomes its new value.` });
       go(n.left);
     };

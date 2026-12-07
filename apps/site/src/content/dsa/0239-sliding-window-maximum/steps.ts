@@ -67,7 +67,7 @@ const deque: Approach<Input> = {
       let left = false; if (dq[0] <= i - k) { dq.shift(); left = true; }
       if (i >= k - 1) out.push(nums[dq[0]]);
       const ask = t.record && asked < 1 && gone.length ? (asked++, { ask: { q: `${nums[i]} arrives; ${gone.join(", ")} at the back ${gone.length === 1 ? "is" : "are"} no bigger. Can ${gone.length === 1 ? "it" : "they"} ever be a window's maximum?`, options: ["No: the newer, bigger value outlasts them", "Yes, in a later window"], answer: 0 } }) : {};
-      if (t.record) t.step({ ...ask, line: i >= k - 1 ? 11 : 7, array: nums, range: [Math.max(0, i - k + 1), i], tones: { [i]: "active" }, grid: g(), vars: { i, out: list(out) },
+      if (t.record) t.step({ title: `Add ${nums[i]}`, ...ask, line: i >= k - 1 ? 11 : 7, array: nums, range: [Math.max(0, i - k + 1), i], tones: { [i]: "active" }, grid: g(), vars: { i, out: list(out) },
         message: `${gone.length ? `${nums[i]} pushes out ${gone.join(", ")} from the back. ` : ""}Add ${nums[i]}.${left ? " The front left the window: remove it." : ""}${i >= k - 1 ? ` Maximum: ${nums[dq[0]]}, at the front.` : ""}` });
     }
     if (t.record) t.step({ line: 12, array: nums, grid: g(), vars: { out: list(out) }, done: "found", message: `${list(out)}. Each position enters and leaves the deque once: O(n), and the deque holds at most k positions.` });

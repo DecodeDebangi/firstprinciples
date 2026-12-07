@@ -82,7 +82,7 @@ function deserialize(vals)
       const n = tr.by.get(id)!;
       out.push(String(n.val)); st.written[id] = "visited";
       q.push(n.left, n.right);
-      t.step({ line: 8, array: [], trees: st.trees({ [id]: "found" }, id), grid: tokGrid(out, "tokens", out.length - 1), vars: { tokens: out.length },
+      t.step({ title: `Write ${n.val}`, line: 8, array: [], trees: st.trees({ [id]: "found" }, id), grid: tokGrid(out, "tokens", out.length - 1), vars: { tokens: out.length },
         message: `Write ${n.val}, then queue its children${n.left || n.right ? "" : ", both missing"}. Missing children become # when their turn comes.` });
     }
     t.step({ line: 11, array: [], trees: st.trees(), grid: tokGrid(out, "tokens"), vars: { tokens: out.length },
@@ -102,7 +102,7 @@ function deserialize(vals)
       }
       const opts = [`${out[i] === "#" ? "nothing" : out[i]} on the left, ${out[i + 1] === "#" ? "nothing" : out[i + 1]} on the right`, `${out[i + 1] === "#" ? "nothing" : out[i + 1]} on the left, ${out[i] === "#" ? "nothing" : out[i]} on the right`];
       const qz = asked < 2 && opts[0] !== opts[1] ? (asked++, { ask: { q: `The next two tokens are ${out[i]} and ${out[i + 1]}, and ${pv} is at the front of the queue. What does ${pv} get?`, options: opts, answer: 0 } }) : {};
-      t.step({ ...qz, line: 25, array: [], trees: st.trees({}, null, Object.fromEntries(made.map((m) => [m, "found" as Tone])), id), grid: { title: "tokens", rows: [out], dense: out.length > 11, tones: { [`0,${i}`]: "active", [`0,${i + 1}`]: "active" } }, vars: { i },
+      t.step({ title: `Children of ${pv}`, ...qz, line: 25, array: [], trees: st.trees({}, null, Object.fromEntries(made.map((m) => [m, "found" as Tone])), id), grid: { title: "tokens", rows: [out], dense: out.length > 11, tones: { [`0,${i}`]: "active", [`0,${i + 1}`]: "active" } }, vars: { i },
         message: `${pv} takes the next two tokens as its children: ${out[i] === "#" ? "no left child" : `left ${out[i]}`}, ${out[i + 1] === "#" ? "no right child" : `right ${out[i + 1]}`}.${made.length ? " New nodes join the queue to collect their own children later." : ""}` });
       i += 2;
     }
@@ -140,7 +140,7 @@ function deserialize(vals)  // read in order
       if (!id) { out.push("#"); return; }
       const n = tr.by.get(id)!;
       out.push(String(n.val)); st.written[id] = "visited";
-      t.step({ line: 5, array: [], trees: st.trees({ [id]: "found" }, id), grid: tokGrid(out, "tokens", out.length - 1), vars: { tokens: out.length },
+      t.step({ title: `Write ${n.val}`, line: 5, array: [], trees: st.trees({ [id]: "found" }, id), grid: tokGrid(out, "tokens", out.length - 1), vars: { tokens: out.length },
         message: `Write ${n.val}, then its whole left subtree, then its right.${!n.left && !n.right ? " Both children are missing: two #s follow." : ""}` });
       ser(n.left); ser(n.right);
     };
@@ -209,7 +209,7 @@ function deserialize(vals, lo, hi)  // −∞ to ∞
       const pv = parent ? st.rebuilt.find((n) => n.id === parent)!.val : null;
       if (v < lo || v > hi) {
         const qz = asked < 3 && parent ? (asked++, { ask: { q: `Building ${pv}'s ${side} child, whose values must be between ${fmt(lo)} and ${fmt(hi)}. The next value is ${v}. What happens?`, options: [`${v} doesn't fit: ${pv} has no ${side} child`, `${v} becomes ${pv}'s ${side} child`], answer: 0 } }) : {};
-        t.step({ ...qz, line: 11, array: [], trees: st.trees({}, null, {}, parent), grid: tokGrid(out, "tokens", i, "miss"), vars: { lo: fmt(lo), hi: fmt(hi), next: v },
+        t.step({ title: `Not under ${pv}`, ...qz, line: 11, array: [], trees: st.trees({}, null, {}, parent), grid: tokGrid(out, "tokens", i, "miss"), vars: { lo: fmt(lo), hi: fmt(hi), next: v },
           message: `${pv}'s ${side} subtree only holds values between ${fmt(lo)} and ${fmt(hi)}, and ${v} isn't one: it belongs further up. ${pv} has no ${side} child${side === "left" ? "" : " here"}.` });
         return null;
       }

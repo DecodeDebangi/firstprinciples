@@ -74,7 +74,7 @@ const heap: Approach<Input> = {
       const top = H.peek()!;
       const ask = t.record && asked < 2 && H.size > 1 ? (asked++, { ask: { q: `At time ${time} the waiting tasks take ${H.items.map((x) => `t${x.j}: ${x.p}`).join(", ")}. Which runs next?`, options: [...new Set([`t${top.j}`, ...H.items.map((x) => `t${x.j}`)])].slice(0, 3), answer: 0 } }) : {};
       const x = H.pop()!; time += x.p; out.push(x.j);
-      if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 13, array: labels(T), tones: { ...Object.fromEntries(out.map((k) => [k, "settled" as Tone])), [x.j]: "found" }, trees: view(), vars: { time, out: list(out) },
+      if (t.record) t.step({ title: `Run task ${x.j}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 13, array: labels(T), tones: { ...Object.fromEntries(out.map((k) => [k, "settled" as Tone])), [x.j]: "found" }, trees: view(), vars: { time, out: list(out) },
         message: `${added.length ? `Task${added.length === 1 ? "" : "s"} ${added.join(", ")} arrived and join${added.length === 1 ? "s" : ""} the heap. ` : ""}Run the top, task ${x.j} (takes ${x.p}); the time is now ${time}.` });
     }
     if (t.record) t.step({ line: 14, array: labels(T), trees: view(), vars: { out: list(out) }, done: "found", message: `Order: ${list(out)}. Sorting, then each task pushed and popped once: O(n log n).` });

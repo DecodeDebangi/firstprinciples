@@ -81,7 +81,7 @@ export function iterative(order: Order): Approach<Input> {
       const write = (n: TreeNodeData, q: object, line: number, why: string) => {
         out.push(n.val);
         notes[n.id] = `#${out.length}`;
-        t.step({ ...q, line, array: [], trees: view({ [n.id]: "found" }, n.id), grid: grid(), stack: frames(), stackTitle: "stack (top first)", vars: { node: n.val, written: out.length }, message: why.replace("{#}", `#${out.length}`) });
+        t.step({ title: `Pop ${n.val}`, ...q, line, array: [], trees: view({ [n.id]: "found" }, n.id), grid: grid(), stack: frames(), stackTitle: "stack (top first)", vars: { node: n.val, written: out.length }, message: why.replace("{#}", `#${out.length}`) });
       };
       if (order === "in") {
         let cur: string | null = root;

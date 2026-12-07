@@ -29,11 +29,11 @@ const collapse: Approach<Input> = {
       t.op(i + 1);
       const a = Number(tk[i - 2]), b = Number(tk[i - 1]), r = apply(tk[i], a, b);
       const ask = !asked ? (asked = true, { ask: { q: `The first operator is "${tk[i]}" at position ${i}. What does it combine?`, options: [`${a} ${tk[i]} ${b}: the two tokens just before it`, "The first two tokens of the list", "The two tokens after it"], answer: 0 } }) : {};
-      t.step({ ...ask, line: 5, array: [...tk], range: [i - 2, i], tones: { [i - 2]: "compare", [i - 1]: "compare", [i]: "active" }, vars: { i, result: r },
+      t.step({ title: `Apply "${tk[i]}"`, ...ask, line: 5, array: [...tk], range: [i - 2, i], tones: { [i - 2]: "compare", [i - 1]: "compare", [i]: "active" }, vars: { i, result: r },
         message: `The first operator is "${tk[i]}" at position ${i}: ${a} ${tk[i]} ${b} = ${r}. Finding it took ${i + 1} looks from the left.` });
       t.op(tk.length - i);
       tk = [...tk.slice(0, i - 2), String(r), ...tk.slice(i + 1)];
-      t.step({ line: 6, array: [...tk], tones: { [i - 2]: "found" }, vars: { tokens: tk.length },
+      t.step({ title: `Replace with ${r}`, line: 6, array: [...tk], tones: { [i - 2]: "found" }, vars: { tokens: tk.length },
         message: `Replace the three tokens with ${r}, shifting everything after it left. ${tk.length} token${tk.length === 1 ? "" : "s"} left.` });
     }
     t.step({ line: 7, array: [...tk], tones: { 0: "settled" }, vars: { answer: Number(tk[0]) }, done: "found",

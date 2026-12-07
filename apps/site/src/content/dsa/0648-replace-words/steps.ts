@@ -96,7 +96,7 @@ const withTrie: Approach<Input> = {
       }
       const isEnd = trie.ends.has(node);
       out.push(isEnd ? prefix : w);
-      t.step({ line: 14, array: [], trees: trie.view(Object.fromEntries(path.map((p) => [p, (isEnd ? "settled" : "discard") as Tone]))), ...sentencePanel(ws, out, k), vars: { w, prefix },
+      t.step({ title: `"${w}" stays`, line: 14, array: [], trees: trie.view(Object.fromEntries(path.map((p) => [p, (isEnd ? "settled" : "discard") as Tone]))), ...sentencePanel(ws, out, k), vars: { w, prefix },
         message: isEnd ? `Replace "${w}" with "${prefix}".` : `${reason ? `The trie has ${reason} after "${prefix}"` : `"${w}" runs out before any root ends`}: no root fits, so "${w}" stays.` });
     });
     t.step({ line: 15, array: [], trees: trie.view(), ...sentencePanel(ws, out), vars: { result: `"${out.join(" ")}"` }, done: "found",

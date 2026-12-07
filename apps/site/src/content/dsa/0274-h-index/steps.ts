@@ -28,7 +28,7 @@ const tryEach: Approach<Input> = {
       c.forEach((x) => { t.op(); if (x >= h) papers++; });
       const ok = papers >= h;
       const ask = !asked && h < n ? (asked = true, { ask: { q: `Trying h = ${h}: ${papers} paper${papers === 1 ? " has" : "s have"} at least ${h} citations. Is h = ${h} the answer?`, options: [ok ? "Yes" : "No, try a smaller h", ok ? "No, try a smaller h" : "Yes"], answer: 0 } }) : {};
-      t.step({ ...ask, line: ok ? 6 : 4, array: [...c], tones: Object.fromEntries(c.map((x, i) => [i, (x >= h ? (ok ? "found" : "compare") : "discard") as Tone])), vars: { h, papers },
+      t.step({ title: `Try h = ${h}`, ...ask, line: ok ? 6 : 4, array: [...c], tones: Object.fromEntries(c.map((x, i) => [i, (x >= h ? (ok ? "found" : "compare") : "discard") as Tone])), vars: { h, papers },
         message: ok ? `h = ${h}: ${papers} paper${papers === 1 ? " has" : "s have"} at least ${h} citations, which is enough. Return ${h}.` : `h = ${h}: only ${papers} paper${papers === 1 ? " has" : "s have"} ${h} or more citations, fewer than ${h}.` });
       if (ok) {
         t.step({ line: 6, array: [...c], tones: Object.fromEntries(c.map((x, i) => [i, (x >= h ? "settled" : "discard") as Tone])), vars: { answer: h }, done: "found",

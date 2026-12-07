@@ -59,7 +59,7 @@ const backtrack: Approach<Input> = {
       }
       const free = nums.filter((_, i) => !used[i]);
       const ask = path.length ? { q: `The path is [${path.join(", ")}]. Which numbers can go next?`, options: [...new Set([free.join(", "), nums.join(", "), nums.filter((_, i) => used[i]).join(", ")])], answer: 0 } : undefined;
-      tree.log({ id, kind: "call", line: 8, vars: { path: `[${path.join(", ")}]`, unused: free.join(", ") }, ...(ask && ask.options.length > 1 ? { ask } : {}),
+      tree.log({ title: path.length ? `After [${path.join(", ")}]` : "First position", id, kind: "call", line: 8, vars: { path: `[${path.join(", ")}]`, unused: free.join(", ") }, ...(ask && ask.options.length > 1 ? { ask } : {}),
         message: path.length ? `Path [${path.join(", ")}]: try each number not used yet, ${free.join(", ")}, in the next position.` : `The first position can be any of ${free.join(", ")}: one branch each.` });
       nums.forEach((x, i) => {
         if (used[i]) return;
@@ -98,7 +98,7 @@ const insert: Approach<Input> = {
       const next: number[][] = [];
       for (const p of perms) for (let i = 0; i <= p.length; i++) { for (let c = 0; c <= p.length; c++) t.op(); next.push([...p.slice(0, i), x, ...p.slice(i)]); }
       perms = next;
-      t.step({ ...(ask.options.length > 1 ? { ask } : {}), line: 4, array: nums, pointers: { x: k }, tones: { [k]: "active" }, grid: { ...resultGrid(perms, perms.length, "arrangements") }, vars: { x, count: perms.length },
+      t.step({ title: `Insert ${x}`, ...(ask.options.length > 1 ? { ask } : {}), line: 4, array: nums, pointers: { x: k }, tones: { [k]: "active" }, grid: { ...resultGrid(perms, perms.length, "arrangements") }, vars: { x, count: perms.length },
         message: `Insert ${x} into each of the ${gaps} gap${gaps === 1 ? "" : "s"} of every arrangement: ${before} × ${gaps} = ${perms.length}.` });
     });
     t.step({ line: 6, array: nums, grid: resultGrid(perms, 0, "arrangements"), vars: { count: perms.length }, done: "found",

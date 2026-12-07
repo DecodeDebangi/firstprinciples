@@ -38,7 +38,7 @@ function mergeTwo(a, b)
       const ask = !asked && i > 0 && before > 0 ? (asked = true, { ask: { q: `Merging list ${i} (${l.length} values) into a result of ${before}. How many values does this merge walk over?`, options: [...new Set([String(before + l.length), String(l.length), String(before * l.length)])], answer: 0 } }) : {};
       merged = out;
       pos[i] = l.length;
-      t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 4, array: [...merged], tones: Object.fromEntries(merged.map((_, j) => [j, "settled" as Tone])), grid: listsGrid(ls, pos), vars: { list: i, "walked over": before + l.length, merged: merged.length },
+      t.step({ title: `Merge list ${i}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 4, array: [...merged], tones: Object.fromEntries(merged.map((_, j) => [j, "settled" as Tone])), grid: listsGrid(ls, pos), vars: { list: i, "walked over": before + l.length, merged: merged.length },
         message: before === 0 ? `Merge list ${i} into the empty result: ${l.length === 1 ? "its one value is" : `its ${l.length} values are`} copied over.` : `Merge list ${i} in: the merge walks over all ${before} value${before === 1 ? "" : "s"} merged so far plus ${l.length} new one${l.length === 1 ? "" : "s"}.${i > 0 && before ? " The early values get walked over again in every later merge." : ""}` });
     });
     t.step({ line: 5, array: [...merged], grid: listsGrid(ls, pos), vars: { n: merged.length, k: ls.length }, done: "found",

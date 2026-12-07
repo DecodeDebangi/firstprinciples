@@ -46,7 +46,7 @@ function topKFrequent(nums, k)
     const order = [...count.keys()].sort((p, q) => { t.op(); return count.get(q)! - count.get(p)!; });
     const out = order.slice(0, k);
     const labels = order.map((x) => `×${count.get(x)}`);
-    t.step({ line: 4, array: order, labels, tones: Object.fromEntries(order.map((_, j) => [j, j < k ? "found" : "discard"])) as Record<number, Tone>, range: [0, k - 1], map: mapPanel(count), grid: outGrid([]), vars: { k, distinct: order.length },
+    t.step({ title: "Sort by count", line: 4, array: order, labels, tones: Object.fromEntries(order.map((_, j) => [j, j < k ? "found" : "discard"])) as Record<number, Tone>, range: [0, k - 1], map: mapPanel(count), grid: outGrid([]), vars: { k, distinct: order.length },
       message: `Sort the ${order.length} distinct values by count, most frequent first. The first ${k} are the answer.` });
     t.step({ line: 5, array: order, labels, tones: Object.fromEntries(order.map((_, j) => [j, j < k ? "settled" : "discard"])) as Record<number, Tone>, map: mapPanel(count), grid: outGrid(out), vars: { k }, done: "found",
       message: `[${out.join(", ")}]. Counting is O(n); sorting the m distinct values is O(m log m), which is O(n log n) when most values are different.` });
@@ -137,7 +137,7 @@ function topKFrequent(nums, k)
       for (const x of buckets[c]) {
         out.push(x);
         const doneNow = out.length === k;
-        t.step({ line: doneNow ? 12 : 10, array: cells(), labels, pointers: { c }, tones: { ...seen, [c]: "found" }, map: mapPanel(count, x), grid: outGrid(out), vars: { k, c, taken: out.length },
+        t.step({ title: `Take ${x}`, line: doneNow ? 12 : 10, array: cells(), labels, pointers: { c }, tones: { ...seen, [c]: "found" }, map: mapPanel(count, x), grid: outGrid(out), vars: { k, c, taken: out.length },
           message: `Walking down from the biggest count: bucket ${c} holds ${x}. Take it.${doneNow ? ` That's ${k}: done.` : ""}` });
         if (doneNow) {
           t.step({ line: 12, array: cells(), labels, tones: { ...seen, [c]: "settled" }, map: mapPanel(count), grid: outGrid(out), vars: { k }, done: "found",

@@ -50,7 +50,7 @@ function walk(node, path, out)
       t.op(s.length);
       const here = [...trail, id];
       if (isLeaf(tr.by.get(id)!)) { out.push(s); t.step({ line: 10, array: [], trees: view(tr, pathTones(here, { [id]: "found" }), {}, id), grid: results("paths", out), vars: { path: s, copied: s.length }, message: `${v(tr, id)} is a leaf: "${s}" is a finished path. Building it copied ${s.length} characters.` }); return; }
-      t.step({ line: 8, array: [], trees: view(tr, pathTones(here, { [id]: "active" }), {}, id), grid: results("paths", out), vars: { path: s, copied: s.length }, message: `Add ${v(tr, id)}: a new string "${s}" (${s.length} characters copied). Each child gets its own copy.` });
+      t.step({ title: `Add ${v(tr, id)}`, line: 8, array: [], trees: view(tr, pathTones(here, { [id]: "active" }), {}, id), grid: results("paths", out), vars: { path: s, copied: s.length }, message: `Add ${v(tr, id)}: a new string "${s}" (${s.length} characters copied). Each child gets its own copy.` });
       go(tr.by.get(id)!.left, s + "->", here); go(tr.by.get(id)!.right, s + "->", here);
     };
     go(tr.root, "", []);
@@ -379,7 +379,7 @@ function gain(node)  // best path down from node
       const q = asked < 2 && (n.left || n.right) ? (asked++, { ask: { q: `Node ${n.val} gets ${l} from the left and ${r} from the right. What does it return to its parent?`, options: [...new Set([String(ret), String(bend), String(v(tr, id))])], answer: 0 } }) : {};
       if (bend > best) { best = bend; bestAt = id; }
       notes[id] = `↑${ret}`;
-      t.step({ ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 11, array: [], trees: view(tr, { [id]: bend === best && bestAt === id ? "found" : "active" }, notes, id), vars: { left: l, right: r, "bend here": bend, best },
+      t.step({ title: `Bend at ${n.val}`, ...(q.ask && q.ask.options.length > 1 ? q : {}), line: 11, array: [], trees: view(tr, { [id]: bend === best && bestAt === id ? "found" : "active" }, notes, id), vars: { left: l, right: r, "bend here": bend, best },
         message: `At ${n.val}: the path bending here is ${n.val} + ${l} + ${r} = ${bend}${bestAt === id ? ", the best so far" : ""}. Its parent can only use one side, so return ${n.val} + max(${l}, ${r}) = ${ret}.${l === 0 && r === 0 && (n.left || n.right) ? " (A side worth less than 0 counts as 0: the path just doesn't go there.)" : ""}` });
       return ret;
     };

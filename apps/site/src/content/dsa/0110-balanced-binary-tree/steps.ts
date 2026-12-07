@@ -75,7 +75,7 @@ function check(node)  // height, or -1 if unbalanced
       waitIds.push(id);
       if (n.left || n.right) {
         const first = (n.left ?? n.right)!, fv = tr.by.get(first)!.val;
-        t.step({ line: n.left ? 6 : 7, array: [], trees: view(tr, { ...{ ...tones }, ...waitTones(), [id]: "active" }, notes, id), stack: [...stack], vars: { node: n.val },
+        t.step({ title: `Call check(${n.val})`, line: n.left ? 6 : 7, array: [], trees: view(tr, { ...{ ...tones }, ...waitTones(), [id]: "active" }, notes, id), stack: [...stack], vars: { node: n.val },
           message: `${stack.length === 1 ? `check(${n.val}) is called. It needs its children's answers before it can return, so it waits on the call stack and calls` : `check(${n.val}) is called and has to wait too: it calls`} check(${fv}) for its ${n.left ? "left" : "right"} side${n.left ? "" : " (its left side is empty)"}.` });
       }
       const l = go(n.left);
@@ -89,7 +89,7 @@ function check(node)  // height, or -1 if unbalanced
       tones[id] = ret === -1 ? "miss" : "settled";
       const opts = ["−1", String(1 + Math.max(l, r))];
       const ask = !asked && gap ? (asked = true, { ask: { q: `At ${n.val}: left height ${l}, right height ${r}. What does it return?`, options: opts, answer: 0 } }) : {};
-      t.step({ ...ask, line: ret === -1 ? 9 : 10, array: [], trees: view(tr, { ...tones, [id]: ret === -1 ? "miss" : "found" }, notes, id), stack: [...stack], vars: { node: n.val, left: l, right: r, returns: ret },
+      t.step({ title: `Return from ${n.val}`, ...ask, line: ret === -1 ? 9 : 10, array: [], trees: view(tr, { ...tones, [id]: ret === -1 ? "miss" : "found" }, notes, id), stack: [...stack], vars: { node: n.val, left: l, right: r, returns: ret },
         message: childBad ? `At ${n.val}: a child returned −1, so pass −1 up without comparing anything.` : gap ? `At ${n.val}: heights ${l} and ${r} differ by ${Math.abs(l - r)}. Unbalanced: return −1.` : isLeaf(n) ? `${n.val} is a leaf: height 1.` : `At ${n.val}: heights ${l} and ${r} differ by at most 1. Return height ${ret}.` });
       stack.pop();
       waitIds.pop();

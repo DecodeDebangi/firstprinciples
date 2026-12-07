@@ -39,10 +39,10 @@ const paths: Approach<Input> = {
     t.step({ line: 2, array: [], trees: view(tr), vars: { p, q },
       message: `The ancestors of a node are exactly the nodes on its path from the root. So find the path to ${p} and the path to ${q}; the last node they share is the lowest common ancestor.` });
     const A = find(p);
-    t.step({ line: 2, array: [], trees: view(tr, { ...Object.fromEntries(A.searched.map((x) => [x, "compare" as Tone])), ...Object.fromEntries(A.path.map((x) => [x, "side-a" as Tone])) }), vars: { pathP: label(A.path) },
+    t.step({ title: `Search for ${p}`, line: 2, array: [], trees: view(tr, { ...Object.fromEntries(A.searched.map((x) => [x, "compare" as Tone])), ...Object.fromEntries(A.path.map((x) => [x, "side-a" as Tone])) }), vars: { pathP: label(A.path) },
       message: `Searching for ${p} visited ${A.searched.length} node${A.searched.length === 1 ? "" : "s"} (blue). Its path: ${label(A.path)}.` });
     const B = find(q);
-    t.step({ line: 3, array: [], trees: view(tr, { ...Object.fromEntries(B.searched.map((x) => [x, "compare" as Tone])), ...Object.fromEntries(A.path.map((x) => [x, "side-a" as Tone])), ...Object.fromEntries(B.path.map((x) => [x, (A.path.includes(x) ? "found" : "side-b") as Tone])) }), vars: { pathP: label(A.path), pathQ: label(B.path) },
+    t.step({ title: `Search for ${q}`, line: 3, array: [], trees: view(tr, { ...Object.fromEntries(B.searched.map((x) => [x, "compare" as Tone])), ...Object.fromEntries(A.path.map((x) => [x, "side-a" as Tone])), ...Object.fromEntries(B.path.map((x) => [x, (A.path.includes(x) ? "found" : "side-b") as Tone])) }), vars: { pathP: label(A.path), pathQ: label(B.path) },
       message: `A second search for ${q} visited ${B.searched.length} node${B.searched.length === 1 ? "" : "s"}. Its path: ${label(B.path)}. The two paths share their first stretch (green).` });
     let i = 0;
     while (i + 1 < A.path.length && i + 1 < B.path.length && A.path[i + 1] === B.path[i + 1]) { t.op(); i++; }
@@ -87,7 +87,7 @@ const onePass: Approach<Input> = {
       waitIds.push(id);
       if (n.left || n.right) {
         const first = (n.left ?? n.right)!, fv = tr.by.get(first)!.val;
-        t.step({ line: n.left ? 4 : 5, array: [], trees: view(tr, { ...{ ...tones }, ...waitTones(), [id]: "active" }, notes, id), stack: [...stack], vars: { node: n.val },
+        t.step({ title: `Call lca(${n.val})`, line: n.left ? 4 : 5, array: [], trees: view(tr, { ...{ ...tones }, ...waitTones(), [id]: "active" }, notes, id), stack: [...stack], vars: { node: n.val },
           message: `${stack.length === 1 ? `lca(${n.val}) is called. It needs its children's answers before it can return, so it waits on the call stack and calls` : `lca(${n.val}) is called and has to wait too: it calls`} lca(${fv}) for its ${n.left ? "left" : "right"} side${n.left ? "" : " (its left side is empty)"}.` });
       }
       const l = go(n.left);
@@ -100,7 +100,7 @@ const onePass: Approach<Input> = {
       notes[id] = ret ? nm(ret) : "—";
       tones[id] = both ? "found" : ret ? "side-a" : "visited";
       const ask = !asked && (l || r) ? (asked = true, { ask: { q: `At ${n.val}: the left side reports ${nm(l)}, the right side ${nm(r)}. What does ${n.val} report up?`, options: [...new Set([nm(ret), String(n.val), "nothing"])], answer: 0 } }) : {};
-      t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: both ? 7 : 8, array: [], trees: view(tr, { ...tones, [id]: both ? "found" : "active" }, notes, id), stack: [...stack], vars: { node: n.val, left: nm(l), right: nm(r) },
+      t.step({ title: `Return from ${n.val}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: both ? 7 : 8, array: [], trees: view(tr, { ...tones, [id]: both ? "found" : "active" }, notes, id), stack: [...stack], vars: { node: n.val, left: nm(l), right: nm(r) },
         message: both ? `At ${n.val}: one target was found on each side, so ${n.val} is the lowest node above both. Report ${n.val}.` : ret ? `At ${n.val}: only one side found something (${nm(ret)}). Pass it up.` : `At ${n.val}: neither side found anything. Report nothing.` });
       stack.pop();
       waitIds.pop();

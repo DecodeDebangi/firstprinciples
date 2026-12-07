@@ -62,7 +62,7 @@ const copy: Approach<P> = {
       } else {
         const first = built.length === 0;
         built.push({ id: `c${i}`, val: x.val });
-        t.step({ line: first ? 8 : 9, array: [], lists: view(i, { [x.id]: "found" }), vars: { val },
+        t.step({ title: `Keep ${x.val}`, line: first ? 8 : 9, array: [], lists: view(i, { [x.id]: "found" }), vars: { val },
           message: first ? `${x.val} ≠ ${val}: copy it. The new list is empty, so this copy becomes newHead. That's a special case: there's no tail to attach it to yet.`
             : `${x.val} ≠ ${val}: copy it and attach it after tail.` });
       }

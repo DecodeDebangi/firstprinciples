@@ -57,7 +57,7 @@ const compareEach: Approach<Input> = {
         const same = sortKey(first) === sortKey(w);
         const ask = !asked && same
           ? (asked = true, { ask: { q: `Is "${w}" an anagram of "${first}", the first word of group ${g + 1}?`, options: [`Yes: same letters, so it joins group ${g + 1}`, "No: the letters differ, try the next group"], answer: 0 } }) : {};
-        t.step({ ...ask, line: 6, array: ws, pointers: { w: i }, tones: { [i]: "active", [ws.indexOf(first)]: "compare" }, badge: { at: i, text: same ? "same letters" : "different" }, map: view(g), vars: { w, "g[0]": first },
+        t.step({ title: `"${w}" vs "${first}"`, ...ask, line: 6, array: ws, pointers: { w: i }, tones: { [i]: "active", [ws.indexOf(first)]: "compare" }, badge: { at: i, text: same ? "same letters" : "different" }, map: view(g), vars: { w, "g[0]": first },
           message: same
             ? `"${w}" and "${first}" use the same letters. Checking that took about ${first.length + w.length} letter steps (as in Valid Anagram).`
             : `"${w}" and "${first}" don't use the same letters, so not group ${g + 1}. That check cost about ${first.length + w.length} letter steps.` });
@@ -91,7 +91,7 @@ function keyed(ws: string[], t: T, keyOf: (w: string) => string, keyLine: number
   ws.forEach((w, i) => {
     t.op(ops(w));
     const key = keyOf(w);
-    t.step({ line: keyLine, array: ws, pointers: { w: i }, tones: { [i]: "active" }, badge: { at: i, text: key }, map: mapView(title, g), vars: { w, key },
+    t.step({ title: `Key for "${w}"`, line: keyLine, array: ws, pointers: { w: i }, tones: { [i]: "active" }, badge: { at: i, text: key }, map: mapView(title, g), vars: { w, key },
       message: explain(w, key) });
     t.op();
     const fresh = !g.has(key);

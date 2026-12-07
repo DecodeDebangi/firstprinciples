@@ -80,7 +80,7 @@ const transposeReverse: Approach<Input> = {
           ? (asked = true, { ask: { q: `Reversing row ${r} = [${row.join(", ")}]: which two columns swap first?`, options: [`columns 0 and ${n - 1}`, "columns 0 and 1", `columns ${n - 2} and ${n - 1}`], answer: 0 } }) : {};
         const [a, b] = [row[lo], row[hi]];
         [row[lo], row[hi]] = [b, a];
-        t.step({ ...ask, line: 9, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...all(n, "visited"), ...doneRows, [key(r, lo)]: "found", [key(r, hi)]: "found" } }, vars: { phase: "reverse rows", row: r, lo, hi },
+        t.step({ title: `Row ${r}: swap ${a}, ${b}`, ...ask, line: 9, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...all(n, "visited"), ...doneRows, [key(r, lo)]: "found", [key(r, hi)]: "found" } }, vars: { phase: "reverse rows", row: r, lo, hi },
           message: `Row ${r}: swap ${a} (column ${lo}) and ${b} (column ${hi}).` });
         lo++; hi--;
       }

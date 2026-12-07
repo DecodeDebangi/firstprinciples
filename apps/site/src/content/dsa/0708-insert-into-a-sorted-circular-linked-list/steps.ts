@@ -99,7 +99,7 @@ const largestFirst: Approach<P> = {
       const n = nx(prev);
       if (!(values[n] < x)) break;
       prev = n;
-      t.step({ line: 13, array: [], vars: { x }, lists: ring(values, x, { head: 0, prev }, { [prev]: "active" }), message: `The next value is smaller than ${x}: move prev to the ${values[prev]}.` });
+      t.step({ title: `Move prev to ${values[prev]}`, line: 13, array: [], vars: { x }, lists: ring(values, x, { head: 0, prev }, { [prev]: "active" }), message: `The next value is smaller than ${x}: move prev to the ${values[prev]}.` });
     }
     finish(t, values, x, prev, [15, 16], `The next value, ${values[nx(prev)]}, is at least ${x}, so ${x} goes right after the ${values[prev]}.`);
   },

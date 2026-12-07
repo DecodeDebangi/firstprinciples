@@ -61,7 +61,7 @@ export function insertSteps(trie: Trie, word: string, t: T, lines: { create: num
   });
   trie.ends.add(node);
   t.op();
-  t.step({ ...extra(), line: lines.end, array: [], trees: trie.view({ ...Object.fromEntries(path.map((p) => [p, "settled" as Tone])) }, { node }), ...wordPanel(word), vars: { ...extraVars, word },
+  t.step({ title: "Mark the end", ...extra(), line: lines.end, array: [], trees: trie.view({ ...Object.fromEntries(path.map((p) => [p, "settled" as Tone])) }, { node }), ...wordPanel(word), vars: { ...extraVars, word },
     message: `Mark the last node as the end of a word (✓). Without the mark, "${word}" would look like just the beginning of something longer.` });
 }
 

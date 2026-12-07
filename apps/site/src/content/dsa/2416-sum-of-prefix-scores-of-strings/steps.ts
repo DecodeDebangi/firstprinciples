@@ -71,7 +71,7 @@ const trie: Approach<Input> = {
       for (const ch of w) { t.op(); n = tr.child(n, ch)!; s += tr.cnt(n); parts.push(tr.cnt(n)); path.push(n); }
       const ask = t.record && asked < 1 ? (asked++, { ask: { q: `The counts along "${w}" are ${parts.join(", ")}. What is its score?`, options: [...new Set([s, parts[parts.length - 1], w.length].map(String))], answer: 0 } }) : {};
       out.push(s);
-      if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 9, array: [], trees: tr.countView(Object.fromEntries(path.map((p) => [p, "compare" as Tone]))), vars: { word: w, score: s, out: list(out) }, message: `"${w}": walk its path adding the counts, ${parts.join(" + ")} = ${s}.` });
+      if (t.record) t.step({ title: `Score "${w}"`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 9, array: [], trees: tr.countView(Object.fromEntries(path.map((p) => [p, "compare" as Tone]))), vars: { word: w, score: s, out: list(out) }, message: `"${w}": walk its path adding the counts, ${parts.join(" + ")} = ${s}.` });
     }
     if (t.record) t.step({ line: 11, array: [], trees: tr.countView(), vars: { out: list(out) }, done: "found", message: `${list(out)}. Every word is walked twice, one step per letter: O(total letters).` });
   },

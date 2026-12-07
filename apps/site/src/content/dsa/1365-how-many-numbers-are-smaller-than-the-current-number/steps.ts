@@ -30,7 +30,7 @@ const brute: Approach<Input> = {
       nums.forEach((x) => { t.op(); if (x < v) k++; });
       const ask = !asked && i > 0 ? (asked = true, { ask: { q: `How many values in ${nums.join(", ")} are smaller than ${v}?`, options: [...new Set([k, k + 1, nums.filter((x) => x <= v).length].map(String))], answer: 0 } }) : {};
       out[i] = k;
-      t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 6, array: [...nums], pointers: { i }, tones: { ...Object.fromEntries(nums.map((x, j) => [j, (x < v ? "compare" : "discard") as Tone])), [i]: "active" }, grid: outGrid([...out], i), vars: { "nums[i]": v, smaller: k },
+      t.step({ title: `Count below ${v}`, ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 6, array: [...nums], pointers: { i }, tones: { ...Object.fromEntries(nums.map((x, j) => [j, (x < v ? "compare" : "discard") as Tone])), [i]: "active" }, grid: outGrid([...out], i), vars: { "nums[i]": v, smaller: k },
         message: `${v}: a full scan finds ${k} smaller value${k === 1 ? "" : "s"}${k ? ` (${nums.filter((x) => x < v).join(", ")})` : ""}.` });
     });
     t.step({ line: 7, array: [...nums], grid: outGrid([...out]), vars: {}, done: "found", message: `Done, but every number scanned all n values: O(n²).` });

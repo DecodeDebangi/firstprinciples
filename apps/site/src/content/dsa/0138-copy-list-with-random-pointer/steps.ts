@@ -68,7 +68,7 @@ const byPosition: Approach<P> = {
       message: "Each node has a next pointer and a random pointer (the dashed arcs), which can point to any node or to none. The copy must be made of brand-new nodes whose randoms point into the copy, never into the original. First, copy the plain chain." });
     for (let i = 0; i < n; i++) {
       t.op();
-      t.step({ line: 7, array: [], lists: [g.original({ curr: g.o(i) }, { [g.o(i)]: "active" }), copy(i + 1, { tail: g.c(i) }, { [g.c(i)]: "found" })], vars: {},
+      t.step({ title: `New node ${input.values[i]}`, line: 7, array: [], lists: [g.original({ curr: g.o(i) }, { [g.o(i)]: "active" }), copy(i + 1, { tail: g.c(i) }, { [g.c(i)]: "found" })], vars: {},
         message: `Make a new node holding ${input.values[i]} and attach it to the copy.` });
     }
     for (let i = 0; i < n; i++) {
@@ -121,13 +121,13 @@ const withMap: Approach<P> = {
       message: "The hard part is knowing, for any original node, which copy node stands for it. A map answers that in O(1). Pass 1 makes every copy node and records it in the map." });
     for (let i = 0; i < n; i++) {
       t.op(); made.push(i);
-      t.step({ line: 5, array: [], lists: [g.original({ curr: g.o(i) }, { [g.o(i)]: "active" }), copy({ [g.c(i)]: "found" })], map: panel(i), vars: {},
+      t.step({ title: `Copy ${g.name(i)}`, line: 5, array: [], lists: [g.original({ curr: g.o(i) }, { [g.o(i)]: "active" }), copy({ [g.c(i)]: "found" })], map: panel(i), vars: {},
         message: `Make a copy of ${g.name(i)} and remember: copyOf[original ${input.values[i]}] is this new node. It isn't linked to anything yet.` });
     }
     for (let i = 0; i < n; i++) {
       t.op(); t.op();
       linked[i] = true; set[i] = rnd[i];
-      t.step({ ...(i === 0 && rnd[0] >= 0 ? { ask: { q: `${g.name(0)[0].toUpperCase()}${g.name(0).slice(1)}'s random points to ${g.name(rnd[0])}. Where should its copy's random point?`, options: [`To the copy of ${g.name(rnd[0])}: copyOf[curr.random]`, `To ${g.name(rnd[0])} in the original`, "To none"], answer: 0 } } : {}),
+      t.step({ title: `Pointers of ${g.name(i)}`, ...(i === 0 && rnd[0] >= 0 ? { ask: { q: `${g.name(0)[0].toUpperCase()}${g.name(0).slice(1)}'s random points to ${g.name(rnd[0])}. Where should its copy's random point?`, options: [`To the copy of ${g.name(rnd[0])}: copyOf[curr.random]`, `To ${g.name(rnd[0])} in the original`, "To none"], answer: 0 } } : {}),
         line: 10, array: [], lists: [g.original({ curr: g.o(i) }, { [g.o(i)]: "active" }), copy({ [g.c(i)]: "found" })], map: panel(i), vars: {},
         message: `Copy ${g.name(i)}'s two pointers through the map: next → copyOf[${i + 1 < n ? `the ${input.values[i + 1]}` : "none"}], random → copyOf[${g.name(rnd[i])}]${rnd[i] < 0 ? ", which is none" : ""}. Each is one O(1) lookup.` });
     }
@@ -181,7 +181,7 @@ const weave: Approach<P> = {
       message: "No map this time. Instead, put each copy right after its original, in the same list. Then the copy of any node x is simply x.next, so the list itself does the map's job." });
     for (let i = 0; i < n; i++) {
       t.op();
-      t.step({ line: 7, array: [], lists: [woven(i + 1, { curr: i + 1 < n ? g.o(i + 1) : "w-end" }, { [g.c(i)]: "found" })], vars: {},
+      t.step({ title: `Copy ${g.name(i)}`, line: 7, array: [], lists: [woven(i + 1, { curr: i + 1 < n ? g.o(i + 1) : "w-end" }, { [g.c(i)]: "found" })], vars: {},
         message: `Make a copy of ${g.name(i)} and splice it in right after the original. curr jumps over it to the next original.` });
     }
     for (let i = 0; i < n; i++) {
@@ -198,7 +198,7 @@ const weave: Approach<P> = {
       t.op();
       const copyRow: ListRow = { label: "copy", nodes: [...Array.from({ length: k }, (_, i) => g.cNode(i)), END("c-end")], arrows: Array.from({ length: k }, () => "right" as const),
         skips: g.arcs(g.c, Array.from({ length: k }, (_, i) => i), set.map((x) => (x !== null && x < k ? x : null))), tones: { [g.c(k - 1)]: "found" } };
-      t.step({ line: 20, array: [], lists: [orig(k), copyRow], vars: {},
+      t.step({ title: `Pull out copy ${k}`, line: 20, array: [], lists: [orig(k), copyRow], vars: {},
         message: `Pull the copy of ${g.name(k - 1)} out into its own list, and point the original back at its real next${k < n ? `, the ${input.values[k]}` : ", none"}.${k === n ? "" : " (A copy's random arc appears once the node it points to has been pulled out too.)"}` });
     }
     const final: ListRow = { label: "copy", nodes: [...input.values.map((_, i) => g.cNode(i)), END("c-end")], arrows: input.values.map(() => "right" as const), skips: g.arcs(g.c, values(), set),

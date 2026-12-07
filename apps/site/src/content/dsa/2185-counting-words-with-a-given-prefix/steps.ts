@@ -51,7 +51,7 @@ const check: Approach<Input> = {
       const ok = k === pref.length;
       const ask = t.record && asked < 1 && !ok && k > 0 ? (asked++, { ask: { q: `"${x}" matches "${pref.slice(0, k)}" and then differs. Does it count?`, options: ["No: every letter of the prefix must match", "Yes: most letters match"], answer: 0 } }) : {};
       if (ok) count++;
-      if (t.record) t.step({ ...ask, line: ok ? 5 : 4, array: w, tones: { [i]: ok ? "found" : "discard" }, vars: { word: x, count }, message: ok ? `"${x}" starts with "${pref}": count it.` : `"${x}" ${k ? `matches "${pref.slice(0, k)}" but then has '${x[k] ?? "nothing"}'` : `starts with '${x[0]}'`}: skip it.` });
+      if (t.record) t.step({ title: `"${x}": no`, ...ask, line: ok ? 5 : 4, array: w, tones: { [i]: ok ? "found" : "discard" }, vars: { word: x, count }, message: ok ? `"${x}" starts with "${pref}": count it.` : `"${x}" ${k ? `matches "${pref.slice(0, k)}" but then has '${x[k] ?? "nothing"}'` : `starts with '${x[0]}'`}: skip it.` });
     });
     if (t.record) t.step({ line: 6, array: w, vars: { answer: count }, done: "found", message: `${count}. At most p letters per word: O(n · p), which for a single question is less than building a trie.` });
   },

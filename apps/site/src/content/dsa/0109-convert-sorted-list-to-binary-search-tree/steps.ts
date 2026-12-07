@@ -47,7 +47,7 @@ function build(start, stop)  // stop excluded
       const opts = [...new Set([nums[slow], nums[lo], nums[hi - 1]].map(String))];
       const ask = t.record && asked < 2 && opts.length > 1 ? (asked++, { ask: { q: `Building from ${nums.slice(lo, hi).join(", ")}: where does the slow pointer stop?`, options: opts, answer: 0 } }) : {};
       const id = g.add(nums[slow], parent, side);
-      if (t.record) t.step({ ...ask, line: 10, array: [], lists: listRow(nums, { ...seg(lo, hi, "side-a"), [`l${slow}`]: "found" }, { slow: `l${slow}` }), trees: g.view({ [id]: "found" }), vars: { stretch: `${nums[lo]}…${nums[hi - 1]}`, walked: slow - lo },
+      if (t.record) t.step({ title: `Middle ${nums[slow]}`, ...ask, line: 10, array: [], lists: listRow(nums, { ...seg(lo, hi, "side-a"), [`l${slow}`]: "found" }, { slow: `l${slow}` }), trees: g.view({ [id]: "found" }), vars: { stretch: `${nums[lo]}…${nums[hi - 1]}`, walked: slow - lo },
         message: `In ${nums.slice(lo, hi).join(", ")}, the slow pointer walks ${slow - lo} step${slow - lo === 1 ? "" : "s"} to the middle, ${nums[slow]}, which becomes ${parent ? `${g.by.get(parent)!.val}'s ${side} child` : "the root"}.` });
       go(lo, slow, id, "left");
       go(slow + 1, hi, id, "right");
