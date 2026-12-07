@@ -1,0 +1,81 @@
+---
+title: Least Number of Unique Integers after K Removals
+leetcode: { number: 1481, url: "https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/" }
+difficulty: Medium
+topics: [Greedy, Hash map, Sorting]
+added: 2026-12-07
+summary: "Remove exactly k numbers from a list so that as few different values as possible remain. Goes from sorting the values' counts to tallying them in buckets, both removing the rarest values first."
+insight: "A value only disappears when every copy is removed, so spend the removals on the rarest values first."
+reads: [greedy-intervals, how-hash-maps-work, sorting-as-a-tool]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Remove exactly k numbers from arr. Return the smallest possible number of different values left."
+tabs:
+  - { id: sorted, name: "Sort counts", time: "O(n log n)", space: "O(n)" }
+  - { id: buckets, name: "Buckets", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a list `arr` and a number `k`, remove exactly `k` elements. Return the fewest different values that can be left.
+
+With `[7, 3, 7, 9, 3, 7, 4, 9]` and `k = 3`: 4 appears once, 3 and 9 twice, 7 three times. Removing the 4 and both 3s
+uses all three removals and leaves only 7 and 9, so the answer is 2.
+
+## The key question
+
+> **Which values should the removals go to?**
+
+The rarest ones. A value only stops counting once every copy is gone, and a rare value costs the fewest removals.
+Removing part of a value is wasted unless it also finishes it off; any leftover removals can go to any copies without
+changing the answer.
+
+## Approach 1: Sort the counts
+
+Count each value with a hash map, sort the counts from smallest to largest, and remove whole values while the
+removals last. Stop at the first count bigger than what's left: every later one is at least as big.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Counting is O(n). Sorting up to n counts is **O(n log n)**.
+
+**Space.** The map and the list of counts: **O(n)**.
+
+**What it wastes:** the sort. Counts are whole numbers from 1 to n, which don't need a comparison sort.
+</Complexity>
+
+## Approach 2: Buckets by count
+
+Tally `many[c]`, the number of values that appear exactly `c` times. Then go through `c = 1, 2, …`: drop as many of
+those values as the removals allow, `min(many[c], floor(k / c))`. If not all of them could go, no bigger group can
+either, so stop.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Counting, tallying, and one walk over `c` from 1 to n: **O(n)**.
+
+**Space.** The map and the `many` array: **O(n)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort counts | O(n log n) | O(n) | Rarest values first, by sorting |
+| Buckets | **O(n)** | O(n) | Rarest values first, by tally |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Removing the most common values.** They cost the most removals per value gone.
+- **Removing part of a value and counting it as gone.** It still counts until its last copy is removed.
+- **Not stopping at the first count that doesn't fit.** Later counts are only bigger.
+
+## Related problems
+
+- [Top K Frequent Elements](/dsa/top-k-frequent-elements/). Counts, then buckets by count.
+- [Assign Cookies](/dsa/assign-cookies/). Another smallest-first greedy.

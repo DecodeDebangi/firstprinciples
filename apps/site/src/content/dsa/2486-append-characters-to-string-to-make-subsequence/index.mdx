@@ -1,0 +1,84 @@
+---
+title: Append Characters to String to Make Subsequence
+leetcode: { number: 2486, url: "https://leetcode.com/problems/append-characters-to-string-to-make-subsequence/" }
+difficulty: Medium
+topics: [Greedy, Two pointers, String]
+added: 2026-12-07
+summary: "Find the fewest letters to add to the end of s so that t can be picked out of it in order. Goes from testing each front part of t to one greedy pass with two pointers."
+insight: "Match t's letters against s in order, taking each match as early as possible. Whatever part of t is left unmatched is exactly what must be appended."
+reads: [greedy-intervals, two-pointers]
+best: { time: "O(n + m)", space: "O(1)" }
+view: focus
+brief: "Return the fewest letters you must add to the end of s so that t is a subsequence of it: t's letters appear in s in order, not necessarily side by side."
+tabs:
+  - { id: prefixes, name: "Each prefix", time: "O(n · m)", space: "O(1)" }
+  - { id: twoPointers, name: "Two pointers", time: "O(n + m)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given strings `s` and `t`, return the fewest letters you need to add to the end of `s` so that `t` becomes a
+subsequence of it: all of `t`'s letters appear in `s`, in the same order, though not necessarily next to each other.
+
+With `s = "parade"` and `t = "paddle"`: "pad" can be picked out of "parade" (p, a, then the d), but not "padd", since
+only one d follows. So append "dle": the answer is 3.
+
+## The key question
+
+> **How much of t's front can already be found in s, in order?**
+
+Appended letters go at the end, so they can only cover the end of `t`. The front of `t` must be found in `s` itself,
+and the answer is the length of what's left.
+
+## Approach 1: Try each prefix of t
+
+Try keeping all of `t`, then all but the last letter, and so on. For each, scan `s` to see whether that front part
+appears in order. The first that does gives the answer.
+
+<Complexity time="O(n · m)" space="O(1)">
+**Time.** Up to m + 1 front parts, each checked with a scan of all n letters of `s`: **O(n · m)**.
+
+**Space.** One counter: **O(1)**.
+
+**What it wastes:** every scan matches the same letters as the one before it. The scan for the full `t` already shows
+how far it gets.
+</Complexity>
+
+## Approach 2: One pass, two pointers
+
+Walk through `s` with `j` pointing at the next letter of `t` to find. When `s`'s letter equals `t[j]`, move `j` on.
+At the end, `j` letters of `t` have been found in order, and `length(t) - j` must be appended.
+
+Taking each match as early as possible is safe: it leaves the most of `s` for the letters still to find.
+
+<Complexity time="O(n + m)" space="O(1)">
+**Time.** One pass over `s`: **O(n)**, or O(n + m) counting reading `t`.
+
+**Space.** Two pointers: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Each prefix | O(n · m) | O(1) | Check each front part separately |
+| Two pointers | **O(n + m)** | O(1) | Match greedily in one pass |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Needing letters side by side.** A subsequence can skip letters of `s`.
+- **Counting matches in any order.** "dp" isn't in "parade" in order even though both letters are there.
+- **Moving through t when letters differ.** Only `s`'s pointer moves on a mismatch.
+
+## Related problems
+
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/). When both strings may skip letters, greedy isn't
+  enough and you need DP.
+- [Assign Cookies](/dsa/assign-cookies/). Two pointers over two lists, matching greedily.

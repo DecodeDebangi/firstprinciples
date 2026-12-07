@@ -1,0 +1,86 @@
+---
+title: Candy
+leetcode: { number: 135, url: "https://leetcode.com/problems/candy/" }
+difficulty: Hard
+topics: [Greedy, Array]
+added: 2026-12-07
+summary: "Kids stand in a line with ratings. Give the fewest candies so everyone gets at least one and anyone rated higher than a neighbour gets more than that neighbour. Goes from sweeping until nothing changes to one pass each way."
+insight: "Split the rule: a left-to-right pass makes everyone beat a lower-rated left neighbour, a right-to-left pass does the same for the right, and taking the max keeps both."
+reads: [greedy-in-practice, greedy-intervals]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "Kids in a line have ratings. Each gets at least one candy, and a kid rated higher than a neighbour gets more candies than that neighbour. Return the fewest candies needed."
+tabs:
+  - { id: sweeps, name: "Sweep until stable", time: "O(n²)", space: "O(n)" }
+  - { id: twoPasses, name: "Two passes", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Kids stand in a line, each with a rating. Hand out candies so that every kid gets at least one, and any kid rated
+higher than the kid next to them (on either side) gets more candies than that neighbour. Return the fewest candies
+that works.
+
+With ratings `[1, 3, 4, 2, 1, 2]`, the candies are `[1, 2, 3, 2, 1, 2]`: the climb 1, 3, 4 gets 1, 2, 3; the fall 4, 2,
+1 needs 3, 2, 1 (the 3 already fits); the last kid beats a 1 and gets 2. That's 11 candies.
+
+## The key question
+
+> **Can the left neighbour rule and the right neighbour rule be handled separately?**
+
+Yes. Each kid's count is set by the longer of two slopes: the run of rising ratings ending at them from the left, and
+the one from the right. One pass in each direction finds each.
+
+## Approach 1: Fix neighbours until nothing changes
+
+Start with one candy each. Sweep the line; whenever a kid is rated higher than a neighbour but doesn't have more
+candies, give them the neighbour's count plus one. A raise can break the rule for someone already checked, so repeat
+until a sweep changes nothing.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** On a long falling slope, each sweep can settle just one more kid, so up to n sweeps of n kids: **O(n²)**.
+
+**Space.** The candy counts: **O(n)**.
+
+**What it wastes:** sweeps in the wrong direction. A falling slope should be filled from the bottom up, in one go.
+</Complexity>
+
+## Approach 2: One pass each way
+
+Left to right: if a kid beats their left neighbour, give them the neighbour's count plus one. That meets every left
+rule. Right to left: if a kid beats their right neighbour, raise them to at least the neighbour's count plus one,
+using `max` so the left rule they already meet still holds.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Two passes: **O(n)**.
+
+**Space.** The candy counts: **O(n)**. (A one-pass O(1) space version counts the lengths of rising and falling runs
+instead.)
+
+**What it wastes:** only the array; the time is the best possible, since every kid must be looked at.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sweep until stable | O(n²) | O(n) | Repair broken rules over and over |
+| Two passes | **O(n)** | O(n) | Left rules one way, right rules the other |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Overwriting in the second pass.** `c[i] ← c[i + 1] + 1` without `max` can lower a kid below what the left rule
+  needs.
+- **Treating equal ratings as a rule.** Equal neighbours have no constraint; the second kid can drop back to 1.
+- **Only one pass.** Left to right alone misses every falling slope.
+
+## Related problems
+
+- [Trapping Rain Water](/dsa/trapping-rain-water/). Another answer set by the best from the left and the best from
+  the right.
+- [Lemonade Change](/dsa/lemonade-change/). A one-pass greedy.

@@ -1,0 +1,81 @@
+---
+title: Array Partition
+leetcode: { number: 561, url: "https://leetcode.com/problems/array-partition/" }
+difficulty: Easy
+topics: [Greedy, Sorting]
+added: 2026-12-07
+summary: "Split an even-length list into pairs so that the sum of each pair's smaller number is as large as possible. Goes from trying every pairing to sorting and pairing neighbours."
+insight: "The largest number never scores, so it should take the next largest down with it. Sorted, that pairs neighbours, and the answer is every other number."
+reads: [greedy-intervals, sorting-as-a-tool]
+best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+brief: "Split the 2n numbers into n pairs. Each pair scores its smaller number. Return the largest possible total score."
+tabs:
+  - { id: brute, name: "Every pairing", time: "O(n!!)", space: "O(n)" }
+  - { id: sorted, name: "Sort", time: "O(n log n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an even number of integers, split them into pairs. Each pair scores the smaller of its two numbers. Return the
+largest total score any split can reach.
+
+With `[4, 1, 3, 2]`, pairing (1, 2) and (3, 4) scores 1 + 3 = 4. The other two splits, (4, 1) (3, 2) and (4, 2) (1, 3),
+both score 3. The answer is 4.
+
+## The key question
+
+> **Who should the largest number be paired with?**
+
+The largest number never scores: it's never the smaller of its pair. Its partner does score, so make that partner as
+big as possible: the second largest. Repeat with what's left.
+
+## Approach 1: Try every pairing
+
+Take the first number left, try pairing it with each other number in turn, and recurse on the rest. At the end of each
+full pairing, compare its score with the best.
+
+<Complexity time="O(n!!)" space="O(n)">
+**Time.** The first number has n - 1 choices of partner, the next n - 3, and so on: (n - 1) × (n - 3) × … × 1 pairings,
+written **O(n!!)**. That's exponential.
+
+**Space.** The recursion goes one level per pair: **O(n)**.
+
+**What it wastes:** almost every pairing it tries wastes a big number on a small partner.
+</Complexity>
+
+## Approach 2: Sort, take every other
+
+Sort the numbers. Pairing neighbours (the two largest, then the next two, and so on) means each pair's smaller number
+is the one at an even index. Add those up.
+
+<Complexity time="O(n log n)" space="O(1)">
+**Time.** Sorting is **O(n log n)**; the walk is one pass.
+
+**Space.** **O(1)** beyond the sort (an in-place sort).
+
+**What it wastes:** nothing much. If the values come from a small range, a counting sort makes it O(n + range).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pairing | O(n!!) | O(n) | Try each split, keep the best |
+| Sort | **O(n log n)** | O(1) | Pair neighbours, sum every other |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Pairing the smallest with the largest.** That makes every small number score while the big ones are wasted.
+- **Adding the odd indexes.** After sorting, the smaller of each neighbour pair is at index 0, 2, 4, …
+
+## Related problems
+
+- [Assign Cookies](/dsa/assign-cookies/). Sort, then match greedily.
+- [Non-overlapping Intervals](/dsa/non-overlapping-intervals/). A greedy choice proved by asking what the best answer
+  must look like.

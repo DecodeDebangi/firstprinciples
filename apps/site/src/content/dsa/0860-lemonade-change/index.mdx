@@ -1,0 +1,84 @@
+---
+title: Lemonade Change
+leetcode: { number: 860, url: "https://leetcode.com/problems/lemonade-change/" }
+difficulty: Easy
+topics: [Greedy, Array]
+added: 2026-12-07
+summary: "Customers buy $5 lemonade with $5, $10 or $20 notes, one at a time, and the till starts empty. Can everyone get the right change? Goes from trying both ways to change each $20 to one pass that spends $10s first."
+insight: "A $5 note can change a $10 or a $20, but a $10 only helps with a $20. So for a $20, give $10 + $5 whenever you can, and keep the more useful $5s."
+reads: [greedy-in-practice, greedy-intervals]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Lemonade costs $5. Customers pay with $5, $10 or $20, in order, and the till starts empty. Return true if every customer can get correct change."
+tabs:
+  - { id: tryAll, name: "Try both", time: "O(2^n)", space: "O(n)" }
+  - { id: greedy, name: "Tens first", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A lemonade stand sells each cup for $5. Customers arrive in order, each paying with one $5, $10 or $20 note, and the
+till starts empty. Each customer must get exactly the right change from the notes already in the till. Return `true`
+if everyone can be served.
+
+With bills `[5, 5, 10, 5, 5, 20, 10]`, it works: the $20 gets a $10 and a $5 back, leaving two $5s, so the last $10
+still gets its change. Paying the $20 with three $5s instead leaves no $5 for that last $10.
+
+## The key question
+
+> **A $20 can be changed as three $5s or a $10 and a $5. Which should you give?**
+
+The $10 and a $5, whenever you have them. A $10 note is only ever useful for changing a $20, while a $5 is useful for
+both a $10 and a $20, so keep the $5s.
+
+## Approach 1: Try both ways to change a $20
+
+Serve customers in order. A $5 needs no change; a $10 needs a $5. For a $20, first try three $5s and check that
+everyone after can still be served; if not, back up and try a $10 and a $5.
+
+<Complexity time="O(2^n)" space="O(n)">
+**Time.** Each $20 can split the search in two, so n customers can mean up to **O(2^n)** branches.
+
+**Space.** One call per customer on the current path: **O(n)**.
+
+**What it wastes:** it tries the three-$5s choice even though giving away $5s is never better.
+</Complexity>
+
+## Approach 2: Count notes, spend tens first
+
+Keep two counters, `fives` and `tens`. For a $10, give a $5 (or fail if there's none). For a $20, give a $10 and a $5 if
+you can, else three $5s, else fail.
+
+Why is this safe? Any way of serving everyone that gives three $5s for some $20 while a $10 was in the till can swap: give
+the $10 and one $5 instead. The till then holds two more $5s and one fewer $10, which can only help later customers.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass, constant work per customer: **O(n)**.
+
+**Space.** Two counters: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try both | O(2^n) | O(n) | Search every change choice |
+| Tens first | **O(n)** | O(1) | Spend the less useful note first |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Three $5s first.** It can pass small tests and then fail when a later $10 needs a $5.
+- **Keeping only a total.** $15 in the till as one $5 and one $10 can't change a $20; count each note.
+- **Counting $20 notes.** They're never given as change, so they don't need a counter.
+
+## Related problems
+
+- [Assign Cookies](/dsa/assign-cookies/). Another greedy that saves the more useful resource.
+- [Jump Game](/dsa/jump-game/). One pass with a running state.

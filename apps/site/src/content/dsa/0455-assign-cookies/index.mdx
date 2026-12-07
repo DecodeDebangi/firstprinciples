@@ -1,0 +1,82 @@
+---
+title: Assign Cookies
+leetcode: { number: 455, url: "https://leetcode.com/problems/assign-cookies/" }
+difficulty: Easy
+topics: [Greedy, Sorting, Two pointers]
+added: 2026-12-07
+summary: "Give cookies to kids, at most one each, so that as many kids as possible get a cookie at least as big as they need. Goes from scanning every cookie for each kid to sorting both lists and walking them together."
+insight: "Sort both. The smallest cookie left either fits the smallest need left, so give it, or fits nobody left, so drop it."
+reads: [greedy-intervals, sorting-as-a-tool]
+best: { time: "O(n log n + m log m)", space: "O(1)" }
+view: focus
+brief: "Kid i is happy with a cookie of size at least g[i]. Each kid gets at most one cookie of sizes s. How many kids can you make happy?"
+tabs:
+  - { id: scan, name: "Scan per kid", time: "O(n · m)", space: "O(m)" }
+  - { id: twoPointers, name: "Two pointers", time: "O(n log n + m log m)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Each kid `i` needs a cookie of size at least `g[i]` to be happy. The cookies have sizes `s`, and each kid gets at most
+one cookie. Return the largest number of kids you can make happy.
+
+With needs `[4, 1, 3, 2]` and cookies `[3, 1, 2, 1]`, three kids can be happy: the kids needing 1, 2 and 3 get cookies
+1, 2 and 3. Nothing is left that's big enough for the kid needing 4.
+
+## The key question
+
+> **Which kid should the smallest cookie go to?**
+
+The kid with the smallest need, if it fits. Giving it to anyone else wastes nothing, but giving a bigger cookie to the
+small need could starve a bigger one.
+
+## Approach 1: Smallest fitting cookie for each kid
+
+Sort the kids by need. For each, scan every cookie and give the smallest free one that's big enough. Serving small
+needs first with the smallest fit keeps the big cookies for the big needs.
+
+<Complexity time="O(n · m)" space="O(m)">
+**Time.** Each of the `n` kids scans all `m` cookies: **O(n · m)**, plus O(n log n) to sort.
+
+**Space.** One "used" flag per cookie: **O(m)**.
+
+**What it wastes:** each kid rescans cookies that were already ruled out as too small.
+</Complexity>
+
+## Approach 2: Sort both, two pointers
+
+Sort both lists and start at the smallest of each. If the cookie fits the kid, give it and move both on. If it doesn't,
+it's too small for every kid left (they need at least as much), so drop the cookie and move on. Stop when either list
+runs out.
+
+<Complexity time="O(n log n + m log m)" space="O(1)">
+**Time.** Sorting is **O(n log n + m log m)**; the walk moves a pointer every step, so it's O(n + m).
+
+**Space.** Two pointers: **O(1)** beyond the sort.
+
+**What it wastes:** nothing; each cookie is looked at once after sorting.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Scan per kid | O(n · m) | O(m) | Search every cookie for each kid |
+| Two pointers | **O(n log n + m log m)** | O(1) | Smallest cookie to smallest need |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Biggest cookie first to the first kid.** A big cookie on a small need can leave a bigger need unfed.
+- **Moving the kid pointer when the cookie is too small.** That kid might still be fed by a later, bigger cookie; it's
+  the cookie that's useless.
+- **Forgetting there may be no cookies at all.** The answer is then 0.
+
+## Related problems
+
+- [Non-overlapping Intervals](/dsa/non-overlapping-intervals/). Another sort-then-sweep greedy.
+- [Two Sum II](/dsa/two-sum-ii-input-array-is-sorted/). Two pointers on a sorted list.
