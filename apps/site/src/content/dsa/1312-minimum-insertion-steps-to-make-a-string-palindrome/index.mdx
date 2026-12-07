@@ -1,0 +1,86 @@
+---
+title: Minimum Insertion Steps to Make a String Palindrome
+leetcode: { number: 1312, url: "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Find the fewest letters to insert anywhere in a string to make it a palindrome. Goes from plain recursion on the two ends to a table of ranges."
+insight: "Matching ends cost nothing; different ends cost one insertion, after which one end is matched. Fill the answers for short ranges first. It also equals n minus the longest palindromic subsequence."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "You may insert any letter at any position of s. Return the fewest insertions that make s read the same forwards and backwards."
+tabs:
+  - { id: recursion, name: "Recursion", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table of ranges", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You can insert letters anywhere in a string `s`: at the front, at the end or between two letters. Return the fewest
+insertions that make it a palindrome, a string that reads the same forwards and backwards.
+
+`"bacbc"` needs 2: insert `a` and `b` at the end to get `"bacbcab"`.
+
+## The key question
+
+> **What do the two ends of the range need?**
+
+If they're the same letter, nothing: they already mirror each other, and only the inside needs fixing. If they differ,
+one insertion copies one end to the other side, which matches that end; the rest still needs fixing. Try both ends and
+keep the cheaper.
+
+## Approach 1: Plain recursion
+
+`ins(i, j)` is the answer for `s[i..j]`: 0 for one letter or nothing, `ins(i + 1, j - 1)` when the ends match, and
+`1 + min(ins(i + 1, j), ins(i, j - 1))` when they don't.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** When the ends keep differing, each call makes two, and the range shrinks by one each time: **O(2ⁿ)**.
+
+**Space.** At most n calls are open at once: **O(n)**.
+
+**What it wastes:** matching the left end then the right reaches the same range as the other order. Only about n² / 2
+ranges exist, but each is worked out many times.
+</Complexity>
+
+## Approach 2: Table of ranges
+
+`dp[i][j]` holds the answer for `s[i..j]`. The diagonal (one letter) is 0. A range needs the row below (`i + 1`) and the
+cell to its left (`j - 1`), so fill `i` from the second-last letter up, and `j` from `i + 1` rightwards. The answer is
+`dp[0][n - 1]`.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** About n² / 2 ranges, each in O(1): **O(n²)**.
+
+**Space.** The table: **O(n²)**. Each row only reads the row below, so two rows would also do: **O(n)**.
+
+**What it wastes:** only space, which the two-row version trims.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(2ⁿ) | O(n) |
+| Table of ranges | O(n²) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+The same answer comes from Longest Palindromic Subsequence: the letters in the longest palindrome you can keep need no
+partner, and every other letter needs one inserted, so the answer is `n` minus that length.
+
+## Common mistakes
+
+- **Counting 2 for different ends.** One insertion matches one end; the other end is handled in the smaller range.
+- **Only inserting at the ends of the whole string.** The table allows insertions anywhere, because each range is fixed
+  on its own.
+- **Filling the table from the top row.** Row `i` needs row `i + 1`, so go bottom up.
+
+## Related problems
+
+- [Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/): the answer here is n minus its answer.
+- [Longest Palindromic Substring](/dsa/longest-palindromic-substring/): palindromes made of neighbouring letters.

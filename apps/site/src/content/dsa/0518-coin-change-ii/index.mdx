@@ -1,0 +1,86 @@
+---
+title: Coin Change II
+leetcode: { number: 518, url: "https://leetcode.com/problems/coin-change-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Count the different ways to pay an amount with coins of given values, using each value as often as you like, where the order doesn't matter. Goes from skip-or-use recursion to one row of counts."
+insight: "Bring in one coin value at a time. The ways to pay a are the ways without the new coin plus the ways to pay a minus the coin; going up the row lets the coin be reused."
+reads: [one-dimensional-dp, recursion]
+best: { time: "O(n · amount)", space: "O(amount)" }
+view: focus
+brief: "Given distinct coin values, each usable any number of times, return how many different collections of coins add up to amount. 1 + 3 and 3 + 1 count once."
+tabs:
+  - { id: recursion, name: "Skip or use", time: "O(2^amount)", space: "O(n + amount)" }
+  - { id: oneRow, name: "One row", time: "O(n · amount)", space: "O(amount)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have coins of a few distinct values and as many of each as you want. Count the different ways to pay exactly
+`amount`. Only which coins are used matters, not their order: 1 + 3 and 3 + 1 are the same way. Paying 0 has one way,
+using no coins.
+
+With coins `[2, 3, 4]` and amount 6, there are 3 ways: three 2s, two 3s, or a 2 and a 4.
+
+## The key question
+
+> **How do you count each collection once, not once per order?**
+
+Decide the coin values in a fixed order. For the first value, choose how many to use; then move to the next value and
+never come back. Every collection is then built in exactly one way.
+
+## Approach 1: Skip or use
+
+`ways(i, left)` counts the ways to pay `left` with `coins[i..]`. Either finish with coin `i` (move to `i + 1`), or use
+one more of it and stay on `i`. It's 1 when nothing is left and 0 when the coin values run out.
+
+<Complexity time="O(2^amount)" space="O(n + amount)">
+**Time.** Every call can branch twice, and a chain of calls can be as long as the amount (all 1s) plus the number of
+coin values: exponential, about **O(2^amount)** in the worst case.
+
+**Space.** The deepest chain of calls: **O(n + amount)**.
+
+**What it wastes:** the same (coin, amount left) pair comes up on different branches, and each is counted from scratch.
+There are only n · (amount + 1) different pairs.
+</Complexity>
+
+## Approach 2: One row of counts
+
+Keep `ways[a]` for every amount from 0 up, starting with `ways[0] = 1`. Bring in the coin values one at a time. For coin
+`c`, go up from `c`: `ways[a] += ways[a - c]`. The old `ways[a]` counts the collections with no `c`; `ways[a - c]`,
+already updated for `c`, counts those that end with one more `c`.
+
+<Complexity time="O(n · amount)" space="O(amount)">
+**Time.** Each of the n coin values walks the row once: **O(n · amount)**.
+
+**Space.** One row of amount + 1 counts: **O(amount)**.
+
+**What it wastes:** nothing more to cut: every (coin, amount) pair is used once.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Skip or use | O(2^amount) | O(n + amount) |
+| One row | O(n · amount) | O(amount) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Putting the amount loop outside the coin loop.** Then each amount tries every coin as its last one, which counts
+  orders: 1 + 3 and 3 + 1 become two ways.
+- **Going down through the amounts.** That uses each coin at most once (the rule for Partition Equal Subset Sum); here
+  coins can repeat, so go up.
+- **Starting with `ways[0] = 0`.** Then nothing ever gets counted; paying 0 has exactly one way.
+
+## Related problems
+
+- [Coin Change](/dsa/coin-change/): the same coins, but find the fewest coins instead of counting ways.
+- [Partition Equal Subset Sum](/dsa/partition-equal-subset-sum/): each number used at most once, so the row goes down.
+- [Combination Sum II](/dsa/combination-sum-ii/): lists the collections themselves, each number used at most once.

@@ -1,0 +1,83 @@
+---
+title: Wildcard Matching
+leetcode: { number: 44, url: "https://leetcode.com/problems/wildcard-matching/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Decide whether a pattern with ? (any one letter) and * (any run of letters, even none) matches a whole string. Goes from trying every way to split the string between the stars to a table over positions in both."
+insight: "A * either takes nothing (move on in the pattern) or takes one more letter (move on in the string, stay on the *). A table over (position in s, position in the pattern) answers each case once."
+reads: [dp-on-a-grid, recursion]
+best: { time: "O(n · m)", space: "O(n · m)" }
+view: focus
+brief: "In the pattern, ? matches any single letter and * matches any sequence of letters, including none. Return true if the pattern matches all of s."
+tabs:
+  - { id: recursion, name: "Recursion", time: "O(2^(n+m))", space: "O(n + m)" }
+  - { id: table, name: "Table", time: "O(n · m)", space: "O(n · m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A pattern is made of letters, `?` and `*`. A letter matches the same letter, `?` matches any one letter, and `*` matches
+any run of letters, including an empty one. Return true if the pattern matches the whole string `s`, not just part of it.
+
+`"a*b?"` matches `"abcbd"`: `a` is `a`, the `*` takes `"bc"`, `b` is `b` and `?` is `d`. If the `*` took nothing, `b`
+would meet `b` but `?` would be left with `"cd"`, two letters.
+
+## The key question
+
+> **How many letters should a * take?**
+
+You can't tell in advance, but you can decide one letter at a time: either the `*` stops here (move on in the pattern)
+or it takes one more letter (move on in `s` and stay on the `*`).
+
+## Approach 1: Plain recursion
+
+`match(i, j)` checks `s[i..]` against `p[j..]`. When the pattern runs out, `s` must have run out too. A `*` tries
+`match(i, j + 1)`, then `match(i + 1, j)`. A letter or `?` that fits moves both on; anything else fails.
+
+<Complexity time="O(2^(n+m))" space="O(n + m)">
+**Time.** Every `*` splits the search, and with several stars the ways to share `s` between them multiply: exponential
+in the worst case.
+
+**Space.** Each call moves one step in `s` or the pattern: **O(n + m)** open at once.
+
+**What it wastes:** the same (i, j) is reached by different splits. There are only (n + 1) · (m + 1) pairs.
+</Complexity>
+
+## Approach 2: Table
+
+`dp[i][j]` holds `match(i, j)`. `dp[n][m]` is true, and the rest of the last column is false. Fill from the
+bottom-right: a `*` is `dp[i][j + 1] or dp[i + 1][j]`, a fitting letter or `?` copies the diagonal `dp[i + 1][j + 1]`,
+and anything else is false. The answer is `dp[0][0]`.
+
+<Complexity time="O(n · m)" space="O(n · m)">
+**Time.** One O(1) step per cell: **O(n · m)**.
+
+**Space.** The table: **O(n · m)**. Each row only reads itself and the row below, so two rows would do: **O(m)**.
+
+**What it wastes:** only space, which the two-row version trims.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(2^(n+m)) | O(n + m) |
+| Table | O(n · m) | O(n · m) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Letting `*` match one letter only.** It matches any run, and also nothing at all.
+- **Moving on in the pattern after a `*` takes a letter.** Stay on the `*`; it may take more.
+- **Forgetting a pattern ending in `*` matches an empty rest.** That's why `dp[n][j]` is true when everything from
+  `j` on is `*`.
+
+## Related problems
+
+- [Distinct Subsequences](/dsa/distinct-subsequences/): another table over positions in two strings.
+- [Shortest Common Supersequence](/dsa/shortest-common-supersequence/): the same grid, building a string instead of a yes or no.

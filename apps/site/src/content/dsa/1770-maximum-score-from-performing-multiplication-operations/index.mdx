@@ -1,0 +1,85 @@
+---
+title: Maximum Score from Performing Multiplication Operations
+leetcode: { number: 1770, url: "https://leetcode.com/problems/maximum-score-from-performing-multiplication-operations/" }
+difficulty: Hard
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Use each multiplier in turn on a number taken from either end of an array, and make the total score as big as possible. Goes from trying both ends every time to a table over (turns used, taken from the left)."
+insight: "After i turns, if left of them took from the left, the remaining ends are fixed. So (i, left) is the whole state: an m × m table."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(m²)", space: "O(m²)" }
+view: focus
+brief: "For each multiplier in order, remove a number from the start or the end of nums and add number × multiplier to your score. Return the largest possible score."
+tabs:
+  - { id: recursion, name: "Try both ends", time: "O(2^m)", space: "O(m)" }
+  - { id: table, name: "Table of (i, left)", time: "O(m²)", space: "O(m²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have an array `nums` and a shorter list of `m` multipliers. Go through the multipliers in order. Each turn, remove a
+number from either the start or the end of `nums` and add that number times the multiplier to your score. Return the
+largest score possible after all `m` turns.
+
+With `nums = [4, -3, 8, 1]` and multipliers `[1, 2, -1]`, the best is 20: take 1 from the end (1 × 1), then 8 from the
+end (8 × 2), then -3 (-3 × -1). Grabbing the bigger product each turn gives only 9.
+
+## The key question
+
+> **After some turns, what do you need to know to finish?**
+
+Just how many turns are done (`i`) and how many of them took from the left (`left`). The rest came from the right, so
+both ends are fixed: the next left number is `nums[left]` and the next right one is `nums[n - 1 - (i - left)]`.
+
+## Approach 1: Try both ends
+
+`best(i, left)` tries the left end and the right end for multiplier `i`, adding the best of what follows, and keeps the
+larger. It's 0 when every multiplier is used.
+
+<Complexity time="O(2^m)" space="O(m)">
+**Time.** Two choices per multiplier: **O(2^m)** calls.
+
+**Space.** m calls open at once: **O(m)**.
+
+**What it wastes:** left-then-right and right-then-left reach the same (i, left), and each is solved again. There are
+only about m² / 2 different states.
+</Complexity>
+
+## Approach 2: Table of (i, left)
+
+`dp[i][left]` is the best score still to come from state `(i, left)`. Row `m` is all 0. Fill the rows from `m - 1` up to
+0: `dp[i][left] = max(a + dp[i + 1][left + 1], b + dp[i + 1][left])`, where `a` and `b` are the left and right products.
+The answer is `dp[0][0]`.
+
+<Complexity time="O(m²)" space="O(m²)">
+**Time.** About m² / 2 states, each in O(1): **O(m²)**. The length of `nums` doesn't matter.
+
+**Space.** The table: **O(m²)**. Each row only reads the row below, so two rows of m + 1 would do: **O(m)**.
+
+**What it wastes:** only space, which the two-row version trims.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Try both ends | O(2^m) | O(m) |
+| Table of (i, left) | O(m²) | O(m²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the bigger product each turn.** Negative multipliers later on can make a small product now the better choice.
+- **Using (left, right) as the state with a table of n × n.** `nums` can be huge while `m` is small; (i, left) needs only
+  m × m.
+- **Getting the right index wrong.** After `i` turns with `left` from the left, `i - left` came from the right, so the
+  next right number is at `n - 1 - (i - left)`.
+
+## Related problems
+
+- [Partition Array for Maximum Sum](/dsa/partition-array-for-maximum-sum/): another "best total" table over positions.
+- [Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/): also decides between the two ends of a range.

@@ -1,0 +1,83 @@
+---
+title: Longest Palindromic Subsequence
+leetcode: { number: 516, url: "https://leetcode.com/problems/longest-palindromic-subsequence/" }
+difficulty: Medium
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Find the length of the longest palindrome you can get from a string by deleting letters without reordering the rest. Goes from plain recursion on the two ends to a table of ranges."
+insight: "Look at the two ends: if they match, they wrap the best palindrome inside; if not, one end is left out. Fill the answers for short ranges first."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "Delete any letters you like from s, keeping the rest in order. Return the length of the longest result that reads the same forwards and backwards."
+tabs:
+  - { id: recursion, name: "Recursion", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table of ranges", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You may delete any letters from a string `s`, but the letters you keep stay in their order. (What's left is called a
+subsequence.) Return the length of the longest result that is a palindrome: it reads the same forwards and backwards.
+
+From `"abcab"` you can keep `"bcb"` or `"aca"`, length 3, but nothing longer.
+
+## The key question
+
+> **What can you say about the two ends of the range you're looking at?**
+
+If they're the same letter, they can be the outside of the palindrome, wrapping the best one inside. If they differ,
+they can't both be kept, so the answer is the better of dropping the left end and dropping the right end.
+
+## Approach 1: Plain recursion
+
+`lps(i, j)` is the best inside `s[i..j]`. It's 1 for one letter and 0 for nothing. Matching ends give
+`2 + lps(i + 1, j - 1)`; different ends give `max(lps(i + 1, j), lps(i, j - 1))`.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** When the ends keep differing, each call makes two, and the range shrinks by one each time: **O(2ⁿ)**.
+
+**Space.** The range shrinks with every call, so at most n calls are open: **O(n)**.
+
+**What it wastes:** dropping the left end and then the right reaches the same range as dropping the right and then the
+left. There are only about n² / 2 ranges, but they're each worked out many times.
+</Complexity>
+
+## Approach 2: Table of ranges
+
+`dp[i][j]` holds the answer for `s[i..j]`. Each range needs the ranges one shorter inside it, in the row below
+(`i + 1`) and the cell to the left (`j - 1`). So fill `i` from the last letter up to the first, and `j` from `i`
+rightwards. The answer is `dp[0][n - 1]`.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** About n² / 2 ranges, each worked out in O(1): **O(n²)**.
+
+**Space.** The table: **O(n²)**. Each row only reads the row below, so two rows of n would also do, for **O(n)**.
+
+**What it wastes:** only the space, which the two-row version trims.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(2ⁿ) | O(n) |
+| Table of ranges | O(n²) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Looking for a palindrome made of neighbouring letters.** Letters can be skipped: `"abcab"` keeps `"aca"`.
+- **Filling the table row by row from the top.** `dp[0][j]` needs `dp[1][..]`, which wouldn't be ready yet.
+- **Adding both options when the ends differ.** Only one of them can be the answer, so take the larger.
+
+## Related problems
+
+- [Longest Palindromic Substring](/dsa/longest-palindromic-substring/): the letters must sit next to each other.
+- [Palindromic Substrings](/dsa/palindromic-substrings/): counts the palindromes made of neighbouring letters.
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/): the same skip-a-letter table, across two strings.
+- [Minimum Insertion Steps to Make a String Palindrome](/dsa/minimum-insertion-steps-to-make-a-string-palindrome/): n minus this answer.

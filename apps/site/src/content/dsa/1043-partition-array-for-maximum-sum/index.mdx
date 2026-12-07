@@ -1,0 +1,82 @@
+---
+title: Partition Array for Maximum Sum
+leetcode: { number: 1043, url: "https://leetcode.com/problems/partition-array-for-maximum-sum/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Cut an array into pieces of at most k numbers, turn every number in a piece into the piece's largest, and make the total as big as possible. Goes from trying every cut to a table filled from the left."
+insight: "The last piece of the first i numbers has some length from 1 to k. Its value is its largest number times its length, plus the best for what comes before it."
+reads: [one-dimensional-dp, recursion]
+best: { time: "O(n · k)", space: "O(n)" }
+view: focus
+brief: "Cut arr into consecutive pieces of length at most k. Every number in a piece becomes the piece's largest number. Return the biggest possible sum of the result."
+tabs:
+  - { id: recursion, name: "Recursion", time: "O(kⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n · k)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Cut an array into consecutive pieces, each at most `k` numbers long. In each piece, every number is replaced by the
+piece's largest number. Return the biggest total the array can have afterwards.
+
+With `[2, 7, 1, 4, 3]` and `k = 2`, cutting it as `[2, 7] [1, 4] [3]` gives 7 + 7 + 4 + 4 + 3 = 25, the most possible.
+
+## The key question
+
+> **If you fix the length of the first (or last) piece, what's left to decide?**
+
+Only how to cut the rest, which is the same problem on fewer numbers. So try every length up to `k` and keep the best.
+
+## Approach 1: Plain recursion
+
+`best(i)` is the biggest total for the numbers from index `i` on. Try each first-piece length `len` up to `k`:
+`hi × len + best(i + len)`, where `hi` is the largest number in that piece.
+
+<Complexity time="O(kⁿ)" space="O(n)">
+**Time.** Each call makes up to k calls, and a chain of calls can be n long: up to **O(kⁿ)** calls.
+
+**Space.** At most n calls are open at once: **O(n)**.
+
+**What it wastes:** there are only n + 1 different starting points, but best(3) is reached from best(2) and best(1),
+and so on down the line, each time from scratch.
+</Complexity>
+
+## Approach 2: Table from the left
+
+`dp[i]` is the best total for the first `i` numbers, with `dp[0] = 0`. Their last piece is `arr[i - len..i - 1]` for
+some `len` up to `k`, so `dp[i]` is the largest `dp[i - len] + hi × len`. Grow the piece backwards one number at a
+time, keeping its largest number as you go.
+
+<Complexity time="O(n · k)" space="O(n)">
+**Time.** n positions, up to k lengths each: **O(n · k)**.
+
+**Space.** The table: **O(n)**. Only the last k entries are read, so k + 1 of them would do.
+
+**What it wastes:** nothing that matters: each position must consider every allowed last piece.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Recursion | O(kⁿ) | O(n) |
+| Table | O(n · k) | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Always using pieces of exactly k.** Shorter pieces can be better: a small number next to a big one is worth joining,
+  but a big piece around a small maximum is not.
+- **Recomputing the piece's largest number from scratch for every length.** Growing the piece one number at a time
+  keeps it in O(1).
+- **Forgetting the piece's value is its largest number times its length**, not the largest number once.
+
+## Related problems
+
+- [Partition Equal Subset Sum](/dsa/partition-equal-subset-sum/): another "split it up" problem with a table.
+- [Min Cost Climbing Stairs](/dsa/min-cost-climbing-stairs/): the same "last step was 1 or 2 long" idea, with k = 2.

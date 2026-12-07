@@ -1,0 +1,83 @@
+---
+title: Number of Longest Increasing Subsequence
+leetcode: { number: 673, url: "https://leetcode.com/problems/number-of-longest-increasing-subsequence/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Count how many increasing subsequences have the greatest possible length. Goes from checking every subsequence to tracking, for each index, the longest length ending there and how many reach it."
+insight: "Besides the longest length ending at each index, keep how many runs reach it. A longer run replaces the count; an equally long one adds to it."
+reads: [one-dimensional-dp]
+best: { time: "O(n²)", space: "O(n)" }
+view: focus
+brief: "Given an array of numbers, return how many strictly increasing subsequences have the longest possible length. Different positions count as different subsequences."
+tabs:
+  - { id: every, name: "Every subsequence", time: "O(2ⁿ · n)", space: "O(n)" }
+  - { id: counts, name: "Length and count", time: "O(n²)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A subsequence keeps some of the numbers in their original order. Among the strictly increasing ones, find the longest
+length, and return how many reach it. Two subsequences that use different positions count separately, even if their
+values match.
+
+In `[1, 4, 2, 5, 3, 6]` the longest length is 4, reached three ways: 1, 4, 5, 6 and 1, 2, 5, 6 and 1, 2, 3, 6.
+
+## The key question
+
+> **When a run reaches index i, how many runs of the best length end there?**
+
+For the length alone (Longest Increasing Subsequence), one number per index is enough. Here each index also keeps a
+count, and the counts of the runs it extends are added up.
+
+## Approach 1: Every subsequence
+
+Try every way to keep or drop each number. For each increasing result, compare its length with the best so far: longer
+resets the count to 1, equal adds 1.
+
+<Complexity time="O(2ⁿ · n)" space="O(n)">
+**Time.** 2ⁿ subsequences, each checked in up to n steps: **O(2ⁿ · n)**.
+
+**Space.** The subsequence being checked: **O(n)**.
+
+**What it wastes:** subsequences that share an ending are rebuilt from scratch. Everything that matters about the runs
+ending at a number fits in two values: their longest length and how many there are.
+</Complexity>
+
+## Approach 2: Length and count
+
+`len[i]` is the longest increasing run ending at `a[i]`, and `cnt[i]` how many runs of that length end there. For each
+`j < i` with `a[j] < a[i]`, the runs ending at `a[j]` can be extended by `a[i]`. If that's longer than `len[i]`, take
+`len[j] + 1` and `cnt[j]`; if it's equal, add `cnt[j]`. At the end, add the counts of every index whose length is the
+longest.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Every pair `j < i` once: **O(n²)**.
+
+**Space.** Two arrays: **O(n)**.
+
+**What it wastes:** for each i, every earlier j is scanned. Faster O(n log n) versions exist, but they need trees that
+count by value, well beyond this problem's needs.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every subsequence | O(2ⁿ · n) | O(n) |
+| Length and count | O(n²) | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Returning `cnt[n - 1]`.** The longest runs can end anywhere; add the counts of every index with the longest length.
+- **Adding 1 instead of `cnt[j]`.** Every run ending at `a[j]` becomes a different run ending at `a[i]`.
+- **Not resetting the count on a longer length.** The shorter runs counted before are no longer the longest.
+
+## Related problems
+
+- [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/): the length alone.

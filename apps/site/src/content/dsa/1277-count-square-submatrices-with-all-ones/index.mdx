@@ -1,0 +1,83 @@
+---
+title: Count Square Submatrices with All Ones
+leetcode: { number: 1277, url: "https://leetcode.com/problems/count-square-submatrices-with-all-ones/" }
+difficulty: Medium
+topics: [Dynamic programming, Matrix]
+added: 2026-12-07
+summary: "Count every square block of a 0/1 grid that is all 1s, of every size. Goes from growing a square at every corner to one pass that records the biggest square ending at each cell."
+insight: "If the biggest all-1 square ending at a cell has size k, exactly k squares end there. That size is 1 + the smallest of the sizes above, to the left and up-left."
+reads: [dp-on-a-grid]
+best: { time: "O(m · n)", space: "O(1)" }
+view: focus
+brief: "Given a grid of 0s and 1s, return how many square blocks of any size contain only 1s."
+tabs:
+  - { id: grow, name: "Grow each square", time: "O(m · n · k²)", space: "O(1)" }
+  - { id: sizes, name: "Biggest per corner", time: "O(m · n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a grid of 0s and 1s. Count the square blocks, of every size from 1 × 1 up, whose cells are all 1s. Squares may
+overlap; each one counts.
+
+The grid with rows `1 1 0 1`, `1 1 1 1`, `0 1 1 1` has ten 1 × 1 squares and three 2 × 2 squares: 13 in all.
+
+## The key question
+
+> **If you know the biggest all-1 square ending at a cell, how many squares end there?**
+
+All the smaller ones too: a biggest square of size k means sizes 1, 2, …, k all end at that cell, so it adds k.
+
+## Approach 1: Grow each square
+
+From every cell as the top-left corner, try size 1, 2, 3, … Each new size adds a bottom row and a right column; check
+those new cells, and stop at the first 0 or the edge. Every size that works is one square.
+
+<Complexity time="O(m · n · k²)" space="O(1)">
+**Time.** For each of the m · n corners, growing to size k checks about 2 + 4 + … + 2k, roughly k² cells, where k is
+at most min(m, n): **O(m · n · k²)**.
+
+**Space.** A few counters: **O(1)**.
+
+**What it wastes:** neighbouring corners re-check the same cells. The square at one corner already says a lot about the
+squares next to it.
+</Complexity>
+
+## Approach 2: Biggest square per corner
+
+Make each cell the bottom-right corner instead, and store the biggest size that ends there. On a 1 away from the top
+row and left column, it's `1 + min(above, left, diagonal)`: a square of size k + 1 needs squares of size k ending above,
+to the left and up-left, and the smallest of the three limits it. Add every cell's size.
+
+<Complexity time="O(m · n)" space="O(1)">
+**Time.** One pass, three lookups per cell: **O(m · n)**.
+
+**Space.** The sizes overwrite the grid: **O(1)** extra. (Copy the grid first if you mustn't change it, for O(m · n).)
+
+**What it wastes:** nothing: every cell has to be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Grow each square | O(m · n · k²) | O(1) |
+| Biggest per corner | O(m · n) | O(1) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting only the biggest square at each cell.** A cell with size 3 also ends a 2 × 2 and a 1 × 1.
+- **Taking the min of only above and left.** The up-left cell can be 0 while both neighbours are 1, and then no 2 × 2
+  ends here.
+- **Using the max instead of the min.** The square is limited by its weakest side.
+
+## Related problems
+
+- [Minimum Path Sum](/dsa/minimum-path-sum/): another grid filled from the cells above and to the left.
+- [Unique Paths II](/dsa/unique-paths-ii/): a grid where 0 and 1 cells change the count.
+- [Maximal Rectangle](/dsa/maximal-rectangle/): the biggest all-1 rectangle instead of counting squares.

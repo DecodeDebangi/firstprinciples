@@ -1,0 +1,84 @@
+---
+title: Shortest Common Supersequence
+leetcode: { number: 1092, url: "https://leetcode.com/problems/shortest-common-supersequence/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Build the shortest string that contains two given words as subsequences. Goes from trying both next letters at every step to a table of shortest lengths, then a walk through it that writes the answer."
+insight: "A letter both words need next is written once; otherwise one word's next letter goes first. A table of shortest lengths says which choice to make at every step."
+reads: [dp-on-a-grid, recursion]
+best: { time: "O(n · m)", space: "O(n · m)" }
+view: focus
+brief: "Return a shortest string that has both a and b as subsequences: each can be found in it by deleting letters. If there are several, any one is accepted."
+tabs:
+  - { id: recursion, name: "Try both letters", time: "O(2^(n+m))", space: "O(n + m)" }
+  - { id: table, name: "Table, then walk", time: "O(n · m)", space: "O(n · m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given two words `a` and `b`, return a shortest string that contains both as subsequences: deleting some letters from
+it gives `a`, and deleting others gives `b`. When several are equally short, any one is a correct answer.
+
+For `a = "abd"` and `b = "bcd"`, `"abcd"` works with 4 letters. Just joining them, `"abdbcd"`, takes 6.
+
+## The key question
+
+> **What's the next letter of the answer?**
+
+If both words need the same letter next, write it once: it serves both. Otherwise it's one word's next letter or the
+other's. A table of shortest lengths for every pair of positions tells you which.
+
+## Approach 1: Try both letters
+
+`scs(i, j)` builds the shortest string covering `a[i..]` and `b[j..]`. If one word is used up, it's the rest of the other.
+Matching letters are written once; different letters try both orders and keep the shorter result.
+
+<Complexity time="O(2^(n+m))" space="O(n + m)">
+**Time.** Each different pair of letters splits the work in two, and a chain is up to n + m calls: **O(2^(n+m))**,
+before counting the time to build the strings.
+
+**Space.** n + m calls open at once: **O(n + m)** (plus the strings being built).
+
+**What it wastes:** only (n + 1) · (m + 1) different (i, j) pairs exist, and they're reached again and again.
+</Complexity>
+
+## Approach 2: Table, then walk
+
+First fill `len[i][j]`, the shortest length covering `a[i..]` and `b[j..]`, from the bottom-right: 1 + the cell
+diagonally below on a match, otherwise 1 + the smaller of below and right. Then walk from `(0, 0)`: on a match write
+the letter and go diagonally; otherwise write the letter of whichever side is shorter, and move that way. When one word
+runs out, add the rest of the other.
+
+<Complexity time="O(n · m)" space="O(n · m)">
+**Time.** The table is O(1) per cell, and the walk is at most n + m steps: **O(n · m)**.
+
+**Space.** The table: **O(n · m)**. The walk needs the whole table, so it can't be trimmed to one row.
+
+**What it wastes:** nothing big: building the string needs to know the best choice at every cell it passes.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Try both letters | O(2^(n+m)) | O(n + m) |
+| Table, then walk | O(n · m) | O(n · m) |
+
+<GrowthChart client:visible series={growth} />
+
+The length alone is `n + m` minus the longest common subsequence: the shared letters are written once.
+
+## Common mistakes
+
+- **Forgetting the rest of a word when the other runs out.** The walk stops when one is used up; add what's left of both.
+- **Moving the wrong way in the walk.** Writing a's letter moves down (to `i + 1`), b's letter moves right (to `j + 1`).
+- **Writing a shared letter twice.** A matching letter is written once and both positions move on.
+
+## Related problems
+
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/): the shared letters this answer writes only once.
+- [Distinct Subsequences](/dsa/distinct-subsequences/): another table over positions in two words.

@@ -1,0 +1,81 @@
+---
+title: Distinct Subsequences
+leetcode: { number: 115, url: "https://leetcode.com/problems/distinct-subsequences/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Count the different ways to find a word t inside a string s by deleting letters from s. Goes from a skip-or-match recursion to a table over positions in both words."
+insight: "Each letter of s is either skipped or, if it matches the next letter of t, used for it. ways(i, j) = ways(i + 1, j), plus ways(i + 1, j + 1) on a match."
+reads: [dp-on-a-grid, recursion]
+best: { time: "O(n · m)", space: "O(n · m)" }
+view: focus
+brief: "Return how many different sets of positions in s spell out t when read left to right."
+tabs:
+  - { id: recursion, name: "Skip or match", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n · m)", space: "O(n · m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given two strings `s` and `t`, count the ways to pick positions in `s` that spell `t` when read from left to right. Two
+ways are different if they use a different set of positions.
+
+`t = "bc"` appears 3 times in `s = "abcbc"`: positions 1 and 2, 1 and 4, and 3 and 4.
+
+## The key question
+
+> **What can you do with the next letter of s?**
+
+Skip it, always. Or, if it equals the next letter of `t` still to find, use it for that letter. The two choices lead to
+different sets of positions, so their counts add.
+
+## Approach 1: Skip or match
+
+`ways(i, j)` counts the ways to find `t[j..]` in `s[i..]`. It's 1 when all of `t` is found and 0 when `s` runs out
+first. Otherwise it's `ways(i + 1, j)`, plus `ways(i + 1, j + 1)` if `s[i] = t[j]`.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Every matching letter splits the search in two: up to **O(2ⁿ)** calls for n letters in s.
+
+**Space.** Each call moves one letter along s: **O(n)** open at once.
+
+**What it wastes:** the same (i, j) is reached by different earlier choices. There are only (n + 1) · (m + 1) pairs.
+</Complexity>
+
+## Approach 2: Table
+
+`dp[i][j]` holds `ways(i, j)`. The last column (nothing left of `t`) is all 1, and the last row (nothing left of `s`)
+is 0 elsewhere. Fill from the bottom-right: `dp[i][j] = dp[i + 1][j]`, plus `dp[i + 1][j + 1]` on a match. The answer
+is `dp[0][0]`.
+
+<Complexity time="O(n · m)" space="O(n · m)">
+**Time.** One O(1) step per cell: **O(n · m)**.
+
+**Space.** The table: **O(n · m)**. Each row only reads the row below, so one row of m + 1 works if each row is filled
+from left to right (j + 1 is read before it's overwritten): **O(m)**.
+
+**What it wastes:** only space, which the one-row version trims.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Skip or match | O(2ⁿ) | O(n) |
+| Table | O(n · m) | O(n · m) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Only using a matching letter, never skipping it.** A later copy of the same letter can give other ways.
+- **Setting `dp[n][m]` to 0.** Finding an empty `t` in an empty `s` is one way.
+- **Counting different strings instead of different positions.** `"bc"` in `"abcbc"` is one string but three ways.
+
+## Related problems
+
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/): the same table over two strings, finding the longest shared part.
+- [Coin Change II](/dsa/coin-change-ii/): another skip-or-use count where the two choices add up.
