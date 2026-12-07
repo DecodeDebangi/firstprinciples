@@ -1,0 +1,86 @@
+---
+title: Surrounded Regions
+leetcode: { number: 130, url: "https://leetcode.com/problems/surrounded-regions/" }
+difficulty: Medium
+topics: [Graph, DFS, Matrix, Union-find]
+added: 2026-12-07
+summary: "Turn every group of O's that is completely surrounded by X's into X's. Goes from exploring each O's group to one marking pass from the border, since an O survives exactly when it's joined to the border."
+insight: "Only O's connected to an O on the border survive. Mark those from the border, flip every other O to X, then unmark."
+reads: [graphs, searching-grids]
+best: { time: "O(rows × cols)", space: "O(rows × cols)" }
+view: focus
+brief: "A board of X's and O's. Any group of O's (joined up, down, left or right) that doesn't touch the edge of the board is captured: change it to X's in place."
+tabs:
+  - { id: each, name: "Search from every O", time: "O((rows × cols)²)", space: "O(rows × cols)" }
+  - { id: border, name: "Mark from the border", time: "O(rows × cols)", space: "O(rows × cols)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+The board holds `X` and `O`. O's that are next to each other (up, down, left or right) form a group. A group that
+doesn't touch the edge of the board is surrounded: change all of its O's to X. Change the board in place.
+
+Below, four O's become X: the group of three near the top-left, and the lone O at row 3, column 1. The O on the
+right edge and the one on the bottom edge touch the edge, so they stay.
+
+```
+X X X X X        X X X X X
+X O O X O        X X X X O
+X X O X X   →    X X X X X
+X O X X X        X X X X X
+X X X O X        X X X O X
+```
+
+## The key question
+
+> **Which O's are safe?**
+
+Exactly the ones joined to an O on the border. Find those from the border, and everything else is captured.
+
+## Approach 1: Search from every O
+
+For each O, explore its whole group and check whether any cell is on the border. Capture it if none is.
+
+<Complexity time="O((rows × cols)²)" space="O(rows × cols)">
+**Time.** Each O can explore a group as big as the board: **O((rows × cols)²)**.
+
+**Space.** The search's queue and seen set: **O(rows × cols)**.
+
+**What it wastes:** every O in a group explores the same group again.
+</Complexity>
+
+## Approach 2: Mark from the border (optimal)
+
+From every O on the border, flood (depth-first) through neighbouring O's and mark them `S` for safe. Then sweep the
+board once: an O still unmarked is captured and becomes X, and every S goes back to O.
+
+<Complexity time="O(rows × cols)" space="O(rows × cols)">
+**Time.** Each cell is marked at most once and swept once: **O(rows × cols)**.
+
+**Space.** The recursion can be as deep as the number of O's: **O(rows × cols)**.
+</Complexity>
+
+Union-find also works: join neighbouring O's, and join border O's to one extra "border" item; capture every O not
+joined to it.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Search from every O | O((rows × cols)²) | O(rows × cols) | One search per O |
+| Mark from the border | **O(rows × cols)** | O(rows × cols) | Safe O's are reached from the edge |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Flipping while marking.** Change O's to X only after every safe O is marked, or a safe group can be cut off.
+- **Joining diagonal O's.** Only up, down, left and right count.
+
+## Related problems
+
+- [Number of Enclaves](/dsa/number-of-enclaves/). The same border flood, counting what's left.
+- [Number of Islands](/dsa/number-of-islands/). Flooding groups on a grid.

@@ -1,0 +1,80 @@
+---
+title: Accounts Merge
+leetcode: { number: 721, url: "https://leetcode.com/problems/accounts-merge/" }
+difficulty: Medium
+topics: [Union-find, Hash map, Sorting]
+added: 2026-12-07
+summary: "Merge accounts that belong to the same person: two accounts are one person if they share any email. Goes from merging pairs until nothing changes to union-find over accounts, joined through an email → first-owner map."
+insight: "Remember the first account that listed each email. Whenever another account lists the same email, union the two accounts. Each union-find group is one person."
+reads: [union-find, how-hash-maps-work]
+best: { time: "O(E log E)", space: "O(E)" }
+view: focus
+brief: "Each account has a name and some emails. Accounts that share an email belong to the same person. Merge them, and return each person's name with their emails sorted."
+tabs:
+  - { id: repeat, name: "Merge until stable", time: "O(n³ · k)", space: "O(E)" }
+  - { id: unionFind, name: "Union-find", time: "O(E log E)", space: "O(E)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Each account is a name followed by emails. If two accounts share at least one email, they belong to the same person,
+and that can chain: A shares with B and B with C means all three are one person. Different people can have the same
+name. Return the merged accounts: each with the name, then all its emails in sorted order. The accounts can be in any
+order.
+
+With `Jo: jo@a jo@b`, `Jo: jo@c`, `Jo: jo@b jo@d`, `Mia: mia@a`, `Jo: jo@d jo@e` there are three people:
+`Jo: jo@a jo@b jo@d jo@e` (accounts 0, 2 and 4, linked by jo@b and jo@d), `Jo: jo@c` and `Mia: mia@a`.
+
+## The key question
+
+> **How do you join accounts through a shared email without comparing every pair?**
+
+Give each email one owner, the first account that listed it. An account that lists an owned email is the same person
+as the owner: union them.
+
+## Approach 1: Merge pairs until nothing changes
+
+Look for any two accounts that share an email; merge the second into the first and look again. Stop when no pair shares
+an email.
+
+<Complexity time="O(n³ · k)" space="O(E)">
+**Time.** Each merge rescans the pairs, comparing up to k emails per account: up to **O(n³ · k)**.
+
+**Space.** The accounts themselves: **O(E)** for E emails in all.
+
+**What it wastes:** after every merge it starts over, re-comparing pairs it already knows don't match.
+</Complexity>
+
+## Approach 2: Union-find over accounts (optimal)
+
+Walk through every account's emails with a map `owner`. A new email gets the current account as its owner. A known email
+unions the current account with its owner. Finally group the emails by the root of their owner and sort each group.
+
+<Complexity time="O(E log E)" space="O(E)">
+**Time.** One map lookup and at most one near-constant union per email, then sorting the emails: **O(E log E)**.
+
+**Space.** The owner map and the groups: **O(E)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Merge until stable | O(n³ · k) | O(E) | Rescan after every merge |
+| Union-find | **O(E log E)** | O(E) | An email's first owner links the rest |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Merging by name.** Two Jos with no shared email are different people.
+- **Merging only direct matches.** A shares with B and B with C makes A and C the same person too; union-find handles the
+  chain.
+
+## Related problems
+
+- [Most Stones Removed with Same Row or Column](/dsa/most-stones-removed-with-same-row-or-column/). Union-find through a shared row or column.
+- [Number of Provinces](/dsa/number-of-provinces/). Counting groups with union-find.

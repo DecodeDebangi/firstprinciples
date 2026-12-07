@@ -1,0 +1,86 @@
+---
+title: Number of Enclaves
+leetcode: { number: 1020, url: "https://leetcode.com/problems/number-of-enclaves/" }
+difficulty: Medium
+topics: [Graph, DFS, Matrix, Union-find]
+added: 2026-12-07
+summary: "Count the land cells you can't walk off the map from. Goes from exploring the region of every land cell to one flood from the border that removes everything that can leave."
+insight: "A land cell can leave exactly when it's connected to land on the border. Flood from the border land, remove what it reaches, and count the land left."
+reads: [graphs, searching-grids]
+best: { time: "O(rows × cols)", space: "O(rows × cols)" }
+view: focus
+brief: "A grid of 1s (land) and 0s (sea). Walking up, down, left or right on land, how many land cells can never step off the edge of the grid?"
+tabs:
+  - { id: each, name: "Search from every cell", time: "O((rows × cols)²)", space: "O(rows × cols)" }
+  - { id: border, name: "Flood from the border", time: "O(rows × cols)", space: "O(rows × cols)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+The grid holds 1 for land and 0 for sea. From a land cell you may move up, down, left or right onto land, and you can
+walk off the grid from any land cell on its edge. Return how many land cells can never reach the edge.
+
+In the map below, the three cells in the top-left group are surrounded by sea, so the answer is 3. The 1 on the top row
+and the pair on the right edge can walk off.
+
+```
+0 0 0 1 0
+0 1 1 0 0
+0 1 0 1 1
+0 0 0 0 0
+```
+
+## The key question
+
+> **Which land cells can leave?**
+
+Exactly the ones connected to land on the border. So start from the border, not from each cell.
+
+## Approach 1: Search from every land cell
+
+For each land cell, explore every land cell connected to it and check whether any of them is on the border.
+
+<Complexity time="O((rows × cols)²)" space="O(rows × cols)">
+**Time.** Each of up to rows × cols land cells may explore the whole grid: **O((rows × cols)²)**.
+
+**Space.** The search's queue and seen set: **O(rows × cols)**.
+
+**What it wastes:** cells of the same region explore the same region again and again.
+</Complexity>
+
+## Approach 2: Flood from the border (optimal)
+
+Go round the border. From every border land cell, flood (depth-first) through connected land and remove it. When all
+the floods are done, every land cell left is enclosed: count them.
+
+<Complexity time="O(rows × cols)" space="O(rows × cols)">
+**Time.** Each cell is removed at most once and checked a constant number of times: **O(rows × cols)**.
+
+**Space.** The recursion can be as deep as the number of land cells: **O(rows × cols)**. A queue instead of recursion
+needs the same in the worst case.
+</Complexity>
+
+Union-find works too: join every land cell to its land neighbours and all border land to one extra "outside" item, then
+count the land not joined to outside. It's the same O(rows × cols), with more bookkeeping.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Search from every cell | O((rows × cols)²) | O(rows × cols) | One search per land cell |
+| Flood from the border | **O(rows × cols)** | O(rows × cols) | Remove everything that can leave |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting diagonal moves.** Only up, down, left and right connect land.
+- **Flooding only from corners or one side.** Every border cell, on all four sides, can start a flood.
+
+## Related problems
+
+- [Number of Islands](/dsa/number-of-islands/). Flooding to count groups of land.
+- [Surrounded Regions](/dsa/surrounded-regions/). The same border flood, then flipping what's enclosed.

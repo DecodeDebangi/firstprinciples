@@ -1,0 +1,77 @@
+---
+title: Most Stones Removed with Same Row or Column
+leetcode: { number: 947, url: "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/" }
+difficulty: Medium
+topics: [Union-find, Graph, DFS]
+added: 2026-12-07
+summary: "Remove stones one at a time, each sharing a row or column with a stone still there; how many can go? The answer is stones minus groups of connected stones, found by searching or by union-find on rows and columns."
+insight: "Stones linked through shared rows or columns form groups, and each group can be removed down to one stone. Count the groups, cheapest by unioning each stone's row with its column."
+reads: [union-find, graphs]
+best: { time: "O(n · α(n))", space: "O(n)" }
+view: focus
+brief: "Stones sit on a grid, at most one per square. A stone can be removed if another remaining stone shares its row or column. What is the most stones you can remove?"
+tabs:
+  - { id: dfs, name: "Search groups", time: "O(n²)", space: "O(n)" }
+  - { id: lines, name: "Union rows and columns", time: "O(n · α(n))", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`n` stones sit on a grid, at most one per square. You may remove a stone if some other stone that is still there shares
+its row or its column. Return the largest number of stones you can remove.
+
+With stones at (0, 0), (0, 2), (1, 1), (2, 1), (2, 3) and (3, 0), you can remove 4. They form two groups,
+{(0, 0), (0, 2), (3, 0)} and {(1, 1), (2, 1), (2, 3)}, and each can be cut down to one stone.
+
+## The key question
+
+> **How many stones must stay?**
+
+One per group, where a group is the stones linked through shared rows and columns. Inside a group you can always remove
+stones from the far ends inwards, so exactly one is left.
+
+## Approach 1: Search groups of stones
+
+Treat stones as nodes, joined when they share a row or column. Count the groups with depth-first searches.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each stone is compared with every other: **O(n²)**.
+
+**Space.** The seen marks and recursion: **O(n)**.
+
+**What it wastes:** it checks every pair, though stones only connect through their row and column.
+</Complexity>
+
+## Approach 2: Union rows with columns (optimal)
+
+Make every used row and every used column an item. Each stone `(r, c)` unions row `r` with column `c`. Stones whose
+lines end up in the same union-find group are in the same stone group. The answer is n minus the number of distinct roots.
+
+<Complexity time="O(n · α(n))" space="O(n)">
+**Time.** One union per stone, nearly constant with union by size and path compression: **O(n · α(n))**.
+
+**Space.** At most 2n lines: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Search groups | O(n²) | O(n) | Compare every pair of stones |
+| Union rows and columns | **O(n · α(n))** | O(n) | A stone links its row and column |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Simulating removals.** Choosing which stone to remove first is a trap; counting groups gives the answer directly.
+- **Mixing row and column numbers.** Row 2 and column 2 are different items; keep them apart (for example, offset the
+  columns).
+
+## Related problems
+
+- [Number of Provinces](/dsa/number-of-provinces/). Counting groups with search or union-find.
+- [Accounts Merge](/dsa/accounts-merge/). Union-find through a shared key.

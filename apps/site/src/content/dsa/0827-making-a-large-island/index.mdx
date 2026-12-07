@@ -1,0 +1,86 @@
+---
+title: Making A Large Island
+leetcode: { number: 827, url: "https://leetcode.com/problems/making-a-large-island/" }
+difficulty: Hard
+topics: [Union-find, Graph, DFS, Matrix]
+added: 2026-12-07
+summary: "Turn at most one water cell into land and return the biggest island you can get. Goes from flipping each 0 and re-measuring to labelling every island with its size once, then adding up the islands around each 0."
+insight: "Label each island and remember its size. A flipped 0 joins exactly the distinct islands next to it, so its island is 1 plus their sizes."
+reads: [union-find, searching-grids]
+best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "An n × n grid of 1s (land) and 0s (water). You may change at most one 0 into a 1. What is the size of the largest island (land joined up, down, left or right) you can end up with?"
+tabs:
+  - { id: each, name: "Flip and measure", time: "O(n⁴)", space: "O(n²)" }
+  - { id: label, name: "Label islands first", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`grid` is n × n, with 1 for land and 0 for water. Land cells joined up, down, left or right form an island. You may
+turn at most one 0 into a 1. Return the size of the largest island possible afterwards.
+
+```
+1 1 0 0
+1 0 0 1
+0 0 1 1
+0 1 0 0
+```
+
+Here the islands have 3, 3 and 1 cells. Flipping row 2, column 1 joins the right-hand island and the lone cell below
+it: 1 + 3 + 1 = 5, the best possible.
+
+## The key question
+
+> **When a 0 becomes land, which islands does it join?**
+
+Exactly the distinct islands next to it. If each island's size is known, the new size is 1 plus theirs: nothing has to
+be re-measured.
+
+## Approach 1: Flip each 0 and measure
+
+For every 0, make it land, flood from it to measure its island, and change it back.
+
+<Complexity time="O(n⁴)" space="O(n²)">
+**Time.** Up to n² zeros, each flooding up to n² cells: **O(n⁴)**.
+
+**Space.** The flood's queue and seen set: **O(n²)**.
+
+**What it wastes:** the same islands are measured over and over, once for every 0 next to them.
+</Complexity>
+
+## Approach 2: Label islands, then check each 0 (optimal)
+
+Flood every island once, writing a label into its cells and recording its size. Then for each 0, collect the distinct
+labels among its four neighbours and add 1 plus their sizes. Distinct matters: an island touching the 0 on two sides
+counts once. If there are no zeros, the answer is the whole grid.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** Each cell is flooded once, and each 0 checks four neighbours: **O(n²)**.
+
+**Space.** The labels and sizes: **O(n²)**.
+</Complexity>
+
+Union-find gives the same labels: union neighbouring land cells, and use each root's size.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Flip and measure | O(n⁴) | O(n²) | Re-flood for every 0 |
+| Label islands first | **O(n²)** | O(n²) | Add up known sizes around each 0 |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting one island twice.** A 0 can touch the same island from two sides; use a set of labels.
+- **Forgetting the all-land grid.** With no 0 to flip, the answer is n², not 0.
+
+## Related problems
+
+- [Number of Islands](/dsa/number-of-islands/). Flooding and counting islands.
+- [Number of Enclaves](/dsa/number-of-enclaves/). Flooding to decide which land counts.

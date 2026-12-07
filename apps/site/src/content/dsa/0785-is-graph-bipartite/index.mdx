@@ -1,0 +1,74 @@
+---
+title: Is Graph Bipartite?
+leetcode: { number: 785, url: "https://leetcode.com/problems/is-graph-bipartite/" }
+difficulty: Medium
+topics: [Graph, BFS, Union-find]
+added: 2026-12-07
+summary: "Decide whether a graph's nodes can be split into two sides so every edge goes between the sides. Colour the nodes A and B with a breadth-first search and look for a clash, or group each node's neighbours with union-find."
+insight: "Colour any node A; its neighbours must be B, theirs A, and so on. The graph is bipartite exactly when this never puts two neighbours on the same side."
+reads: [graphs, union-find]
+best: { time: "O(V + E)", space: "O(V)" }
+view: focus
+brief: "An undirected graph, maybe in several pieces. Can its nodes be split into two groups so that every edge joins a node in one group to a node in the other?"
+tabs:
+  - { id: bfs, name: "Colour by BFS", time: "O(V + E)", space: "O(V)" }
+  - { id: unionFind, name: "Union-find", time: "O((V + E) · α(V))", space: "O(V)" }
+---
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get an undirected graph with `n` nodes, given as each node's list of neighbours. It may be in several separate
+pieces. Return true if the nodes can be split into two sets so that every edge has one end in each set.
+
+The graph `0-1, 1-2, 2-3, 3-0, 3-4, 4-5` is bipartite: sides `{0, 2, 4}` and `{1, 3, 5}`. A triangle `0-1, 1-2, 2-0`
+is not: whichever side 0 and 1 go on, 2 is next to both.
+
+## The key question
+
+> **Once one node is placed, is everything else forced?**
+
+Yes, within its piece: its neighbours must go on the other side, their neighbours back on the first, and so on. So just
+place them and look for an edge with both ends on the same side.
+
+## Approach 1: Colour by breadth-first search (optimal)
+
+For each node without a colour, colour it A and search from it. Every uncoloured neighbour gets the opposite colour and
+joins the queue; a neighbour that already has the same colour proves it's impossible.
+
+<Complexity time="O(V + E)" space="O(V)">
+**Time.** Each node is coloured once and each edge looked at from both ends: **O(V + E)**.
+
+**Space.** The colours and the queue: **O(V)**.
+</Complexity>
+
+## Approach 2: Union-find
+
+All of a node's neighbours must be on the same side, opposite the node. So for each node `u`, union all its neighbours
+into one group, and before that check that `u` itself isn't already in a group with any of them.
+
+<Complexity time="O((V + E) · α(V))" space="O(V)">
+**Time.** One find and one union per edge end; with union by size and path compression each is nearly constant
+(α is the very slowly growing inverse Ackermann function): **O((V + E) · α(V))**.
+
+**Space.** The parent and size arrays: **O(V)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Colour by BFS | **O(V + E)** | O(V) | Neighbours get the opposite colour |
+| Union-find | O((V + E) · α(V)) | O(V) | A node's neighbours belong together |
+
+Both look at each edge a constant number of times, so there's no growth chart: the lines would match.
+
+## Common mistakes
+
+- **Searching only from node 0.** The graph can have separate pieces; start a new colouring from every uncoloured node.
+- **Treating "no clash yet" as true mid-search.** The answer is true only after every edge has been checked.
+
+## Related problems
+
+- [Number of Provinces](/dsa/number-of-provinces/). Searching and union-find on the same kind of graph.
+- [Redundant Connection](/dsa/redundant-connection/). Union-find catching an edge that closes a cycle.

@@ -1,0 +1,82 @@
+---
+title: Data Stream as Disjoint Intervals
+leetcode: { number: 352, url: "https://leetcode.com/problems/data-stream-as-disjoint-intervals/" }
+difficulty: Hard
+topics: [Union-find, Binary search, Sorting]
+added: 2026-12-07
+summary: "Numbers arrive one at a time; at any moment, report the numbers seen as sorted runs of consecutive values. Goes from re-scanning a sorted list on every request to union-find, where a new number joins only its neighbours' runs."
+insight: "A new number v can only touch the runs ending at v − 1 and starting at v + 1. Keep each run as a union-find group whose root knows the run's lowest and highest number."
+reads: [union-find]
+best: { time: "O(α(n)) per add, O(k log k) per report", space: "O(n)" }
+view: focus
+brief: "Build a class that receives whole numbers one by one (addNum) and, when asked (getIntervals), returns the numbers seen so far as a sorted list of [start, end] runs of consecutive values."
+tabs:
+  - { id: sorted, name: "Sorted list, scan", time: "O(n) per call", space: "O(n)" }
+  - { id: unionFind, name: "Union-find", time: "O(α(n)) add, O(k log k) report", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Write `SummaryRanges` with two methods. `addNum(v)` records a non-negative whole number (repeats allowed). `getIntervals()`
+returns everything recorded so far as disjoint intervals `[start, end]` covering runs of consecutive numbers, sorted by
+start.
+
+Adding 4, 1, 9, 2, 8, 3, 4, 6 gives `[1, 4] [6, 6] [8, 9]` at the end: 1, 2, 3 and 4 form one run, 6 stands alone, and
+8 and 9 form another. The second 4 changes nothing.
+
+## The key question
+
+> **When v arrives, which intervals can change?**
+
+Only the one ending at v − 1 and the one starting at v + 1: v extends one of them, joins both, or starts its own.
+
+## Approach 1: Sorted list, scan each time
+
+Insert each number into a sorted list. For each `getIntervals`, walk the list and group consecutive values.
+
+<Complexity time="O(n) per call" space="O(n)">
+**Time.** Inserting shifts up to n values, and every report walks all n: **O(n)** per call.
+
+**Space.** The list: **O(n)**.
+
+**What it wastes:** each report rebuilds every interval, though one new number changes at most two.
+</Complexity>
+
+## Approach 2: Union-find with interval ends
+
+Each run is a union-find group. Its root keeps `lo` and `hi`, the run's ends. When `v` arrives (and is new), make it its
+own group, then join it with `v − 1`'s group and `v + 1`'s group if they exist, updating the root's `hi`. A report lists
+the roots' `[lo, hi]` sorted by `lo`.
+
+<Complexity time="O(α(n)) add, O(k log k) report" space="O(n)">
+**Time.** An add is at most two unions with path compression: nearly **O(1)**. A report sorts the k roots:
+**O(k log k)**, where k is the number of intervals, often far fewer than n.
+
+**Space.** The maps: **O(n)**.
+</Complexity>
+
+A balanced search tree of intervals keyed by start (a sorted map) is the other common answer: an add finds its
+neighbours in O(log k), and a report just reads the tree in order.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sorted list, scan | O(n) per call | O(n) | Rebuild intervals every time |
+| Union-find | **O(α(n)) add, O(k log k) report** | O(n) | Join only with v − 1 and v + 1 |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Not ignoring repeats.** Adding a number already present must change nothing.
+- **Updating the wrong end.** When joining, the merged root's interval is the left root's `lo` and the right root's
+  `hi`.
+
+## Related problems
+
+- [Merge Intervals](/dsa/merge-intervals/). Merging overlapping intervals in one sorted pass.
+- [Longest Consecutive Sequence](/dsa/longest-consecutive-sequence/). Runs of consecutive numbers with a set.
