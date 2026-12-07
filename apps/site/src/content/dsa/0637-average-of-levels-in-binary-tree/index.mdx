@@ -9,10 +9,12 @@ insight: "Walk level by level with a queue. The queue's length at the start of a
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(w)" }
 study: true
+view: focus
+tabs:
+  - { id: rewalk, name: "One walk per level", time: "O(n · h)", space: "O(h)" }
+  - { id: bfs, name: "Breadth-first", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ In a [breadth-first walk](/concepts/tree-traversals/), the queue holds exactly o
 
 For each depth, walk down from the root to add up the values at that depth and count them, then divide.
 
-<Viz client:visible approach="rewalk" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each depth re-walks every level above it: **O(n · h)**, O(n²) for a chain.
 
@@ -46,8 +46,6 @@ For each depth, walk down from the root to add up the values at that depth and c
 
 Read the queue's length, take that many nodes while adding up their values and queueing their children, then record the sum divided by the length.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is queued and taken once: **O(n)**.
 
@@ -55,10 +53,6 @@ Read the queue's length, take that many nodes while adding up their values and q
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Dividing by the queue's length after children were added.** Read the size before taking the level.
 - **Whole-number division.** The average can be a fraction.
 - **Overflowing the sum.** In languages with fixed-size integers, add up in a wider type.
-
-## Check yourself
-
-<Quiz client:visible title="Average of Levels in Binary Tree" questions={questions} />
 
 ## Related problems
 

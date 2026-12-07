@@ -35,7 +35,7 @@ const everyStart: Approach<Input> = {
   run({ s, k }, t) {
     const a = [...s];
     let best = 0;
-    t.step({ line: 2, array: a, vars: { k, best }, message: `A window can be made all one letter by keeping its most common letter and changing the rest: length − (count of the most common letter) changes. From each start, extend while that's at most ${k}.` });
+    t.step({ title: "Start", line: 2, array: a, vars: { k, best }, message: `A window can be made all one letter by keeping its most common letter and changing the rest: length − (count of the most common letter) changes. From each start, extend while that's at most ${k}.` });
     for (let l = 0; l < a.length; l++) {
       const c = new Map<string, number>();
       let top = 0, r = l;
@@ -66,7 +66,7 @@ const window: Approach<Input> = {
   run({ s, k }, t) {
     const a = [...s], c = new Map<string, number>();
     let left = 0, best = 0, asked = false;
-    t.step({ line: 2, array: a, map: countPanel(c), vars: { k, best },
+    t.step({ title: "Start", line: 2, array: a, map: countPanel(c), vars: { k, best },
       message: `The window's cost is its length minus the count of its most common letter: the letters you'd have to change. Grow it every step; while the cost is over ${k}, drop letters from the left.` });
     a.forEach((ch, right) => {
       t.op(26);
@@ -78,7 +78,7 @@ const window: Approach<Input> = {
         const from = left;
         while (right - left + 1 - most(c) > k) { t.op(26); c.set(a[left], c.get(a[left])! - 1); left++; }
         len = right - left + 1;
-        t.step({ ...q, line: 8, array: a, range: [left, right], pointers: { left, right }, tones: Object.fromEntries(a.map((_, i) => [i, (i >= left && i <= right ? "settled" : i >= from && i < left ? "miss" : "discard") as Tone])), map: countPanel(c), vars: { best },
+        t.step({ title: `Too many changes`, ...q, line: 8, array: a, range: [left, right], pointers: { left, right }, tones: Object.fromEntries(a.map((_, i) => [i, (i >= left && i <= right ? "settled" : i >= from && i < left ? "miss" : "discard") as Tone])), map: countPanel(c), vars: { best },
           message: `Adding '${ch}' made the window need ${cost} changes, more than ${k}. Drop ${a.slice(from, left).join("")} from the left: ${a.slice(left, right + 1).join("")} needs ${len - most(c)}.` });
       }
       if (len > best) best = len;

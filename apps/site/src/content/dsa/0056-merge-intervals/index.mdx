@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Combine every group of overlapping intervals into one, and return the intervals that remain. Goes from repeatedly finding and merging any overlapping pair, to sorting by start and sweeping once, extending the last merged interval or starting a new one.
 insight: "Once intervals are sorted by start, an interval can only overlap the most recent merged one. So each either extends it or starts a new one: one pass after the sort."
 best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: repeat, name: "Merge and repeat", time: "O(n³)", space: "O(1)" }
+  - { id: sort, name: "Sort, then sweep", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ See [Greedy in practice](/concepts/greedy-in-practice/): sort, then sweep once.
 
 Look for any two intervals that overlap, replace them with one covering both, and repeat until none overlap.
 
-<Viz client:visible approach="repeat" />
-
 <Complexity time="O(n³)" space="O(1)">
 **Time.** Each round compares every pair, O(n²), and up to `n − 1` merges need a round each: **O(n³)**.
 
@@ -46,8 +47,6 @@ Look for any two intervals that overlap, replace them with one covering both, an
 Sort by start. Go through the intervals: if one starts no later than the last merged interval ends, extend that one's
 end; otherwise start a new merged interval.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting is O(n log n); the sweep is O(n): **O(n log n)**.
 
@@ -55,10 +54,6 @@ end; otherwise start a new merged interval.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same intervals:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

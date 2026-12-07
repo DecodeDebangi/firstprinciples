@@ -9,10 +9,12 @@ insight: "Only the different characters need ordering, not every character. Coun
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + d log d)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Sort by count", time: "O(n log n)", space: "O(n)" }
+  - { id: heap, name: "Heap of counts", time: "O(n + d log d)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only the different characters, d of them, which is at most the alphabet's size. 
 
 Count each character, then sort all of s's characters by their counts, highest first, keeping equal characters together.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting all n characters: **O(n log n)**.
 
@@ -46,8 +46,6 @@ Count each character, then sort all of s's characters by their counts, highest f
 
 Count each character. Build a max-heap of (count, character) for each different character, then pop them in order, writing each character count times.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n + d log d)" space="O(n)">
 **Time.** Counting is O(n); ordering the d different characters is O(d log d): **O(n + d log d)**.
 
@@ -55,10 +53,6 @@ Count each character. Build a max-heap of (count, character) for each different 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Splitting a character's copies.** All of them must be together, so write each one count times in one go.
 - **Sorting the characters alphabetically.** The order is by count; ties may go either way.
 - **Using a min-heap without reversing.** Pop order must be most frequent first.
-
-## Check yourself
-
-<Quiz client:visible title="Sort Characters By Frequency" questions={questions} />
 
 ## Related problems
 

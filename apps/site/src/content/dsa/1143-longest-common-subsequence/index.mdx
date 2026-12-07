@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Find the length of the longest string whose letters appear, in order, in both of two words (skipping letters is allowed). Goes from trying every subsequence of one word, to a table where each cell answers the question for the first few letters of each word.
 insight: "Compare the last letters of the two beginnings. If they match, they extend the best answer for the shorter beginnings by one; if not, one of them must be left out, so take the better of the two options."
 best: { time: "O(m · n)", space: "O(min(m, n))" }
+view: focus
+tabs:
+  - { id: everySub, name: "Every subsequence", time: "O(2^m · n)", space: "O(m)" }
+  - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +37,6 @@ See [DP on two strings](/concepts/dp-on-two-strings/), which builds this exact t
 Every letter of `a` is either kept or skipped, so `a` has `2^m` subsequences. Check each against `b` and keep the longest
 that fits.
 
-<Viz client:visible approach="everySub" />
-
 <Complexity time="O(2^m · n)" space="O(m)">
 **Time.** `2^m` subsequences, each checked against `b` in O(n): **O(2^m · n)**.
 
@@ -51,8 +52,6 @@ how much of each word has been used, which is just `(m + 1)(n + 1)` different si
 letters). If the last letters match, `dp[i][j] = dp[i − 1][j − 1] + 1`; otherwise `dp[i][j]` is the larger of the cell
 above and the cell to the left.
 
-<Viz client:visible approach="table" />
-
 <Complexity time="O(m · n)" space="O(m · n)">
 **Time.** One constant-time rule per cell: **O(m · n)**.
 
@@ -61,10 +60,6 @@ above and the cell to the left.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same words:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -9,10 +9,12 @@ insight: "Keep one shared path and pass down how much is still needed. At a leaf
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n + k · h)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: copy, name: "Copy at every node", time: "O(n · h)", space: "O(n · h)" }
+  - { id: shared, name: "One shared path", time: "O(n + k · h)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ It needs the amount still needed, a single number. The path itself can be one sh
 
 Each call makes a new list: the path so far plus its own value. At a leaf, keep the list if its sum matches.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n · h)" space="O(n · h)">
 **Time.** Each node copies up to `h` values: **O(n · h)**, O(n²) on a chain.
 
@@ -46,8 +46,6 @@ Each call makes a new list: the path so far plus its own value. At a leaf, keep 
 
 Push each node onto one shared list and pass down `remain − node.val`. At a leaf with 0 remaining, copy the list into the answer. Pop the node when its subtrees are done.
 
-<Viz client:visible approach="shared" />
-
 <Complexity time="O(n + k · h)" space="O(h)">
 **Time.** Each node is pushed and popped once, and each of the `k` matching paths is copied once: **O(n + k · h)**.
 
@@ -55,10 +53,6 @@ Push each node onto one shared list and pass down `remain − node.val`. At a le
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Storing the shared list itself instead of a copy.** It keeps changing; the answer must hold a snapshot.
 - **Stopping early when the sum passes the target.** Values can be negative, so the sum can come back down.
 - **Checking the sum at nodes that aren't leaves.** The path has to reach a leaf.
-
-## Check yourself
-
-<Quiz client:visible title="Path Sum II" questions={questions} />
 
 ## Related problems
 

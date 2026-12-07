@@ -9,10 +9,12 @@ insight: "dp[i] is the fewest spare letters in s[i..end]: either s[i] is spare, 
 reads: [tries, memoisation-vs-tabulation]
 best: { time: "O(n · L)", space: "O(n + total letters)" }
 study: true
+view: focus
+tabs:
+  - { id: set, name: "Table + set", time: "O(n³)", space: "O(n + total letters)" }
+  - { id: trie, name: "Table + trie", time: "O(n · L)", space: "O(n + total letters)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only on the answers further right. At position i, either s[i] is spare (1 + the 
 
 Fill dp from the end. For each position, try s[i] as spare, then copy out every piece s[i..j] and check whether it's in a set of the dictionary words.
 
-<Viz client:visible approach="set" />
-
 <Complexity time="O(n³)" space="O(n + total letters)">
 **Time.** n positions, up to n pieces each, and copying a piece costs its length: **O(n³)** letters in the worst case.
 
@@ -46,8 +46,6 @@ Fill dp from the end. For each position, try s[i] as spare, then copy out every 
 
 The same table, but from each position walk a trie of the dictionary along s. Every ✓ reached is a word starting there. Stop when the trie has no child for the next letter.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(n · L)" space="O(n + total letters)">
 **Time.** Each position walks at most as far as the longest word, L: **O(n · L)**.
 
@@ -55,10 +53,6 @@ The same table, but from each position walk a trie of the dictionary along s. Ev
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Filling the table from the start.** dp[i] needs the answers to its right, so go from the end.
 - **Stopping at the first word found from i.** A longer word from the same position may leave fewer spare letters.
 - **Forgetting the spare-letter option.** It's always available: dp[i] ≤ dp[i + 1] + 1.
-
-## Check yourself
-
-<Quiz client:visible title="Extra Characters in a String" questions={questions} />
 
 ## Related problems
 

@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Reorder a linked list to take nodes alternately from the front and the back (first, last, second, second to last, …), by changing links. Goes from an array of the nodes linked from both ends to three in-place steps - find the middle, reverse the back half, weave the halves together.
 insight: "Split at the middle with fast and slow pointers, reverse the back half, then take one node from each half in turn."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: array, name: "Array of nodes", time: "O(n)", space: "O(n)" }
+  - { id: threeSteps, name: "Middle, reverse, weave", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -27,8 +30,6 @@ For `1 → 2 → 3 → 4 → 5 → 6` the result is `1 → 6 → 2 → 5 → 3 �
 
 Copy a reference to every node into an array. Then two indexes, one at each end, link front, back, front, back,
 moving inwards until they meet.
-
-<Viz client:visible approach="array" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to fill the array, one to relink: **O(n)**.
@@ -50,8 +51,6 @@ Three steps, each one a pattern from the linked list reads:
 3. **Weave** the two halves: take one node from the front half, one from the reversed back half, and repeat, as in
    [merging lists](/concepts/merging-and-splitting/).
 
-<Viz client:visible approach="threeSteps" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each step walks at most the whole list once: **O(n)**.
 
@@ -61,10 +60,6 @@ Three steps, each one a pattern from the linked list reads:
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

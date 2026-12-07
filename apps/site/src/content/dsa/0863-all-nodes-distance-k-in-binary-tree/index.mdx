@@ -9,10 +9,12 @@ insight: "Record each node's parent with one walk. Then the tree is a graph: sea
 reads: [trees-from-scratch, trees-as-graphs, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: paths, name: "Shared ancestor", time: "O(n · h)", space: "O(h)" }
+  - { id: bfs, name: "Parent links + BFS", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Record each node's parent first. Then the tree is an ordinary graph, and a bread
 
 Find the root-to-target path. For every node, find its root path too; the distance is the two paths' lengths minus twice the part they share.
 
-<Viz client:visible approach="paths" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** One search from the root per node: **O(n · h)**, up to O(n²).
 
@@ -46,8 +46,6 @@ Find the root-to-target path. For every node, find its root path too; the distan
 
 One walk records every node's parent. Then search breadth-first from the target, over left, right and parent, with a seen set; after `k` rings, return the ring.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** The walk and the search each handle every node once: **O(n)**.
 
@@ -55,10 +53,6 @@ One walk records every node's parent. Then search breadth-first from the target,
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Only searching down.** Nodes above the target and in its siblings' subtrees count too.
 - **Forgetting the seen set.** Going up to a parent and back down would revisit the target.
 - **Counting nodes instead of edges.** The target itself is at distance 0.
-
-## Check yourself
-
-<Quiz client:visible title="All Nodes Distance K in Binary Tree" questions={questions} />
 
 ## Related problems
 

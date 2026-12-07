@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: In a list of 0s and 1s, find the longest run of 1s you can make by flipping at most k zeros. Goes from extending from every start while the zeros stay within budget, to one window that grows every step and shrinks only when it holds too many zeros.
 insight: "Flipping at most k zeros means: the longest window containing at most k zeros. Grow the window every step; when it holds k + 1 zeros, move its left end past a zero. Its best length is the answer."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "Grow and shrink", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ from [Window budgets](/concepts/window-budgets/).
 
 For each start, extend to the right, counting zeros, until one more zero would go over `k`.
 
-<Viz client:visible approach="everyStart" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each start can scan to the end: **O(n²)**.
 
@@ -47,8 +48,6 @@ For each start, extend to the right, counting zeros, until one more zero would g
 Move `right` along, counting zeros in the window. When the count goes over `k`, move `left` forward until a zero leaves.
 After each step the window is within budget, so compare its length with the best.
 
-<Viz client:visible approach="window" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** `left` and `right` each move forward at most `n` times: **O(n)**.
 
@@ -56,10 +55,6 @@ After each step the window is within budget, so compare its length with the best
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

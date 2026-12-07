@@ -9,10 +9,11 @@ insight: "It's possible exactly when no letter appears more than ceil(n / 2) tim
 reads: [heaps, heap-greedy]
 best: { time: "O(n)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: heap, name: "Most frequent first", time: "O(n log 26)", space: "O(26)" }
+  - { id: evens, name: "Every other slot", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ If one letter fills more than half the positions (rounded up), two of its copies
 
 Keep a max-heap of letter counts. At each step take the letter with the most left; if it's the same as the last one written, take the next one instead and put the first back. If only the same letter is left, it's impossible.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log 26)" space="O(26)">
 **Time.** Each letter written costs heap work over at most 26 letters: **O(n log 26)**.
 
@@ -45,8 +44,6 @@ Keep a max-heap of letter counts. At each step take the letter with the most lef
 
 Count the letters. If the most frequent appears more than ceil(n / 2) times, return "". Otherwise go through the letters from most to least frequent, writing them at positions 0, 2, 4, … and then 1, 3, 5, ….
 
-<Viz client:visible approach="evens" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass to count and one to place: **O(n)**.
 
@@ -54,10 +51,6 @@ Count the letters. If the most frequent appears more than ceil(n / 2) times, ret
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) for a fixed alphabet, so there's no growth chart. The s
 - **Not starting with the most frequent letter.** If it doesn't take the first even positions, it can run out of room.
 - **Using n / 2 instead of ceil(n / 2).** For odd lengths one letter can take the extra position: "aba" is fine.
 - **Writing the same letter twice in a row in the heap version.** Check the last letter written before placing the top one.
-
-## Check yourself
-
-<Quiz client:visible title="Reorganize String" questions={questions} />
 
 ## Related problems
 

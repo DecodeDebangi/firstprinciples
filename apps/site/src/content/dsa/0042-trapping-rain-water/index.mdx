@@ -7,8 +7,12 @@ added: 2026-11-25
 summary: Bars of different heights stand side by side; work out how much rainwater collects between them. Goes from looking left and right from every bar, to a monotonic stack that fills the water one layer at a time, to two pointers that need no extra space.
 insight: "Water above a bar rises to the lower of the tallest bar on its left and the tallest on its right. Walking in from both ends, the lower side's answer is already decided."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Look both ways", time: "O(n²)", space: "O(1)" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
+  - { id: twoPointers, name: "Two pointers", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +37,6 @@ itself). Above that, it would spill over the shorter wall. So the water above ba
 
 For each bar, scan left for the tallest bar and scan right for the tallest bar, then add the water above it.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each of the `n` bars scans all `n` bars for its two maximums: **O(n²)**.
 
@@ -53,8 +55,6 @@ deep and `i − left − 1` wide. Pop and repeat while the new bar is still tall
 patterns](/concepts/monotonic-stack-patterns/) shows the same "a pop knows both of its walls" idea in the histogram
 problem.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each bar is pushed once and popped at most once, and each pop fills one layer in O(1): **O(n)**.
 
@@ -70,8 +70,6 @@ the right side already has a wall at least as tall as `h[lo]`, so the water abov
 alone: `leftMax − h[lo]`. Settle it and move `lo`. Otherwise settle `hi` the same way from the right. This is the same
 idea as [Container With Most Water](/dsa/container-with-most-water/): the lower side is the one that can't do better.
 
-<Viz client:visible approach="twoPointers" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each step settles one bar and moves one pointer inward: **O(n)**.
 
@@ -79,10 +77,6 @@ idea as [Container With Most Water](/dsa/container-with-most-water/): the lower 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

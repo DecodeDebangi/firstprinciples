@@ -7,8 +7,12 @@ added: 2026-11-12
 summary: Decide whether any value appears twice. Goes from comparing every pair, to sorting so equal values sit side by side, to a set that remembers what it has seen.
 insight: "Keep a hash set of the values seen so far. The first value that's already in it is a duplicate."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(n)" }
+  - { id: set, name: "Hash set", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +35,6 @@ answers the question in one step.
 
 Compare every number with every number after it.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n − 1)/2` pairs when there's no duplicate: **O(n²)**.
 
@@ -44,8 +46,6 @@ Compare every number with every number after it.
 ## Approach 2: Sort, then check neighbours
 
 After sorting, any duplicates sit side by side, so one pass comparing each number with the one before it finds them.
-
-<Viz client:visible approach="sort" />
 
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting is **O(n log n)**; the neighbour pass is O(n). Sorting dominates: **O(n log n)**.
@@ -59,8 +59,6 @@ After sorting, any duplicates sit side by side, so one pass comparing each numbe
 
 Walk the list once, keeping a set of every value seen. A value that's already in the set is a duplicate.
 
-<Viz client:visible approach="set" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass; each set lookup and insert is O(1) on average: **O(n)**.
 
@@ -68,10 +66,6 @@ Walk the list once, keeping a set of every value seen. A value that's already in
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

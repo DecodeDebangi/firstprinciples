@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: For each value in a short list, find where it sits in a longer list and report the first bigger value to its right, or -1. Goes from walking right from each value, to one pass over the longer list with a stack of values still waiting for something bigger, storing every answer in a map.
 insight: "Walk the long list once, keeping values that haven't met anything bigger on a stack. Each new value answers every waiting value smaller than it, so pop those and record the answer; then every question is a map lookup."
 best: { time: "O(m + n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Scan right", time: "O(m · n)", space: "O(1)" }
+  - { id: stack, name: "Monotonic stack", time: "O(m + n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ Temperatures](/dsa/daily-temperatures/), plus a [hash map](/concepts/hashing-pat
 
 For each question, find its position in `nums2` and walk right until a bigger value appears.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(m · n)" space="O(1)">
 **Time.** Each of the `m` questions can walk almost all of `nums2`: **O(m · n)**.
 
@@ -52,8 +53,6 @@ Walk `nums2` once. Keep the values still waiting for a bigger one on a stack; it
 since anything bigger would have answered the values below it. When `x` arrives, pop every waiting value smaller than
 `x`, recording `x` as its answer in a map, then push `x`. Finally, look each question up in the map (missing means -1).
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(m + n)" space="O(n)">
 **Time.** Every value of `nums2` is pushed once and popped at most once, then `m` lookups: **O(m + n)**.
 
@@ -61,10 +60,6 @@ since anything bigger would have answered the values below it. When `x` arrives,
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same lists:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

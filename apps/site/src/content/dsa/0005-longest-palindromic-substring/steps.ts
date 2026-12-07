@@ -90,7 +90,7 @@ const centres: Approach<Input> = {
       });
       if (R - L > best[1] - best[0]) {
         best = [L, R];
-        t.step({ line: 12, array: a, range: [L, R], tones: settled(L, R), vars: { centre: where, best: bestText() },
+        t.step({ title: "New longest", line: 12, array: a, range: [L, R], tones: settled(L, R), vars: { centre: where, best: bestText() },
           message: `${bestText()} (length ${R - L + 1}) is the longest palindrome so far. Keep it.` });
       }
     }

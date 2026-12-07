@@ -9,12 +9,14 @@ insight: "Compute heights bottom-up once, and return −1 instead of a height th
 reads: [trees-from-scratch, balanced-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: topDown, name: "Heights from scratch", time: "O(n log n)", space: "O(h)" }
+  - { id: bottomUp, name: "Height or −1", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -39,8 +41,6 @@ h below is the tree's height.
 At the root, measure both subtree heights and compare them. If they're fine, check the left and right subtrees the
 same way.
 
-<Viz client:visible approach="topDown" />
-
 <Complexity time="O(n log n)" space="O(h)">
 **Time.** Checking a node measures its whole subtree. The walk only keeps going through nodes that pass, and a part of
 the tree where every node passes is balanced, so it's only about log₂ n levels deep. Each node is then re-measured
@@ -58,8 +58,6 @@ returns **−1** instead of a height. Any call that receives a −1 passes it st
 the end, the root returns either a height (balanced) or −1. This is "return a signal" from [Tree
 recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="bottomUp" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -70,10 +68,6 @@ recursion](/concepts/tree-recursion/).
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|
@@ -90,10 +84,6 @@ Step through both side by side. Both share one clock that ticks once per operati
 - **Using the wrong height for an empty child.** An empty subtree has height 0 and a leaf has height 1, or the
   difference comes out wrong.
 - **Mixing up "balanced" with "complete" or "perfect".** Balanced only limits the height difference at each node.
-
-## Check yourself
-
-<Quiz client:visible title="Balanced Binary Tree" questions={questions} />
 
 ## Related problems
 

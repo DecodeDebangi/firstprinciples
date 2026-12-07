@@ -47,7 +47,7 @@ const bruteForce: Approach<Input> = {
         const ask = asked < 3 ? (asked++, { ask: { q: `Day ${i} is ${a[i]}° and day ${j} is ${a[j]}°. Is day ${j} the warmer day?`, options: ["Yes: stop and record the wait", "No: keep looking"], answer: warm ? 0 : 1 } }) : {};
         if (warm) {
           ans[i] = j - i; found = true;
-          t.step({ ...ask, key: true, line: 7, array: a, pointers: { i, j }, tones: { [i]: "active", [j]: "found" }, badge: { at: j, text: `${a[j]} > ${a[i]}` },
+          t.step({ title: `Day ${i}: day ${j}`, ...ask, key: true, line: 7, array: a, pointers: { i, j }, tones: { [i]: "active", [j]: "found" }, badge: { at: j, text: `${a[j]} > ${a[i]}` },
             scene: scene(a, ans, { tones: { [i]: "active", [j]: "found" }, tags: { i, j }, say: { at: j, text: `${a[j]} > ${a[i]}` } }), vars: { i, j },
             message: `Day ${j} (${a[j]}°) is warmer than day ${i} (${a[i]}°): day ${i} waits ${j} − ${i} = ${plural(j - i)}. Stop looking.` });
           break;
@@ -58,7 +58,7 @@ const bruteForce: Approach<Input> = {
       }
       if (!found) {
         ans[i] = 0;
-        t.step({ line: 5, array: a, pointers: { i }, tones: { [i]: "active" }, scene: scene(a, ans, { tones: { [i]: "active" }, tags: { i } }), vars: { i, j: null },
+        t.step({ title: `Day ${i}: none`, line: 5, array: a, pointers: { i }, tones: { [i]: "active" }, scene: scene(a, ans, { tones: { [i]: "active" }, tags: { i } }), vars: { i, j: null },
           message: i === n - 1 ? `Day ${i} is the last day: nothing comes after it, so its answer stays 0.` : `No day after day ${i} is warmer than ${a[i]}°, so its answer stays 0.` });
       }
     }

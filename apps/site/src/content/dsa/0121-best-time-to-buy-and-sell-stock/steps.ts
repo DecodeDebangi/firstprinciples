@@ -24,7 +24,7 @@ const bruteForce: Approach<Input> = {
 `,
   run({ prices: p }, t) {
     let best = 0, bi = -1, bj = -1;
-    t.step({ line: 2, array: p, labels: p.map((_, k) => `day ${k}`), vars: { best },
+    t.step({ title: "Every buy, every sell", line: 2, array: p, labels: p.map((_, k) => `day ${k}`), vars: { best },
       message: "Try every buy day with every later sell day, and keep the biggest profit." });
     for (let i = 0; i < p.length; i++) {
       for (let j = i + 1; j < p.length; j++) {
@@ -59,7 +59,7 @@ const onePass: Approach<Input> = {
   run({ prices: p }, t) {
     let buy = 0, best = 0, bi = -1, bj = -1;
     const labels = p.map((_, k) => `day ${k}`);
-    t.step({ line: 2, array: p, labels, pointers: { buy }, range: [0, 0], vars: { cheapest: p[0], best },
+    t.step({ title: "Start", line: 2, array: p, labels, pointers: { buy }, range: [0, 0], vars: { cheapest: p[0], best },
       message: "The best day to sell from today only depends on the cheapest day before it. Keep that one number as you walk." });
     for (let day = 1; day < p.length; day++) {
       t.op();

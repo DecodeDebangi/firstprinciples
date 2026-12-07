@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: Numbers keep arriving, and after each one you report the kth largest so far. Goes from keeping every number sorted to a min-heap that keeps only the k largest.
 insight: "Keep only the k largest numbers in a min-heap. Its smallest value, on top, is the kth largest overall."
 best: { time: "O(log k) per add", space: "O(k)" }
+view: focus
+tabs:
+  - { id: sorted, name: "Keep sorted", time: "O(n) per add", space: "O(n)" }
+  - { id: heap, name: "Min-heap of k", time: "O(log k) per add", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ numbers arrive later. And of those k, the answer is the **smallest**: exactly wh
 Store every number in a sorted list. Binary search finds where a new number goes, then everything after it shifts
 right one place. The kth largest is `k` places from the end.
 
-<Viz client:visible approach="sorted" />
-
 <Complexity time="O(n) per add" space="O(n)">
 **Time.** The binary search is O(log n), but inserting into the middle of a list shifts every larger value: **O(n)**
 per add, where `n` is how many numbers have arrived so far.
@@ -54,8 +55,6 @@ look at, and the one we need to throw away, are both the **smallest of the ones 
 
 This is the "top k" pattern from [Heaps in practice](/concepts/heaps-in-practice/), which also covers merging sorted lists and keeping a running median.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(log k) per add" space="O(k)">
 **Time.** Each add is one push and at most one pop on a heap of at most `k + 1` items: **O(log k)**. Reading the
 top is O(1). Building from `n` starting numbers costs O(n log k).
@@ -64,10 +63,6 @@ top is O(1). Building from `n` starting numbers costs O(n log k).
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same input. Both share one clock that ticks once per operation. With only a few numbers they're close; the gap is in how the cost **grows**: the sorted list shifts more with every number it stores, while the heap never holds more than k + 1. The chart below shows it.
-
-<Compare client:visible />
 
 | Approach | Each add | Space | Idea |
 |---|---|---|---|

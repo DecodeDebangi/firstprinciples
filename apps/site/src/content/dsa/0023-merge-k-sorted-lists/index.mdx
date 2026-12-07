@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Merge k sorted linked lists into one sorted list. Goes from merging them in one at a time, which rescans the growing result over and over, to a min-heap holding only the k current heads.
 insight: "The next node of the output is always the smallest of the k heads. A min-heap of heads gives it in O(log k)."
 best: { time: "O(n log k)", space: "O(k)" }
+view: focus
+tabs:
+  - { id: oneByOne, name: "Merge one at a time", time: "O(k · n)", space: "O(1) extra" }
+  - { id: heap, name: "Min-heap of heads", time: "O(n log k)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -32,8 +35,6 @@ The animations draw each list as a row, with n for the total number of nodes.
 Use the [two-list merge](/dsa/merge-two-sorted-lists/) k times: merge list 0 into an empty result, then list 1 into
 that, and so on.
 
-<Viz client:visible approach="oneByOne" />
-
 <Complexity time="O(k · n)" space="O(1) extra">
 **Time.** Each two-list merge walks over the whole result so far plus the new list. With k lists of about n / k
 nodes each, the result has n / k, 2n / k, 3n / k, … nodes as it grows, which adds up to about k · n / 2:
@@ -50,8 +51,6 @@ Each list's head is its smallest remaining node, so the next node of the output 
 Keep the heads in a min-heap: pop the smallest, link it onto the output, and push its `next` (if any) in its place.
 This is the second pattern in [Heaps in practice](/concepts/heaps-in-practice/).
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** Each of the n nodes is pushed once and popped once, on a heap of at most k nodes: **O(n log k)**.
 
@@ -62,10 +61,6 @@ merge sort) also reaches O(n log k), with O(1) extra space, because each node is
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

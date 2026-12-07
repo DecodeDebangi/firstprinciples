@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: Keep smashing the two heaviest stones together and report what's left. Goes from re-sorting the pile every round to a max-heap that always knows the heaviest stone.
 insight: "A max-heap always hands you the heaviest stone, so each round's two heaviest come out in O(log n) instead of a full re-sort."
 best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: sort, name: "Re-sort every round", time: "O(n² log n)", space: "O(1) extra" }
+  - { id: heap, name: "Max-heap", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -37,8 +40,6 @@ sort again. A **heap** is built for exactly this: take the largest in O(log n), 
 
 Sort the pile, take the last two, push the remainder back, repeat.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n² log n)" space="O(1) extra">
 **Time.** Each round removes at least one stone, so there are at most `n − 1` rounds, and each one sorts up to `n`
 stones: O(n log n). Together: **O(n² log n)**. (Some library sorts, like Timsort in Python and Java, are fast on an almost-sorted
@@ -61,8 +62,6 @@ number is the heaviest stone).
 
 "Repeatedly take the best remaining" is one of four heap patterns in [Heaps in practice](/concepts/heaps-in-practice/).
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** `heapify` is O(n). Each of the at most `n − 1` rounds does two pops and at most one push, each
 O(log n): **O(n log n)** overall.
@@ -71,10 +70,6 @@ O(log n): **O(n log n)** overall.
 </Complexity>
 
 ## Comparing the approaches
-
-Race the two on the same input. Both share one clock that ticks once per operation. On a pile this small they finish about even: the heap's advantage is in how the cost **grows**, which the chart below shows as the pile gets bigger.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

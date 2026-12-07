@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: List every distinct way to pick numbers that add up to a target, using each number at most once, when the list may repeat values. Goes from searching every pick and dropping repeated answers to sorting and skipping equal numbers at the same depth, so no answer is ever built twice.
 insight: "Sort, then in each call's loop try only the first of a run of equal numbers: a second equal number would start exactly the same branches."
 best: { time: "O(n · 2ⁿ)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: dedupe, name: "Drop repeats", time: "O(n · 2ⁿ)", space: "O(n · 2ⁿ)" }
+  - { id: skip, name: "Skip equal at depth", time: "O(n · 2ⁿ)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -37,8 +40,6 @@ list and recurses with what's still needed. Because the list is sorted, the loop
 bigger than what's left. Equal values are treated as different numbers, so the same answer turns up more than once;
 a set of answers already found drops the repeats.
 
-<Viz client:visible approach="dedupe" />
-
 <Complexity time="O(n · 2ⁿ)" space="O(n · 2ⁿ)">
 **Time.** Every call picks a different set of positions, so there are at most 2ⁿ calls. Recording an answer copies
 up to n numbers: **O(n · 2ⁿ)**.
@@ -64,8 +65,6 @@ if i > start and c[i] = c[i - 1]
 `i > start` keeps it to the same depth: a deeper call may still use the second 1 after the first, which is how
 `1 + 1 + 3` is found.
 
-<Viz client:visible approach="skip" />
-
 <Complexity time="O(n · 2ⁿ)" space="O(n) extra">
 **Time.** The worst case is still exponential: with all-different numbers the skip rule never fires, and there can
 be up to 2ⁿ calls. Each recorded answer copies up to n numbers: **O(n · 2ⁿ)**. With many repeated values it's far
@@ -77,10 +76,6 @@ faster, because the skipped branches are never started.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

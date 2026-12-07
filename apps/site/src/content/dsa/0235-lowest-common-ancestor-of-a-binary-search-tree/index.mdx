@@ -9,10 +9,13 @@ insight: "While both values are smaller than a node, go left; while both are big
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: onePass, name: "General search", time: "O(n)", space: "O(h)" }
+  - { id: splitRec, name: "Split, recursive", time: "O(h)", space: "O(h)" }
+  - { id: split, name: "Split, loop", time: "O(h)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -36,8 +39,6 @@ as [Lowest Common Ancestor of a Binary Tree](/dsa/lowest-common-ancestor-of-a-bi
 Ignore the order and use the method for any binary tree: each call reports whether it found `p` or `q` below it, and the
 first node that hears from both sides is the answer.
 
-<Viz client:visible approach="onePass" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** It may visit every node: **O(n)**.
 
@@ -51,8 +52,6 @@ first node that hears from both sides is the answer.
 Use the order directly: if `p` and `q` are both smaller than the node, both are in its left subtree, so return whatever
 the left subtree's call returns. Both bigger: the same with the right subtree. Otherwise they split here (or the node is
 one of them), so the node is the answer.
-
-<Viz client:visible approach="splitRec" />
 
 <Complexity time="O(h)" space="O(h)">
 **Time.** One path down: **O(h)**.
@@ -70,8 +69,6 @@ of a loop. While both values are smaller than the node, go left; while both are 
 same side of both is between them, so it's the lowest common ancestor. The [binary search
 trees](/concepts/binary-search-trees/) read shows more uses of the order.
 
-<Viz client:visible approach="split" />
-
 <Complexity time="O(h)" space="O(1)">
 **Time.** One path down: **O(h)**.
 
@@ -79,10 +76,6 @@ trees](/concepts/binary-search-trees/) read shows more uses of the order.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -100,10 +93,6 @@ They differ only in memory.
 - **Stopping only when p and q are on opposite sides.** If the node *is* `p` or `q`, it's the answer too: use `≤`.
 - **Assuming p < q.** Take the smaller and bigger of the two first.
 - **Searching for p and q first.** Not needed: the walk never has to find them, only compare against them.
-
-## Check yourself
-
-<Quiz client:visible title="Lowest Common Ancestor of a BST" questions={questions} />
 
 ## Related problems
 

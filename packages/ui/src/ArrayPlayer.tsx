@@ -54,6 +54,21 @@ export const SPEEDS = [
 
 const show = (v: unknown) => (v === null || v === undefined ? "—" : String(v));
 
+/** A short strip label for a step without a `title`: its message's first clause, trimmed to about 30 characters. */
+export function titleFromMessage(message: string | undefined): string | undefined {
+  if (!message) return undefined;
+  let s = message.replace(/\s+/g, " ").trim();
+  // Cut at the first clause end, skipping one so short it's only a label ("3:", "pop:", "Yes:").
+  const stops = [...s.matchAll(/[.:;!?](\s|$)|\s—\s/g)].map((m) => m.index!).filter((x) => x >= 6);
+  const cut = [stops[0] ?? -1, s.indexOf(", ", 8)].filter((x) => x > 0).sort((a, b) => a - b)[0];
+  if (cut) s = s.slice(0, cut);
+  if (s.length > 30) {
+    const w = s.slice(0, 29), sp = w.lastIndexOf(" ");
+    s = (sp > 12 ? w.slice(0, sp) : w) + "…";
+  }
+  return s || undefined;
+}
+
 export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fields, prepare, maxLength = 14, study = false, codeToggle = false, lesson }: ArrayPlayerProps<I>) {
   const [showCode, setShowCode] = useState(!codeToggle);
   const [ended, setEnded] = useState(false);
@@ -357,7 +372,8 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
 
   if (lesson) {
     const after = steps[idx + 1];
-    const titleOf = (k: number) => steps[k]?.title ?? `Step ${k + 1}`;
+    // Untitled steps (older pages): the first is "Start", a finishing step "Answer", the rest take their message's first clause.
+    const titleOf = (k: number) => steps[k]?.title ?? (k === 0 ? "Start" : steps[k]?.done ? "Answer" : titleFromMessage(steps[k]?.message)) ?? `Step ${k + 1}`;
     const again = () => { setEnded(false); setScore({ right: 0, total: 0 }); go(0); };
     const nextLabel = asking !== null ? "Pick an answer above"
       : atEnd ? (lesson.end ? "Check yourself →" : "Start again")

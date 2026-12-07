@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: The array is a circle, and for each value you find the first bigger value after it, wrapping past the end back to the start. Goes from walking round the circle from every value to a monotonic stack that walks the array twice.
 insight: "Walk the array twice with a stack of values still waiting for a bigger one. The second lap lets values near the end find answers near the start."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Walk round", time: "O(n²)", space: "O(1) extra" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ I](/dsa/next-greater-element-i/); the second lap only answers values still waiti
 
 From each value, step forward up to `n − 1` times, wrapping past the end, until a bigger value appears.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** If all values are equal, nothing is bigger, so every walk takes all `n − 1` steps: `n(n − 1)` checks,
 **O(n²)**.
@@ -51,8 +52,6 @@ Keep a stack of positions still waiting for a bigger value; the values on it fal
 position is pushed; on the second lap nothing is pushed, because every position is already waiting or answered.
 [Monotonic stack patterns](/concepts/monotonic-stack-patterns/) explains the four kinds of monotonic stack question.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Two laps of `n` steps, and each position is pushed once and popped at most once, so all the inner `while`
 loops together run at most `n` times: **O(n)**.
@@ -61,10 +60,6 @@ loops together run at most `n` times: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

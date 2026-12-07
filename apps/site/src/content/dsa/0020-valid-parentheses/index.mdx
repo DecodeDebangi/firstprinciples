@@ -8,8 +8,11 @@ summary: Check whether every bracket is closed by the right partner, in the righ
 insight: "Every closing bracket must match the most recent opening bracket that's still open. A stack keeps exactly that one on top."
 best: { time: "O(n)", space: "O(n)" }
 reel: https://www.instagram.com/reel/DfZc2DIgwV_/
+view: focus
+tabs:
+  - { id: remove, name: "Remove pairs", time: "O(n²)", space: "O(n)" }
+  - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -45,8 +48,6 @@ The catch is that deleting one pair can bring a new pair together (`[{}]` become
 enough and you keep scanning until a pass changes nothing. The label under each cell shows the character's
 original position.
 
-<Viz client:visible approach="remove" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** A single pass calls `replace` three times, and each call reads the whole string: **O(n)** per pass.
 How many passes? In the worst case, deeply nested input like `((((…))))`, only the innermost pair is ever side by
@@ -76,8 +77,6 @@ Green cells are pairs that have been closed; the stack panel shows the openers s
 
 Matching brackets is one job a stack does well; [Stack patterns](/concepts/stack-patterns/) shows three more: evaluating expressions, tracking the minimum and building a queue.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass over the string. Each character causes at most one push or one pop, and both are **O(1)**.
 `n × O(1)` = **O(n)**. No character is ever read twice.
@@ -90,10 +89,6 @@ re-scan.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

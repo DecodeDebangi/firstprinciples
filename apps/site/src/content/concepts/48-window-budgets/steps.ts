@@ -20,7 +20,7 @@ export function budgetPrepare(raw: BudgetInput): Prepared<BudgetInput> {
 export function budgetSteps({ nums, k }: BudgetInput, t: T, lines: { add: number; shrink: number; best: number; done: number }) {
   let left = 0, zeros = 0, best = 0, bestAt: [number, number] | null = null, asked = false;
   const tones = (l: number, r: number, extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(nums.map((v, i) => [i, (i >= l && i <= r ? (v === 0 ? "compare" : "settled") : "discard") as Tone])), ...extra });
-  t.step({ line: 2, array: nums, vars: { k, zeros, best },
+  t.step({ title: "Start", line: 2, array: nums, vars: { k, zeros, best },
     message: `Find the longest stretch that contains at most ${k} zero${k === 1 ? "" : "s"} (zeros you're allowed to flip to 1). Grow the window to the right; whenever it holds too many zeros, shrink it from the left until it's back within budget.` });
   nums.forEach((v, right) => {
     t.op();
@@ -29,7 +29,7 @@ export function budgetSteps({ nums, k }: BudgetInput, t: T, lines: { add: number
       const q = !asked ? (asked = true, { ask: { q: `The window now holds ${zeros} zeros, but only ${k} are allowed. What happens?`, options: ["Move left forward until a zero leaves", "Start a new window at right", "Stop: this is the answer"], answer: 0 } }) : {};
       const from = left;
       while (zeros > k) { t.op(); if (nums[left] === 0) zeros--; left++; }
-      t.step({ ...q, line: lines.shrink, array: nums, range: left <= right ? [left, right] : null, pointers: { ...(left <= right ? { left } : {}), right }, tones: tones(left, right, { ...Object.fromEntries(Array.from({ length: left - from }, (_, k2) => [from + k2, "miss" as Tone])) }), vars: { zeros, best },
+      t.step({ title: `Over budget: shrink`, ...q, line: lines.shrink, array: nums, range: left <= right ? [left, right] : null, pointers: { ...(left <= right ? { left } : {}), right }, tones: tones(left, right, { ...Object.fromEntries(Array.from({ length: left - from }, (_, k2) => [from + k2, "miss" as Tone])) }), vars: { zeros, best },
         message: `Adding nums[${right}] = 0 made ${k + 1} zeros: over budget. Move left forward past a zero (from ${from} to ${left}), so the window holds ${zeros} again.` });
     }
     const len = right - left + 1;
@@ -72,7 +72,7 @@ export function shortPrepare(raw: ShortInput): Prepared<ShortInput> {
 export function shortestSteps({ nums, target }: ShortInput, t: T, lines: { add: number; shrink: number; done: number }) {
   let left = 0, total = 0, best = Infinity, bestAt: [number, number] | null = null, asked = false;
   const inWin = (l: number, r: number, extra: Record<number, Tone> = {}) => ({ ...Object.fromEntries(nums.map((_, i) => [i, (i >= l && i <= r ? "settled" : "discard") as Tone])), ...extra });
-  t.step({ line: 2, array: nums, vars: { target, total, best: "∞" },
+  t.step({ title: "Start", line: 2, array: nums, vars: { target, total, best: "∞" },
     message: `Find the shortest stretch adding up to at least ${target}. Grow the window until it reaches ${target}; then, while it still does, record its length and shrink it from the left to look for something shorter.` });
   nums.forEach((v, right) => {
     t.op();
@@ -91,7 +91,7 @@ export function shortestSteps({ nums, target }: ShortInput, t: T, lines: { add: 
     }
   });
   const ans = best === Infinity ? 0 : best;
-  t.step({ line: lines.done, array: nums, ...(bestAt ? { range: bestAt, tones: inWin(bestAt[0], bestAt[1]) } : {}), vars: { answer: ans }, done: ans ? "found" : "notfound",
+  t.step({ title: `Answer ${ans}`, line: lines.done, array: nums, ...(bestAt ? { range: bestAt, tones: inWin(bestAt[0], bestAt[1]) } : {}), vars: { answer: ans }, done: ans ? "found" : "notfound",
     message: ans ? `The shortest window is ${ans} long (${bestAt![0]}..${bestAt![1]}). Each value enters and leaves the window once: O(n).` : `No window reaches ${target}, even all of it: return 0.` });
   return ans;
 }

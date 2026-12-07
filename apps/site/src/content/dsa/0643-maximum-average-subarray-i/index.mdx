@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Find the largest average of any k neighbouring values in a list. Goes from adding up every window of k values from scratch, to sliding one running sum along the list, adding the value that enters and subtracting the one that leaves.
 insight: "Neighbouring windows share all but two values. Keep one running sum: each step adds the value entering on the right and subtracts the one leaving on the left, so every window costs O(1)."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: recompute, name: "Re-add each window", time: "O(n · k)", space: "O(1)" }
+  - { id: slide, name: "Running sum", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ See [Sliding window](/concepts/sliding-window/): only one value enters and one l
 
 For each starting position, add up the next `k` values.
 
-<Viz client:visible approach="recompute" />
-
 <Complexity time="O(n · k)" space="O(1)">
 **Time.** `n − k + 1` windows, `k` additions each: **O(n · k)**.
 
@@ -46,8 +47,6 @@ For each starting position, add up the next `k` values.
 Add up the first window. Then for each next position, add the value entering on the right and subtract the one leaving
 on the left, and keep the best total.
 
-<Viz client:visible approach="slide" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One addition and one subtraction per step: **O(n)**, whatever `k` is.
 
@@ -55,10 +54,6 @@ on the left, and keep the best total.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

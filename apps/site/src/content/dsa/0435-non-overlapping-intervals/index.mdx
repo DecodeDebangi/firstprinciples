@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Remove the fewest intervals so that none of the rest overlap (touching is fine). Goes from finding the longest chain of non-overlapping intervals with a table, to sorting by end and keeping every interval that starts after the last kept one ends.
 insight: "Removing the fewest is keeping the most. Among intervals that could come next, keeping the one that ends earliest leaves the most room for the rest, so sort by end and keep whatever fits."
 best: { time: "O(n log n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: dp, name: "Longest chain", time: "O(n²)", space: "O(n)" }
+  - { id: greedy, name: "Sort by end", time: "O(n log n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +37,6 @@ Removing the fewest means keeping the most. After sorting by start, `keep[i]` is
 intervals ending with interval `i`: one more than the best `keep[j]` among earlier intervals that end in time. This is
 [dynamic programming](/concepts/memoisation-vs-tabulation/).
 
-<Viz client:visible approach="dp" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each interval looks back at all earlier ones: **O(n²)**.
 
@@ -50,8 +51,6 @@ that ends first.
 Sort by end. Keep an interval if it starts no earlier than the last kept one ends; otherwise remove it. The answer is the
 number removed.
 
-<Viz client:visible approach="greedy" />
-
 <Complexity time="O(n log n)" space="O(1)">
 **Time.** Sorting is O(n log n), then one pass: **O(n log n)**.
 
@@ -59,10 +58,6 @@ number removed.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same intervals:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

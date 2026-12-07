@@ -9,10 +9,11 @@ insight: "Post-order is left, right, node. Node, right, left is easy with a stac
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Recursive", time: "O(n)", space: "O(h)" }
+  - { id: iterative, name: "Explicit stack", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +33,6 @@ Yes: node, right, left. It's pre-order with the children swapped, so a stack doe
 Visit a node by visiting its left subtree, its right subtree and the node itself, in the order this traversal needs.
 The calls waiting to finish form a stack of their own.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -47,8 +46,6 @@ often ask for the version without recursion.
 
 Push the root. Repeatedly pop a node, write it down, and push its left child and then its right child, so the right comes out first. That writes node, right, left. Reverse the list at the end to get left, right, node.
 
-<Viz client:visible approach="iterative" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is pushed and popped once: **O(n)**.
 
@@ -56,10 +53,6 @@ Push the root. Repeatedly pop a node, write it down, and push its left child and
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -74,10 +67,6 @@ running out of call depth.
 - **Forgetting to reverse.** Without the final reverse, the list is node, right, left.
 - **Pushing right before left.** With the swap trick, the left child goes on the stack first so the right one comes out first.
 - **Confusing post-order with reversed pre-order.** Reversed pre-order is right, left, node, not the same.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Postorder Traversal" questions={questions} />
 
 ## Related problems
 

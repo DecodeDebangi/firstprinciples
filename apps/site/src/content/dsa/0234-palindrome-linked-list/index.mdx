@@ -7,8 +7,12 @@ added: 2026-11-16
 summary: Decide whether the values in a linked list read the same forwards and backwards. Goes from walking to each node's mirror from the head, to copying the values into an array, to finding the middle and reversing the second half so it can be read backwards.
 insight: "Find the middle with a slow and a fast pointer, reverse the second half in place, then walk the first half and the reversed second half together, comparing values."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: mirror, name: "Walk to mirrors", time: "O(n²)", space: "O(1)" }
+  - { id: array, name: "Array + pointers", time: "O(n)", space: "O(n)" }
+  - { id: reverseHalf, name: "Reverse second half", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +37,6 @@ the end, so each approach finds a different way to read the second half backward
 Count the list to get `n`. Then for each node in the first half, walk from the head to its mirror (the node the
 same distance from the end) and compare the two values.
 
-<Viz client:visible approach="mirror" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Reaching the mirror of the i-th node takes `n − 1 − i` steps, for each of the n / 2 nodes in the first
 half. That adds up to about `3n² / 8` steps: **O(n²)**.
@@ -48,8 +50,6 @@ half. That adds up to about `3n² / 8` steps: **O(n²)**.
 
 Copy the values into an array, which *can* be read from both ends. Then `i` starts at the front, `j` at the back,
 and they step towards each other, comparing as they go.
-
-<Viz client:visible approach="array" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to copy, then at most n / 2 comparisons: **O(n)**.
@@ -74,8 +74,6 @@ problem:
 When the list has odd length, the middle node ends up in the reversed half and gets compared with itself, which
 is harmless. In the animation, the arc shows the middle node pointing to `none` after the reversal.
 
-<Viz client:visible approach="reverseHalf" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Finding the middle takes about n / 2 rounds, reversing the second half n / 2 steps, comparing n / 2
 steps: **O(n)** in total.
@@ -87,10 +85,6 @@ This approach changes the list. If the caller still needs it afterwards, reverse
 returning (one more O(n) walk). Interviewers often ask about this.
 
 ## Comparing the approaches
-
-All three on the same list, one shared clock ticking once per step:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

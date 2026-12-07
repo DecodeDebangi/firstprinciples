@@ -9,10 +9,11 @@ insight: "Once a level is linked, it's a list: walk it by next pointers. Each no
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: queue, name: "Queue by level", time: "O(n)", space: "O(w)" }
+  - { id: links, name: "Next links", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ A way to walk the level left to right without a queue. In a perfect tree every c
 
 Walk the tree level by level with a queue, linking each node to the one taken before it.
 
-<Viz client:visible approach="queue" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is queued once: **O(n)**.
 
@@ -45,8 +44,6 @@ Walk the tree level by level with a queue, linking each node to the one taken be
 
 Start at the leftmost node of a level and follow next pointers across it. For each node, `left.next ← right`, and `right.next ← next.left` if it has a next. Then go down to the next level's leftmost node.
 
-<Viz client:visible approach="links" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each node is visited once as part of its level's walk: **O(n)**.
 
@@ -54,10 +51,6 @@ Start at the leftmost node of a level and follow next pointers across it. For ea
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart: the difference is the
 - **Linking a right child to nothing when the parent has a next.** It links across to the next node's left child.
 - **Starting a level from the wrong node.** Each level starts at the leftmost node, the previous leftmost's left child.
 - **Using this trick on a tree that isn't perfect.** Missing children break `next.left`; see the general version.
-
-## Check yourself
-
-<Quiz client:visible title="Populating Next Right Pointers in Each Node" questions={questions} />
 
 ## Related problems
 

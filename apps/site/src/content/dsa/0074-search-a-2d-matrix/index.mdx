@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Decide whether a target appears in a grid whose rows are sorted and where each row starts after the previous one ends. Goes from checking every cell to treating the grid as one long sorted list and binary searching it, turning each position back into a row and a column.
 insight: "Read row by row, the grid is a single sorted list of m · n values. Binary search positions 0 to m · n − 1, and find position i at row floor(i / n), column i % n."
 best: { time: "O(log(m · n))", space: "O(1)" }
+view: focus
+tabs:
+  - { id: scan, name: "Check every cell", time: "O(m · n)", space: "O(1)" }
+  - { id: binary, name: "One long list", time: "O(log(m · n))", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -30,8 +33,6 @@ Reading row after row never goes down, so yes. [Grids](/concepts/grids/) shows h
 
 Compare every cell with the target.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(m · n)" space="O(1)">
 **Time.** **O(m · n)**.
 
@@ -45,8 +46,6 @@ Compare every cell with the target.
 Number the cells 0 to `m · n − 1` in reading order. Cell `i` is at row `floor(i / n)`, column `i % n`. Run an ordinary
 [binary search](/dsa/binary-search/) over those numbers, looking each one up in the grid.
 
-<Viz client:visible approach="binary" />
-
 <Complexity time="O(log(m · n))" space="O(1)">
 **Time.** **O(log(m · n))**, which is the same as `O(log m + log n)`.
 
@@ -57,10 +56,6 @@ Two searches also work: binary search the first column for the right row, then b
 O(log m + log n), with a little more code.
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -9,10 +9,11 @@ insight: "Walk each linked level by its next pointers, appending its children to
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: queue, name: "Queue by level", time: "O(n)", space: "O(w)" }
+  - { id: links, name: "Next links", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ Build the level below as a list while walking the level above: append each child
 
 Walk level by level with a queue, linking each node to the one taken before it.
 
-<Viz client:visible approach="queue" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is queued once: **O(n)**.
 
@@ -45,8 +44,6 @@ Walk level by level with a queue, linking each node to the one taken before it.
 
 Keep a placeholder head and a tail for the level below. Walk the current level by next pointers; append each child to the tail. Then the level below starts at the placeholder's next.
 
-<Viz client:visible approach="links" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each node is visited once in its level's walk: **O(n)**.
 
@@ -54,10 +51,6 @@ Keep a placeholder head and a tail for the level below. Walk the current level b
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart: the difference is the
 - **Using next.left as in the perfect tree.** A gap can make it missing; append children to a tail instead.
 - **Special-casing the first child.** The placeholder head makes it the same as every other child.
 - **Losing the start of the next level.** It's the placeholder's next, once the level above is done.
-
-## Check yourself
-
-<Quiz client:visible title="Populating Next Right Pointers in Each Node II" questions={questions} />
 
 ## Related problems
 

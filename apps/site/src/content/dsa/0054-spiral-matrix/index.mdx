@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: List every value of a grid in spiral order - along the top, down the right, back along the bottom, up the left, then the same again further in. Goes from walking and turning with a grid of visited cells, to four shrinking borders that need no extra memory.
 insight: "Keep four numbers for the edges of the part not read yet. Read the top row, the right column, the bottom row and the left column, moving each edge inwards as you go, until the edges cross."
 best: { time: "O(m · n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: seen, name: "Mark visited", time: "O(m · n)", space: "O(m · n)" }
+  - { id: borders, name: "Borders", time: "O(m · n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +35,6 @@ Move one cell at a time, starting heading right. Before each move, look at the n
 already visited, turn right (right, then down, then left, then up, then right again). A second grid of true/false
 values, `seen`, remembers which cells were visited.
 
-<Viz client:visible approach="seen" />
-
 <Complexity time="O(m · n)" space="O(m · n)">
 **Time.** Each of the `m · n` cells is visited once, with a constant amount of checking: **O(m · n)**.
 
@@ -53,8 +54,6 @@ Two checks in the middle matter. After the top row and the right column, the rec
 (`top > bottom`), or no columns left (`left > right`). Without the checks, a single leftover row or column would be
 read twice, once in each direction.
 
-<Viz client:visible approach="borders" />
-
 <Complexity time="O(m · n)" space="O(1)">
 **Time.** Every cell is read exactly once: **O(m · n)**.
 
@@ -62,10 +61,6 @@ read twice, once in each direction.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

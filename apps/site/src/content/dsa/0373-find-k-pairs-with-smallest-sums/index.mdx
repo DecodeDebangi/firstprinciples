@@ -9,10 +9,12 @@ insight: "In the table of sums, rows and columns both increase. The next smalles
 reads: [heaps, heaps-in-practice]
 best: { time: "O(k log k)", space: "O(k)" }
 study: true
+view: focus
+tabs:
+  - { id: all, name: "Every pair, sorted", time: "O(m · n · log(m · n))", space: "O(m · n)" }
+  - { id: heap, name: "Heap frontier", time: "O(k log k)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Every row and column of the table increases, so a cell can only be next once the
 
 Build all m · n pairs, sort them by sum, and take the first k.
 
-<Viz client:visible approach="all" />
-
 <Complexity time="O(m · n · log(m · n))" space="O(m · n)">
 **Time.** Sorting all m · n pairs: **O(m · n · log(m · n))**.
 
@@ -46,8 +46,6 @@ Build all m · n pairs, sort them by sum, and take the first k.
 
 Start a min-heap with (nums1[i] + nums2[0], i, 0) for the first min(k, m) values of nums1. Then k times: pop the smallest, add the pair to the answer, and push the pair to its right (same i, next j).
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(k log k)" space="O(k)">
 **Time.** k pops and at most k pushes, on a heap of at most k items: **O(k log k)**.
 
@@ -55,10 +53,6 @@ Start a min-heap with (nums1[i] + nums2[0], i, 0) for the first min(k, m) values
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Pushing both the right and the down neighbour.** Then a cell can be pushed twice; starting with the whole first column and only moving right avoids that.
 - **Starting with more than k rows.** Rows past the k-th can't hold any of the k smallest pairs.
 - **Building the whole table.** It's exactly the work the heap avoids.
-
-## Check yourself
-
-<Quiz client:visible title="Find K Pairs with Smallest Sums" questions={questions} />
 
 ## Related problems
 

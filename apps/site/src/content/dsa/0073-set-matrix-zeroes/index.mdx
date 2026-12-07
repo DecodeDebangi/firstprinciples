@@ -7,8 +7,12 @@ added: 2026-11-21
 summary: Wherever a grid has a 0, set that cell's whole row and whole column to 0, in place. Goes from searching a copy, to remembering which rows and columns to clear, to storing those marks in the grid's own first row and first column.
 insight: "Only which rows and which columns contain a 0 matters. Note them in the first row and first column of the grid itself (they'd be cleared anyway), plus two true/false values for whether that row and column had a 0 of their own."
 best: { time: "O(m · n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copy, name: "Copy", time: "O(m · n · (m + n))", space: "O(m · n)" }
+  - { id: lists, name: "Row/column lists", time: "O(m · n)", space: "O(m + n)" }
+  - { id: markers, name: "Markers", time: "O(m · n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +38,6 @@ columns: soon the whole grid is 0. Each approach keeps the original zeros apart 
 
 Look for zeros in a copy of the grid, which never changes, and write into the real grid.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(m · n · (m + n))" space="O(m · n)">
 **Time.** Scanning the copy is O(m · n). Each original 0 then writes `m + n` cells, and there can be up to `m · n`
 zeros: **O(m · n · (m + n))** in the worst case.
@@ -50,8 +52,6 @@ questions: does row `r` contain a 0, and does column `c`?
 
 Answer exactly those two questions. Pass 1 marks `zeroRow[r]` and `zeroCol[c]` for every 0, without changing the
 grid. Pass 2 sets a cell to 0 if its row or its column is marked.
-
-<Viz client:visible approach="lists" />
 
 <Complexity time="O(m · n)" space="O(m + n)">
 **Time.** Two passes over the grid, constant work per cell: **O(m · n)**.
@@ -73,8 +73,6 @@ One catch: row 0 and column 0 are now holding marks, so you can't tell whether t
 that first in two true/false values, `row0` and `col0`, and clear row 0 and column 0 last, after their marks have been
 used.
 
-<Viz client:visible approach="markers" />
-
 <Complexity time="O(m · n)" space="O(1)">
 **Time.** Checking row 0 and column 0 is O(m + n). Then two passes over the rest of the grid, and at most one more
 pass over row 0 and column 0: **O(m · n)**.
@@ -83,10 +81,6 @@ pass over row 0 and column 0: **O(m · n)**.
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

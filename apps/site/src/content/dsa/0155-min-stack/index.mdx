@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Design a stack that supports push, pop, top and getMin - the smallest value currently in it - all in O(1). Goes from a plain stack whose getMin searches every value, to a second stack that stores the minimum so far at every level.
 insight: "The minimum only changes when something is pushed or popped. Store, beside every value, the smallest value from the bottom up to it; the overall minimum is then always on top, and a pop restores the previous one."
 best: { time: "O(1)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Search for min", time: "O(n) per getMin", space: "O(1)" }
+  - { id: minStack, name: "Stack of minimums", time: "O(1)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ See [Stack patterns](/concepts/stack-patterns/), which builds this step by step.
 
 push, pop and top are a normal stack. getMin looks through every value.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n) per getMin" space="O(1)">
 **Time.** push, pop and top are O(1); getMin is **O(n)** each time.
 
@@ -51,8 +52,6 @@ again on every call.
 Keep a second stack. Each push also pushes `min(x, current minimum)`; each pop removes from both. getMin reads the top
 of the second stack.
 
-<Viz client:visible approach="minStack" />
-
 <Complexity time="O(1)" space="O(n)">
 **Time.** Every operation is a constant number of stack steps: **O(1)**.
 
@@ -61,10 +60,6 @@ minimum or equal to it, which saves space when minimums rarely change.)
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same operations:
-
-<Compare client:visible />
 
 | Approach | push / pop / top | getMin | Extra space |
 |---|---|---|---|

@@ -9,10 +9,12 @@ insight: "Sort the numbers and the queries by their limit. As the limit rises, n
 reads: [binary-and-bits, tries, binary-tries]
 best: { time: "O((n + q) · B) after sorting", space: "O(n · B)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Every number", time: "O(n · q)", space: "O(1) extra" }
+  - { id: trie, name: "Sort + binary trie", time: "O((n + q) · B) after sorting", space: "O(n · B)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Answer the queries in order of their limit. Then the allowed set only ever grows
 
 For each query, look at every number at most m and keep the largest x xor a.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n · q)" space="O(1) extra">
 **Time.** Every query checks all n numbers: **O(n · q)**.
 
@@ -46,8 +46,6 @@ For each query, look at every number at most m and keep the largest x xor a.
 
 Sort the numbers, and order the queries by m. For each query, insert the numbers that are now ≤ m, then walk the binary trie for x, taking the opposite bit where possible. Put each answer back in the query's original place.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O((n + q) · B) after sorting" space="O(n · B)">
 **Time.** Sorting is O(n log n + q log q). Each number is inserted once and each query walks once, B steps each: **O((n + q) · B)**.
 
@@ -55,10 +53,6 @@ Sort the numbers, and order the queries by m. For each query, insert the numbers
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Answering queries in the given order.** The trie can't remove numbers, so a smaller limit after a larger one would see too many.
 - **Losing the original order.** Sort positions, not the queries themselves, and write each answer to its own position.
 - **Walking an empty trie.** If no number is ≤ m yet, the answer is −1.
-
-## Check yourself
-
-<Quiz client:visible title="Maximum XOR With an Element From Array" questions={questions} />
 
 ## Related problems
 

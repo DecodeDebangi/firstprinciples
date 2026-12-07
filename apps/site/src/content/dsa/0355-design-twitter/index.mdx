@@ -9,10 +9,12 @@ insight: "Each user's tweets are already in time order, so a feed is a merge of 
 reads: [heaps, heaps-in-practice]
 best: { time: "O(F + 10 log F) per feed", space: "O(users + tweets)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Gather and sort", time: "O(T log T) per feed", space: "O(T)" }
+  - { id: heap, name: "Heap merge", time: "O(F + 10 log F) per feed", space: "O(F)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Each user's own tweets are in time order, and a feed needs only the 10 newest ac
 
 For a feed, collect every tweet by the user and everyone they follow, sort them newest first, and keep 10.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(T log T) per feed" space="O(T)">
 **Time.** Sorting all T tweets from those users: **O(T log T)** per feed.
 
@@ -46,8 +46,6 @@ For a feed, collect every tweet by the user and everyone they follow, sort them 
 
 For a feed, push each followed user's newest tweet (with its time and its place in their list) into a max-heap. Pop the newest, add it to the feed, and push that user's next older tweet. Stop after 10 or when the heap is empty.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(F + 10 log F) per feed" space="O(F)">
 **Time.** Building the heap is O(F) for F users; at most 10 pops and pushes: **O(F + 10 log F)**.
 
@@ -55,10 +53,6 @@ For a feed, push each followed user's newest tweet (with its time and its place 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Leaving out the user's own tweets.** A feed includes them.
 - **Letting a user follow themselves twice.** Following yourself changes nothing; skip it.
 - **Merging all tweets before taking 10.** Stop the merge as soon as 10 are found.
-
-## Check yourself
-
-<Quiz client:visible title="Design Twitter" questions={questions} />
 
 ## Related problems
 

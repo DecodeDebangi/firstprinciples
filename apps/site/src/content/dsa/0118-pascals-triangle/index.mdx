@@ -7,8 +7,11 @@ added: 2026-11-11
 summary: Build the first rows of Pascal's triangle. Goes from computing every number with factorials, to building each row from the one above with a single addition per number.
 insight: "Each number is the sum of the two numbers above it, so build each row from the one before."
 best: { time: "O(n²)", space: "O(1) extra" }
+view: focus
+tabs:
+  - { id: formula, name: "Factorials", time: "O(n³)", space: "O(1) extra" }
+  - { id: build, name: "Row from row", time: "O(n²)", space: "O(1) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -40,8 +43,6 @@ alternative is to compute each number on its own, from a formula, without using 
 The number in row `r`, position `c` is "r choose c": `r! ÷ (c! × (r − c)!)`. Compute that for every position. It
 works, but each number is computed from nothing, using three factorials.
 
-<Viz client:visible approach="formula" />
-
 <Complexity time="O(n³)" space="O(1) extra">
 **Time.** Computing `k!` takes about `k` multiplications, so one entry in row `r` costs about `r + c + (r − c) = 2r`.
 Row `r` has `r + 1` entries, so it costs about `2r²`. Adding that up over `n` rows gives about `(2/3)·n³`:
@@ -60,8 +61,6 @@ Start with `[1]`. For each new row, set both ends to `1` and fill each inside sl
 it: `row[c] ← prev[c − 1] + prev[c]`. In the animation, the triangle panel highlights the two parent numbers for
 each addition.
 
-<Viz client:visible approach="build" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** The triangle has `1 + 2 + … + n = n(n + 1)/2` numbers, and each costs at most **one** addition:
 **O(n²)**.
@@ -73,10 +72,6 @@ down. No approach can beat O(n²).
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

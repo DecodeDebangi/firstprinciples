@@ -9,10 +9,12 @@ insight: "If x + w is a palindrome and x is the shorter word, then x is the reve
 reads: [tries, reversed-tries]
 best: { time: "O(n · L²)", space: "O(n · L)" }
 study: true
+view: focus
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n² · L)", space: "O(L)" }
+  - { id: split, name: "Split + lookup", time: "O(n · L²)", space: "O(n · L)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Line the joined string up with its reverse. The shorter word must mirror one end
 
 For every ordered pair of words, join them and check whether the result reads the same backwards.
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n² · L)" space="O(L)">
 **Time.** n(n − 1) ordered pairs, each checked in O(L): **O(n² · L)**.
 
@@ -46,8 +46,6 @@ For every ordered pair of words, join them and check whether the result reads th
 
 Map every word, reversed, to its position. Cut each word w into left and right at every point. If left reads the same both ways and right reversed is some word j, then words[j] + w works. If right reads the same both ways and left reversed is some word j, then w + words[j] works.
 
-<Viz client:visible approach="split" />
-
 <Complexity time="O(n · L²)" space="O(n · L)">
 **Time.** Each word has L + 1 cuts, each with an O(L) palindrome check and lookup: **O(n · L²)**.
 
@@ -55,10 +53,6 @@ Map every word, reversed, to its position. Cut each word w into left and right a
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting a pair twice when one side is empty.** The cut with the whole word on the left and nothing on the right finds the same pair as the opposite cut; skip one of them (here, k < length(w) on the second check).
 - **Pairing a word with itself.** j ≠ i, even when a word is its own reverse.
 - **Only checking one order.** "race" + "ecar" and "ecar" + "race" are different pairs.
-
-## Check yourself
-
-<Quiz client:visible title="Palindrome Pairs" questions={questions} />
 
 ## Related problems
 

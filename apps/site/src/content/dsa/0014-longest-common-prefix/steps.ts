@@ -91,7 +91,7 @@ const columns: Approach<Input> = {
             message: `"${w}" ${out ? `ends before column ${i}` : `has '${w[i]}' in column ${i}, not '${first[i]}'`}. The common prefix is ${show(first.slice(0, i))}. Only the columns up to here were ever read: O(n · m), where m is the prefix's length.` });
           return;
         }
-        t.step({ line: 5, array: [], board: boardOf(ws, { ...prefixTones(ws, i), [`${r},${i}`]: "compare" }), vars: { i, w, prefix: `"${first.slice(0, i)}"` },
+        t.step({ title: `Column ${i}: "${w}"`, line: 5, array: [], board: boardOf(ws, { ...prefixTones(ws, i), [`${r},${i}`]: "compare" }), vars: { i, w, prefix: `"${first.slice(0, i)}"` },
           message: `"${w}" has '${w[i]}' in column ${i}${r === 0 ? " (the first word sets what to match)" : ", the same as the first word"}.` });
       }
       t.step({ line: 3, array: [], board: boardOf(ws, prefixTones(ws, i + 1)), vars: { i, prefix: `"${first.slice(0, i + 1)}"` },

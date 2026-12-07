@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Find the longest word in a list that can be built one letter at a time, where every shorter beginning of it is also in the list. Goes from checking every word's beginnings in a set, to walking a trie only through nodes that end a word.
 insight: "In a trie of the words, a word can be built letter by letter exactly when every node on its path is marked as the end of a word. So explore only through marked nodes, and the deepest one reached is the answer."
 best: { time: "O(N · L)", space: "O(N · L)" }
+view: focus
+tabs:
+  - { id: prefixSet, name: "Set of prefixes", time: "O(N · L²)", space: "O(N · L)" }
+  - { id: trie, name: "Walk end marks", time: "O(N · L)", space: "O(N · L)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ Words that share a beginning share a path in a [trie](/concepts/tries/), so each
 Put all the words in a [hash set](/concepts/how-hash-maps-work/). For each word, look up each of its shorter
 beginnings. If they're all there and the word beats the best so far, keep it.
 
-<Viz client:visible approach="prefixSet" />
-
 <Complexity time="O(N · L²)" space="O(N · L)">
 **Time.** Each word has up to `L` beginnings, and building and hashing one costs up to `L`: **O(N · L²)**.
 
@@ -53,8 +54,6 @@ So walk the trie from the root, only stepping into children marked as the end of
 found. Trying children from `a` to `z`, and replacing the best only with something strictly longer, settles ties in
 alphabetical order automatically.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(N · L)" space="O(N · L)">
 **Time.** Building the trie reads every letter once, and the walk visits each node at most once: **O(N · L)**.
 
@@ -65,10 +64,6 @@ Sorting the words first also works: go through them shortest first, and add a wo
 the word minus its last letter is already there. Sorting costs O(N log N) comparisons of words.
 
 ## Comparing the approaches
-
-Both on the same words:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

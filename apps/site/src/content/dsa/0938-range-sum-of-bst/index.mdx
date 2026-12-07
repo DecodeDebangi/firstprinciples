@@ -9,10 +9,12 @@ insight: "A node below the range has only smaller values on its left, so skip th
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h + m)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: all, name: "Visit every node", time: "O(n)", space: "O(h)" }
+  - { id: prune, name: "Skip subtrees", time: "O(h + m)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The left subtree of a node below `low`, and the right subtree of a node above `h
 
 Walk the whole tree, adding each value that's in range.
 
-<Viz client:visible approach="all" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Every node is visited: **O(n)**.
 
@@ -46,8 +46,6 @@ Walk the whole tree, adding each value that's in range.
 
 If the node is below `low`, only go right; above `high`, only go left; in range, add it and go both ways.
 
-<Viz client:visible approach="prune" />
-
 <Complexity time="O(h + m)" space="O(h)">
 **Time.** Only the paths down to the range's edges and the `m` nodes inside it are visited: **O(h + m)**.
 
@@ -55,10 +53,6 @@ If the node is below `low`, only go right; above `high`, only go left; in range,
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Stopping at a node below the range.** Its right subtree may still hold values in range.
 - **Using the wrong side.** Below `low`: go right. Above `high`: go left.
 - **Excluding the bounds.** `low` and `high` themselves count.
-
-## Check yourself
-
-<Quiz client:visible title="Range Sum of BST" questions={questions} />
 
 ## Related problems
 

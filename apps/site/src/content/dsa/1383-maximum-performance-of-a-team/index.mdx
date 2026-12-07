@@ -11,8 +11,8 @@ best: { time: "O(n log n)", space: "O(n)" }
 view: focus
 brief: "Each engineer has a speed and an efficiency. A team of at most k scores (sum of speeds) × (lowest efficiency in the team). Return the best score, mod 10⁹ + 7."
 tabs:
-  - { id: resort, name: "Re-sort for each minimum", time: "O(n² log n)", space: "O(n)" }
-  - { id: heap, name: "Min-heap of the k fastest", time: "O(n log n)", space: "O(n)" }
+  - { id: resort, name: "Re-sort each time", time: "O(n² log n)", space: "O(n)" }
+  - { id: heap, name: "Min-heap of k", time: "O(n log n)", space: "O(n)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";

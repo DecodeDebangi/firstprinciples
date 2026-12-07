@@ -46,7 +46,7 @@ const scanRight: Approach<Input> = {
       const tones: Record<number, Tone> = { [j]: "active" };
       for (let z = j + 1; z < Math.min(k, nums2.length); z++) tones[z] = "discard";
       if (found !== -1) tones[k] = "found";
-      t.step({ ...ask, line: found === -1 ? 10 : 8, array: nums2, ...(found !== -1 ? { range: [j, k] as [number, number] } : {}), tones, map: answerPanel(nums1, ans, x), vars: { x },
+      t.step({ title: `Look right of ${x}`, ...ask, line: found === -1 ? 10 : 8, array: nums2, ...(found !== -1 ? { range: [j, k] as [number, number] } : {}), tones, map: answerPanel(nums1, ans, x), vars: { x },
         message: found === -1 ? `Nothing to the right of ${x} is bigger: -1. That walk checked ${nums2.length - j - 1} value${nums2.length - j - 1 === 1 ? "" : "s"}.` : `The first bigger value to the right of ${x} is ${found}, after ${k - j} step${k - j === 1 ? "" : "s"}.` });
     });
     t.step({ line: 11, array: nums2, map: answerPanel(nums1, ans), vars: { answer: ans.join(", ") }, done: "found",
@@ -83,7 +83,7 @@ const monoStack: Approach<Input> = {
       st.push(x);
       const tones: Record<number, Tone> = { [i]: "active" };
       answered.forEach((v) => (tones[nums2.indexOf(v)] = "found"));
-      t.step({ ...ask, line: answered.length ? 6 : 7, array: nums2, pointers: { x: i }, tones, map: panel(answered[0]), stack: st.map(String), stackTitle: "waiting for something bigger", vars: { x },
+      t.step({ title: `Value ${x}`, ...ask, line: answered.length ? 6 : 7, array: nums2, pointers: { x: i }, tones, map: panel(answered[0]), stack: st.map(String), stackTitle: "waiting for something bigger", vars: { x },
         message: answered.length ? `${x} is bigger than ${answered.join(" and ")} on top of the stack: that's their answer. Pop them, then push ${x} to wait.` : `Nothing waiting is smaller than ${x}. Push it to wait for something bigger.` });
     });
     t.op(nums1.length);

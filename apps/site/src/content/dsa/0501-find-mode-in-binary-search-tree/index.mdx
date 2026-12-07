@@ -9,10 +9,11 @@ insight: "An in-order walk visits equal values one right after another. So keep 
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: count, name: "Count in a map", time: "O(n)", space: "O(n)" }
+  - { id: inorder, name: "Running count", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ All together. The in-order walk visits them one right after another, so a runnin
 
 Walk the tree in any order, counting each value in a map. Then return the values with the highest count.
 
-<Viz client:visible approach="count" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One walk and one pass over the map: **O(n)**.
 
@@ -45,8 +44,6 @@ Walk the tree in any order, counting each value in a map. Then return the values
 
 Walk in order. If the value equals the previous one, the run grows; otherwise it restarts at 1. A run longer than the best so far replaces the answer; a tie joins it.
 
-<Viz client:visible approach="inorder" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -54,10 +51,6 @@ Walk in order. If the value equals the previous one, the run grows; otherwise it
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart. The difference is mem
 - **Resetting out on a tie.** A run equal to the best adds its value; only a longer run replaces the list.
 - **Assuming copies are parent and child.** Copies can be far apart in the tree; they're only adjacent in order.
 - **Checking the run only when it ends.** Updating on every node is simpler and handles the last run without a special case.
-
-## Check yourself
-
-<Quiz client:visible title="Find Mode in Binary Search Tree" questions={questions} />
 
 ## Related problems
 

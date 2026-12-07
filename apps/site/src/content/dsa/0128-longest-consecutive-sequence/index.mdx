@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: Find the longest run of consecutive integers hidden in an unsorted list, in O(n). Goes from sorting and scanning to a hash set that only counts from the start of each run.
 insight: "Put every number in a hash set, and only start counting from a number with no left neighbour, so each run is counted once."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(n)" }
+  - { id: set, name: "Hash set", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ counted once, inside the one run it belongs to.
 
 Sort the distinct values, then walk once: extend the run while each value is one more than the last, otherwise start over.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting dominates: **O(n log n)**. The scan is O(n).
 
@@ -46,8 +47,6 @@ Sort the distinct values, then walk once: extend the run while each value is one
 Put every number in a set. For each number, skip it if `x − 1` is in the set. Otherwise it's a start: count `x + 1`,
 `x + 2`, … while they're in the set.
 
-<Viz client:visible approach="set" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Building the set is O(n). The inner `while` loop looks like it could make this O(n²), but it only runs
 from run starts, and each number is stepped over by exactly one run. Across the whole loop that's at most `n`
@@ -57,10 +56,6 @@ extra steps: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

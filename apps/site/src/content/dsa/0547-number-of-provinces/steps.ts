@@ -63,7 +63,7 @@ function dfs(i)
       if (seen[i]) continue;
       const q = !asked && provinces > 0 ? (asked = true, { ask: { q: `City ${i} hasn't been reached by any search so far. What does that mean?`, options: ["It starts a new province", "It belongs to the last province", "It has no neighbours"], answer: 0 } }) : {};
       provinces++;
-      t.step({ ...q, line: 7, array: [], graphs: graphOf(n, links, { ...tones(), [i]: "compare" }, notes), vars: { provinces, start: i },
+      t.step({ title: `New province at ${i}`, ...q, line: 7, array: [], graphs: graphOf(n, links, { ...tones(), [i]: "compare" }, notes), vars: { provinces, start: i },
         message: `City ${i} wasn't reached by any earlier search, so it starts province ${provinces}.` });
       dfs(i);
     }

@@ -9,10 +9,12 @@ insight: "Never put a camera on a leaf: its parent covers more. Bottom-up, a nod
 reads: [trees-from-scratch, dp-on-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: subsets, name: "Every camera set", time: "O(2^n · n)", space: "O(n)" }
+  - { id: states, name: "Bottom-up states", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Never on a leaf. A camera on the leaf's parent watches the leaf too, plus more. 
 
 Try every way to place 1 camera, then 2, and so on, until some set watches every node.
 
-<Viz client:visible approach="subsets" />
-
 <Complexity time="O(2^n · n)" space="O(n)">
 **Time.** Up to all 2^n sets, each checked in O(n): **exponential**.
 
@@ -46,8 +46,6 @@ Try every way to place 1 camera, then 2, and so on, until some set watches every
 
 Walk bottom-up. A node with a child that reports needs takes a camera; else a node with a camera child is covered; else it reports needs. If the root ends up needing, give it a camera.
 
-<Viz client:visible approach="states" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One visit per node: **O(n)**.
 
@@ -55,10 +53,6 @@ Walk bottom-up. A node with a child that reports needs takes a camera; else a no
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Putting cameras on leaves.** The parent's camera always covers at least as much.
 - **Forgetting the root.** If the root still needs watching at the end, it gets a camera.
 - **Treating a missing child as needs.** A missing child doesn't need watching: count it as covered.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Cameras" questions={questions} />
 
 ## Related problems
 

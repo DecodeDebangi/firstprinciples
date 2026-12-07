@@ -7,8 +7,11 @@ added: 2026-11-12
 summary: Find the contiguous stretch with the largest sum. Goes from trying every start and end to Kadane's one pass, which extends the run or starts fresh when it turns negative.
 insight: "Walk once, keeping the best sum that ends here. If that sum drops below zero it can only hurt what follows, so start fresh."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every subarray", time: "O(n²)", space: "O(1)" }
+  - { id: kadane, name: "Kadane's", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ negative, because a negative prefix can only make what follows smaller.
 Try every start `i`, and extend the end `j` one step at a time with a running total, so each subarray costs one
 addition.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n + 1)/2` (start, end) pairs: **O(n²)**. Without the running total, summing each subarray from
 scratch would be O(n³).
@@ -52,8 +53,6 @@ whenever carrying the old run would hurt.
 
 Restarting when the running sum turns negative is the running-balance pattern from [Greedy in practice](/concepts/greedy-in-practice/). It's also a 1D DP: `cur` is the best sum ending at each position, the "best ending here" shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
-<Viz client:visible approach="kadane" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, O(1) per number: **O(n)**.
 
@@ -64,10 +63,6 @@ and the greedy choice to drop a negative prefix is always safe.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

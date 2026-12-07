@@ -7,8 +7,12 @@ added: 2026-11-11
 summary: Find the longest stretch of a string with no repeated character. Goes from growing a run from every start, to a sliding window, to a window that jumps using each character's last position.
 insight: "Keep a window with no repeats. When a character repeats, jump the window's left edge past its last appearance instead of starting over."
 best: { time: "O(n)", space: "O(k)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every start", time: "O(n²)", space: "O(k)" }
+  - { id: window, name: "Window + set", time: "O(n)", space: "O(k)" }
+  - { id: jump, name: "Jump to last index", time: "O(n)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +35,6 @@ part after it is still repeat-free, so there's no need to start over.
 
 From each start position, extend right until a character repeats, and keep the longest run.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(k)">
 **Time.** Each of the `n` starts can extend up to `n` characters before it hits a repeat or the end: about
 `n²/2` checks, **O(n²)**. (With `k` possible characters a run can't be longer than `k`, but for long strings of
@@ -50,8 +52,6 @@ is already in the window, drop characters from the left until it isn't, then add
 
 This is the "longest window within a budget" shape from [Window budgets](/concepts/window-budgets/), where the budget is "no repeated letter".
 
-<Viz client:visible approach="window" />
-
 <Complexity time="O(n)" space="O(k)">
 **Time.** `right` moves `n` times and `left` moves at most `n` times in total, because each character enters and
 leaves the window at most once: at most `2n` steps, **O(n)**.
@@ -66,8 +66,6 @@ leaves the window at most once: at most `2n` steps, **O(n)**.
 Store the last index of every character. When a repeat lands inside the window, move `left` straight to one past
 the earlier copy in a single step.
 
-<Viz client:visible approach="jump" />
-
 <Complexity time="O(n)" space="O(k)">
 **Time.** One pass over `s`, each step O(1): exactly `n` steps, **O(n)**.
 
@@ -75,10 +73,6 @@ the earlier copy in a single step.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

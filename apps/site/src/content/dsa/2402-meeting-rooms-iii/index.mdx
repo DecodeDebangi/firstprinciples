@@ -9,10 +9,12 @@ insight: "Keep free rooms in a min-heap by number and busy rooms in a min-heap b
 reads: [heaps, heaps-in-practice]
 best: { time: "O(m log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan every room", time: "O(m · n)", space: "O(n)" }
+  - { id: heaps, name: "Two heaps", time: "O(m log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Which free room has the lowest number, and if none is free, which busy room free
 
 Track when each room frees up. For each meeting, scan for the lowest room that's free at its start; if none, scan for the room that frees up earliest and push the meeting back.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(m · n)" space="O(n)">
 **Time.** Every meeting scans all n rooms: **O(m · n)** after sorting.
 
@@ -46,8 +46,6 @@ Track when each room frees up. For each meeting, scan for the lowest room that's
 
 Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, room). For each meeting, move every busy room that ends by its start into the free heap. Pop the lowest free room, or else the first busy room to free up, delaying the meeting to start when it does.
 
-<Viz client:visible approach="heaps" />
-
 <Complexity time="O(m log n)" space="O(n)">
 **Time.** Each meeting moves rooms between heaps a few times, at O(log n) each: **O(m log n)** after sorting.
 
@@ -55,10 +53,6 @@ Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, r
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Delaying the meeting to the wrong end.** A delayed meeting keeps its length: it ends at (when the room frees) + (end − start).
 - **Freeing only one room per meeting.** Every room that has ended by the start goes back to the free heap.
 - **Breaking ties by end time alone.** Rooms that free up together go by lowest number.
-
-## Check yourself
-
-<Quiz client:visible title="Meeting Rooms III" questions={questions} />
 
 ## Related problems
 

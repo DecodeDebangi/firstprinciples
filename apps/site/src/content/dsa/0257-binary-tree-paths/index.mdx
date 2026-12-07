@@ -9,10 +9,12 @@ insight: "Keep one list for the current path: push a node on the way down, write
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n · h)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: copy, name: "New string down", time: "O(n · h)", space: "O(n · h)" }
+  - { id: shared, name: "Shared path", time: "O(n + L · h)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ No. Only the finished paths need copying. While walking, one shared list is enou
 
 Each call builds a new string from the path so far plus its own value, and passes it to its children. A leaf adds its string to the answer.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n · h)" space="O(n · h)">
 **Time.** Each node copies the path above it, up to `h` characters: **O(n · h)**, which is O(n²) on a chain.
 
@@ -46,8 +46,6 @@ Each call builds a new string from the path so far plus its own value, and passe
 
 Keep one list. Push each node on the way down; at a leaf, join the list into the answer; pop the node when both subtrees are done.
 
-<Viz client:visible approach="shared" />
-
 <Complexity time="O(n + L · h)" space="O(h)">
 **Time.** Each node is pushed and popped once, and each of the `L` leaves writes out a path of up to `h` values: **O(n + L · h)**. Writing the answer can't be avoided.
 
@@ -55,10 +53,6 @@ Keep one list. Push each node on the way down; at a leaf, join the list into the
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Forgetting to pop.** Without it, later paths keep values from branches already finished.
 - **Treating a node with one child as a leaf.** A leaf has no children at all.
 - **Adding `->` after the last value.** Join with the separator, or add it only between values.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Paths" questions={questions} />
 
 ## Related problems
 

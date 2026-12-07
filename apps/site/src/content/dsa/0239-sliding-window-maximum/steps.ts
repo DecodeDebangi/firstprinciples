@@ -28,7 +28,7 @@ const lazy: Approach<Input> = {
     const H = new Heap<I>((a, b) => a.val > b.val || (a.val === b.val && a.i > b.i), () => t.op());
     const out: number[] = []; let asked = 0;
     const view = (i: number, tn: Record<string, Tone> = {}): TreeData[] => [{ ...heapTree(H.items.map((x) => ({ ...x, val: `${x.val}` }))), tones: { ...Object.fromEntries(H.items.filter((x) => x.i <= i - k).map((x) => [x.id, "discard" as Tone])), ...tn } }];
-    if (t.record) t.step({ line: 2, array: nums, trees: view(-1), vars: { out: "[]" }, message: `A max-heap gives the biggest value, but a heap can't cheaply remove a value from the middle when it leaves the window. So don't: leave old values in, and only throw one away when it reaches the top. Each item remembers its position, which says whether it's still in the window.` });
+    if (t.record) t.step({ title: "Start", line: 2, array: nums, trees: view(-1), vars: { out: "[]" }, message: `A max-heap gives the biggest value, but a heap can't cheaply remove a value from the middle when it leaves the window. So don't: leave old values in, and only throw one away when it reaches the top. Each item remembers its position, which says whether it's still in the window.` });
     for (let i = 0; i < nums.length; i++) {
       H.push({ id: `n${i}`, val: nums[i], i });
       const dropped: number[] = [];
@@ -59,7 +59,7 @@ const deque: Approach<Input> = {
   run({ nums, k }, t) {
     const dq: number[] = [], out: number[] = []; let asked = 0;
     const g = () => ({ title: "deque (front first)", rows: [dq.length ? dq.map((p) => nums[p]) : [""]], colLabels: dq.map((p) => `@${p}`) });
-    if (t.record) t.step({ line: 2, array: nums, grid: g(), vars: { out: "[]" }, message: "A value with a bigger one after it in the window can never be the maximum again, so drop it. What's left is decreasing from front to back, and the front is the window's maximum." });
+    if (t.record) t.step({ title: "Start", line: 2, array: nums, grid: g(), vars: { out: "[]" }, message: "A value with a bigger one after it in the window can never be the maximum again, so drop it. What's left is decreasing from front to back, and the front is the window's maximum." });
     for (let i = 0; i < nums.length; i++) {
       const gone: number[] = [];
       while (dq.length && nums[dq[dq.length - 1]] <= nums[i]) { t.op(); gone.push(nums[dq.pop()!]); }

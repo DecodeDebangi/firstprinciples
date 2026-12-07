@@ -7,8 +7,12 @@ added: 2026-11-21
 summary: A list holds n different numbers from 0 to n, so exactly one is missing. Find it. Goes from remembering the numbers in a set, to subtracting the actual total from the expected one, to XORing every position with every value so that everything present cancels out.
 insight: "Every number from 0 to n should appear once. XOR the full range with the list's values: each number that's there appears twice and cancels, and only the missing one is left. The sum works too, but can overflow."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: set, name: "Set", time: "O(n)", space: "O(n)" }
+  - { id: sum, name: "Sum", time: "O(n)", space: "O(1)" }
+  - { id: xor, name: "XOR", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -28,8 +32,6 @@ See [Bit tricks](/concepts/bit-tricks/) for how XOR cancels pairs.
 
 Add every value to a [hash set](/concepts/how-hash-maps-work/), then try 0, 1, 2, … until one isn't there.
 
-<Viz client:visible approach="set" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Building the set and checking up to `n + 1` candidates, O(1) each: **O(n)**.
 
@@ -42,8 +44,6 @@ compared with a single number that summarises the full range.
 ## Approach 2: Expected sum minus actual sum
 
 The numbers 0 to `n` add up to `n(n + 1) / 2`. Subtract the list's total, and the difference is the missing number.
-
-<Viz client:visible approach="sum" />
 
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass: **O(n)**.
@@ -60,8 +60,6 @@ XOR every position `0 … n − 1`, the number `n`, and every value together. Ea
 once as a position (or as `n`) and once as a value, so it cancels. The missing number appears only once, so it's what
 remains.
 
-<Viz client:visible approach="xor" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, two XORs per value: **O(n)**.
 
@@ -69,10 +67,6 @@ remains.
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

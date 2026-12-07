@@ -9,10 +9,12 @@ insight: "Each tree already gives its values sorted through an in-order walk. Tw
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(m + n)", space: "O(m + n)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Collect and sort", time: "O((m + n) log(m + n))", space: "O(m + n)" }
+  - { id: merge, name: "Merge in-orders", time: "O(m + n)", space: "O(m + n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Merge them: look at the front of each, take the smaller, repeat. That's one pass
 
 Gather all values from both trees with any walk, then sort the whole list.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O((m + n) log(m + n))" space="O(m + n)">
 **Time.** The sort dominates: **O((m + n) log(m + n))**.
 
@@ -46,8 +46,6 @@ Gather all values from both trees with any walk, then sort the whole list.
 
 Walk each tree in order to get two sorted lists. Then merge them with two pointers, always taking the smaller front value.
 
-<Viz client:visible approach="merge" />
-
 <Complexity time="O(m + n)" space="O(m + n)">
 **Time.** Two walks and one merge: **O(m + n)**.
 
@@ -55,10 +53,6 @@ Walk each tree in order to get two sorted lists. Then merge them with two pointe
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Stopping when one list runs out.** The rest of the other list still has to be copied over.
 - **Walking the trees in any order but in-order.** Only in-order gives sorted lists.
 - **Re-sorting after merging.** The merge already produces sorted output.
-
-## Check yourself
-
-<Quiz client:visible title="All Elements in Two Binary Search Trees" questions={questions} />
 
 ## Related problems
 

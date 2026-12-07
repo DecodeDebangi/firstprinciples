@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: For each number in a list, count how many other numbers are smaller than it. Goes from comparing every pair to counting each value and keeping running totals, which answers every number with one lookup.
 insight: "Values are small (0 to 100), so count each one. A running total of the counts gives, for every value, how many numbers are below it."
 best: { time: "O(n + k)", space: "O(k)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1) extra" }
+  - { id: counting, name: "Counting", time: "O(n + k)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -32,8 +35,6 @@ k below is how many different values are possible: 101 here.
 
 For each number, scan the whole list and count the smaller values.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** n numbers, each scanning n values: **O(n²)**.
 
@@ -49,8 +50,6 @@ smaller than `v`, which is `below[v − 1]` plus however many `v − 1`s there a
 the counting idea from [Sorting as a tool](/concepts/sorting-as-a-tool/). (Sorting a copy of the list also works: a
 value's first position in sorted order is how many values are smaller, in O(n log n).)
 
-<Viz client:visible approach="counting" />
-
 <Complexity time="O(n + k)" space="O(k)">
 **Time.** One pass to count (O(n)), one over the k possible values for the totals (O(k)), and one lookup per
 number (O(n)): **O(n + k)**.
@@ -61,10 +60,6 @@ number (O(n)): **O(n + k)**.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

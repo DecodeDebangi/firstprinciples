@@ -9,10 +9,12 @@ insight: "A value with a bigger one after it in the window can never be the maxi
 reads: [heaps, lazy-deletion, monotonic-stack-patterns]
 best: { time: "O(n)", space: "O(k)" }
 study: true
+view: focus
+tabs:
+  - { id: heap, name: "Max-heap", time: "O(n log n)", space: "O(n)" }
+  - { id: deque, name: "Decreasing deque", time: "O(n)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only those with no bigger value after them in the window: once a bigger value ar
 
 Push (value, position) into a max-heap. Before reading the top, pop it while its position has left the window. Values that left further down stay until they surface.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Each value is pushed and popped at most once, on a heap that can hold up to n values: **O(n log n)**.
 
@@ -46,8 +46,6 @@ Push (value, position) into a max-heap. Before reading the top, pop it while its
 
 Keep positions in a deque whose values decrease from front to back. A new value first removes every value at the back that's no bigger, then joins. If the front has left the window, remove it. The front is the maximum.
 
-<Viz client:visible approach="deque" />
-
 <Complexity time="O(n)" space="O(k)">
 **Time.** Each position enters and leaves the deque once: **O(n)**.
 
@@ -55,10 +53,6 @@ Keep positions in a deque whose values decrease from front to back. A new value 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Storing values instead of positions.** The position is what says whether the front has left the window.
 - **Removing values that are bigger than the new one.** Only smaller or equal ones are hopeless; bigger ones may still be a maximum.
 - **Checking the window's left edge before adding.** Add the new position first, then drop the front if it's out.
-
-## Check yourself
-
-<Quiz client:visible title="Sliding Window Maximum" questions={questions} />
 
 ## Related problems
 

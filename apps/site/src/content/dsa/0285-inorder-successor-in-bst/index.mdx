@@ -9,10 +9,12 @@ insight: "Walk down from the root. Every node bigger than p is a candidate, and 
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: list, name: "In-order list", time: "O(n)", space: "O(n)" }
+  - { id: walk, name: "Last left turn", time: "O(h)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -35,8 +37,6 @@ Every node bigger than `p` is a possible answer, and the order rule says where t
 
 Read the tree in order (left, node, right), which gives the values sorted, find `p`, and return the next one.
 
-<Viz client:visible approach="list" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Every node is read: **O(n)**.
 
@@ -51,8 +51,6 @@ Start at the root with no candidate. If `p` is smaller than the node, the node i
 candidate, and you go left to look for a smaller one. Otherwise go right. When you fall off the tree, the candidate is
 the answer. The [binary search trees](/concepts/binary-search-trees/) read shows why this finds the smallest bigger value.
 
-<Viz client:visible approach="walk" />
-
 <Complexity time="O(h)" space="O(1)">
 **Time.** One path down: **O(h)**.
 
@@ -60,10 +58,6 @@ the answer. The [binary search trees](/concepts/binary-search-trees/) read shows
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -79,10 +73,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Stopping at p.** When the walk reaches `p`, keep going right: something in its right subtree may be smaller than
   the current candidate.
 - **Updating the candidate when going right.** A node smaller than or equal to `p` can never be the answer.
-
-## Check yourself
-
-<Quiz client:visible title="Inorder Successor in BST" questions={questions} />
 
 ## Related problems
 

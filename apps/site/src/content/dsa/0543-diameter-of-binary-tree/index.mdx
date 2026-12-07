@@ -9,12 +9,14 @@ insight: "The longest path bends at some node and runs down both sides: left hei
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: everyNode, name: "Heights everywhere", time: "O(n²)", space: "O(h)" }
+  - { id: once, name: "Return the height", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -37,8 +39,6 @@ h below is the tree's height.
 For each node, compute the height of its left and right subtrees (counting nodes, so a leaf has height 1). The
 longest path bending there has left + right edges. Keep the best.
 
-<Viz client:visible approach="everyNode" />
-
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Measuring a node's two heights walks its whole subtree. In a balanced tree that adds up to O(n log n), but
 in a chain the root walks n − 1 nodes, its child n − 2, and so on: **O(n²)**.
@@ -55,8 +55,6 @@ Write the height function you'd write anyway, which returns `1 + max(left, right
 One walk, every node visited once. This is "return one thing, track another" from [Tree
 recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="once" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once, doing O(1) work: **O(n)**.
 
@@ -66,10 +64,6 @@ recursion](/concepts/tree-recursion/).
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|
@@ -84,10 +78,6 @@ Step through both side by side. Both share one clock that ticks once per operati
 - **Only checking the root.** The longest path can sit inside one subtree, as in the example.
 - **Counting nodes instead of edges.** With heights counted in nodes, `left + right` is already the edge count.
 - **Off by one for a single node.** One node has diameter 0.
-
-## Check yourself
-
-<Quiz client:visible title="Diameter of Binary Tree" questions={questions} />
 
 ## Related problems
 

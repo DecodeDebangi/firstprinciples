@@ -9,10 +9,12 @@ insight: "Each row is a sorted list, so this is merging n sorted lists. A min-he
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + k log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "One sorted list", time: "O(n² log n)", space: "O(n²)" }
+  - { id: heap, name: "Heap of row heads", time: "O(n + k log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only the smallest untaken value of each row, since every row is sorted. That's n
 
 Copy all n² values into one list, sort it, and take position k.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** Sorting n² values: **O(n² log n)**.
 
@@ -46,8 +46,6 @@ Copy all n² values into one list, sort it, and take position k.
 
 Push each row's first value into a min-heap. Then k − 1 times: pop the smallest, and push the next value in its row. The value on top is the k-th smallest.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Building the heap is O(n); each of the k − 1 pops and pushes is O(log n): **O(n + k log n)**.
 
@@ -55,10 +53,6 @@ Push each row's first value into a min-heap. Then k − 1 times: pop the smalles
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Pushing every value at once.** That's just sorting with extra steps; only one candidate per row is needed.
 - **Forgetting the row's next value.** After a pop, its right neighbour becomes that row's candidate.
 - **Popping k times.** After k − 1 pops, the k-th smallest is the one on top.
-
-## Check yourself
-
-<Quiz client:visible title="Kth Smallest Element in a Sorted Matrix" questions={questions} />
 
 ## Related problems
 

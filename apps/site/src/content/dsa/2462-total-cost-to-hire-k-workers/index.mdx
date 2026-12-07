@@ -9,10 +9,12 @@ insight: "The candidates are a block at each end. Keep each block in its own min
 reads: [heaps, heaps-in-practice]
 best: { time: "O((k + c) log c)", space: "O(c)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan both ends", time: "O(k · c)", space: "O(n)" }
+  - { id: heaps, name: "Two heaps", time: "O((k + c) log c)", space: "O(c)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only one worker leaves, from one end's block, and the next worker in from the mi
 
 In every session, gather the candidates from both ends of those still available and scan them for the cheapest.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(k · c)" space="O(n)">
 **Time.** Each of the k sessions scans up to 2c candidates: **O(k · c)**.
 
@@ -46,8 +46,6 @@ In every session, gather the candidates from both ends of those still available 
 
 Keep a left heap and a right heap, and two pointers lo and hi to the next workers in from each end. Before each session, top each heap up to c workers without the pointers crossing. Hire the cheaper top (the left on a tie) and add its cost.
 
-<Viz client:visible approach="heaps" />
-
 <Complexity time="O((k + c) log c)" space="O(c)">
 **Time.** Each worker enters a heap at most once and each hire is one pop: **O((k + c) log c)**.
 
@@ -55,10 +53,6 @@ Keep a left heap and a right heap, and two pointers lo and hi to the next worker
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Letting the pointers cross.** A worker must not be in both heaps; stop refilling when lo passes hi.
 - **Breaking ties toward the right.** On equal costs the front worker has the lower position, so the left heap wins.
 - **Refilling both sides after each hire.** Only the side that lost a worker needs one more.
-
-## Check yourself
-
-<Quiz client:visible title="Total Cost to Hire K Workers" questions={questions} />
 
 ## Related problems
 

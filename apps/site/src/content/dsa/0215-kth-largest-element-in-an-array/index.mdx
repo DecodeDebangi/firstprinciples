@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Find the kth largest number in an unsorted list. Goes from sorting everything to keeping a min-heap of only the k largest numbers seen so far, whose top is the answer.
 insight: "Keep the k largest numbers in a min-heap. Whenever it grows past k, pop the smallest. At the end the top is the kth largest."
 best: { time: "O(n log k)", space: "O(k)" }
+view: focus
+tabs:
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(1) to O(n)" }
+  - { id: heap, name: "Min-heap of k", time: "O(n log k)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -32,8 +35,6 @@ No. Sorting orders all n numbers. A heap can track just the k that matter.
 
 Sort the list from smallest to largest; the kth largest is k places from the end, at index `n − k`.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(1) to O(n)">
 **Time.** Sorting n numbers takes **O(n log n)**, and the lookup is O(1).
 
@@ -50,8 +51,6 @@ Walk the list once, keeping the k largest numbers seen so far in a **min-heap**.
 grows to k + 1, pop its smallest, which can't be in the top k any more. The heap's top is always the smallest of
 the k kept: the kth largest so far. This is the first pattern in [Heaps in practice](/concepts/heaps-in-practice/).
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** Each of the n numbers is one push and at most one pop, on a heap of at most k + 1 items: O(log k) each,
 **O(n log k)** in all.
@@ -64,10 +63,6 @@ answer. Its worst case is O(n²), though, and the heap is simpler to get right i
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

@@ -7,8 +7,12 @@ added: 2026-11-13
 summary: Find the value that appears more than half the time. Goes from counting every value, to a hash map of counts, to Boyer–Moore voting with just two variables.
 insight: "Pair each copy of one value off against a different value. The majority has more copies than everything else, so it's the one left."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Count each", time: "O(n²)", space: "O(1)" }
+  - { id: hash, name: "Hash map", time: "O(n)", space: "O(n)" }
+  - { id: vote, name: "Voting", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +35,6 @@ That turns "count everything" into "keep a running tally".
 
 For each value, count how often it appears in the whole list.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to `n` full counts of `n` reads each: **O(n²)**.
 
@@ -44,8 +46,6 @@ For each value, count how often it appears in the whole list.
 ## Approach 2: Hash map of counts
 
 One pass, keeping a count per value, stopping as soon as one passes `n / 2`.
-
-<Viz client:visible approach="hash" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass with O(1) map updates: **O(n)**.
@@ -60,8 +60,6 @@ One pass, keeping a count per value, stopping as soon as one passes `n / 2`.
 Keep one `candidate` and a `count`. Each value equal to the candidate adds a vote; each different value cancels
 one. When the count drops to zero, the next value becomes the new candidate. The majority always survives.
 
-<Viz client:visible approach="vote" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, O(1) per value: **O(n)**.
 
@@ -72,10 +70,6 @@ one. When the count drops to zero, the next value becomes the new candidate. The
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

@@ -9,10 +9,11 @@ insight: "Search for the new value as if it were already there. Where the search
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Recursive", time: "O(h)", space: "O(h)" }
+  - { id: iterative, name: "Loop", time: "O(h)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -35,8 +36,6 @@ Where a search for it falls off the tree. Every comparison on the way down alrea
 Compare with the root and insert into the left or right subtree. When the subtree is empty, return a new node; each
 call hands its subtree back so its parent can link the new node in.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(h)" space="O(h)">
 **Time.** One comparison per level: **O(h)**.
 
@@ -51,8 +50,6 @@ change.
 Walk down with two pointers: `node`, and `parent`, the last real node. When `node` falls off the tree, attach the new
 node to `parent` on the correct side.
 
-<Viz client:visible approach="iterative" />
-
 <Complexity time="O(h)" space="O(1)">
 **Time.** The same single path: **O(h)**.
 
@@ -60,10 +57,6 @@ node to `parent` on the correct side.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -78,10 +71,6 @@ about log₂ n; in a chain it's n (see [Balanced trees](/concepts/balanced-trees
 - **Forgetting the empty tree.** With no root, the new node is the whole tree.
 - **Dropping the returned node.** In the recursive version, `root.left ← …` is what links the new node in.
 - **Trying to rebalance.** Not needed: any valid BST is accepted, and the new node is always a leaf.
-
-## Check yourself
-
-<Quiz client:visible title="Insert into a Binary Search Tree" questions={questions} />
 
 ## Related problems
 

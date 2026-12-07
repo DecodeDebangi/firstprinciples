@@ -8,11 +8,13 @@ summary: For each day, count how long until a warmer day. Goes from scanning ahe
 insight: "Keep a stack of days still waiting for a warmer day. Each new day settles every colder day waiting on top."
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: brute, name: "Look ahead", time: "O(n²)", space: "O(1) extra" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +35,6 @@ always the most recent ones. "Most recent first" is a stack.
 
 For each day, scan forward until a warmer one appears.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** When temperatures only fall, every scan runs to the end: `n(n − 1)/2` comparisons, **O(n²)**.
 
@@ -51,8 +51,6 @@ never rise, which is why it's called a **monotonic** stack. [Monotonic stack
 patterns](/concepts/monotonic-stack-patterns/) shows the same stack answering "previous" questions, wrapping round a
 circular array, and measuring the largest rectangle in a histogram.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Every day is pushed once and popped at most once, so all the `while` loops together run at most `n`
 times: **O(n)** overall, even though one day can pop several.
@@ -61,10 +59,6 @@ times: **O(n)** overall, even though one day can pop several.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -78,10 +72,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Storing temperatures instead of indices.** The answer is a distance, so the stack must hold days (indices).
 - **`≤` instead of `<`.** Only a strictly warmer day counts; an equal temperature keeps waiting.
 - **Thinking the nested loop makes it O(n²).** Count pushes and pops instead: each happens at most once per day.
-
-## Check yourself
-
-<Quiz client:visible title="Daily Temperatures" questions={questions} />
 
 ## Related problems
 

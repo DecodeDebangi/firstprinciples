@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Decide whether a number is a power of two (1, 2, 4, 8, …). Goes from halving it while it's even and checking that 1 is left, to one bit test - a power of two has exactly one 1 bit, so n & (n − 1) is 0.
 insight: "In binary, every power of two is a single 1 followed by 0s. n & (n − 1) removes the lowest 1, so it's 0 exactly when n had only one 1."
 best: { time: "O(1)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: halve, name: "Halve", time: "O(log n)", space: "O(1)" }
+  - { id: oneBit, name: "One 1 bit", time: "O(1)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ See [Binary](/concepts/binary-and-bits/): a power of two is `1` followed only by
 A power of two is 1 doubled `k` times. So undo it: while `n` is even, halve it. If what's left is 1, it was a power of
 two; any other odd number means some other factor was in there.
 
-<Viz client:visible approach="halve" />
-
 <Complexity time="O(log n)" space="O(1)">
 **Time.** Each halving removes one bit, so at most `log₂ n` halvings: **O(log n)**, at most 31 for a 32-bit number.
 
@@ -48,8 +49,6 @@ at once.
 left. So `n` is a power of two exactly when `n > 0` and `n & (n − 1) = 0`. The `n > 0` part matters: `0 & −1` is also
 0.
 
-<Viz client:visible approach="oneBit" />
-
 <Complexity time="O(1)" space="O(1)">
 **Time.** One subtraction, one AND, one comparison: **O(1)**.
 
@@ -57,10 +56,6 @@ left. So `n` is a power of two exactly when `n > 0` and `n & (n − 1) = 0`. The
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same number:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

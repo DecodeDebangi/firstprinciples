@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Every value in a list appears twice except one. Find that one, using O(1) extra memory. Goes from counting each value in a map, to XORing all the values together so every pair cancels out.
 insight: "x xor x is 0, x xor 0 is x, and XOR can be done in any order. So XORing the whole list cancels every pair, and what's left is the value that appears once."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: count, name: "Count", time: "O(n)", space: "O(n)" }
+  - { id: xor, name: "XOR", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -29,8 +32,6 @@ tricks](/concepts/bit-tricks/) for an operation that makes pairs cancel by thems
 
 Count every value in a map, then return the one with a count of 1.
 
-<Viz client:visible approach="count" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Two passes with O(1) map operations: **O(n)**.
 
@@ -45,8 +46,6 @@ cancels a value when it meets it again needs no memory at all.
 XOR has three rules that fit perfectly: `x xor x = 0`, `x xor 0 = x`, and the order doesn't matter. So XOR all the
 values together. Whatever the order, each pair meets and cancels, and only the single value survives.
 
-<Viz client:visible approach="xor" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, one XOR per value: **O(n)**.
 
@@ -54,10 +53,6 @@ values together. Whatever the order, each pair meets and cancels, and only the s
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

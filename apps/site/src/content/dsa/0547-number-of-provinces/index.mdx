@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Count the groups of cities that are connected, directly or through other cities. Goes from a depth-first search started from every city not yet reached, to union-find, which starts with every city alone and merges groups pair by pair.
 insight: "Each connected pair either joins two different groups, cutting the count by one, or links two cities already in the same group. Union-find tells which, in almost O(1)."
 best: { time: "O(n²)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(n²)", space: "O(n)" }
+  - { id: unionFind, name: "Union-find", time: "O(n²)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +35,6 @@ building the groups pair by pair.
 Go through the cities. When one hasn't been reached yet, it starts a new province: count it, then visit everything
 reachable from it with a [DFS](/concepts/graphs/), marking each city visited.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each city is visited once and scans its row of `n` entries: **O(n²)**, the size of the grid.
 
@@ -48,8 +49,6 @@ search to update the count.
 Start with `n` provinces, one per city. For each connected pair, call `union`; when it joins two different groups,
 there's one province fewer.
 
-<Viz client:visible approach="unionFind" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Reading the grid is O(n²), and each union is almost O(1) with union by size and path compression: **O(n²)**.
 
@@ -60,10 +59,6 @@ Both are O(n²) here because the input is a whole grid. Union-find pulls ahead w
 they arrive one at a time and the count is needed after each.
 
 ## Comparing the approaches
-
-Both on the same cities:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Rotate a linked list to the right by k places, so the last k nodes move to the front. Goes from moving the last node to the front k times, to counting the length, reducing k with a remainder, closing the list into a ring and cutting it in the right place.
 insight: "Rotating by the list's length changes nothing, so only k % n matters. Join the tail to the head to make a ring, walk n − k − 1 steps to the new tail, and cut the ring after it."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: oneAtATime, name: "Move last, k times", time: "O(n · k)", space: "O(1)" }
+  - { id: ring, name: "Ring and cut", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ the real job is to find one cut point, not to move nodes one at a time.
 Do exactly what the problem describes. Each round, walk to the second-to-last node (the one whose `next` must
 become `none`), cut the last node off, and attach it in front of the head.
 
-<Viz client:visible approach="oneAtATime" />
-
 <Complexity time="O(n · k)" space="O(1)">
 **Time.** Each round walks about n nodes, and there are k rounds: **O(n · k)**. With `k` in the billions, that's
 billions of walks, even for a list of 5 nodes.
@@ -57,8 +58,6 @@ nothing useful. And even those can be done with a single cut.
    from the head to the new **tail**, make the node after it the new head, and set the new tail's `next` to
    `none`.
 
-<Viz client:visible approach="ring" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One walk of n − 1 steps to count, then fewer than n steps to the cut: **O(n)**, however big `k` is.
 
@@ -66,10 +65,6 @@ nothing useful. And even those can be done with a single cut.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

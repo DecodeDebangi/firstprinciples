@@ -9,10 +9,11 @@ insight: "Go left as far as possible, pushing each node. Pop one, write it down,
 reads: [trees-from-scratch, tree-traversals, morris-traversal]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Recursive", time: "O(n)", space: "O(h)" }
+  - { id: iterative, name: "Explicit stack", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -32,8 +33,6 @@ Only after its whole left subtree is done. So the walk has to remember every nod
 Visit a node by visiting its left subtree, its right subtree and the node itself, in the order this traversal needs.
 The calls waiting to finish form a stack of their own.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -47,8 +46,6 @@ often ask for the version without recursion.
 
 Go left from the current node as far as possible, pushing every node on the way. Pop the top (it has no unwritten left subtree), write it down, then move to its right child and repeat. On a binary search tree this writes the values in sorted order.
 
-<Viz client:visible approach="iterative" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is pushed and popped once: **O(n)**.
 
@@ -56,10 +53,6 @@ Go left from the current node as far as possible, pushing every node on the way.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -74,10 +67,6 @@ running out of call depth.
 - **Writing a node when it's pushed.** That's pre-order; in-order writes it when it's popped.
 - **Forgetting to move to the right child.** After popping, the right subtree still has to be walked.
 - **Stopping when the stack is empty.** The loop must also continue while the current node isn't none.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Inorder Traversal" questions={questions} />
 
 ## Related problems
 

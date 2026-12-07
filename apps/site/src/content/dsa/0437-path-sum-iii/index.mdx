@@ -9,10 +9,12 @@ insight: "A downward path ending at a node adds up to the target exactly when an
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: every, name: "Walk from each node", time: "O(n · h)", space: "O(h)" }
+  - { id: prefix, name: "Prefix sums + map", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ With running sums from the root. A path from just below node A down to node B ad
 
 Treat every node as a starting point and walk all paths down from it, counting those that hit the target.
 
-<Viz client:visible approach="every" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each node is walked once from every ancestor and from itself: **O(n · h)**, O(n²) on a chain.
 
@@ -46,8 +46,6 @@ Treat every node as a starting point and walk all paths down from it, counting t
 
 Walk once, keeping the running sum from the root and a map of how many times each running sum appears on the current root path (starting with 0 → 1, the empty path). At each node, `seen[sum − target]` paths end here. Remove the node's sum from the map on the way back up, so other branches don't see it.
 
-<Viz client:visible approach="prefix" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One lookup and one update per node: **O(n)**.
 
@@ -55,10 +53,6 @@ Walk once, keeping the running sum from the root and a map of how many times eac
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Forgetting `0 → 1` in the map.** Paths that start at the root need an "empty path" sum of 0 before it.
 - **Not removing a sum on the way back up.** A sibling branch would count paths through nodes that aren't its ancestors.
 - **Updating the map before looking up.** With `target = 0` the node would match itself.
-
-## Check yourself
-
-<Quiz client:visible title="Path Sum III" questions={questions} />
 
 ## Related problems
 

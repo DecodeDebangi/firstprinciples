@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Decide whether some rearrangement of a short string appears as a stretch of a longer one. Goes from counting the letters of every window from scratch, to sliding one window of letter counts with two updates per step.
 insight: "A stretch is a rearrangement of s1 exactly when its letter counts equal s1's. All such stretches have s1's length, so slide a fixed window across s2, adding one letter and removing one each step."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: recount, name: "Recount each window", time: "O(n · m)", space: "O(1)" }
+  - { id: slide, name: "Slide the counts", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ String](/dsa/find-all-anagrams-in-a-string/); see [Window budgets](/concepts/win
 
 For each window of `m` letters, count its letters and compare with `s1`'s counts.
 
-<Viz client:visible approach="recount" />
-
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** Up to `n − m + 1` windows, each counted in O(m): **O(n · m)**.
 
@@ -48,8 +49,6 @@ For each window of `m` letters, count its letters and compare with `s1`'s counts
 Count the first window once. For each next window, subtract the letter leaving on the left and add the one arriving on
 the right, then compare the 26 counts.
 
-<Viz client:visible approach="slide" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Two updates and a 26-count comparison per step: O(26 · n) = **O(n)**.
 
@@ -57,10 +56,6 @@ the right, then compare the 26 counts.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same strings:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

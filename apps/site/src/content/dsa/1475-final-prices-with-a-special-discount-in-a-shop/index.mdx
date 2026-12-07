@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Each item is discounted by the price of the first later item that costs no more than it; return what you pay for each. Goes from looking right from every item to one pass with a stack of items still waiting for their discount.
 insight: "Keep items still waiting for a discount on a stack. A new price that's no higher than the top settles it, so pop and subtract."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Look right", time: "O(n²)", space: "O(1) extra" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ for "no higher" instead of "warmer".
 
 For each item, scan to the right until a price no higher than its own appears.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** If prices only rise, no scan finds a discount, so item `i` checks every later item: `n(n − 1)/2` checks,
 **O(n²)**.
@@ -53,8 +54,6 @@ Walk once, keeping items still waiting for their discount on a stack. A new pric
 [Monotonic stack patterns](/concepts/monotonic-stack-patterns/) shows how the pop test picks which question a stack
 answers.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Every item is pushed once and popped at most once, so all the `while` loops together run at most `n` times:
 **O(n)**.
@@ -63,10 +62,6 @@ answers.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

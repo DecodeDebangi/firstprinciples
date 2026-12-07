@@ -9,10 +9,12 @@ insight: "Store the totals of halves, quarters, eighths and so on in a tree. Any
 reads: [range-query-trees]
 best: { time: "O(log n) per operation", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: prefix, name: "Rebuild prefix", time: "O(n) per set", space: "O(n)" }
+  - { id: segment, name: "Segment tree", time: "O(log n) per operation", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -35,8 +37,6 @@ Totals of fixed blocks that nest: the whole list, each half, each quarter, and s
 
 Keep `pre[k]`, the total of the first k values. A range sum is `pre[r + 1] − pre[l]`, one subtraction. But changing one value changes every total after it.
 
-<Viz client:visible approach="prefix" />
-
 <Complexity time="O(n) per set" space="O(n)">
 **Time.** `sumRange` is O(1). `update` fixes up to n totals: **O(n)**.
 
@@ -49,8 +49,6 @@ Keep `pre[k]`, the total of the first k values. A range sum is `pre[r + 1] − p
 
 Build a tree where each node holds the total of a stretch of positions: the root covers everything, each child half its parent's stretch. For a sum, use the total of every node that fits completely inside the range and skip nodes outside it. For a set, fix the leaf and every total on the way back up.
 
-<Viz client:visible approach="segment" />
-
 <Complexity time="O(log n) per operation" space="O(n)">
 **Time.** The tree is about log₂ n levels tall, and both operations touch at most a few nodes per level: **O(log n)** each. Building it is O(n).
 
@@ -58,10 +56,6 @@ Build a tree where each node holds the total of a stretch of positions: the root
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -75,10 +69,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Going into children of a node that's completely inside the range.** Its total already covers them; stop there, or the query becomes O(n).
 - **Updating only the leaf.** Every total above it includes the old value; recompute them on the way back up.
 - **Rebuilding the prefix sums from scratch on each set.** Even done well, prefix sums can't make sets faster than O(n).
-
-## Check yourself
-
-<Quiz client:visible title="Range Sum Query - Mutable" questions={questions} />
 
 ## Related problems
 

@@ -9,10 +9,12 @@ insight: "The most frequent task decides the shape: its copies, n units apart, m
 reads: [heaps, heap-greedy]
 best: { time: "O(n)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: simulate, name: "Simulate", time: "O(answer · log 26)", space: "O(26)" }
+  - { id: formula, name: "Count frames", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The one with the most copies. Its copies need n units between each, so it alone 
 
 Keep a max-heap of remaining counts and a queue of tasks cooling down. Each time unit, run the task with the most copies left (or stay idle), move it to the queue until its cooldown ends, then put it back.
 
-<Viz client:visible approach="simulate" />
-
 <Complexity time="O(answer · log 26)" space="O(26)">
 **Time.** One loop pass per time unit, idle or not, with heap work over at most 26 tasks: **O(answer · log 26)**.
 
@@ -46,8 +46,6 @@ Keep a max-heap of remaining counts and a queue of tasks cooling down. Each time
 
 Find the largest count, top, and how many tasks share it, ties. The answer is max((top − 1) × (n + 1) + ties, number of tasks).
 
-<Viz client:visible approach="formula" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass to count: **O(n)**.
 
@@ -55,10 +53,6 @@ Find the largest count, top, and how many tasks share it, ties. The answer is ma
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Forgetting the ties.** Every task with the top count adds one unit to the last row.
 - **Forgetting the max with the number of tasks.** With many different tasks, no idles are needed and the answer is just their number.
 - **Running a task as soon as it's ready.** The greedy choice is the one with the most copies left, not the first available.
-
-## Check yourself
-
-<Quiz client:visible title="Task Scheduler" questions={questions} />
 
 ## Related problems
 

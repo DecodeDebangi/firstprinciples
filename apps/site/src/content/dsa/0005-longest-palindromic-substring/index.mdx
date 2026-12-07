@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Find the longest stretch of a string that reads the same forwards and backwards. Goes from checking every substring, to expanding outwards from each of the 2n − 1 possible centres and keeping the widest palindrome found.
 insight: "Every palindrome is centred on a character or on the gap between two. Expand from each centre while the two new ends match; the first mismatch means nothing wider around that centre can be a palindrome."
 best: { time: "O(n²)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: everySub, name: "Every substring", time: "O(n³)", space: "O(1)" }
+  - { id: centres, name: "Expand centres", time: "O(n²)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ growing outwards from a centre finds all the palindromes around it in one go.
 
 For every start `i` and end `j`, check `s[i..j]` with two pointers from its ends, and keep the longest palindrome.
 
-<Viz client:visible approach="everySub" />
-
 <Complexity time="O(n³)" space="O(1)">
 **Time.** About `n² / 2` substrings, each checked in up to `n / 2` comparisons. When many substrings are palindromes or
 nearly so (`aaaa…` is the worst), the checks run long: **O(n³)**.
@@ -51,8 +52,6 @@ neighbours, for even-length ones. Number them `c = 0, 1, …, 2n − 2`; centre 
 `hi = lo + c % 2`, so even `c` is a character and odd `c` a gap. From each, expand while `s[lo] = s[hi]`, and keep the
 widest palindrome found.
 
-<Viz client:visible approach="centres" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `2n − 1` centres, each expanding at most about `n / 2` times: **O(n²)**.
 
@@ -63,10 +62,6 @@ A table also works: `s[i..j]` is a palindrome when its ends match and `s[i+1..j-
 time but O(n²) memory. Manacher's algorithm gets to O(n), but it's rarely expected in an interview.
 
 ## Comparing the approaches
-
-Both on the same string:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

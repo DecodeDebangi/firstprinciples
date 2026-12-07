@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Between every two neighbouring nodes of a linked list, insert a new node holding their greatest common divisor. Goes from finding each divisor by counting down from the smaller value, to Euclid's algorithm, which needs only a handful of steps.
 insight: "Walk the list, and for each pair insert a node in between, then jump past it. Compute each divisor with Euclid's algorithm: gcd(a, b) = gcd(b, a % b), until the remainder is 0."
 best: { time: "O(n · log m)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: countDown, name: "Count down for GCD", time: "O(n · m)", space: "O(1)" }
+  - { id: euclidWay, name: "Euclid's algorithm", time: "O(n · log m)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +37,6 @@ What decides the speed is the divisor calculation, done once per pair.
 Start at the smaller of the two numbers, which is the biggest a divisor could be, and count down until a number
 divides both exactly. That's guaranteed to stop by 1, which divides everything.
 
-<Viz client:visible approach="countDown" />
-
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** For values up to `m`, one GCD can take up to `m` tries, as for 997 and 998 which share no divisor except
 1. With `n` nodes there are `n − 1` pairs: **O(n · m)**.
@@ -56,8 +57,6 @@ the answer:
 
 This is **Euclid's algorithm**, over 2,000 years old and still the standard way.
 
-<Viz client:visible approach="euclidWay" />
-
 <Complexity time="O(n · log m)" space="O(1)">
 **Time.** Every two steps of Euclid's algorithm at least halve the larger number, so a GCD takes **O(log m)**
 steps. With `n − 1` pairs: **O(n · log m)**.
@@ -66,10 +65,6 @@ steps. With `n − 1` pairs: **O(n · log m)**.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

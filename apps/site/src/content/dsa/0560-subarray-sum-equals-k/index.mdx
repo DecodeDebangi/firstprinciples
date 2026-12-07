@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Count the stretches of an array, with no gaps, that add up to exactly k. Goes from trying every start and end with a running total, to one pass that asks a map how many earlier running totals were exactly k less than the current one.
 insight: "A stretch ending here adds up to k exactly when the running total now, minus the running total just before the stretch, is k. So count how often each running total has appeared, and look up total − k."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: prefixMap, name: "Prefix sums + map", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +37,6 @@ then becomes how quickly you can find the right earlier totals.
 For each start `i`, extend the end `j` one step at a time and keep a running total, so each subarray costs one
 addition instead of being added up from scratch. Count every total that equals `k`.
 
-<Viz client:visible approach="everyStart" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** There are `n` starts, and start `i` has `n − i` ends: `n + (n − 1) + … + 1 = n(n + 1) / 2` subarrays, one
 addition each. **O(n²)**. Adding each one up from scratch would be O(n³).
@@ -53,8 +54,6 @@ total now, minus the running total before `l`, is `k`. That is, when an earlier 
 keep a [hash map](/concepts/how-hash-maps-work/) from each running total seen so far to how many times it appeared,
 and at each position add `seen[total − k]` to the count (see [Hashing patterns](/concepts/hashing-patterns/)).
 
-<Viz client:visible approach="prefixMap" />
-
 The map starts with `seen[0] = 1`: before any value, the running total is 0. Without it, subarrays that start at
 position 0 would never be counted. And the lookup comes **before** recording the current total, so that when
 `k = 0` a position can't pair with itself and count an empty subarray.
@@ -66,10 +65,6 @@ position 0 would never be counted. And the lookup comes **before** recording the
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same array:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

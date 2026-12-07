@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Remove exactly k digits from a number written as a string so that what's left is as small as possible. Goes from removing one digit per round, rescanning each time, to one pass with a stack of kept digits that rise toward the top.
 insight: "Earlier digits matter most, so a smaller digit should push out bigger digits just before it. Keep the digits on a stack and pop while the top is bigger and removals are left."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: rounds, name: "k rounds", time: "O(n · k)", space: "O(n)" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ first such drop from the left is the best single removal.
 Each round, scan from the left for the first digit that's bigger than the digit after it, and remove it. If the
 digits never drop, remove the last one, the biggest.
 
-<Viz client:visible approach="rounds" />
-
 <Complexity time="O(n · k)" space="O(n)">
 **Time.** Each of the `k` rounds scans up to `n` digits and shifts the rest left after removing one: **O(n · k)**,
 which is O(n²) when `k` is about `n / 2`.
@@ -55,8 +56,6 @@ toward the top, so if removals are still left at the end, the biggest digits are
 the monotonic stack used as a greedy builder; [Monotonic stack patterns](/concepts/monotonic-stack-patterns/) covers
 the questions it usually answers.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each digit is pushed once and popped at most once, and the final cut and the zero stripping are one pass
 each: **O(n)**, whatever `k` is.
@@ -65,10 +64,6 @@ each: **O(n)**, whatever `k` is.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

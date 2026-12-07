@@ -7,8 +7,12 @@ added: 2026-11-16
 summary: Make a completely separate copy of a linked list whose nodes also have a random pointer to any node, or to none. Goes from finding each random target by position, to a map from each original node to its copy, to weaving the copies into the original list so the list itself acts as the map.
 insight: "The hard part is knowing which copy stands for which original. Put each copy right after its original, and the copy of any node x is just x.next, so each copy's random is x.random.next."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: byPosition, name: "Copy by position", time: "O(n²)", space: "O(1)" }
+  - { id: withMap, name: "Node map", time: "O(n)", space: "O(n)" }
+  - { id: weave, name: "Weave", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -38,8 +42,6 @@ that hasn't been copied yet. Each approach is a different way to go from an orig
 First copy the plain chain. Then, for each node with a random pointer, walk from the head to find **which
 position** it points to, and walk the copy to the same position.
 
-<Viz client:visible approach="byPosition" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Copying the chain is O(n). Each random pointer then needs up to two walks of up to n nodes: **O(n²)**.
 
@@ -54,8 +56,6 @@ belongs to which original.
 Pass 1 makes every copy node and stores it in a hash map: `copyOf[original] = copy`. Pass 2 sets each copy's
 pointers by looking up where the original's pointers go: `copyOf[curr.next]` and `copyOf[curr.random]` (with
 `copyOf[none]` being `none`). It doesn't matter that a random points ahead: by pass 2, every copy exists.
-
-<Viz client:visible approach="withMap" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** Two passes, each doing O(1) map work per node: **O(n)**.
@@ -76,8 +76,6 @@ Store the "original → copy" link in the list itself, by putting each copy righ
 3. **Pull apart:** walk the woven list, moving each copy into its own list and pointing each original back at its
    real next node, so the original ends up exactly as it was.
 
-<Viz client:visible approach="weave" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Three passes over 2n nodes: **O(n)**.
 
@@ -85,10 +83,6 @@ Store the "original → copy" link in the list itself, by putting each copy righ
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

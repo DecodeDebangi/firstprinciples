@@ -9,10 +9,12 @@ insight: "Walking from the right, 'smaller numbers after me' becomes 'smaller nu
 reads: [range-query-trees]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: brute, name: "Every later number", time: "O(n²)", space: "O(1)" }
+  - { id: fenwick, name: "Fenwick tree", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ For `nums = [4, 9, 2, 7, 2, 5, 1]` the answer is `[3, 5, 1, 3, 1, 1, 0]`. For ex
 
 For each position, look at every position after it and count the smaller values.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Every pair is compared once: n(n − 1)/2 checks, **O(n²)**.
 
@@ -46,8 +46,6 @@ For each position, look at every position after it and count the smaller values.
 
 Sort the distinct values and give each a rank from 1. Walk from the right. For each number, its answer is how many seen values have a smaller rank: a prefix total in the Fenwick tree. Then add 1 at its own rank.
 
-<Viz client:visible approach="fenwick" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting is O(n log n), then each number does one prefix and one add of O(log n): **O(n log n)**.
 
@@ -55,10 +53,6 @@ Sort the distinct values and give each a rank from 1. Walk from the right. For e
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting equal values as smaller.** Ask for the prefix up to rank − 1, not rank.
 - **Walking left to right.** Then the counts describe numbers before each position, not after.
 - **Using the values themselves as positions.** Values can be negative or huge; ranks keep the tree as small as the number of distinct values.
-
-## Check yourself
-
-<Quiz client:visible title="Count of Smaller Numbers After Self" questions={questions} />
 
 ## Related problems
 

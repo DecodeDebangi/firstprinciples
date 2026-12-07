@@ -9,10 +9,12 @@ insight: "Make the middle value the root; the values before it build the left su
 reads: [trees-from-scratch, balanced-trees, binary-search-trees]
 best: { time: "O(n)", space: "O(log n)" }
 study: true
+view: focus
+tabs:
+  - { id: copy, name: "Copy each half", time: "O(n log n)", space: "O(n)" }
+  - { id: indexes, name: "Use positions", time: "O(n)", space: "O(log n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -34,8 +36,6 @@ trees](/concepts/balanced-trees/) shows.
 
 Take the middle value as the root, copy out the values before it and after it, and build each half the same way.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** About log₂ n levels of recursion, and at each level the copied slices together hold all `n` values:
 **O(n log n)**.
@@ -50,8 +50,6 @@ Take the middle value as the root, copy out the values before it and after it, a
 Same idea, but pass the range `lo..hi` instead of a copy. The middle is `floor((lo + hi) / 2)`, and the halves are
 `lo..mid − 1` and `mid + 1..hi`. It's **divide and conquer**: split, solve each half, combine.
 
-<Viz client:visible approach="indexes" />
-
 <Complexity time="O(n)" space="O(log n)">
 **Time.** Each value becomes a node once: **O(n)**.
 
@@ -60,10 +58,6 @@ answer).
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -77,10 +71,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Inserting in order.** It builds a chain, not a balanced tree.
 - **Off-by-one in the halves.** The middle itself goes in neither half: `lo..mid − 1` and `mid + 1..hi`.
 - **Worrying about which middle.** For an even count, the left or right middle both work.
-
-## Check yourself
-
-<Quiz client:visible title="Convert Sorted Array to BST" questions={questions} />
 
 ## Related problems
 

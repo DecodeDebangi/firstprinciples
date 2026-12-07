@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: Given how many times each of a researcher's papers was cited, find their h-index, the largest h such that h papers have at least h citations each. Goes from trying every h, to sorting and scanning, to counting papers per citation level in O(n).
 insight: "The answer is at most n, so any citation count above n can be treated as n. Count papers per level from 0 to n, then add up from the top until the total reaches the level."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: tryEach, name: "Try each h", time: "O(n²)", space: "O(1)" }
+  - { id: sort, name: "Sort, then scan", time: "O(n log n)", space: "O(1) to O(n)" }
+  - { id: count, name: "Count per level", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -31,8 +35,6 @@ have at least 4.
 Try h = n, then n − 1, and so on. For each one, scan every paper and count those with at least h citations. The first
 h that has enough is the answer.
 
-<Viz client:visible approach="tryEach" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to n + 1 guesses, each scanning n papers: **O(n²)**.
 
@@ -46,8 +48,6 @@ with at least h + 1, plus the ones with exactly h.
 
 Sort the citations from largest to smallest. The paper at index `i` is then the (i + 1)th most cited, so if it has more
 than `i` citations, the top i + 1 papers all have at least i + 1. Walk forward while that holds.
-
-<Viz client:visible approach="sort" />
 
 <Complexity time="O(n log n)" space="O(1) to O(n)">
 **Time.** The sort is **O(n log n)**; the scan is O(n).
@@ -65,8 +65,6 @@ count the papers at each level (anything above n goes in bucket n), then walk do
 a running total of papers with **at least** h citations. Stop at the first h where the total reaches h. This is the
 counting idea from [Sorting as a tool](/concepts/sorting-as-a-tool/).
 
-<Viz client:visible approach="count" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to fill the buckets and at most one pass down them: **O(n)**.
 
@@ -77,10 +75,6 @@ must be looked at once.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through all three side by side. They share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

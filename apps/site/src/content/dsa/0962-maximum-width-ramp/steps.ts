@@ -69,14 +69,14 @@ const stack: Approach<Input> = {
       t.step({ line: push ? 5 : 4, array: a, pointers: { i }, tones: { ...starts(), [i]: push ? "active" : "discard" }, stack: frames(), stackTitle: "possible starts (top first)", vars: { i, x },
         message: push ? (prev === null ? `${x} is the first value: push it as a start.` : `${x} < ${prev}, the lowest so far: push it as a start.`) : `${x} isn't below ${prev}, so starting at index ${st[st.length - 1]} instead always gives a wider ramp. Skip.` });
     });
-    t.step({ line: 7, array: a, tones: starts(), stack: frames(), stackTitle: "possible starts (top first)", vars: { best },
+    t.step({ title: "Sweep the ends", line: 7, array: a, tones: starts(), stack: frames(), stackTitle: "possible starts (top first)", vars: { best },
       message: `The starts fall from bottom to top. Now sweep ends j from the right. While the start on top is no bigger than a[j], that's a ramp; and no end further left could do better for it, so pop it.` });
     for (let j = n - 1; j >= 0 && st.length; j--) {
       const x = a[j], got: number[] = [];
       const q = asked < 2 && st.length ? (asked++, { ask: { q: `End ${j} has ${x}; the start on top is ${a[st[st.length - 1]]} at index ${st[st.length - 1]}. Is that a ramp?`, options: ["Yes: pop it and record the width", "No: move the end left"], answer: a[st[st.length - 1]] <= x ? 0 : 1 } }) : {};
       while (st.length && a[st[st.length - 1]] <= x) { t.op(); const i = st.pop()!; got.push(i); if (j - i > best) { best = j - i; at = [i, j]; } }
       if (st.length) t.op();
-      t.step({ ...q, line: got.length ? 10 : 9, array: a, pointers: { j }, range: got.length ? [got[got.length - 1], j] : null, tones: { ...starts(), ...Object.fromEntries(got.map((i) => [i, "found" as Tone])), [j]: "active" }, stack: frames(), stackTitle: "possible starts (top first)", vars: { j, x, best },
+      t.step({ title: `End ${j}`, ...q, line: got.length ? 10 : 9, array: a, pointers: { j }, range: got.length ? [got[got.length - 1], j] : null, tones: { ...starts(), ...Object.fromEntries(got.map((i) => [i, "found" as Tone])), [j]: "active" }, stack: frames(), stackTitle: "possible starts (top first)", vars: { j, x, best },
         message: got.length ? `${got.map((i) => `${a[i]} at ${i}`).join(" and ")} ${got.length === 1 ? "is" : "are"} no bigger than ${x}: width${got.length === 1 ? "" : "s"} ${got.map((i) => j - i).join(" and ")}. Pop ${got.length === 1 ? "it" : "them"}. Best: ${best}.` : `The top start, ${a[st[st.length - 1]]}, is bigger than ${x}: no ramp ends here for it. Move left.` });
     }
     t.step({ line: 11, array: a, range: at, tones: at ? { [at[0]]: "settled", [at[1]]: "settled" } : {}, vars: { best }, done: "found",

@@ -52,7 +52,7 @@ const searchEach: Approach<Input> = {
       }
       added.push([u, v]);
       adj.set(u, [...(adj.get(u) ?? []), v]); adj.set(v, [...(adj.get(v) ?? []), u]);
-      t.step({ ...q, line: 6, array: [], graphs: graphOf(n, added, { ...reach, [u]: "compare", [v]: "compare" }, { [`${u}>${v}`]: "found" }), vars: { edge: `${u}-${v}` },
+      t.step({ title: `Add ${u}–${v}`, ...q, line: 6, array: [], graphs: graphOf(n, added, { ...reach, [u]: "compare", [v]: "compare" }, { [`${u}>${v}`]: "found" }), vars: { edge: `${u}-${v}` },
         message: `From ${u} the search reaches only ${[...seen].sort((x, y) => x - y).join(", ")}, not ${v}. Add ${u}–${v}.` });
     }
   },

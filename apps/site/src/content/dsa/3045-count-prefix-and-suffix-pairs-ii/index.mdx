@@ -9,10 +9,12 @@ insight: "Pair each word's k-th letter from the start with its k-th from the end
 reads: [tries, trie-counts]
 best: { time: "O(total letters)", space: "O(total letters)" }
 study: true
+view: focus
+tabs:
+  - { id: pairs, name: "Every earlier word", time: "O(n² · L)", space: "O(1) extra" }
+  - { id: trie, name: "Trie of pairs", time: "O(total letters)", space: "O(total letters)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Walk both ends together: step k looks at the k-th letter from the start and the 
 
 For each word, check every earlier word: does it start the word, and does it end it?
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n² · L)" space="O(1) extra">
 **Time.** Every pair is compared over up to L letters at each end: **O(n² · L)**.
 
@@ -46,8 +46,6 @@ For each word, check every earlier word: does it start the word, and does it end
 
 Go through the words in order. For each, walk a trie keyed by (w[k], w[length − 1 − k]), adding the number of earlier words that end at each node passed. Then add 1 at the node where this word ends.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(total letters)" space="O(total letters)">
 **Time.** One walk per word, one step per letter: **O(total letters)**.
 
@@ -55,10 +53,6 @@ Go through the words in order. For each, walk a trie keyed by (w[k], w[length �
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting pairs in both orders.** Only an earlier word can count for a later one, so insert each word after counting for it.
 - **Keying on single letters.** A trie of letters checks only the start; the pairs check both ends at once.
 - **Forgetting equal words.** A word starts and ends an identical later word, so it counts.
-
-## Check yourself
-
-<Quiz client:visible title="Count Prefix and Suffix Pairs II" questions={questions} />
 
 ## Related problems
 

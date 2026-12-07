@@ -9,10 +9,12 @@ insight: "Sort the tasks by arrival and move a pointer along them as time passes
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan each time", time: "O(n²)", space: "O(n)" }
+  - { id: heap, name: "Sort + heap", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only those that have arrived and not yet run. Sorted by arrival, they join in on
 
 Whenever the CPU is free, look through every task for the shortest that has arrived and not run. If none has arrived, move the time to the next arrival.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each of the n choices scans all n tasks: **O(n²)**.
 
@@ -46,8 +46,6 @@ Whenever the CPU is free, look through every task for the shortest that has arri
 
 Sort the task indices by arrival. Keep a time and a pointer: push every task that has arrived by now into a min-heap keyed by (length, index). Pop the top, run it, and advance the time. If the heap is empty, jump the time to the next arrival first.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting, then each task is pushed and popped once: **O(n log n)**.
 
@@ -55,10 +53,6 @@ Sort the task indices by arrival. Keep a time and a pointer: push every task tha
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Forgetting the idle jump.** If nothing is waiting, the time must jump to the next arrival, or the loop finds nothing to run.
 - **Breaking ties by arrival.** Ties on length go to the smaller index.
 - **Pushing only one arrival per step.** Every task that has arrived by now joins before choosing.
-
-## Check yourself
-
-<Quiz client:visible title="Single-Threaded CPU" questions={questions} />
 
 ## Related problems
 

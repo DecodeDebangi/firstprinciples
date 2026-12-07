@@ -7,8 +7,11 @@ added: 2026-11-11
 summary: Combine two sorted linked lists into one sorted list by relinking their nodes. Goes from copying and sorting every value to splicing nodes from the two heads with a dummy node.
 insight: "Both lists are sorted, so the smallest value left is always at one of the two fronts. Take it, link it on, and repeat."
 best: { time: "O(n + m)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: sort, name: "Collect and sort", time: "O((n + m) log(n + m))", space: "O(n + m)" }
+  - { id: splice, name: "Splice", time: "O(n + m)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ its own head. One comparison picks the next node.
 Copy every value into a plain list, sort it, and build a new linked list. It works, but it throws away the order
 the lists already have and builds every node again.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O((n + m) log(n + m))" space="O(n + m)">
 **Time.** Copying is `n + m` steps and rebuilding another `n + m`, but sorting dominates:
 **O((n + m) log(n + m))**.
@@ -49,8 +50,6 @@ Start the result with a placeholder `dummy` node and keep a `tail` pointer. Comp
 one after `tail`, and advance that list. When one list runs out, attach the rest of the other in one link. The
 dummy saves a special case for "the result is still empty".
 
-<Viz client:visible approach="splice" />
-
 <Complexity time="O(n + m)" space="O(1)">
 **Time.** Each comparison places one node, so at most `n + m − 1` comparisons, plus one link for the leftover
 run: **O(n + m)**.
@@ -59,10 +58,6 @@ run: **O(n + m)**.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

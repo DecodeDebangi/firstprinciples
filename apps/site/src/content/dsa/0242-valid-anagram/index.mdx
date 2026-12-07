@@ -7,8 +7,11 @@ added: 2026-11-12
 summary: Decide whether two words use exactly the same letters. Goes from sorting both and comparing, to counting letters in one word and cancelling them with the other.
 insight: "Count each letter of the first word, then subtract the letters of the second. Anagrams cancel out exactly to zero."
 best: { time: "O(n)", space: "O(k)" }
+view: focus
+tabs:
+  - { id: sort, name: "Sort", time: "O(n log n)", space: "O(n)" }
+  - { id: count, name: "Count", time: "O(n)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ putting anything in order.
 If the lengths differ, they can't be anagrams. Otherwise sort both strings: anagrams become identical, so
 compare them position by position.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting two strings of length `n` is **O(n log n)**; the comparison is O(n).
 
@@ -47,8 +48,6 @@ compare them position by position.
 Count each letter of `s`. Then walk `t`, subtracting one per letter. If any count goes below zero, `t` has a
 letter `s` doesn't have enough of. If every count survives, they match, because the lengths are equal.
 
-<Viz client:visible approach="count" />
-
 <Complexity time="O(n)" space="O(k)">
 **Time.** One pass over each string: **O(n)**.
 
@@ -57,10 +56,6 @@ so effectively O(1).
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

@@ -9,10 +9,12 @@ insight: "Walk level by level. The last node taken from each level is the one se
 reads: [trees-from-scratch, tree-traversals, tree-recursion]
 best: { time: "O(n)", space: "O(w)" }
 study: true
+view: focus
+tabs:
+  - { id: rewalk, name: "One walk per level", time: "O(n · h)", space: "O(h)" }
+  - { id: bfs, name: "Breadth-first", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Being the last node on its level. So the answer is one value per level, and a [l
 
 For each depth, walk down from the root, trying the right child before the left, and stop at the first node found at that depth.
 
-<Viz client:visible approach="rewalk" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each depth re-walks every level above it: **O(n · h)**, O(n²) for a chain.
 
@@ -46,8 +46,6 @@ For each depth, walk down from the root, trying the right child before the left,
 
 Use a queue. At the start of each level its length is the level's size; take that many nodes, queueing their children, and record the last one.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is queued and taken once: **O(n)**.
 
@@ -55,10 +53,6 @@ Use a queue. At the start of each level its length is the level's size; take tha
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Only following right children.** A left child is visible when nothing on its level is to its right.
 - **Recording the first node of each level.** That's the view from the left.
 - **Losing track of where a level ends.** Read the queue's length before taking the level.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Right Side View" questions={questions} />
 
 ## Related problems
 

@@ -7,8 +7,12 @@ added: 2026-11-11
 summary: Turn a singly linked list around so the last node becomes the head. Goes from copying the values out, to flipping every arrow in one pass, to doing it recursively.
 insight: "Walk the list once and turn each arrow around as you pass it, keeping three pointers so you never lose the rest of the list."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copy, name: "Rebuild backwards", time: "O(n)", space: "O(n)" }
+  - { id: iterative, name: "Three pointers", time: "O(n)", space: "O(1)" }
+  - { id: recursive, name: "Recursive", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ about saving that path first.
 Read every value into an ordinary list, then build a brand-new linked list from the end of that list. It's easy
 to get right, but it duplicates the whole list.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to copy `n` values and one pass to build `n` nodes: `2n` steps, **O(n)**.
 
@@ -48,8 +50,6 @@ Walk the list with `prev` (the part already reversed) and `curr` (the node being
 `nxt ← curr.next`, point `curr.next` at `prev`, then step `prev` and `curr` forward. Watch each arrow flip from
 pointing right to pointing left.
 
-<Viz client:visible approach="iterative" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each node is visited once and its arrow changed once: **O(n)**.
 
@@ -62,8 +62,6 @@ Reverse everything after `head` first, then fix the one arrow between `head` and
 `head.next.next ← head` makes that node point back, and `head.next ← none` cuts the old forward arrow. For a moment
 the two nodes point at each other, shown as a double arrow.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One call per node, O(1) work each: **O(n)**.
 
@@ -72,10 +70,6 @@ deepest: **O(n)**. A very long list can even overflow the stack, which is why th
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

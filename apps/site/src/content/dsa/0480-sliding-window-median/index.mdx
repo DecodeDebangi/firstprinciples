@@ -9,10 +9,12 @@ insight: "Split the window into a low half in a max-heap and a high half in a mi
 reads: [heaps-in-practice, lazy-deletion]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Sort every window", time: "O(n · k log k)", space: "O(k)" }
+  - { id: heaps, name: "Two lazy heaps", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Two heaps holding the low and high halves give the median from their tops, as in
 
 For each window, copy its k values, sort them, and take the middle (or the mean of the two middle values).
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n · k log k)" space="O(k)">
 **Time.** Sorting each of the n − k + 1 windows: **O(n · k log k)**.
 
@@ -46,8 +46,6 @@ For each window, copy its k values, sort them, and take the middle (or the mean 
 
 Add each new value to the low half if it's no bigger than low's top, otherwise to the high half. Mark the leaving value as gone and take 1 off its half's live count. Rebalance so low holds ceil(k / 2) live values, pop gone values off both tops, and read the median from the tops.
 
-<Viz client:visible approach="heaps" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Each value is pushed, moved and popped a few times at O(log n) each: **O(n log n)**.
 
@@ -55,10 +53,6 @@ Add each new value to the low half if it's no bigger than low's top, otherwise t
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Balancing by heap size.** Stale values are still inside; balance by live counts.
 - **Deciding which half a leaving value is in after popping.** Compare it with low's top before marking it gone.
 - **Integer division for the even median.** The mean of the two middle values can end in .5.
-
-## Check yourself
-
-<Quiz client:visible title="Sliding Window Median" questions={questions} />
 
 ## Related problems
 

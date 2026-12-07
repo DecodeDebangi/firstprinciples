@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Turn a square grid a quarter turn clockwise, in place. Goes from writing every value to its new place in a copy, to two simple in-place moves - flip across the diagonal, then reverse each row.
 insight: "A clockwise quarter turn is the same as flipping the grid across its diagonal (rows become columns) and then reversing each row. Both are swaps, so no second grid is needed."
 best: { time: "O(n²)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copy, name: "Copy", time: "O(n²)", space: "O(n²)" }
+  - { id: transposeReverse, name: "Transpose + reverse", time: "O(n²)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +34,6 @@ Turning clockwise, the top row becomes the right-hand column: the value at `(r, 
 Writing `(r, c)` straight to `(c, n − 1 − r)` would overwrite a value that hasn't moved yet. So copy the grid first,
 then read from the copy and write into the grid.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n²)" space="O(n²)">
 **Time.** One write per cell, `n²` cells, plus `n²` to make the copy: **O(n²)**.
 
@@ -49,8 +50,6 @@ columns. Reversing each row then moves `(c, r)` to `(c, n − 1 − r)`, which i
 it. Both steps are swaps, each done in place (see [Grids](/concepts/grids/) and [Rewriting an array in
 place](/concepts/rewriting-arrays-in-place/)).
 
-<Viz client:visible approach="transposeReverse" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** The transpose swaps each pair above the diagonal once: `n(n − 1) / 2` swaps. Reversing `n` rows takes
 `n / 2` swaps each: `n² / 2`. Together about `n²`: **O(n²)**. No algorithm can do better, since every value has to
@@ -64,10 +63,6 @@ There's a third way: walk the grid in rings from the outside in, and move four v
 value only once, but the index arithmetic is much easier to get wrong.
 
 ## Comparing the approaches
-
-Both on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

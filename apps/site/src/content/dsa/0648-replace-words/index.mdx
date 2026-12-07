@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Given a list of short roots, replace every word in a sentence that starts with a root by the shortest such root. Goes from testing every root against every word, to walking each word down a trie of the roots and stopping at the first end mark.
 insight: "Put the roots in a trie. Walking a word down it from the root, the first node marked as the end of a root is the shortest root the word starts with; if the path breaks first, no root fits."
 best: { time: "O(T)", space: "O(R · L)" }
+view: focus
+tabs:
+  - { id: checkRoots, name: "Every root", time: "O(W · R · L)", space: "O(1)" }
+  - { id: trie, name: "Trie of roots", time: "O(T)", space: "O(R · L)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ That's a prefix question, which is what a [trie](/concepts/tries/) answers.
 
 For each word, test whether it starts with each root, and keep the shortest that fits.
 
-<Viz client:visible approach="checkRoots" />
-
 <Complexity time="O(W · R · L)" space="O(1)">
 **Time.** `W` words, each tested against `R` roots, each test up to `L` letters: **O(W · R · L)**.
 
@@ -52,8 +53,6 @@ Insert the roots into a trie. For each word, follow its letters from the root. A
 of a root, that's the shortest root the word starts with: stop and use it. If the word's next letter has no child, or
 the word runs out first, no root fits.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(T)" space="O(R · L)">
 **Time.** Building the trie reads every root letter once, and each word walks at most its own length: **O(T)**, total
 letters, however many roots there are.
@@ -65,10 +64,6 @@ A hash set of roots also works: for each word, check its prefixes of length 1, 2
 hit. That's O(L²) per word, since each prefix has to be built and hashed.
 
 ## Comparing the approaches
-
-Both on the same roots and sentence:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

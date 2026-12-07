@@ -9,10 +9,12 @@ insight: "The numbers starting with prefix p form a subtree of the digit trie, a
 reads: [tries, tree-traversals]
 best: { time: "O(D²)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: walk, name: "One at a time", time: "O(k)", space: "O(1)" }
+  - { id: skip, name: "Skip subtrees", time: "O(D²)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Yes. The numbers starting with p sit together in the order, and how many there a
 
 Run the walk from Lexicographical Numbers and stop after k numbers.
 
-<Viz client:visible approach="walk" />
-
 <Complexity time="O(k)" space="O(1)">
 **Time.** k steps: **O(k)**, which can be close to n, a billion.
 
@@ -46,8 +46,6 @@ Run the walk from Lexicographical Numbers and stop after k numbers.
 
 Start at 1, with k − 1 more steps to take. Count the numbers starting with cur. If they're no more than the steps left, skip them all: move to cur + 1. Otherwise the answer is inside: move to cur × 10, using one step for cur itself.
 
-<Viz client:visible approach="skip" />
-
 <Complexity time="O(D²)" space="O(1)">
 **Time.** At most D levels, with up to 10 moves sideways on each, and every count takes D steps: about **O(D²)** with a constant of 10, about a thousand steps for a billion.
 
@@ -55,10 +53,6 @@ Start at 1, with k − 1 more steps to take. Count the numbers starting with cur
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting past n.** Each level's range is capped: min(n, hi) − lo + 1.
 - **Forgetting that cur itself counts.** Stepping inside uses one of the k steps (cur is the first number in its subtree).
 - **Using the walk for huge n.** A billion steps is too slow; skipping is what makes it fast.
-
-## Check yourself
-
-<Quiz client:visible title="K-th Smallest in Lexicographical Order" questions={questions} />
 
 ## Related problems
 

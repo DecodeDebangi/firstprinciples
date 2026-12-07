@@ -9,10 +9,12 @@ insight: "Keep a min-heap of at most k words, ordered so the weakest kept word i
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + m log k)", space: "O(m)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Sort every word", time: "O(n + m log m)", space: "O(m)" }
+  - { id: heap, name: "Heap of k", time: "O(n + m log k)", space: "O(m)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only the top k. A heap that holds just k words, with the weakest of them on top,
 
 Count each word, then sort all the different words: most frequent first, alphabetical on ties. Take the first k.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n + m log m)" space="O(m)">
 **Time.** Counting is O(n); sorting the m different words is **O(m log m)**.
 
@@ -46,8 +46,6 @@ Count each word, then sort all the different words: most frequent first, alphabe
 
 Count each word. Push each distinct word into a min-heap where weaker means a smaller count, or the same count and later in the alphabet. Whenever the heap holds k + 1 words, pop the weakest. At the end, pop them all and reverse.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n + m log k)" space="O(m)">
 **Time.** Counting is O(n); each of the m words costs O(log k) heap work: **O(n + m log k)**.
 
@@ -55,10 +53,6 @@ Count each word. Push each distinct word into a min-heap where weaker means a sm
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Using a max-heap of everything.** It works, but it holds all m words; the size-k min-heap is the point.
 - **Getting the tie order backwards.** In the min-heap, the weaker word on a tie is the one later in the alphabet.
 - **Forgetting to reverse.** Popping the min-heap gives weakest first.
-
-## Check yourself
-
-<Quiz client:visible title="Top K Frequent Words" questions={questions} />
 
 ## Related problems
 

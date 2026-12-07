@@ -8,8 +8,12 @@ summary: Find the two positions whose numbers add up to a target. Goes from chec
 insight: "For each number, the partner you need is target minus it. Keep every number you've passed in a hash map, and each partner is found in one step."
 best: { time: "O(n)", space: "O(n)" }
 reel: https://www.instagram.com/reel/DfZSEoUAptq/
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: pointers, name: "Sort + two pointers", time: "O(n log n)", space: "O(n)" }
+  - { id: hash, name: "Hash map", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +39,6 @@ Each approach below answers that question faster than the one before.
 Check every pair. For each index `i`, try every later index `j` and test whether `nums[i] + nums[j]` equals
 `target`. Starting `j` at `i + 1` means each pair is checked once and an element is never paired with itself.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Count the pairs. The first number is paired with `n − 1` others, the second with `n − 2`, and so on:
 `(n−1) + (n−2) + … + 1 = n(n−1)/2`. That's about `n²/2`. Big-O drops the `½`, so this is **O(n²)**. Doubling the
@@ -57,8 +59,6 @@ If the numbers were sorted, the search could be guided. Put `lo` at the smallest
 
 Each check permanently rules out one number. One catch: sorting moves numbers around, and we must return
 **original** indices, so each value keeps its index with it. The small label under each cell shows it.
-
-<Viz client:visible approach="pointers" />
 
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Two parts:
@@ -81,8 +81,6 @@ store `x → index` so a later number can find it.
 
 We never need a second pass. Whichever number of the pair comes second will find the first one waiting in the map.
 
-<Viz client:visible approach="hash" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One loop over `n` numbers. Each step does one hash lookup and at most one insert, both **O(1)** on
 average. `n × O(1)` = **O(n)**.
@@ -95,10 +93,6 @@ this is one of the most common moves in algorithm design.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

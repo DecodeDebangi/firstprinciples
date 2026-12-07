@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Swap every two neighbouring nodes of a linked list by changing links, not values. Goes from copying the nodes into an array and relinking them by position to swapping each pair in place with three link changes and a dummy head.
 insight: "With a dummy node in front, every pair has a node before it. For each pair a, b: a points past b, b points to a, and the node before points to b."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: rebuild, name: "Array of nodes", time: "O(n)", space: "O(n)" }
+  - { id: relink, name: "In place", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -28,8 +31,6 @@ For `4 → 9 → 2 → 7 → 5` the result is `9 → 4 → 7 → 2 → 5`: the l
 
 Copy a reference to every node into an array. In an array, swapping positions is easy; then walk the array and set
 each node's `next` to the node after it.
-
-<Viz client:visible approach="rebuild" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to copy, one to swap, one to relink: **O(n)**.
@@ -51,8 +52,6 @@ Keep `prev` on the node just before the next pair `a, b`, and change three links
 
 Then `a` is the last node of the swapped pair, so it becomes `prev` for the next one.
 
-<Viz client:visible approach="relink" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each pair takes three link changes: **O(n)**.
 
@@ -62,10 +61,6 @@ Then `a` is the last node of the swapped pair, so it becomes `prev` for the next
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

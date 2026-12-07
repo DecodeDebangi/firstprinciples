@@ -9,10 +9,12 @@ insight: "With root r, the r − 1 smaller values form the left subtree and the 
 reads: [trees-from-scratch, binary-search-trees, memoisation-vs-tabulation]
 best: { time: "O(n²)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Every root, recursive", time: "O(3ⁿ) about", space: "O(n)" }
+  - { id: table, name: "Table by size", time: "O(n²)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only the shapes of the two sides. The values below the root form the left subtre
 
 For each root r, count the shapes of r − 1 values and of n − r values by calling the same function, multiply, and add up over all roots.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(3ⁿ) about" space="O(n)">
 **Time.** Each call makes calls for every smaller size, again and again: the number of calls roughly triples with each extra value, **exponential**.
 
@@ -46,8 +46,6 @@ For each root r, count the shapes of r − 1 values and of n − r values by cal
 
 Let c[k] be the number of shapes for k values, with c[0] = c[1] = 1. For each k from 2 to n, add up c[r − 1] × c[k − r] over every root r.
 
-<Viz client:visible approach="table" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Size k adds k products: about n²/2 in all, **O(n²)**.
 
@@ -55,10 +53,6 @@ Let c[k] be the number of shapes for k values, with c[0] = c[1] = 1. For each k 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Making c[0] zero.** An empty side is one shape (the empty tree), so c[0] = 1; otherwise every product with an empty side becomes 0.
 - **Adding the two sides instead of multiplying.** Every left shape pairs with every right shape.
 - **Thinking the actual values matter.** Only how many there are: 1, 2, 3 and 7, 8, 9 give the same shapes.
-
-## Check yourself
-
-<Quiz client:visible title="Unique Binary Search Trees" questions={questions} />
 
 ## Related problems
 

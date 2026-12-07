@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: Pick two vertical lines that hold the most water between them. Goes from trying every pair to two pointers that always give up the shorter line.
 insight: "Start with the widest pair. The shorter line limits the water, so moving the taller one can never help: always move the shorter one inward."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: pointers, name: "Two pointers", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ short line. So after measuring, you can drop the shorter line for good.
 
 Measure every pair of lines and keep the largest.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n − 1)/2` pairs: **O(n²)**.
 
@@ -47,8 +48,6 @@ Measure every pair of lines and keep the largest.
 Start with the widest container: `lo` at the left end, `hi` at the right. Measure it, then move whichever pointer
 sits on the shorter line inward. Repeat until they meet.
 
-<Viz client:visible approach="pointers" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each step moves one pointer inward, so `n − 1` steps: **O(n)**.
 
@@ -59,10 +58,6 @@ one just measured, so none of them could be the answer.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

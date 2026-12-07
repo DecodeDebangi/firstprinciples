@@ -29,14 +29,14 @@ const brute: Approach<Input> = {
 `,
   run({ nums: a, k, t: gap }, t) {
     const n = a.length;
-    t.step({ line: 2, array: a, vars: { k, t: gap },
+    t.step({ title: "Start", line: 2, array: a, vars: { k, t: gap },
       message: `Look for two values at most ${k} positions apart whose difference is at most ${gap}. The plain way: compare each value with the next ${k}.` });
     for (let i = 0; i < n; i++) {
       const hi = Math.min(i + k, n - 1);
       let hit = -1;
       for (let j = i + 1; j <= hi; j++) { t.op(); if (Math.abs(a[i] - a[j]) <= gap) { hit = j; break; } }
       if (hit >= 0) {
-        t.step({ line: 5, array: a, pointers: { i, j: hit }, range: [i, hi], tones: { [i]: "found", [hit]: "found" }, badge: { at: hit, text: `|${a[i]} − ${a[hit]}| = ${Math.abs(a[i] - a[hit])}` }, vars: { i, j: hit }, done: "found",
+        t.step({ title: `Found ${a[i]} and ${a[hit]}`, line: 5, array: a, pointers: { i, j: hit }, range: [i, hi], tones: { [i]: "found", [hit]: "found" }, badge: { at: hit, text: `|${a[i]} − ${a[hit]}| = ${Math.abs(a[i] - a[hit])}` }, vars: { i, j: hit }, done: "found",
           message: `${a[i]} and ${a[hit]} are ${hit - i} apart and differ by ${Math.abs(a[i] - a[hit])} ≤ ${gap}. Return true.` });
         return;
       }
@@ -67,7 +67,7 @@ const sortedWindow: Approach<Input> = {
     const lg = () => Math.max(1, Math.ceil(Math.log2(w.length + 1)));
     let asked = 0;
     const grid = (tones: Record<string, Tone> = {}) => ({ title: "window, kept sorted", rows: [w.length ? [...w] : ["empty"]], tones });
-    t.step({ line: 2, array: a, grid: grid(), vars: { k, t: gap },
+    t.step({ title: "Start", line: 2, array: a, grid: grid(), vars: { k, t: gap },
       message: `Only the last ${k} values can pair with the next one. Keep them in an ordered set (sorted, a balanced BST inside). Then one question per value: is there a value between x − ${gap} and x + ${gap}? The smallest one ≥ x − ${gap} answers it.` });
     for (let i = 0; i < a.length; i++) {
       const x = a[i];
@@ -115,7 +115,7 @@ const buckets: Approach<Input> = {
     const w = gap + 1, seen = new Map<number, number>();
     let asked = 0;
     const map = (hl?: number) => ({ title: `seen: bucket → value (width ${w})`, entries: [...seen.entries()].sort((p, q) => p[0] - q[0]).map(([b, v]) => [String(b), String(v)] as [string, string]), ...(hl !== undefined ? { highlight: String(hl) } : {}) });
-    t.step({ line: 2, array: a, map: map(), vars: { w },
+    t.step({ title: "Start", line: 2, array: a, map: map(), vars: { w },
       message: `Cut the number line into buckets ${w} wide: values 0 to ${w - 1} in bucket 0, ${w} to ${2 * w - 1} in bucket 1, and so on. Two values in the same bucket differ by at most ${gap}, so they match at once. A match can also sit in a neighbouring bucket, so check those two. Keep only the last ${k} values' buckets.` });
     for (let i = 0; i < a.length; i++) {
       const x = a[i], b = Math.floor(x / w);

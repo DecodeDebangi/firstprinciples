@@ -7,8 +7,12 @@ added: 2026-11-19
 summary: An array of n values, each between 1 and n, has some values repeated and so some missing. List the missing ones. Goes from scanning the array for each value, to a set of the values seen, to marking positions in the array itself with a minus sign.
 insight: "Each value v names a position, v − 1. Walk the array and make the number at each named position negative. Afterwards, any position still positive was never named, so its value is missing."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: search, name: "Search each", time: "O(n²)", space: "O(1)" }
+  - { id: withSet, name: "Set", time: "O(n)", space: "O(n)" }
+  - { id: marking, name: "Mark in place", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ clue: every value is a valid position (minus one), so the array has exactly one 
 
 For each `v` from 1 to `n`, scan the whole array for it.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n` values, each needing a scan of up to `n` positions: **O(n²)**.
 
@@ -45,8 +47,6 @@ For each `v` from 1 to `n`, scan the whole array for it.
 ## Approach 2: Remember the values in a set
 
 One pass puts every value in a set; then each `v` from 1 to `n` is one lookup.
-
-<Viz client:visible approach="withSet" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** Two passes with O(1) work per step: **O(n)**.
@@ -64,8 +64,6 @@ were: take `abs(x)`. At the end, any position `i` that is still positive was nev
 This is the "array as its own notebook" move from [Rewriting an array in
 place](/concepts/rewriting-arrays-in-place/).
 
-<Viz client:visible approach="marking" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass to mark, one to collect: **O(n)**.
 
@@ -74,10 +72,6 @@ input; you could turn every value positive again afterwards.)
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same array:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

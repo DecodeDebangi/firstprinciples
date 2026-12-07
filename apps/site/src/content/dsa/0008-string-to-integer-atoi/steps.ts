@@ -30,7 +30,7 @@ function walk(s: string, t: T, early: boolean) {
     t.op();
     sign = s[i] === "-" ? -1 : 1;
     tones[i] = "visited";
-    t.step({ line: L.sign, array: a, pointers: { i }, tones: { ...tones }, vars: { sign },
+    t.step({ title: "Sign", line: L.sign, array: a, pointers: { i }, tones: { ...tones }, vars: { sign },
       message: `'${s[i]}': the number is ${sign < 0 ? "negative" : "positive"}, sign = ${sign}. Only one sign is allowed, and only here.` });
     i++;
   }

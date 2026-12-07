@@ -9,11 +9,13 @@ insight: "Walk both trees together, and stop at the first spot where one has a n
 reads: [trees-from-scratch, tree-recursion, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: serialize, name: "Serialize both", time: "O(n)", space: "O(n)" }
+  - { id: dfs, name: "Compare node by node", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -35,8 +37,6 @@ count as a match. A missing child opposite a real one doesn't.
 Write each tree out in full, marking every missing child with `#`, then compare the two lists. The markers matter:
 without them, different shapes can produce the same list of values.
 
-<Viz client:visible approach="serialize" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Writing out both trees and comparing the lists: about `6n` steps, **O(n)**.
 
@@ -52,8 +52,6 @@ mismatch; otherwise compare the left children, then the right children.
 
 Recursing on a pair of nodes is one of the shapes in [Tree recursion](/concepts/tree-recursion/); [Symmetric Tree](/dsa/symmetric-tree/) uses it with left and right swapped.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each pair of nodes is compared at most once, and the walk stops at the first difference: **O(n)** worst case.
 
@@ -61,10 +59,6 @@ Recursing on a pair of nodes is one of the shapes in [Tree recursion](/concepts/
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -78,10 +72,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Serializing without null markers.** `[1, 2]` and `[1, null, 2]` both list as `1 2` without them.
 - **Comparing only values in order.** Two trees can have the same in-order values and different shapes.
 - **Checking `p.val = q.val` before checking for `none`.** That crashes when one side is missing.
-
-## Check yourself
-
-<Quiz client:visible title="Same Tree" questions={questions} />
 
 ## Related problems
 

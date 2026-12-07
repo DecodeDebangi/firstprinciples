@@ -9,10 +9,12 @@ insight: "Find the node like a search. A leaf just goes, a node with one child i
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: rebuild, name: "Rebuild", time: "O(n)", space: "O(n)" }
+  - { id: walk, name: "Fill the hole", time: "O(h)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -36,8 +38,6 @@ It depends on how many children it has: nothing, its only child's subtree, or th
 Write out every value in order, remove `key`, and build a new balanced tree from the rest: the middle value becomes the
 root, then the same for each half.
 
-<Viz client:visible approach="rebuild" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Reading every node and building every node again: **O(n)**.
 
@@ -55,8 +55,6 @@ Search for `key`. When you find it:
 3. **Two children:** copy in the smallest value from its right subtree (right once, then left as far as possible), then
    delete that value from the right subtree, which is case 1 or 2.
 
-<Viz client:visible approach="walk" />
-
 <Complexity time="O(h)" space="O(h)">
 **Time.** One walk down to the node and at most one more down to its successor: **O(h)**.
 
@@ -64,10 +62,6 @@ Search for `key`. When you find it:
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -82,10 +76,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Taking the successor from the left subtree.** The smallest bigger value is in the *right* subtree. (The largest
   value of the left subtree also works, as long as you're consistent.)
 - **Copying the successor's value and forgetting to delete the original.** It would appear twice.
-
-## Check yourself
-
-<Quiz client:visible title="Delete Node in a BST" questions={questions} />
 
 ## Related problems
 

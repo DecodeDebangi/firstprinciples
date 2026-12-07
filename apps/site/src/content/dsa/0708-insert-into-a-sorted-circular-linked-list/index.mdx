@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Insert a value into a circular linked list that's sorted going round, keeping it sorted, when you're handed an arbitrary node rather than the smallest. Goes from first finding the largest node and then walking to the gap, to a single walk that recognises the three places a value can go.
 insight: "Walk round once looking at each pair prev → curr. The value goes where prev ≤ x ≤ curr, or at the drop from largest to smallest if it's a new largest or smallest value, or anywhere if you come all the way round."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: largestFirst, name: "Find largest first", time: "O(n)", space: "O(1)" }
+  - { id: onePass, name: "One pass", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -43,8 +46,6 @@ this is where the ring "starts". Then:
 - Otherwise it belongs in the middle: start at the smallest and walk, as in an ordinary sorted list, until the next
   value is at least `x`.
 
-<Viz client:visible approach="largestFirst" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Finding the largest walks at most once round the ring, and the second walk at most once more: up to
 **2n** steps, **O(n)**.
@@ -67,8 +68,6 @@ where `x` belongs. There are exactly three ways that can happen:
 
 Then link the node in: `prev.next ← node` and `node.next ← curr`.
 
-<Viz client:visible approach="onePass" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each of the n pairs is checked at most once: **O(n)**.
 
@@ -76,10 +75,6 @@ Then link the node in: `prev.next ← node` and `node.next ← curr`.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same ring:
-
-<Compare client:visible />
 
 | Approach | Time | Space | Walks round |
 |---|---|---|---|

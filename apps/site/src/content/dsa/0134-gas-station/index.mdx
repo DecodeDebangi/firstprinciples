@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Gas stations stand in a loop; at each you collect some gas, then pay some to drive to the next. Find the station from which a full lap is possible, or -1. Goes from trying a lap from every station to one pass that restarts after any stretch where the tank runs dry.
 insight: "If the tank runs dry between start s and station i, every station from s to i fails too, so restart at i + 1. If total gas covers total cost, the last restart point completes the lap."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: tank, name: "One pass", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ See [Greedy in practice](/concepts/greedy-in-practice/): the running balance.
 
 For each start, drive around, adding `gas − cost` at each station, and stop the lap as soon as the tank goes below 0.
 
-<Viz client:visible approach="everyStart" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to `n` starts, each driving up to `n` stations: **O(n²)**.
 
@@ -48,8 +49,6 @@ Add `gas[i] − cost[i]` to a running tank. If it goes below 0, restart from `i 
 total of `gas − cost` over the whole loop: if it's negative, no lap is possible; otherwise the last restart point is the
 answer.
 
-<Viz client:visible approach="tank" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass: **O(n)**.
 
@@ -57,10 +56,6 @@ answer.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same stations:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

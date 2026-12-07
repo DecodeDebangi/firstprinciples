@@ -9,10 +9,12 @@ insight: "The sentences for the rest of s from position i don't depend on how yo
 reads: [tries, memoisation-vs-tabulation, backtracking]
 best: { time: "O(n · L + output)", space: "O(n + output)" }
 study: true
+view: focus
+tabs:
+  - { id: plain, name: "Plain recursion", time: "exponential", space: "O(n) plus the output" }
+  - { id: memo, name: "Memo + trie", time: "O(n · L + output)", space: "O(n + output)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ No. The sentences for the rest of s from that position are the same either way, 
 
 For each dictionary word that s starts with, list every way to cut the rest, and put the word in front of each. Nothing is remembered.
 
-<Viz client:visible approach="plain" />
-
 <Complexity time="exponential" space="O(n) plus the output">
 **Time.** The same rest of s is worked out again for every way of reaching it: on strings like "aaaa…b" that's **exponential**, even with no sentences at all.
 
@@ -46,8 +46,6 @@ For each dictionary word that s starts with, list every way to cut the rest, and
 
 build(i) returns the sentences for s[i..end]. It walks a trie of the dictionary along s from i; at each word end, it combines the word with build(j + 1). Results are stored in a memo, so each position is worked out once.
 
-<Viz client:visible approach="memo" />
-
 <Complexity time="O(n · L + output)" space="O(n + output)">
 **Time.** Each of the n positions is worked out once, with a trie walk of up to L letters; writing the sentences costs their total length: **O(n · L + output)**.
 
@@ -55,10 +53,6 @@ build(i) returns the sentences for s[i..end]. It walks a trie of the dictionary 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Remembering only whether a position works.** That's Word Break; here each position needs its list of sentences.
 - **Adding a trailing space.** When the rest is empty, the sentence is just the word.
 - **Expecting it to be fast when there are many sentences.** The output itself can be exponential; remembering only removes the wasted repeats.
-
-## Check yourself
-
-<Quiz client:visible title="Word Break II" questions={questions} />
 
 ## Related problems
 

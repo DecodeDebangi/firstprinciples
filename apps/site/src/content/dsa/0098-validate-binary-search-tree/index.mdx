@@ -9,11 +9,14 @@ insight: "Every node must fit inside a range set by the nodes above it. Pass tha
 reads: [trees-from-scratch, binary-search-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: brute, name: "Every subtree", time: "O(n · h)", space: "O(h)" }
+  - { id: inorder, name: "In-order", time: "O(n)", space: "O(h)" }
+  - { id: bounds, name: "Allowed ranges", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -36,8 +39,6 @@ above. Every correct approach carries more context than that.
 The definition, taken literally: at each node, read its whole left subtree and its whole right subtree and check
 every value. In the example it fails straight away at the root, because `9` is in `8`'s left subtree.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Every value is re-read once for each of its ancestors: up to `n · h` reads, **O(n²)** for a chain.
 
@@ -50,8 +51,6 @@ every value. In the example it fails straight away at the root, because `9` is i
 
 An in-order walk (left subtree, node, right subtree) of a BST visits the values in increasing order. So walk in
 order and check that each value beats the one before it. The `#` labels show the visiting order.
-
-<Viz client:visible approach="inorder" />
 
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
@@ -66,8 +65,6 @@ parent's value; going right raises the minimum to it. Each node checks only its 
 
 Handing each child the range it must fit in is the "pass information down" shape from [Tree recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="bounds" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One O(1) check per node: **O(n)**, stopping at the first node outside its range.
 
@@ -75,10 +72,6 @@ Handing each child the range it must fit in is the "pass information down" shape
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -93,10 +86,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Comparing a node only with its children.** The example above passes that check and still isn't a BST.
 - **Allowing equal values.** Here a BST needs strictly smaller on the left and strictly bigger on the right, so `[2, 2]` is invalid.
 - **Using the smallest possible integer as a starting bound.** A node may hold exactly that value; use infinity or `none`.
-
-## Check yourself
-
-<Quiz client:visible title="Validate Binary Search Tree" questions={questions} />
 
 ## Related problems
 

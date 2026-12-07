@@ -137,7 +137,7 @@ const sets: Approach<Input> = {
           return;
         }
         R[r].add(v); C[c].add(v); B[bx].add(v);
-        t.step({ ...ask, line: 16, array: [], board: { rows, labels: true, dense: true, tones: { ...area(r, c), ...checked(done), [key(r, c)]: "active" } }, map: panel(r, c), vars: { r, c, v, b: bx },
+        t.step({ title: `Add ${v} at (${r}, ${c})`, ...ask, line: 16, array: [], board: { rows, labels: true, dense: true, tones: { ...area(r, c), ...checked(done), [key(r, c)]: "active" } }, map: panel(r, c), vars: { r, c, v, b: bx },
           message: `${v} at (${r}, ${c}) is in box floor(${r} / 3) · 3 + floor(${c} / 3) = ${bx}. It's in none of its three sets, so add it to all three.` });
         done.push([r, c]);
       }

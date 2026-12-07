@@ -7,8 +7,12 @@ added: 2026-11-11
 summary: Find the position where everything on the left adds up to everything on the right. Goes from re-adding both sides every time, to prefix sums, to one running total.
 insight: "Keep a running total of the left side as you walk. The right side is the total, minus the left, minus the current number."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every index", time: "O(n²)", space: "O(n)" }
+  - { id: prefix, name: "Prefix sums", time: "O(n)", space: "O(n)" }
+  - { id: running, name: "Running total", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -36,8 +40,6 @@ that fact directly.
 Try every index. For each one, add up the left side and the right side from scratch and compare. In the
 animation, the left side and the right side are shaded in different colours around the candidate.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** For each of the `n` candidates, the two sums together touch the other `n − 1` numbers. That's
 `n × (n − 1)` additions, about `n²`: **O(n²)**.
@@ -54,8 +56,6 @@ re-added from zero every time.
 Do the adding once, up front. Build `prefix`, where `prefix[k]` is the sum of the first `k` numbers. Then the sum
 left of `i` is `prefix[i]`, and the sum right of `i` is `total − prefix[i + 1]`. Each check becomes two lookups.
 
-<Viz client:visible approach="prefix" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Building `prefix` is one pass of `n` additions. Checking every index is a second pass of `n` O(1)
 lookups. `n + n = 2n`, so **O(n)**.
@@ -71,8 +71,6 @@ so far. Storing the whole table isn't needed. One running number would do.
 Keep just two numbers: `total`, the sum of everything (one pass), and `left`, the sum so far as you walk. At each
 index, `right = total − left − nums[i]`. Compare, then add `nums[i]` to `left` and move on.
 
-<Viz client:visible approach="running" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass for `total`, one pass for the check, each step O(1): `2n` steps, **O(n)**.
 
@@ -82,10 +80,6 @@ It's the same arithmetic as prefix sums. We just never keep the parts of the tab
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

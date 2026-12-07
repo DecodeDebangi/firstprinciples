@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Find a target in a sorted list of different values that has been rotated, in O(log n). Goes from checking every position to a binary search that, at each step, finds which half is still sorted and checks whether the target lies within it.
 insight: "Cut a rotated sorted list anywhere and at least one half is plain sorted. If the target falls inside that half's first-to-last range, search there; otherwise it can only be in the other half."
 best: { time: "O(log n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: scan, name: "Check every position", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Sorted half", time: "O(log n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ Array](/dsa/find-minimum-in-rotated-sorted-array/) for the two runs.
 
 Compare each value with the target.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** **O(n)**.
 
@@ -48,8 +49,6 @@ Look at the middle. If `nums[lo] ≤ nums[mid]`, the left half is sorted; otherw
 you know its smallest and largest values (its two ends), so you can tell at once whether the target could be in it.
 Search that half if so, and the other half if not.
 
-<Viz client:visible approach="binary" />
-
 <Complexity time="O(log n)" space="O(1)">
 **Time.** Each step discards half: **O(log n)**.
 
@@ -60,10 +59,6 @@ Another way: first find the minimum's position with [the drop search](/dsa/find-
 do an ordinary binary search in whichever run could hold the target. Also O(log n), with two searches instead of one.
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

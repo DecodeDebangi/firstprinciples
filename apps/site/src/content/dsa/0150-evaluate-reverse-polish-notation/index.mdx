@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Work out the value of an arithmetic expression written in postfix, where each operator comes after its two numbers. Goes from repeatedly finding and collapsing the first operator, to one pass with a stack - push numbers, and let each operator combine the top two.
 insight: "In postfix, an operator always applies to the two most recent values not yet used, which is exactly the top of a stack. Push numbers; on an operator, pop two, combine, push the result."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: collapse, name: "Collapse, repeat", time: "O(n²)", space: "O(1)" }
+  - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ See [Stack patterns](/concepts/stack-patterns/), which evaluates postfix step by
 The first operator in the list always applies to the two tokens just before it. Work it out, replace the three tokens
 with the result, and repeat until one value is left.
 
-<Viz client:visible approach="collapse" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to `n / 2` operators, and each collapse scans from the left and shifts the rest of the list: **O(n²)**.
 
@@ -48,8 +49,6 @@ operator could simply be kept, most recent last.
 Read left to right. Push each number. For an operator, pop `b` (the top) and then `a`, and push `a op b`. The last value
 on the stack is the answer.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One O(1) push or pop-and-push per token: **O(n)**.
 
@@ -57,10 +56,6 @@ on the stack is the answer.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same expression:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -9,10 +9,12 @@ insight: "For one prefix, check each word's first letters and stop at the first 
 reads: [tries, trie-counts]
 best: { time: "O(n · p)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: trie, name: "Counting trie", time: "O(total letters)", space: "O(total letters)" }
+  - { id: check, name: "Check each word", time: "O(n · p)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ No. Building it reads every letter of every word; checking the first p letters o
 
 Insert every word into a trie that counts the words passing through each node, then walk the prefix and read the count.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(total letters)" space="O(total letters)">
 **Time.** Building reads every letter: **O(total letters)**; the walk is O(p).
 
@@ -46,8 +46,6 @@ Insert every word into a trie that counts the words passing through each node, t
 
 For each word, compare its first letters with the prefix, stopping at the first difference.
 
-<Viz client:visible approach="check" />
-
 <Complexity time="O(n · p)" space="O(1)">
 **Time.** At most p letters per word: **O(n · p)**.
 
@@ -55,10 +53,6 @@ For each word, compare its first letters with the prefix, stopping at the first 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting words that contain the prefix anywhere.** It must be at the start.
 - **Comparing the whole word.** Stop after p letters, or at the first difference.
 - **Building a trie for one prefix.** It's more work than it saves here.
-
-## Check yourself
-
-<Quiz client:visible title="Counting Words With a Given Prefix" questions={questions} />
 
 ## Related problems
 

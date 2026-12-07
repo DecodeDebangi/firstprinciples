@@ -9,10 +9,11 @@ insight: "Post-order reversed is: node first, then children right to left. That'
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Recursive", time: "O(n)", space: "O(h)" }
+  - { id: stack, name: "Mirrored, reversed", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ Build the order backwards. Write each node when popped, and push its children le
 
 Call the same function on each child, left to right, and write the node only after all of them.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -45,8 +44,6 @@ Call the same function on each child, left to right, and write the node only aft
 
 Pop a node, write it, and push its children left to right, so they come off right to left. That builds the exact reverse of post-order; reverse it at the end.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each node is pushed and popped once, plus one reversal: **O(n)**.
 
@@ -54,10 +51,6 @@ Pop a node, write it, and push its children left to right, so they come off righ
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart. They differ in where 
 - **Pushing the children right to left, as in pre-order.** Before the reversal, children must come off right to left, so push them left to right.
 - **Forgetting the final reversal.** The list is built backwards.
 - **Reading the list as a binary tree's.** Here a null ends a group of children.
-
-## Check yourself
-
-<Quiz client:visible title="N-ary Tree Postorder Traversal" questions={questions} />
 
 ## Related problems
 

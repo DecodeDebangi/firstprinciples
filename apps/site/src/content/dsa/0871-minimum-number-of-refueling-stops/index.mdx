@@ -9,10 +9,12 @@ insight: "Drive as far as the fuel allows, pushing every station passed into a m
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: dp, name: "Reach table", time: "O(n²)", space: "O(n)" }
+  - { id: heap, name: "Refuel in hindsight", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ No. Any station you've driven past could have been a stop, and what matters is o
 
 far[t] is the furthest you can get with exactly t stops. For each station in order, every plan that reaches it may stop there: far[t + 1] = max(far[t + 1], far[t] + fuel), going t downwards. The answer is the smallest t whose reach is the target.
 
-<Viz client:visible approach="dp" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each station updates up to n stop counts: **O(n²)**.
 
@@ -46,8 +46,6 @@ far[t] is the furthest you can get with exactly t stops. For each station in ord
 
 Keep a reach (how far the fuel gets you) and a max-heap of passed stations. Push every station within reach. If the reach is short of the target, pop the biggest and add its fuel, counting one stop. If the heap is empty first, return −1.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Each station is pushed and popped at most once: **O(n log n)**.
 
@@ -55,10 +53,6 @@ Keep a reach (how far the fuel gets you) and a max-heap of passed stations. Push
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Stopping at every station you can.** Fewer, bigger stops are better; decide only when you must.
 - **Picking the nearest passed station.** The biggest one extends the reach most.
 - **Forgetting stations at exactly the reach.** A station at the very position the fuel runs out is still reachable.
-
-## Check yourself
-
-<Quiz client:visible title="Minimum Number of Refueling Stops" questions={questions} />
 
 ## Related problems
 

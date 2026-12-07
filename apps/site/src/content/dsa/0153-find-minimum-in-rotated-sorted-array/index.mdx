@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: A sorted list of different values was rotated - its end moved to the front - and you must find its smallest value in O(log n). Goes from looking at every value to a binary search that asks, for the middle value, whether it belongs to the lower run that ends the list.
 insight: "A rotated sorted list is an upper run followed by a lower run, and every value of the lower run is at most the last value. \"Is nums[i] ≤ the last value?\" runs no…no, yes…yes, and the first yes is the minimum."
 best: { time: "O(log n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: scan, name: "Look at every value", time: "O(n)", space: "O(1)" }
+  - { id: binary, name: "Find the drop", time: "O(log n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ See [Binary search beyond sorted arrays](/concepts/binary-search-on-answers/): b
 
 Keep the smallest value seen.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** **O(n)**, looking at every value.
 
@@ -48,8 +49,6 @@ Call the last value `last`. Values in the upper run are bigger than `last`; valu
 are at most `last`. So "is `nums[i] ≤ last`?" is no, then yes, and the first yes is the start of the lower run: the
 minimum. Find it with the first-yes template.
 
-<Viz client:visible approach="binary" />
-
 <Complexity time="O(log n)" space="O(1)">
 **Time.** Each check halves the range: **O(log n)**.
 
@@ -57,10 +56,6 @@ minimum. Find it with the first-yes template.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

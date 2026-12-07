@@ -7,8 +7,12 @@ added: 2026-11-21
 summary: Find the cheapest route from the top-left to the bottom-right of a grid of costs, moving only right or down. Goes from plain recursion that re-solves the same cells, to a table where each cell is its own cost plus the cheaper of the cells above and to the left, to a single row.
 insight: "The cheapest route to a cell ends with a step from above or from the left, so its cost is the cell's own cost plus the cheaper of those two. Fill the grid row by row."
 best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: recursion, name: "Plain recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }
+  - { id: oneRow, name: "One row", time: "O(m · n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +37,6 @@ This is [Unique Paths](/dsa/unique-paths/) with costs: instead of adding the two
 `best(r, c)` is the cheapest cost to reach `(r, c)`: the cell's own cost plus the cheaper of `best` above and `best` to
 the left. The top row and left column have only one neighbour.
 
-<Viz client:visible approach="recursion" />
-
 <Complexity time="O(2^(m+n))" space="O(m + n)">
 **Time.** Each call makes up to two more, and cells are re-solved along every route through them: exponential, about
 **O(2^(m+n))**.
@@ -49,8 +51,6 @@ the left. The top row and left column have only one neighbour.
 Fill `dp[r][c]` row by row: the start is its own cost; other cells take the cheaper of the cell above and the cell to
 the left, treating a neighbour outside the grid as infinitely expensive (`∞`), then add their own cost.
 
-<Viz client:visible approach="table" />
-
 <Complexity time="O(m · n)" space="O(m · n)">
 **Time.** One `min` and one addition per cell: **O(m · n)**.
 
@@ -64,8 +64,6 @@ the left, treating a neighbour outside the grid as infinitely expensive (`∞`),
 Keep one row of best costs and update it left to right: `row[c]` still holds the value from above until it's
 overwritten, and `row[c − 1]` is already this row's value. The first cell of each row can only come from above.
 
-<Viz client:visible approach="oneRow" />
-
 <Complexity time="O(m · n)" space="O(n)">
 **Time.** **O(m · n)**, as before.
 
@@ -73,10 +71,6 @@ overwritten, and `row[c − 1]` is already this row's value. The first cell of e
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same grid:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -9,11 +9,12 @@ insight: "Recurse on pairs: two subtrees mirror each other when their tops match
 reads: [trees-from-scratch, tree-recursion, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: levels, name: "Each level", time: "O(n)", space: "O(w)" }
+  - { id: pairs, name: "Mirror pairs", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
-import { Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -35,8 +36,6 @@ Go level by level, writing down each node's value and marking every gap where a 
 mirror image, each level's list must be a palindrome (the same read backwards). The gaps matter: without them, two
 trees with the same values in different places would look alike.
 
-<Viz client:visible approach="levels" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Every node and every gap below a node is listed once: **O(n)**.
 
@@ -53,8 +52,6 @@ when both exist with equal values, the **outside** pair mirrors (left child of o
 the **inside** pair mirrors (right child of one with left child of the other). Start with the root's two children.
 This is "recurse on two nodes at once" from [Tree recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is compared once with its partner: **O(n)**, and it stops at the first mismatch.
 
@@ -64,10 +61,6 @@ This is "recurse on two nodes at once" from [Tree recursion](/concepts/tree-recu
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|
@@ -83,10 +76,6 @@ Both are O(n) time, so there's no growth chart: the difference is memory, a whol
   gaps are dropped, but it isn't symmetric.
 - **Checking only values, not shape.** One side having a node where the other has none must fail.
 - **Comparing the tree with itself, left to left.** That's [Same Tree](/dsa/same-tree/), which is always true here.
-
-## Check yourself
-
-<Quiz client:visible title="Symmetric Tree" questions={questions} />
 
 ## Related problems
 

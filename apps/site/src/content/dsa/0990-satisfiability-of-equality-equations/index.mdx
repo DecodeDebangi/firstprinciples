@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Given equations like a==b and b!=c between single-letter variables, decide whether numbers can be assigned so that all of them hold. Goes from searching a graph of the == equations for every !=, to union-find - join every == first, then check that no != connects two letters in the same group.
 insight: "Equality spreads: a==b and b==c force a==c. Union all the == pairs into groups first; the equations are impossible exactly when some x!=y has x and y in the same group."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: search, name: "Search each !=", time: "O(n²)", space: "O(1)" }
+  - { id: unionFind, name: "Union-find", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ equal, exactly the groups that [Union-find](/concepts/union-find/) builds.
 Draw an edge for every `==`. For each `x!=y`, search from `x`: if `y` can be reached, they're forced equal, and the
 equations are impossible.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each `!=` runs a search over up to all the `==` edges: O(n) each, **O(n²)** for `n` equations.
 
@@ -48,8 +49,6 @@ equations are impossible.
 First pass: `union(x, y)` for every `x==y`. Second pass: for every `x!=y`, if `find(x) = find(y)`, they're in one group
 and must be equal, so return false.
 
-<Viz client:visible approach="unionFind" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One union per `==` and two finds per `!=`, each almost O(1): **O(n)**.
 
@@ -57,10 +56,6 @@ and must be equal, so return false.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same equations:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

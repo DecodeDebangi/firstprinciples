@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Reverse only the nodes from position left to position right of a linked list, in one pass. Goes from copying the stretch's values and writing them back reversed to relinking in place, moving each next node to the front of the stretch.
 insight: "Stop at the node before the stretch. Then, right − left times, unhook the node after the stretch's first node and insert it at the front of the stretch."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: values, name: "Copy values", time: "O(n)", space: "O(right − left)" }
+  - { id: insertFront, name: "Move to front", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -27,8 +30,6 @@ For `3 → 8 → 5 → 1 → 9` with `left = 2` and `right = 4`, the result is `
 
 Read the values at positions `left` to `right` into a separate list, then walk the same nodes again, writing the
 values back from last to first.
-
-<Viz client:visible approach="values" />
 
 <Complexity time="O(n)" space="O(right − left)">
 **Time.** One walk to copy, one to write back: **O(n)**.
@@ -52,8 +53,6 @@ leave it alone and repeat `right − left` times:
 Each round, one more node jumps to the front, so the stretch reverses one node at a time while both ends stay
 connected.
 
-<Viz client:visible approach="insertFront" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Walking to `prev` and the `right − left` moves are each at most n steps: **O(n)**, in one pass.
 
@@ -63,10 +62,6 @@ connected.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

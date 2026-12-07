@@ -77,7 +77,7 @@ const stack: Approach<Input> = {
       const popped: number[] = [], two0 = two;
       while (st.length && a[st[st.length - 1]] < a[i]) { t.op(); const k = st.pop()!; popped.push(k); two = a[k]; twoAt = k; }
       st.push(i);
-      t.step({ ...q, line: popped.length ? 8 : 9, array: a, pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: frames(), stackTitle: "stack (top first)", vars: { "a[i]": a[i], two: fmt(two) },
+      t.step({ title: `Value ${a[i]}`, ...q, line: popped.length ? 8 : 9, array: a, pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: frames(), stackTitle: "stack (top first)", vars: { "a[i]": a[i], two: fmt(two) },
         message: `${two0 === -Infinity ? "" : `${a[i]} isn't below two (${two0}). `}${popped.length ? `${a[i]} is bigger than ${popped.map((k) => a[k]).join(" and ")} to its right, so it can be ${popped.length === 1 ? `its "3": pop it, and two becomes ${two}` : `their "3": pop them, and two becomes ${two}, the last and biggest popped`}. ` : ""}Push ${a[i]}.` });
     }
     t.step({ line: 10, array: a, tones: tones(), stack: frames(), stackTitle: "stack (top first)", vars: { two: fmt(two), answer: "false" }, done: "notfound",

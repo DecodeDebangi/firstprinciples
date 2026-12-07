@@ -9,10 +9,12 @@ insight: "Build a trie where each node is a whole folder name. A walk from the r
 reads: [tries]
 best: { time: "O(total length)", space: "O(total length)" }
 study: true
+view: focus
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n² · L)", space: "O(1) extra" }
+  - { id: trie, name: "Trie of folders", time: "O(total length)", space: "O(total length)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Whole folder names, not letters. Then "/pics" and "/picsold" are different nodes
 
 For each folder, check whether any other folder plus "/" starts it. Keep it if none does.
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n² · L)" space="O(1) extra">
 **Time.** n² pairs, each compared over up to L characters: **O(n² · L)**.
 
@@ -46,8 +46,6 @@ For each folder, check whether any other folder plus "/" starts it. Keep it if n
 
 Insert every folder as its list of names, marking where each listed folder ends. Then walk from the root: at a marked node, record its path and don't go further down; otherwise keep walking.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(total length)" space="O(total length)">
 **Time.** Each name is inserted once and visited at most once: **O(total length)**.
 
@@ -55,10 +53,6 @@ Insert every folder as its list of names, marking where each listed folder ends.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Checking "starts with" without the slash.** "/picsold" starts with "/pics" but isn't inside it.
 - **Splitting into letters instead of names.** Then /pics and /picsold share a path, the same mistake.
 - **Looking inside a listed folder.** Everything below it is a sub-folder, so stop there.
-
-## Check yourself
-
-<Quiz client:visible title="Remove Sub-Folders from the Filesystem" questions={questions} />
 
 ## Related problems
 

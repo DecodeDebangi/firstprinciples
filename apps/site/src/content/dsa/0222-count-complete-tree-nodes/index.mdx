@@ -9,10 +9,12 @@ insight: "If the all-left path and the all-right path from a node have the same 
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(log² n)", space: "O(log n)" }
 study: true
+view: focus
+tabs:
+  - { id: all, name: "Count every node", time: "O(n)", space: "O(log n)" }
+  - { id: fast, name: "Perfect subtrees", time: "O(log² n)", space: "O(log n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Perfect ones: when every level is full, a subtree with h levels holds exactly 1 
 
 Visit every node and add 1 for each. It works for any tree, and ignores the fact that this one is complete.
 
-<Viz client:visible approach="all" />
-
 <Complexity time="O(n)" space="O(log n)">
 **Time.** Every node is visited once: **O(n)**.
 
@@ -46,8 +46,6 @@ Visit every node and add 1 for each. It works for any tree, and ignores the fact
 
 At a node, count the nodes on the all-left path and on the all-right path. If they're equal, the subtree is perfect: return 2^h − 1. Otherwise count the node and ask both children. Of the two children, at least one is always perfect, so it returns right away.
 
-<Viz client:visible approach="fast" />
-
 <Complexity time="O(log² n)" space="O(log n)">
 **Time.** Only one node per level gets split, so there are about log n splits. Each one walks two paths of length about log n: **O(log² n)**.
 
@@ -55,10 +53,6 @@ At a node, count the nodes on the all-left path and on the all-right path. If th
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Comparing only the left path with the tree's height.** You need both edges of the same subtree; equal lengths are what prove there's no gap.
 - **Off by one in the formula.** With h counted in nodes, a perfect tree has 2^h − 1 nodes; a single leaf is h = 1 and 1 node.
 - **Expecting it to help on any tree.** The shortcut relies on completeness: in an ordinary tree, equal edges don't mean the middle is full.
-
-## Check yourself
-
-<Quiz client:visible title="Count Complete Tree Nodes" questions={questions} />
 
 ## Related problems
 

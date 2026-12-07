@@ -102,7 +102,7 @@ function keyed(ws: string[], t: T, keyOf: (w: string) => string, keyLine: number
         message: `No list for "${key}" yet: start one.` });
     }
     g.get(key)!.push(w);
-    t.step({ ...(fresh ? {} : ask), line: 7 + offset, array: ws, pointers: { w: i }, tones: { [i]: "found" }, map: mapView(title, g, key), vars: { w, key },
+    t.step({ title: `Place "${w}"`, ...(fresh ? {} : ask), line: 7 + offset, array: ws, pointers: { w: i }, tones: { [i]: "found" }, map: mapView(title, g, key), vars: { w, key },
       message: fresh ? `"${w}" goes in the new "${key}" list.` : `"${key}" is already there, so "${w}" joins ${g.get(key)!.slice(0, -1).map((x) => `"${x}"`).join(", ")}: one lookup, no comparing with other words.` });
   });
   t.step({ line: 8 + offset, array: ws, tones: allSettled(ws.length), map: mapView(title, g), vars: {}, done: "found",

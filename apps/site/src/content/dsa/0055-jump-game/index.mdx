@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Each value in a list is the longest jump you may make from that position. Starting at the first position, decide whether you can reach the last. Goes from marking every reachable position, to walking once while tracking the farthest position reachable so far.
 insight: "Every position up to the farthest reach is reachable, so walk forward extending that reach. You're stuck exactly when you stand beyond it; you've won as soon as it covers the last position."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: mark, name: "Mark reachable", time: "O(n²)", space: "O(n)" }
+  - { id: reach, name: "Farthest reach", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ Only how far. See [Greedy in practice](/concepts/greedy-in-practice/): keep the 
 Mark position 0. From each marked position, mark every position its jump can land on. The answer is whether the last
 position gets marked.
 
-<Viz client:visible approach="mark" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each position can mark up to `n` others: **O(n²)**.
 
@@ -48,8 +49,6 @@ says everything the marks do.
 Walk forward with `far`, the farthest reachable position. At each position `i ≤ far`, update
 `far = max(far, i + nums[i])`. If `i` ever passes `far`, you're stuck; if `far` reaches the last position, you're done.
 
-<Viz client:visible approach="reach" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass: **O(n)**.
 
@@ -57,10 +56,6 @@ Walk forward with `far`, the farthest reachable position. At each position `i �
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

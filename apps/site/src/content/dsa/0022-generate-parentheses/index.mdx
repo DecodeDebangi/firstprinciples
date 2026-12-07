@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: List every correctly matched string of n pairs of brackets. Goes from building all 4ⁿ bracket strings and checking each to backtracking that only ever adds a bracket that can still lead to a valid string.
 insight: "Add \"(\" while you have some left, and \")\" only while there's an unmatched \"(\". Then every string you finish is valid."
 best: { time: "O(4ⁿ / √n)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: all, name: "Build every string", time: "O(n · 4ⁿ)", space: "O(n) extra" }
+  - { id: rules, name: "Backtracking", time: "O(4ⁿ / √n)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -34,8 +37,6 @@ Every position is `(` or `)`, so list all 2^(2n) strings and check each one. The
 a **balance**: +1 for `(`, −1 for `)`. If it ever drops below 0, a `)` closed nothing. At the end it must be 0, or
 some `(` was never closed.
 
-<Viz client:visible approach="all" />
-
 <Complexity time="O(n · 4ⁿ)" space="O(n) extra">
 **Time.** There are 2^(2n) = 4ⁿ strings, and checking one walks up to 2n brackets: **O(n · 4ⁿ)**.
 
@@ -56,8 +57,6 @@ Those two rules are exactly what the balance check tested, applied **before** ea
 whole string. So every string that reaches length 2n is valid, and nothing needs checking at the end. The counts go
 into each call as arguments, so undoing is automatic: the caller still has its own copies.
 
-<Viz client:visible approach="rules" />
-
 <Complexity time="O(4ⁿ / √n)" space="O(n) extra">
 **Time.** The number of answers is the **n-th Catalan number**, Cₙ: 1, 2, 5, 14, 42, 132, … It grows roughly like
 4ⁿ / (n · √n). Every call lies on the way to at least one answer, and each answer has 2n calls above it, so there
@@ -71,10 +70,6 @@ string each time; with one shared list and an undo it's **O(n)** beyond the outp
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

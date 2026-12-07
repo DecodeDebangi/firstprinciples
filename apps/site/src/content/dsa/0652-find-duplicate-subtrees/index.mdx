@@ -9,10 +9,12 @@ insight: "A subtree is fully described by (left child's id, value, right child's
 reads: [trees-from-scratch, tree-recursion, serializing-trees]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: strings, name: "Write out in full", time: "O(n²)", space: "O(n²)" }
+  - { id: ids, name: "Subtree ids", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Give each subtree a short name built from its children's names and its value. Eq
 
 For each node, write its whole subtree out as text, including the empty children, and count how often each text appears. Report a node when its text appears the second time.
 
-<Viz client:visible approach="strings" />
-
 <Complexity time="O(n²)" space="O(n²)">
 **Time.** Each node writes out its whole subtree. On a chain the texts are n, n − 1, …, 1 nodes long: **O(n²)**.
 
@@ -46,8 +46,6 @@ For each node, write its whole subtree out as text, including the empty children
 
 Walk bottom-up. Each node's key is (left child's id, value, right child's id); look it up in a table to get the node's id, giving new keys the next number. Count each id, and report the node the second time its id turns up.
 
-<Viz client:visible approach="ids" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One table lookup per node: **O(n)**.
 
@@ -55,10 +53,6 @@ Walk bottom-up. Each node's key is (left child's id, value, right child's id); l
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Reporting a kind more than once.** Report it only when its count reaches exactly 2.
 - **Leaving the empty children out of the text.** Then different shapes can look the same, like a 2 with a left child 4 and a 2 with a right child 4.
 - **Walking top-down.** A node's id needs its children's ids first, so the walk must be bottom-up (post-order).
-
-## Check yourself
-
-<Quiz client:visible title="Find Duplicate Subtrees" questions={questions} />
 
 ## Related problems
 

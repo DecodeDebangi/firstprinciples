@@ -9,10 +9,12 @@ insight: "Dictionary order is a pre-order walk of a trie of digits, where x's ch
 reads: [tries, tree-traversals]
 best: { time: "O(n)", space: "O(1) extra" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Sort as text", time: "O(n log n · D)", space: "O(n · D)" }
+  - { id: walk, name: "Walk the digit trie", time: "O(n)", space: "O(1) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ A trie of digits. Under 1 sit 10 to 19, under each of those 100 to 199, and so o
 
 Turn every number into text and sort the texts.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n · D)" space="O(n · D)">
 **Time.** Sorting compares texts of up to D digits: **O(n log n · D)**.
 
@@ -46,8 +46,6 @@ Turn every number into text and sort the texts.
 
 Start at 1. After writing cur, go to its first child (cur × 10) if that's ≤ n. Otherwise move to the next sibling (cur + 1), first backing up (cur ÷ 10) while cur ends in 9 or cur + 1 would pass n.
 
-<Viz client:visible approach="walk" />
-
 <Complexity time="O(n)" space="O(1) extra">
 **Time.** Each move is a constant amount of work spread over the n numbers written: **O(n)**.
 
@@ -55,10 +53,6 @@ Start at 1. After writing cur, go to its first child (cur × 10) if that's ≤ n
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Going to cur + 1 when cur ends in 9.** 19 + 1 = 20 skips back up a level; back up first, then add 1.
 - **Forgetting the n limit.** cur × 10 and cur + 1 can pass n; only go where the number exists.
 - **Sorting the numbers' values.** That gives 1, 2, 3, …, not dictionary order.
-
-## Check yourself
-
-<Quiz client:visible title="Lexicographical Numbers" questions={questions} />
 
 ## Related problems
 

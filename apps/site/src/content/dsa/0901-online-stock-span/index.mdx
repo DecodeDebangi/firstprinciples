@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Prices arrive one day at a time, and for each one you report how many days in a row, ending today, had a price no higher than today's. Goes from counting back over every stored price to a stack of (price, span) pairs that answers in O(1) on average.
 insight: "Keep a stack of (price, span) pairs. A new price pops every pair that's no higher and adds their spans to its own, because those days are covered by today's span too."
 best: { time: "O(1) per call on average", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Count back", time: "O(n) per call, O(n²) for n calls", space: "O(n)" }
+  - { id: stack, name: "Monotonic stack", time: "O(1) per call on average", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ be forgotten, as long as today remembers how many days it covered.
 
 Store every price. For each call, walk back from today while prices are no higher, counting.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n) per call, O(n²) for n calls" space="O(n)">
 **Time.** If prices only rise, call `k` walks back over all `k` prices: `1 + 2 + … + n = n(n + 1)/2` reads for `n`
 calls, **O(n²)**, or O(n) for a single call.
@@ -52,8 +53,6 @@ stack. Storing the span with each price matters: the class never sees day number
 the days that were popped. [Monotonic stack patterns](/concepts/monotonic-stack-patterns/) shows the same idea with
 positions instead of pairs.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(1) per call on average" space="O(n)">
 **Time.** One call can pop many pairs, but every price is pushed once and popped at most once. So `n` calls do at most
 `n` pushes and `n` pops in total: **O(n)** for all of them, O(1) per call on average (amortised). A single call can
@@ -63,10 +62,6 @@ still take O(n) when it pops everything.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same calls. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time for n calls | Space | Idea |
 |---|---|---|---|

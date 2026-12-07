@@ -9,10 +9,13 @@ insight: "Bucket every value by floor(x / (t + 1)). Two values in one bucket alw
 reads: [sliding-window, ordered-sets]
 best: { time: "O(n)", space: "O(k)" }
 study: true
+view: focus
+tabs:
+  - { id: pairs, name: "Next k values", time: "O(n · k)", space: "O(1)" }
+  - { id: ordered, name: "Sorted window", time: "O(n log k)", space: "O(k)" }
+  - { id: buckets, name: "Buckets", time: "O(n)", space: "O(k)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -36,8 +39,6 @@ positions, so the window needs to be searchable by value: sorted, or grouped int
 
 Compare every value with each of the next `k`.
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n · k)" space="O(1)">
 **Time.** Up to `k` comparisons for each of the `n` values: **O(n · k)**, which is O(n²) when `k` is close to `n`.
 
@@ -54,8 +55,6 @@ each new `x`, find the smallest value at least `x − t`: if it exists and is at
 and remove the value that just fell out of the window. That lookup is the in-order successor search from [Binary search
 trees](/concepts/binary-search-trees/), and a [balanced tree](/concepts/balanced-trees/) keeps it O(log k).
 
-<Viz client:visible approach="ordered" />
-
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** A lookup, an insert and a removal per value, each O(log k): **O(n log k)**.
 
@@ -71,8 +70,6 @@ bucket always differ by at most `t`: a match. Otherwise a match can only be in t
 check those two. Each bucket holds at most one value from the window, because a second one would already have matched.
 Store buckets in a hash map and clear the bucket of the value leaving the window.
 
-<Viz client:visible approach="buckets" />
-
 <Complexity time="O(n)" space="O(k)">
 **Time.** Three map lookups, an insert and a removal per value: **O(n)**.
 
@@ -80,10 +77,6 @@ Store buckets in a hash map and clear the bucket of the value leaving the window
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -99,10 +92,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
   any two values still match.
 - **Forgetting negative numbers.** Use `floor`, so −1 goes in bucket −1 and not bucket 0 with the positives.
 - **Removing the wrong value.** The value leaving the window is `nums[i − k]`, once `i ≥ k`.
-
-## Check yourself
-
-<Quiz client:visible title="Contains Duplicate III" questions={questions} />
 
 ## Related problems
 

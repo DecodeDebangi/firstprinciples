@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Decide whether a string can be cut into a sequence of words from a given list (words may repeat). Goes from a recursion that tries every word the string starts with, re-checking the same endings again and again, to a table that records, for each prefix, whether it can be split.
 insight: "Let dp[i] say whether the first i letters can be split. dp[i] is true when some word ends at i and the letters before that word could be split."
 best: { time: "O(n · k · L)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: recurse, name: "Plain recursion", time: "O(2ⁿ) worst case", space: "O(n)" }
+  - { id: table, name: "Prefix table", time: "O(n · k · L)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -32,8 +35,6 @@ n below is the length of `s`, k the number of words and L the length of the long
 `canSplit(i)` asks whether `s` from position `i` onwards can be split. It tries every word that fits at `i` and
 recurses on what's left. Reaching the end of `s` means success.
 
-<Viz client:visible approach="recurse" />
-
 <Complexity time="O(2ⁿ) worst case" space="O(n)">
 **Time.** When many words overlap, like `a`, `aa` and `aaa` on `"aaaa…ab"`, each position branches several ways and
 the same endings are re-checked exponentially often: up to **O(2ⁿ)** calls.
@@ -51,8 +52,6 @@ position `i`, try every word `w` as the **last** piece: it must end exactly at `
 `dp[i − length(w)]`, must be splittable. This is the shape from [Designing a 1D DP](/concepts/one-dimensional-dp/):
 the choice is where the last word starts.
 
-<Viz client:visible approach="table" />
-
 <Complexity time="O(n · k · L)" space="O(n)">
 **Time.** For each of the n positions, try each of the k words, comparing up to L letters: **O(n · k · L)**.
 
@@ -63,10 +62,6 @@ a set, and only trying lengths that exist, cuts the checks down when the list is
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

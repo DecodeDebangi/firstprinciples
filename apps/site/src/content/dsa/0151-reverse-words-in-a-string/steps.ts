@@ -88,7 +88,7 @@ const inPlace: Approach<Input> = {
       while (r < n && a[r] !== " ") { t.op(); a[w] = a[r]; w++; r++; }
       for (let k = start; k < w; k++) kept[k] = "compare";
       const word = a.slice(start, w).join("");
-      t.step({ line: 15, array: view(), range: [start, w - 1], pointers: { w: Math.min(w, n - 1), ...(r < n ? { r } : {}) }, tones: { ...kept }, vars: { start, w, r },
+      t.step({ title: `Copy "${word}"`, line: 15, array: view(), range: [start, w - 1], pointers: { w: Math.min(w, n - 1), ...(r < n ? { r } : {}) }, tones: { ...kept }, vars: { start, w, r },
         message: `${start > 0 ? "Write one space, then copy" : "Copy"} the word "${word}" to positions ${start}..${w - 1}. It's still backwards.` });
       const rev = [...word].reverse().join("");
       const ask = !asked && rev !== word ? (asked = true, { ask: { q: `"${word}" sits at ${start}..${w - 1}. What does reversing it give?`, options: [`"${rev}"`, `"${word}"`], answer: 0 } }) : {};

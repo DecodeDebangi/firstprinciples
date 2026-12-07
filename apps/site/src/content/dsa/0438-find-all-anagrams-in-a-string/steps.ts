@@ -42,7 +42,7 @@ const recount: Approach<Input> = {
   run({ s, p }, t) {
     const a = [...s], m = p.length, need = countOf(p), res: number[] = [];
     t.op(m);
-    t.step({ line: 4, array: a, map: panel(new Map(), need), vars: { m },
+    t.step({ title: "Start", line: 4, array: a, map: panel(new Map(), need), vars: { m },
       message: `A rearrangement of "${p}" has exactly its letter counts. So for every window of ${m} letters, count its letters and compare all 26 counts with p's.` });
     let asked = false;
     for (let i = 0; i + m <= a.length; i++) {
@@ -77,7 +77,7 @@ const sliding: Approach<Input> = {
   run({ s, p }, t) {
     const a = [...s], m = p.length, need = countOf(p), have = countOf(s.slice(0, m)), res: number[] = [];
     t.op(2 * m);
-    t.step({ line: 5, array: a, range: [0, m - 1], map: panel(have, need), vars: { m },
+    t.step({ title: "Start", line: 5, array: a, range: [0, m - 1], map: panel(have, need), vars: { m },
       message: `Neighbouring windows share all but two letters. So count the first window once, then as it slides, take one away for the letter leaving and add one for the letter arriving.` });
     let asks = 0;
     for (let i = 0; i + m <= a.length; i++) {

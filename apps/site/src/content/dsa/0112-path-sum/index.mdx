@@ -9,12 +9,14 @@ insight: "Pass down how much is still needed. Each node subtracts its own value;
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: allPaths, name: "List every path", time: "O(n · h)", space: "O(n · h)" }
+  - { id: carry, name: "Pass remainder down", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -36,8 +38,6 @@ h below is the tree's height.
 Walk the tree, and each time you reach a leaf, save a copy of the path that led there. Then add up each saved path and
 compare with the target.
 
-<Viz client:visible approach="allPaths" />
-
 <Complexity time="O(n · h)" space="O(n · h)">
 **Time.** There can be up to about n / 2 leaves, each with a path of up to h nodes to copy and add up: **O(n · h)**,
 which is O(n²) for a long spine with a leaf hanging off each step.
@@ -54,8 +54,6 @@ Instead of carrying the whole path, carry one number: how much is still needed. 
 node subtracts its own value and hands what's left to its children. At a leaf, the path matches exactly when nothing
 is left. This is "pass information down" from [Tree recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="carry" />
-
 Because the number is an argument, each call has its own copy: nothing needs undoing when the search backs up to try
 the other child. And the search can stop the moment a leaf matches.
 
@@ -68,10 +66,6 @@ the other child. And the search can stop the moment a leaf matches.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|
@@ -87,10 +81,6 @@ Step through both side by side. Both share one clock that ticks once per operati
   down.
 - **Returning `true` for an empty tree when the target is 0.** There's no path at all.
 - **Treating a missing child as a leaf.** Only a node with **no** children ends a path.
-
-## Check yourself
-
-<Quiz client:visible title="Path Sum" questions={questions} />
 
 ## Related problems
 

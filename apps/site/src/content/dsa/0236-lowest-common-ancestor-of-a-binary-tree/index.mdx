@@ -9,11 +9,12 @@ insight: "Each call reports p, q, the answer, or nothing. The first node that he
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: paths, name: "Compare paths", time: "O(n)", space: "O(h)" }
+  - { id: onePass, name: "One pass", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
-import { Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -36,8 +37,6 @@ h below is the tree's height.
 A node's ancestors are exactly the nodes on its path from the root. So search for `p` and record its path, search
 again for `q`, then walk both paths together from the root: the last node they share is the answer.
 
-<Viz client:visible approach="paths" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each search can visit every node: two searches are **O(n)**, and comparing the paths is O(h).
 
@@ -58,8 +57,6 @@ Make each call report up what its subtree contains:
 The root's report is the answer. This is "return a signal" from [Tree recursion](/concepts/tree-recursion/), where
 the signal is a node.
 
-<Viz client:visible approach="onePass" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited at most once: **O(n)**.
 
@@ -70,10 +67,6 @@ doesn't change the O(n) bound.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|
@@ -90,10 +83,6 @@ paths.
 - **Using the BST shortcut on an ordinary tree.** Comparing values with the node's value only works in a binary search
   tree.
 - **Returning a value instead of the node.** The problem asks for the node itself.
-
-## Check yourself
-
-<Quiz client:visible title="Lowest Common Ancestor of a Binary Tree" questions={questions} />
 
 ## Related problems
 

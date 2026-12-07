@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: List every subset of a set of distinct numbers. Goes from doubling a list of subsets one number at a time to backtracking, where every call in the recursion tree is one subset.
 insight: "Every subset is a series of yes-or-no choices, one per number. Backtracking walks every series, and each call is one subset."
 best: { time: "O(n · 2ⁿ)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: iterative, name: "Copy and add", time: "O(n · 2ⁿ)", space: "O(n · 2ⁿ)" }
+  - { id: backtrack, name: "Backtracking", time: "O(n · 2ⁿ)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +34,6 @@ that big. The goal is to generate each subset once, with no duplicates and no wa
 Start with only the empty subset. For each number `x`, copy every subset you have so far and add `x` to the copy.
 The originals are the subsets without `x`, the copies are the ones with it, so the count doubles each time.
 
-<Viz client:visible approach="iterative" />
-
 <Complexity time="O(n · 2ⁿ)" space="O(n · 2ⁿ)">
 **Time.** There are 2ⁿ subsets and building each one copies up to `n` numbers: **O(n · 2ⁿ)**.
 
@@ -53,8 +54,6 @@ appearing. The tree below has one node per call; the note under each node is its
 
 If the input can repeat a value, this builds the same subset more than once. [Backtracking with rules](/concepts/backtracking-with-rules/) shows the one-line fix: sort, then skip equal values at the same depth.
 
-<Viz client:visible approach="backtrack" />
-
 <Complexity time="O(n · 2ⁿ)" space="O(n) extra">
 **Time.** One call per subset, 2ⁿ calls, and each copies a path of up to `n` items into the result: **O(n · 2ⁿ)**.
 
@@ -62,10 +61,6 @@ If the input can repeat a value, this builds the same subset more than once. [Ba
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

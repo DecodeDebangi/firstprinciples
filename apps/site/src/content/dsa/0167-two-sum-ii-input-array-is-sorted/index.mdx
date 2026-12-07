@@ -7,8 +7,12 @@ added: 2026-11-11
 summary: Find two numbers in a sorted list that add up to a target, using constant extra space. Goes from every pair, to binary-searching each partner, to two pointers squeezing in from the ends.
 insight: "The list is sorted, so start at both ends: a sum that's too small moves the left pointer right, too big moves the right one left."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: binary, name: "Binary search", time: "O(n log n)", space: "O(1)" }
+  - { id: pointers, name: "Two pointers", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ every other partner is smaller still. That one fact turns a search over pairs in
 
 Try every pair, exactly as in unsorted Two Sum.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n − 1)/2` pairs in the worst case: **O(n²)**.
 
@@ -46,8 +48,6 @@ Try every pair, exactly as in unsorted Two Sum.
 
 For each number, its partner must be `target − numbers[i]`, and it can only sit to the right. The list is sorted,
 so binary-search for it.
-
-<Viz client:visible approach="binary" />
 
 <Complexity time="O(n log n)" space="O(1)">
 **Time.** `n` searches, each **O(log n)**: **O(n log n)**.
@@ -62,8 +62,6 @@ so binary-search for it.
 Start `lo` at the smallest value and `hi` at the largest. Too small? Move `lo` right. Too big? Move `hi` left.
 Each comparison rules out one number for good, and the shelf of candidates shrinks by one.
 
-<Viz client:visible approach="pointers" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Every step moves `lo` or `hi` one place inward, so at most `n − 1` steps: **O(n)**.
 
@@ -71,10 +69,6 @@ Each comparison rules out one number for good, and the shelf of candidates shrin
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

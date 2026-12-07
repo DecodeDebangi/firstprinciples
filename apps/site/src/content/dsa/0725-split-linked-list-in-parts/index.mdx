@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Cut a linked list into k consecutive parts whose lengths differ by at most one, longer parts first, some possibly empty. Goes from copying node references into an array and cutting at the boundaries, to counting the list and cutting it in place as you walk.
 insight: "Count the list first. Then every part gets floor(n / k) nodes and the first n % k parts get one extra, so walk the list cutting after each part's last node."
 best: { time: "O(n + k)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: withArray, name: "Collect, then cut", time: "O(n + k)", space: "O(n)" }
+  - { id: countAndCut, name: "Cut while walking", time: "O(n + k)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +36,6 @@ is handed out one each to the first parts. For 6 nodes and 4 parts: `floor(6 / 4
 Copy a reference to every node into an array. That gives `n` and lets you jump straight to any position: part `i`
 starts at `nodes[start]`, and its last node `nodes[start + len − 1]` gets `next ← none`.
 
-<Viz client:visible approach="withArray" />
-
 <Complexity time="O(n + k)" space="O(n)">
 **Time.** One pass to fill the array, then `k` parts with O(1) work each: **O(n + k)**.
 
@@ -49,8 +50,6 @@ Walk once to count `n`. Then walk again from the head. For each part: record `cu
 nodes to its last node, then cut: remember the next node, set `next ← none`, and continue from the remembered node.
 Once the nodes run out, `curr` is `none`, and the remaining parts are recorded as `none`.
 
-<Viz client:visible approach="countAndCut" />
-
 <Complexity time="O(n + k)" space="O(1)">
 **Time.** Two walks of the list plus one step per part: **O(n + k)**.
 
@@ -58,10 +57,6 @@ Once the nodes run out, `curr` is `none`, and the remaining parts are recorded a
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

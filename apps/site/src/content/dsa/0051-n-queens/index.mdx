@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Find every way to place n chess queens on an n × n board so no two attack each other. Backtracking places one queen per row; the difference between the approaches is how fast a square is checked, scanning every queen above or looking up three sets.
 insight: "Go row by row, so rows never clash. Track used columns and both diagonals in sets (a diagonal is a fixed row − column or row + column), and each check is instant."
 best: { time: "O(n!)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: scan, name: "Check every queen", time: "O(n · n!)", space: "O(n) extra" }
+  - { id: sets, name: "Sets", time: "O(n!)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -36,8 +39,6 @@ To test a square, compare it with every queen already placed. Same column means 
 row and column differ by the same amount: on a diagonal running down to the right, `row − col` doesn't change, and
 on one running down to the left, `row + col` doesn't change.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n · n!)" space="O(n) extra">
 **Time.** Row 0 has n choices, row 1 at most n − 1 (one column is taken), row 2 at most n − 2, and so on, so there
 are at most about n! placements; pruning by diagonals cuts far more in practice. Each square tried is checked
@@ -55,8 +56,6 @@ Keep three sets: the columns in use, the `row − col` values in use and the `ro
 safe exactly when its column and both of its diagonal values are unused: three lookups. Placing a queen adds its
 three values, and picking it up removes them, just like the column list.
 
-<Viz client:visible approach="sets" />
-
 <Complexity time="O(n!)" space="O(n) extra">
 **Time.** The same calls as Approach 1, but every square now costs **O(1)** to check instead of up to n. Row 0 has
 n choices, row 1 fewer than n − 1 safe ones (the column and both diagonals rule some out), row 2 fewer still, so the
@@ -70,11 +69,6 @@ that's safe so far.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation, so the same search runs faster
-on the right.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Check per square |
 |---|---|---|---|

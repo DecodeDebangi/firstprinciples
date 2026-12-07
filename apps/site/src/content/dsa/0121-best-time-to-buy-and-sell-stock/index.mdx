@@ -7,8 +7,11 @@ added: 2026-11-11
 summary: Pick one day to buy and a later day to sell for the biggest profit. Goes from trying every pair of days to one pass that remembers the cheapest day so far.
 insight: "Walk the days once, remembering the cheapest price so far. Selling today earns today's price minus that cheapest price."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "Cheapest so far", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ past prices, you only need to remember their minimum.
 
 Pair every buy day with every later sell day and keep the best profit.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n − 1)/2` pairs: **O(n²)**.
 
@@ -47,8 +48,6 @@ Walk through the days once, keeping `cheapest`, the lowest price seen so far. Ea
 cheapest (a better buy day) or is a candidate sell day: profit `price − cheapest`. The shelf shows the window
 from the current buy day to today; it restarts whenever a cheaper day appears.
 
-<Viz client:visible approach="window" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One look at each day, each O(1): **O(n)**.
 
@@ -56,10 +55,6 @@ from the current buy day to today; it restarts whenever a cheaper day appears.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

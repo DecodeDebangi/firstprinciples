@@ -9,10 +9,12 @@ insight: "The finished tree's in-order walk is exactly the list's order. So buil
 reads: [trees-from-scratch, balanced-trees, linked-list-basics]
 best: { time: "O(n)", space: "O(log n)" }
 study: true
+view: focus
+tabs:
+  - { id: middle, name: "Find middle each time", time: "O(n log n)", space: "O(log n)" }
+  - { id: inorder, name: "In-order build", time: "O(n)", space: "O(log n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Yes, if you build in the order the list gives you values. In-order (left subtree
 
 As with a sorted array, make the middle value the root and build each half below it. To find a part's middle, walk a slow pointer one step and a fast pointer two steps until the fast one reaches the end.
 
-<Viz client:visible approach="middle" />
-
 <Complexity time="O(n log n)" space="O(log n)">
 **Time.** Each level of the recursion walks over the whole list again to find its middles: about n/2 steps per level, over log n levels: **O(n log n)**.
 
@@ -46,8 +46,6 @@ As with a sorted array, make the middle value the root and build each half below
 
 Count the list. Then build(lo, hi) builds positions lo to hi: it builds the left part first, then makes a node from the current list value and moves on, then builds the right part. By the time a node is made, the list has reached exactly its value.
 
-<Viz client:visible approach="inorder" />
-
 <Complexity time="O(n)" space="O(log n)">
 **Time.** One pass to count and one to build: **O(n)**.
 
@@ -55,10 +53,6 @@ Count the list. Then build(lo, hi) builds positions lo to hi: it builds the left
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Copying the list into an array.** It works, in O(n) extra memory; the in-order build needs none beyond the recursion.
 - **Making the node before building its left part.** Then the list isn't at the right value yet.
 - **Stopping the slow and fast walk at the list's real end.** Each part has its own end, which must be passed in.
-
-## Check yourself
-
-<Quiz client:visible title="Convert Sorted List to Binary Search Tree" questions={questions} />
 
 ## Related problems
 

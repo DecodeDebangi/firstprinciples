@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Build a first-in-first-out queue using only stacks. Goes from rearranging the whole stack at every push so the oldest value stays on top, to two stacks that pour values across only when the output side runs empty - O(1) per operation on average.
 insight: "Pouring one stack into another reverses its order, turning newest-on-top into oldest-on-top. Push into an in stack, pop from an out stack, and refill out only when it's empty: each value crosses once."
 best: { time: "O(1) amortised", space: "O(n)" }
+view: focus
+tabs:
+  - { id: eager, name: "Reorder each push", time: "O(n) per push", space: "O(n)" }
+  - { id: twoStacks, name: "Two stacks", time: "O(1) amortised", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ See [Stack patterns](/concepts/stack-patterns/), which walks through the two-sta
 Keep one stack in queue order, oldest on top. To push, move everything to a second stack, push the new value, and move
 everything back on top of it.
 
-<Viz client:visible approach="eager" />
-
 <Complexity time="O(n) per push" space="O(n)">
 **Time.** pop and peek are O(1), but each push moves all `n` values out and back: **O(n)** per push.
 
@@ -49,8 +50,6 @@ needed when the front is actually asked for.
 Push into an `in` stack. To pop or peek, use an `out` stack; if it's empty, pour all of `in` into it first, which
 reverses the order and puts the oldest value on top.
 
-<Viz client:visible approach="twoStacks" />
-
 <Complexity time="O(1) amortised" space="O(n)">
 **Time.** A single pour can move many values, but each value is pushed once, poured once and popped once. `n`
 operations cost O(n) in total, **O(1) amortised** per operation.
@@ -59,10 +58,6 @@ operations cost O(n) in total, **O(1) amortised** per operation.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same operations:
-
-<Compare client:visible />
 
 | Approach | push | pop / peek | Extra space |
 |---|---|---|---|

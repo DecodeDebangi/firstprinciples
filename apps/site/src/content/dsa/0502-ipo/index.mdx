@@ -9,10 +9,12 @@ insight: "Capital only grows, so once a project is affordable it stays affordabl
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan each round", time: "O(k · n)", space: "O(n)" }
+  - { id: heap, name: "Sort + heap", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ No. A bigger profit leaves you with more capital, which can only make more proje
 
 For each of the k rounds, look through every unused project for the largest profit among those you can afford, and add it.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(k · n)" space="O(n)">
 **Time.** Each round scans all n projects: **O(k · n)**.
 
@@ -46,8 +46,6 @@ For each of the k rounds, look through every unused project for the largest prof
 
 Sort projects by the capital they need. Before each round, move every project now affordable into a max-heap of profits. Pop the top and add it to your capital; if the heap is empty, stop.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting, then each project is pushed and popped at most once: **O(n log n + k log n)**.
 
@@ -55,10 +53,6 @@ Sort projects by the capital they need. Before each round, move every project no
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Taking the cheapest project.** Profit is what matters; cost only decides what's allowed.
 - **Re-adding projects to the heap each round.** Once affordable, a project stays in the heap until taken.
 - **Not stopping when nothing is affordable.** If the heap is empty, more rounds can't help.
-
-## Check yourself
-
-<Quiz client:visible title="IPO" questions={questions} />
 
 ## Related problems
 

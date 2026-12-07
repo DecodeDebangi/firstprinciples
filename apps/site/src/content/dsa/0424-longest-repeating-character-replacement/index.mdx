@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Change at most k letters of a string to make the longest possible run of one repeated letter, and return its length. Goes from extending from every start, to one window whose cost - its length minus the count of its most common letter - must stay within k.
 insight: "The cheapest way to make a window one letter is to keep its most common letter and change the others, so it needs length − (most common count) changes. Grow the window, and shrink it whenever that goes over k."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
+  - { id: window, name: "One window", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ Keep its most common letter and change everything else: `length − (count of th
 
 For each start, extend to the right, keeping letter counts and the biggest count, until the cost goes over `k`.
 
-<Viz client:visible approach="everyStart" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each start can scan to the end: **O(n²)**.
 
@@ -48,8 +49,6 @@ Grow the window one letter at a time, updating its count. While its cost (length
 is more than `k`, drop letters from the left. After each step, the window is fixable, so compare its length with the
 best.
 
-<Viz client:visible approach="window" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each letter enters and leaves once, and the largest of 26 counts is found in 26 steps: O(26 · n) = **O(n)**.
 
@@ -60,10 +59,6 @@ A well-known refinement keeps a running "largest count ever seen" instead of rec
 the window below its best length, which is all the answer needs, and drops the factor of 26.
 
 ## Comparing the approaches
-
-Both on the same string:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

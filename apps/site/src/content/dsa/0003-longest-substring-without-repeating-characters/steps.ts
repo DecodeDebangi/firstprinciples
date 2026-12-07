@@ -118,7 +118,7 @@ const jump: Approach<Input> = {
     const last = new Map<string, number>();
     let left = 0, best = 0, bi = 0, bj = -1;
     const map = (hl?: string) => ({ title: "last (letter → last index)", entries: [...last].map(([c, k]) => [c, String(k)] as [string, string]), highlight: hl });
-    t.step({ line: 3, array: a, pointers: { left }, vars: { left, best }, map: map(),
+    t.step({ title: "Start", line: 3, array: a, pointers: { left }, vars: { left, best }, map: map(),
       message: "Remember where each letter was last seen. On a repeat, jump left straight past the old copy instead of shrinking one step at a time." });
     for (let right = 0; right < a.length; right++) {
       const ch = a[right];

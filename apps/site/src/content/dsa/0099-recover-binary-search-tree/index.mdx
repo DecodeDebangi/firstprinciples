@@ -9,10 +9,12 @@ insight: "In order, a correct BST only goes up. The swap causes one or two drops
 reads: [trees-from-scratch, binary-search-trees, morris-traversal]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: sort, name: "Sort and compare", time: "O(n log n)", space: "O(n)" }
+  - { id: walk, name: "One in-order walk", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ In-order should only go up ([Binary search trees](/concepts/binary-search-trees/
 
 Read the values in order, sort a copy, and find the two positions where they differ. Swap the values at those two nodes.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting the values: **O(n log n)**.
 
@@ -46,8 +46,6 @@ Read the values in order, sort a copy, and find the two positions where they dif
 
 Walk in order, remembering the previous node. At each drop (previous > current), record the previous node as `first` if it's the first drop, and the current node as `second`. Swap their values at the end.
 
-<Viz client:visible approach="walk" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One walk: **O(n)**.
 
@@ -55,10 +53,6 @@ Walk in order, remembering the previous node. At each drop (previous > current),
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Stopping at the first drop.** When the swapped values aren't neighbours in order, the second culprit is at the second drop.
 - **Swapping nodes instead of values.** Only the values move; the shape stays.
 - **Taking the wrong side of a drop.** First drop: the bigger (earlier) value. Last drop: the smaller (later) value.
-
-## Check yourself
-
-<Quiz client:visible title="Recover Binary Search Tree" questions={questions} />
 
 ## Related problems
 

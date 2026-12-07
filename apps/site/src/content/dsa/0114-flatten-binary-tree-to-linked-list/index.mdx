@@ -9,10 +9,11 @@ insight: "A node's left subtree comes before its right subtree in pre-order, and
 reads: [trees-from-scratch, tree-recursion, tree-traversals]
 best: { time: "O(n)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: list, name: "Pre-order, relink", time: "O(n)", space: "O(n)" }
+  - { id: inPlace, name: "Splice in place", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ Right after its whole left subtree, which ends at the left subtree's rightmost n
 
 Collect the nodes in pre-order, then give each one no left child and the next node as its right child.
 
-<Viz client:visible approach="list" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One walk and one pass: **O(n)**.
 
@@ -45,8 +44,6 @@ Collect the nodes in pre-order, then give each one no left child and the next no
 
 Walk down the right pointers. At a node with a left subtree, find that subtree's rightmost node, hang the node's right subtree under it, then move the left subtree to the right.
 
-<Viz client:visible approach="inPlace" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each node is the current node once, and the rightmost searches never walk the same edge twice: **O(n)**.
 
@@ -54,10 +51,6 @@ Walk down the right pointers. At a node with a left subtree, find that subtree's
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart: the difference is the
 - **Forgetting to set left to none.** Every node in the result has no left child.
 - **Attaching the right subtree to the left child.** It belongs under the left subtree's rightmost node, its last node in pre-order.
 - **Losing the right subtree.** Save or attach it before overwriting node.right.
-
-## Check yourself
-
-<Quiz client:visible title="Flatten Binary Tree to Linked List" questions={questions} />
 
 ## Related problems
 

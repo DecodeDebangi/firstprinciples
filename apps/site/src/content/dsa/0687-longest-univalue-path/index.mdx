@@ -9,10 +9,12 @@ insight: "Each node returns its longest same-value arm going down, which only co
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: every, name: "Both arms everywhere", time: "O(n²)", space: "O(h)" }
+  - { id: once, name: "Return one arm", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The longest same-value arm going straight down from it. The parent can extend it
 
 For each node, measure how far its value continues down each side, and add the two.
 
-<Viz client:visible approach="every" />
-
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Arms are re-measured from every node above them: **O(n²)** for a chain of equal values.
 
@@ -46,8 +46,6 @@ For each node, measure how far its value continues down each side, and add the t
 
 Bottom-up, each node gets its children's arms, extends an arm by 1 only into a child with the same value (otherwise it's 0), records left + right as a candidate, and returns the longer arm.
 
-<Viz client:visible approach="once" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One visit per node: **O(n)**.
 
@@ -55,10 +53,6 @@ Bottom-up, each node gets its children's arms, extends an arm by 1 only into a c
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting nodes instead of edges.** A single node is a path of length 0.
 - **Returning both arms to the parent.** A path can't come up from both sides and continue.
 - **Extending into a child with a different value.** The arm resets to 0 there.
-
-## Check yourself
-
-<Quiz client:visible title="Longest Univalue Path" questions={questions} />
 
 ## Related problems
 

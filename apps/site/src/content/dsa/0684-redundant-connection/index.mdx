@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: A tree had one extra edge added, which created a loop. Given the edges in order, find the one to remove - the last edge that joins two nodes already connected. Goes from searching the graph before adding each edge, to union-find, where a failed union is the answer.
 insight: "Add the edges in order. The edge that closes the loop is the first one whose two ends are already connected, and union-find spots that in almost O(1): both ends have the same root."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: search, name: "Search each edge", time: "O(n²)", space: "O(n)" }
+  - { id: unionFind, name: "Union-find", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ that first loop-closing edge is also the last of the loop's edges in the list.
 Add the edges one by one. Before adding `u–v`, search the graph built so far from `u`; if `v` can be reached, this edge
 closes the loop.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each search can visit every node and edge added so far, O(n), and there are `n` edges: **O(n²)**.
 
@@ -51,8 +52,6 @@ date as edges arrive answers "connected?" without searching.
 Call `union(u, v)` for each edge in order. It returns false when `u` and `v` already have the same root, which means
 they were already connected: that edge is the answer.
 
-<Viz client:visible approach="unionFind" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** `n` unions, each almost O(1) with union by size and path compression: about **O(n)**.
 
@@ -60,10 +59,6 @@ they were already connected: that edge is the answer.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same edges:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

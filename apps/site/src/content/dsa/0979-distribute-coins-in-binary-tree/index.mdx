@@ -9,10 +9,12 @@ insight: "The coins crossing an edge are exactly the excess (or shortfall) of th
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: each, name: "Count below each edge", time: "O(n²)", space: "O(h)" }
+  - { id: once, name: "Report excess", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Exactly the subtree's excess: if the nodes below an edge hold 3 more coins than 
 
 For every node except the root, count the coins and nodes in its subtree from scratch; their difference crosses the edge above it.
 
-<Viz client:visible approach="each" />
-
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Each subtree is counted once per edge above it: **O(n²)** on a chain.
 
@@ -46,8 +46,6 @@ For every node except the root, count the coins and nodes in its subtree from sc
 
 Bottom-up, each node returns `coins + left excess + right excess − 1`. The size of each child's report is the moves across that child's edge.
 
-<Viz client:visible approach="once" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One visit per node: **O(n)**.
 
@@ -55,10 +53,6 @@ Bottom-up, each node returns `coins + left excess + right excess − 1`. The siz
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Ignoring negative excess.** A shortfall also costs moves: add the absolute value.
 - **Forgetting the coin a node keeps.** Subtract 1 for the node itself.
 - **Counting the root's report as moves.** The root has no edge above it; it always reports 0.
-
-## Check yourself
-
-<Quiz client:visible title="Distribute Coins in Binary Tree" questions={questions} />
 
 ## Related problems
 

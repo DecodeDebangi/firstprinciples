@@ -7,8 +7,11 @@ added: 2026-11-11
 summary: Decide whether a sentence reads the same backwards once you ignore case, spaces and punctuation. Goes from building a cleaned, reversed copy to two pointers that skip as they go.
 insight: "Put a pointer at each end. Skip anything that isn't a letter or digit, compare the two, and move both inward."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: reverse, name: "Clean and reverse", time: "O(n)", space: "O(n)" }
+  - { id: pointers, name: "Two pointers", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ Build the cleaned string, build its reverse, and compare them position by positi
 makes two new strings and compares every pair twice: position 1 with position n, and later position n with
 position 1.
 
-<Viz client:visible approach="reverse" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Cleaning reads `n` characters, reversing reads them again, and the comparison reads them a third
 time: about `3n` steps, **O(n)**.
@@ -50,8 +51,6 @@ Put `i` at the start and `j` at the end. If either sits on a space or a punctuat
 compare the two characters, ignoring case: a mismatch means `false`, a match moves both inward. When the
 pointers meet, every pair has matched.
 
-<Viz client:visible approach="pointers" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Every step moves `i` right or `j` left (or both), and they stop when they meet, so there are at most
 `n` steps, each O(1): **O(n)**. On a clean palindrome that's only `n/2` comparisons.
@@ -60,10 +59,6 @@ pointers meet, every pair has matched.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

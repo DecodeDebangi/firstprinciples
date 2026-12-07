@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Pick values from a row to get the biggest total, never picking two neighbours. Goes from a recursion that tries robbing or skipping every house, which repeats the same questions exponentially often, to a table filled left to right in one pass.
 insight: "Let dp[i] be the most from the first i + 1 houses. House i is either skipped (dp[i − 1]) or robbed (its value plus dp[i − 2])."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: recurse, name: "Plain recursion", time: "O(1.6ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -30,8 +33,6 @@ For `[3, 8, 2, 4, 7, 1]` the answer is **15**: rob the houses holding 8 and 7 (p
 Let `best(i)` be the most you can take from houses `i` to the end. House `i` is either skipped, giving `best(i + 1)`,
 or robbed, giving its money plus `best(i + 2)` (the next house must be skipped). Try both and keep the bigger.
 
-<Viz client:visible approach="recurse" />
-
 <Complexity time="O(1.6ⁿ)" space="O(n)">
 **Time.** Each call makes two more, one for i + 1 and one for i + 2, so the number of calls grows like the Fibonacci
 numbers: roughly **1.6ⁿ**. At n = 40 that's hundreds of millions of calls.
@@ -48,8 +49,6 @@ Turn it around: let `dp[i]` be the most from houses 0 to `i`. House `i` is eithe
 robbed, adding its money to `dp[i − 2]`. Each entry needs only the two before it, so fill the table from the left.
 This is the take-or-skip shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
-<Viz client:visible approach="table" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, O(1) work per house: **O(n)**.
 
@@ -60,10 +59,6 @@ This is the take-or-skip shape from [Designing a 1D DP](/concepts/one-dimensiona
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

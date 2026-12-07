@@ -28,7 +28,7 @@ const recompute: Approach<Input> = {
 `,
   run({ nums, k }, t) {
     let best = -Infinity;
-    t.step({ line: 2, array: nums, vars: { k }, message: `Every stretch of ${k} values is a window. Add each one up from scratch and keep the biggest total; dividing by ${k} at the end gives the average.` });
+    t.step({ title: "Start", line: 2, array: nums, vars: { k }, message: `Every stretch of ${k} values is a window. Add each one up from scratch and keep the biggest total; dividing by ${k} at the end gives the average.` });
     for (let s = 0; s + k <= nums.length; s++) {
       t.op(k);
       const total = nums.slice(s, s + k).reduce((a, b) => a + b, 0);

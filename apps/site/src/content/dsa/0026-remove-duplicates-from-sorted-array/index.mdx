@@ -7,8 +7,11 @@ added: 2026-11-19
 summary: In a sorted array, keep one copy of each value at the front, in place, and report how many distinct values there are. Goes from collecting the distinct values in a second list, to a read pointer and a write pointer that compare each value with the last one kept.
 insight: "In a sorted array, copies of a value sit next to each other, so a value is new exactly when it differs from the last one kept. Read every value, and write the new ones at a second index."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: withList, name: "Second list", time: "O(n)", space: "O(n)" }
+  - { id: twoPointers, name: "Read and write", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +34,6 @@ comparison.
 
 Walk the array, adding each value that differs from the last one in a second list. Then copy that list back.
 
-<Viz client:visible approach="withList" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to collect, one to copy back: **O(n)**.
 
@@ -48,8 +49,6 @@ into the front of `nums`.
 last kept value is `nums[w − 1]`; if `nums[r]` differs from it, it's new, so write it at `nums[w]` and move `w` on.
 This is the same move as [Remove Element](/dsa/remove-element/), with a different test for "keep".
 
-<Viz client:visible approach="twoPointers" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass, one comparison per value: **O(n)**.
 
@@ -57,10 +56,6 @@ This is the same move as [Remove Element](/dsa/remove-element/), with a differen
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same array:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

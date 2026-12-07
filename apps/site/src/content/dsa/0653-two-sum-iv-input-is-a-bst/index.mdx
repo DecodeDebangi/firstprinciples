@@ -9,10 +9,12 @@ insight: "An in-order read gives the values sorted, which turns it into the two-
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: search, name: "Search each partner", time: "O(n · h)", space: "O(h)" }
+  - { id: pointers, name: "List + two pointers", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ A sorted list, by reading it in order. Then it's [two pointers](/concepts/two-po
 
 For each value `x`, walk down from the root looking for `k − x`.
 
-<Viz client:visible approach="search" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each of the `n` nodes runs a search of up to `h` steps: **O(n · h)**.
 
@@ -46,8 +46,6 @@ For each value `x`, walk down from the root looking for `k − x`.
 
 Read the values in order into a sorted list. Start `lo` at the smallest and `hi` at the largest; if the sum is too small, move `lo` up; too big, move `hi` down.
 
-<Viz client:visible approach="pointers" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One read and one pass: **O(n)**.
 
@@ -55,10 +53,6 @@ Read the values in order into a sorted list. Start `lo` at the smallest and `hi`
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Using the same node twice.** For `k = 8` and a node 4, 4 + 4 doesn't count unless there are two 4s.
 - **Moving the wrong pointer.** Too small means the left value can't pair with anything: move `lo`.
 - **Forgetting that a hash set works too.** It's O(n) and doesn't need the BST order at all.
-
-## Check yourself
-
-<Quiz client:visible title="Two Sum IV - Input is a BST" questions={questions} />
 
 ## Related problems
 

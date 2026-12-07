@@ -9,10 +9,12 @@ insight: "Number positions as if the tree were full: the root is 0 and a node at
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(w)" }
 study: true
+view: focus
+tabs:
+  - { id: slots, name: "Fill in positions", time: "O(2^h)", space: "O(2^h)" }
+  - { id: numbers, name: "Number the positions", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Give every position a number, as in a full tree: then the gap is just a subtract
 
 Walk level by level, but keep a slot for every missing node too, so positions stay lined up. Trim empty slots from both ends and measure what's left.
 
-<Viz client:visible approach="slots" />
-
 <Complexity time="O(2^h)" space="O(2^h)">
 **Time.** Every level stores all its slots, real or not, and the number of slots doubles each level: up to **O(2^h)**, even for a tree with few nodes.
 
@@ -46,8 +46,6 @@ Walk level by level, but keep a slot for every missing node too, so positions st
 
 Queue each real node with its position: the root is 0, and a node at `i` puts its children at `2i` and `2i + 1`. For each level, the width is the last position minus the first, plus 1.
 
-<Viz client:visible approach="numbers" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each real node is queued once: **O(n)**.
 
@@ -55,10 +53,6 @@ Queue each real node with its position: the root is 0, and a node at `i` puts it
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting only the real nodes on a level.** The empty positions between them count too.
 - **Letting the numbers grow too large.** Positions double each level; renumber each level from its first position in languages with fixed-size integers.
 - **Measuring before trimming.** Empty slots outside the leftmost and rightmost nodes don't count.
-
-## Check yourself
-
-<Quiz client:visible title="Maximum Width of Binary Tree" questions={questions} />
 
 ## Related problems
 

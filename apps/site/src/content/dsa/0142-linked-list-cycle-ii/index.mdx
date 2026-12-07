@@ -7,8 +7,12 @@ added: 2026-11-16
 summary: Find the node where a linked list starts to loop, or return none if it ends. Goes from rewalking the list at every node, to remembering every node in a set, to fast and slow pointers followed by a second walk from the head.
 insight: "Let a fast and a slow pointer meet inside the loop. Then the head and the meeting point are the same distance from the loop's first node, so walking one pointer from each, one node at a time, brings them together exactly there."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: brute, name: "Rewalk from head", time: "O(n²)", space: "O(1)" }
+  - { id: hashSet, name: "A set of seen nodes", time: "O(n)", space: "O(n)" }
+  - { id: floyd, name: "Fast and slow", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -39,8 +43,6 @@ The loop's start is the first node you reach twice: everything before it is visi
 Walk the list with `curr`, counting steps. At every node, rewalk the nodes before it from the head. The first time
 `curr` matches one of them, it's the first node reached twice: the loop's start.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** At the k-th node, the rewalk checks up to k earlier nodes. Over n nodes that's about n² / 2 checks:
 **O(n²)**.
@@ -54,8 +56,6 @@ Walk the list with `curr`, counting steps. At every node, rewalk the nodes befor
 
 Remember every node you pass. The first node that's already in the set is the loop's start. Store the nodes
 themselves, not their values: two different nodes can hold the same number.
-
-<Viz client:visible approach="hashSet" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** Every node is visited once before the first repeat (or before `none`), and each set check is O(1) on
@@ -74,8 +74,6 @@ necessarily at its start.
 
 **Part 2:** put a new pointer `p` on the head, leave `slow` where they met, and move both one node at a time.
 They meet exactly at the loop's first node.
-
-<Viz client:visible approach="floyd" />
 
 ### Why part 2 lands on the start
 
@@ -102,10 +100,6 @@ start, at most n nodes. Together: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same list, one shared clock ticking once per check:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

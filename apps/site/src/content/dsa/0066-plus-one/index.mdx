@@ -7,8 +7,11 @@ added: 2026-11-11
 summary: Add one to a number stored as a list of digits. Goes from converting to a real number, to carrying from the right the way you would on paper.
 insight: "Do what you'd do on paper: add one to the last digit, and keep carrying left while 9s turn into 0s."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: convert, name: "Convert", time: "O(n)", space: "O(n)" }
+  - { id: carry, name: "Carry", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ Only as far as the run of **9s at the end**. A 9 becomes 0 and passes a carry le
 
 Turn the digits into an integer, add 1, and split the result back into digits.
 
-<Viz client:visible approach="convert" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Building the number is `n` steps, and splitting it back is about `n` more: **O(n)**. (Each step works on
 a big integer, so the true cost is higher than that; this is already the best case.)
@@ -50,8 +51,6 @@ amount of work, even when only the last digit changes.
 Do it on paper. Start at the last digit. If it's below 9, add 1 and stop. If it's 9, write 0 and carry left. If
 the carry runs off the front (all 9s), the number gets one digit longer: put a `1` in front.
 
-<Viz client:visible approach="carry" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** In the worst case, all 9s, every digit is visited once: **O(n)**. But in the usual case (the last digit
 isn't 9) it stops after **one** step: **O(1)**. Most inputs never come close to the worst case.
@@ -61,10 +60,6 @@ needs a new list one digit longer. That's O(n), but it's the output itself, not 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

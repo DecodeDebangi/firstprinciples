@@ -36,7 +36,7 @@ const withCopy: Approach<Input> = {
           ? (asked = true, { ask: { q: `old[0][1] = ${old[0][1]}. Where does it go?`, options: [`grid[1][${n - 1}]`, `grid[${n - 1}][1]`, "grid[1][0]"], answer: 0 } }) : {};
         g[tr][tc] = old[r][c];
         written[key(tr, tc)] = "settled";
-        t.step({ ...ask, line: 6, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...written, [key(tr, tc)]: "found" } },
+        t.step({ title: `Move ${old[r][c]}`, ...ask, line: 6, array: [], board: { rows: g.map((x) => [...x]), labels: true, tones: { ...written, [key(tr, tc)]: "found" } },
           grid: { title: "old (the copy)", rows: old, tones: { [key(r, c)]: "active" } }, vars: { r, c, "n - 1 - r": tc },
           message: `old[${r}][${c}] = ${old[r][c]} goes to grid[${c}][${n - 1} − ${r}] = grid[${tr}][${tc}]: row ${r} of the old grid is filling column ${tc}.` });
       }

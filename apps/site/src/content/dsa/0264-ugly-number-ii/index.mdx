@@ -9,10 +9,12 @@ insight: "Every such number after 1 is 2, 3 or 5 times a smaller one. So the seq
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: heap, name: "Min-heap", time: "O(n log n)", space: "O(n)" }
+  - { id: pointers, name: "Three pointers", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Each one is a smaller one times 2, 3 or 5. Taking the smallest not yet used and 
 
 Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2, 3 and 5 that haven't been seen.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** n pops and up to 3n pushes: **O(n log n)**.
 
@@ -46,8 +46,6 @@ Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2,
 
 Keep the list so far and three pointers. The candidates are list[i2] × 2, list[i3] × 3 and list[i5] × 5; append the smallest and advance every pointer whose candidate equals it.
 
-<Viz client:visible approach="pointers" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One step per number: **O(n)**.
 
@@ -55,10 +53,6 @@ Keep the list so far and three pointers. The candidates are list[i2] × 2, list[
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Testing every number for factors.** Ugly numbers thin out fast; generating them is far quicker.
 - **Advancing only one pointer on a tie.** 6 is 2 × 3 and 3 × 2; advance both, or 6 is added twice.
 - **Forgetting 1.** It's the first ugly number.
-
-## Check yourself
-
-<Quiz client:visible title="Ugly Number II" questions={questions} />
 
 ## Related problems
 

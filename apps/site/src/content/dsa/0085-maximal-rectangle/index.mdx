@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: In a grid of 0s and 1s, find the area of the largest rectangle made only of 1s. Goes from growing a rectangle upward from every corner to turning each row into a histogram and running the Largest Rectangle in Histogram stack on it.
 insight: "Stand on each row and count how many 1s stack straight up from it in each column. That's a histogram, and its largest rectangle is the best one sitting on that row."
 best: { time: "O(rows · cols)", space: "O(cols)" }
+view: focus
+tabs:
+  - { id: corners, name: "Every corner", time: "O(rows² · cols)", space: "O(rows · cols)" }
+  - { id: histograms, name: "Histograms", time: "O(rows · cols)", space: "O(cols)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ First record, for each cell, how many `1`s run left from it, ending at it: its w
 bottom-right corner of a rectangle and grow it upward one row at a time. The rectangle can only be as wide as the
 narrowest width it covers, so keep that minimum as you go.
 
-<Viz client:visible approach="corners" />
-
 <Complexity time="O(rows² · cols)" space="O(rows · cols)">
 **Time.** Each of the `rows · cols` corners can grow up through every row above it: **O(rows² · cols)**.
 
@@ -54,8 +55,6 @@ the one-pass stack from [Largest Rectangle in Histogram](/dsa/largest-rectangle-
 with heights rising, and each pop measures a rectangle. [Monotonic stack
 patterns](/concepts/monotonic-stack-patterns/) explains why that pass is O(n).
 
-<Viz client:visible approach="histograms" />
-
 <Complexity time="O(rows · cols)" space="O(cols)">
 **Time.** Each row updates `cols` heights and runs one stack pass that pushes and pops each bar once:
 **O(rows · cols)**.
@@ -64,10 +63,6 @@ patterns](/concepts/monotonic-stack-patterns/) explains why that pass is O(n).
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

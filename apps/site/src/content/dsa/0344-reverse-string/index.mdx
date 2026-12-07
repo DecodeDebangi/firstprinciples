@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Reverse a list of characters in place, using only O(1) extra memory. Goes from filling a reversed copy and copying it back, to swapping characters from both ends inwards.
 insight: "The first and last characters trade places, then the second and second-last, and so on to the middle. Two pointers and one swap per pair, no second array."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copy, name: "Copy", time: "O(n)", space: "O(n)" }
+  - { id: swap, name: "Swap ends", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -30,8 +33,6 @@ used to compare.
 
 Make a second array `rev` with `rev[i] = s[n − 1 − i]`, then copy it over `s`.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Two passes: **O(n)**.
 
@@ -46,8 +47,6 @@ trade places directly.
 Start `lo` at the first position and `hi` at the last. Swap `s[lo]` and `s[hi]`, then move both inwards, until they
 meet or cross. With an odd length, the middle character is its own mirror and stays put.
 
-<Viz client:visible approach="swap" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** `floor(n / 2)` swaps: **O(n)**.
 
@@ -58,10 +57,6 @@ A recursive version, "swap the ends, then reverse the inside", does the same swa
 [call stack](/concepts/recursion/) until the inside is done: O(n) memory for `n / 2` waiting calls.
 
 ## Comparing the approaches
-
-Both on the same characters:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

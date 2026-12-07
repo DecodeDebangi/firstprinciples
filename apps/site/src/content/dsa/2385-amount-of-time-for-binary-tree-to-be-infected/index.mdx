@@ -9,10 +9,12 @@ insight: "The answer is the distance from the start to the farthest node. Add pa
 reads: [trees-from-scratch, trees-as-graphs, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: paths, name: "Shared ancestor", time: "O(n · h)", space: "O(h)" }
+  - { id: bfs, name: "Parent links + BFS", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The distance from the start to the farthest node, counting edges in any directio
 
 Find the root-to-start path. For every node, find its root path and work out the distance through their shared part; the answer is the largest.
 
-<Viz client:visible approach="paths" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** One search from the root per node: **O(n · h)**.
 
@@ -46,8 +46,6 @@ Find the root-to-start path. For every node, find its root path and work out the
 
 Record every node's parent, then search breadth-first from the start over left, right and parent with a seen set, counting rings until none are left.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each node is handled once in each pass: **O(n)**.
 
@@ -55,10 +53,6 @@ Record every node's parent, then search breadth-first from the start over left, 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting the starting minute.** At minute 0 only the start is infected; count rings after it.
 - **Only spreading downward.** The infection goes up through parents too.
 - **Returning the number of nodes.** The answer is the number of rings, not how many nodes they hold.
-
-## Check yourself
-
-<Quiz client:visible title="Amount of Time for Binary Tree to Be Infected" questions={questions} />
 
 ## Related problems
 

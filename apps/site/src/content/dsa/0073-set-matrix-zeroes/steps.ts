@@ -98,7 +98,7 @@ const markLists: Approach<Input> = {
       }
       const ask = !asked && !rows.includes(r) && cols.length && n > cols.length
         ? (asked = true, { ask: { q: `Row ${r} isn't a zero row, and the zero columns are ${list(cols)}. Which of its cells become 0?`, options: [`Only those in columns ${list(cols)}`, "All of them", "None of them"], answer: 0 } }) : {};
-      t.step({ ...ask, line: 12, array: [], board: { rows: snap(g), labels: true, tones: { ...zeroTones(g, old), ...changed } }, vars: { r, "zero rows": list(rows), "zero columns": list(cols) },
+      t.step({ title: `Row ${r}`, ...ask, line: 12, array: [], board: { rows: snap(g), labels: true, tones: { ...zeroTones(g, old), ...changed } }, vars: { r, "zero rows": list(rows), "zero columns": list(cols) },
         message: rows.includes(r) ? `Row ${r} is a zero row: every cell becomes 0.` : cols.length ? `Row ${r} keeps its values except in the zero columns (${list(cols)}).` : `No zero columns, and row ${r} isn't a zero row: nothing changes.` });
     }
     t.step({ line: 12, array: [], board: { rows: g, labels: true, tones: zeroTones(g, old) }, vars: { "zero rows": list(rows), "zero columns": list(cols) }, done: "found",

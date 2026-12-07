@@ -73,7 +73,7 @@ const counting: Approach<Input> = {
     a.forEach((ch, i) => {
       t.op();
       counts.set(ch, (counts.get(ch) ?? 0) + 1);
-      t.step({ line: 4, array: a, pointers: { ch: i }, tones: { [i]: "active" }, map: panel(ch), vars: { pass: "count" },
+      t.step({ title: `Count '${ch}'`, line: 4, array: a, pointers: { ch: i }, tones: { [i]: "active" }, map: panel(ch), vars: { pass: "count" },
         message: `'${ch}': count is now ${counts.get(ch)}.` });
     });
     let asks = 0;

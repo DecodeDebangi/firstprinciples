@@ -7,8 +7,12 @@ added: 2026-11-12
 summary: For each position, multiply every other number, without using division. Goes from recomputing each product, to prefix and suffix tables, to a single output array and a running product.
 insight: "Each answer is the product of everything to its left times the product of everything to its right. Build both with running products."
 best: { time: "O(n)", space: "O(1) extra" }
+view: focus
+tabs:
+  - { id: brute, name: "Every product", time: "O(n²)", space: "O(1) extra" }
+  - { id: arrays, name: "Prefix + suffix", time: "O(n)", space: "O(n)" }
+  - { id: inplace, name: "One array", time: "O(n)", space: "O(1) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +35,6 @@ build in one pass each, the multiplication version of prefix sums.
 
 For each position, multiply all the other numbers from scratch.
 
-<Viz client:visible approach="brute" />
-
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** `n − 1` multiplications for each of `n` positions: **O(n²)**.
 
@@ -45,8 +47,6 @@ For each position, multiply all the other numbers from scratch.
 
 Build `left[i]`, the product of everything before `i`, from left to right, and `right[i]`, the product of
 everything after `i`, from right to left. Then `out[i] = left[i] × right[i]`. The grid shows the three rows filling.
-
-<Viz client:visible approach="arrays" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** Three passes of `n` steps: **O(n)**.
@@ -61,8 +61,6 @@ everything after `i`, from right to left. Then `out[i] = left[i] × right[i]`. T
 Write the left products directly into `out`. Then sweep from the right with a single number, `right`, the
 product of everything after `i`: multiply it into `out[i]`, then fold `nums[i]` into it.
 
-<Viz client:visible approach="inplace" />
-
 <Complexity time="O(n)" space="O(1) extra">
 **Time.** Two passes: **O(n)**.
 
@@ -70,10 +68,6 @@ product of everything after `i`: multiply it into `out[i]`, then fold `nums[i]` 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

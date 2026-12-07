@@ -9,10 +9,11 @@ insight: "Write a # for every missing child, and both the values and the shape s
 reads: [trees-from-scratch, serializing-trees, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: levels, name: "Level by level", time: "O(n)", space: "O(n)" }
+  - { id: preorder, name: "Pre-order", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -34,8 +35,6 @@ tree](/concepts/serializing-trees/) explains why.
 Write the tree breadth-first with `#` for missing children. Read it back with a queue: each node, in turn, takes the next
 two tokens as its children.
 
-<Viz client:visible approach="levels" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each node and marker is written once and read once: **O(n)**.
 
@@ -49,8 +48,6 @@ two tokens as its children.
 Write node, left, right, with `#` for missing children. Read it back with the same recursion: take a token; `#` means
 no node, otherwise make one and read its left subtree, then its right.
 
-<Viz client:visible approach="preorder" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass each way: **O(n)**.
 
@@ -58,10 +55,6 @@ no node, otherwise make one and read its left subtree, then its right.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Reading back needs |
 |---|---|---|---|
@@ -76,10 +69,6 @@ with trailing markers trimmed.
 - **Skipping the markers.** Then `[1, 2]` with 2 on the left and with 2 on the right write the same string.
 - **Splitting on the wrong character.** Negative numbers contain `-`, so separate tokens with `,`.
 - **Reading pre-order back with a shared index that isn't shared.** Every call must move the same "next token" forward.
-
-## Check yourself
-
-<Quiz client:visible title="Serialize and Deserialize Binary Tree" questions={questions} />
 
 ## Related problems
 

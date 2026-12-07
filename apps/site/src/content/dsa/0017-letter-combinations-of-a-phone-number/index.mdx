@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: List every string a digit sequence could spell on a phone keypad, where 2 is abc, 3 is def, and so on. Goes from growing a list of strings one digit at a time to backtracking, where each depth of the recursion picks the letter for one digit.
 insight: "Each digit is one choice from its key's letters, so the answers are every path through a tree whose depth is the number of digits."
 best: { time: "O(n · 4ⁿ)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: expand, name: "Grow the list", time: "O(n · 4ⁿ)", space: "O(n · 4ⁿ)" }
+  - { id: backtrack, name: "Backtracking", time: "O(n · 4ⁿ)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +36,6 @@ the size of the output. Both approaches below reach it. The difference is how mu
 Start with a list holding one empty string. For each digit, build a new list: every string so far, extended by
 every letter on that digit's key.
 
-<Viz client:visible approach="expand" />
-
 <Complexity time="O(n · 4ⁿ)" space="O(n · 4ⁿ)">
 **Time.** The last round builds up to 4ⁿ strings of length n. Each earlier round is at most a quarter the size of
 the next, so together they add less than a third more: **O(n · 4ⁿ)**.
@@ -52,8 +53,6 @@ prefix before all its extensions are built.
 Each call is responsible for one digit. It tries each letter on that digit's key: add it to the path, recurse to
 the next digit, then remove it. When every digit has a letter, the path is an answer.
 
-<Viz client:visible approach="backtrack" />
-
 Unlike most backtracking problems, the choices change with depth: depth 0 chooses from the first digit's letters,
 depth 1 from the second's. There's nothing to prune, because every path is a valid answer.
 
@@ -68,10 +67,6 @@ letter, say) is one `if` before the recursive call.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

@@ -9,10 +9,11 @@ insight: "Read every level left to right with a queue. On odd levels, put the k-
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(w)" }
 study: true
+view: focus
+tabs:
+  - { id: reverse, name: "Reverse odd levels", time: "O(n)", space: "O(w)" }
+  - { id: place, name: "Place at right end", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ No. Walk every level left to right as in [level order](/dsa/binary-tree-level-or
 
 Collect each level left to right, then reverse the odd-numbered ones before adding them.
 
-<Viz client:visible approach="reverse" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is handled once, plus one reversal pass over the odd levels: **O(n)**.
 
@@ -45,8 +44,6 @@ Collect each level left to right, then reverse the odd-numbered ones before addi
 
 Make each level an array of its size. The k-th node taken goes to slot k on left-to-right levels and slot size − 1 − k on the others.
 
-<Viz client:visible approach="place" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node is handled once: **O(n)**.
 
@@ -54,10 +51,6 @@ Make each level an array of its size. The k-th node taken goes to slot k on left
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both handle every node once, so there's no growth chart: the second approach jus
 - **Changing which child is queued first.** That scrambles the next level; keep queueing left then right.
 - **Starting right to left.** The first level (the root) is left to right.
 - **Reversing on even levels.** Count levels from 0: reverse levels 1, 3, 5, …
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Zigzag Level Order Traversal" questions={questions} />
 
 ## Related problems
 

@@ -9,10 +9,12 @@ insight: "Give every trie node the total value of the keys that pass through it.
 reads: [tries, trie-counts]
 best: { time: "O(L) per operation", space: "O(total letters)" }
 study: true
+view: focus
+tabs:
+  - { id: map, name: "Scan the map", time: "O(n · L) per sum", space: "O(total letters)" }
+  - { id: trie, name: "Trie with totals", time: "O(L) per operation", space: "O(total letters)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -35,8 +37,6 @@ Its own total. If every trie node holds the total value of the keys passing thro
 
 Keep each key's value in a map. For a sum, look at every key and add up the values of those that start with the prefix.
 
-<Viz client:visible approach="map" />
-
 <Complexity time="O(n · L) per sum" space="O(total letters)">
 **Time.** Each sum checks all n keys, comparing up to L letters each: **O(n · L)**. Inserts are O(L).
 
@@ -49,8 +49,6 @@ Keep each key's value in a map. For a sum, look at every key and add up the valu
 
 Each trie node keeps the total of all keys through it. Insert walks the key's path adding the change in its value (the new value minus the old one, if it was stored). Sum walks the prefix and returns the total there.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(L) per operation" space="O(total letters)">
 **Time.** Both operations walk one key's letters: **O(L)**.
 
@@ -58,10 +56,6 @@ Each trie node keeps the total of all keys through it. Insert walks the key's pa
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -75,10 +69,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Adding the new value on a replace.** The old value is already in every total on the path; add val − old, or it's counted twice.
 - **Forgetting the map of current values.** Without it you can't know the old value to subtract.
 - **Returning a total for a prefix that isn't in the trie.** If the walk falls off, the answer is 0.
-
-## Check yourself
-
-<Quiz client:visible title="Map Sum Pairs" questions={questions} />
 
 ## Related problems
 

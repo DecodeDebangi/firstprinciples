@@ -9,10 +9,12 @@ insight: "An in-order walk of a BST visits the values in sorted order, and in a 
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: pairs, name: "Compare every pair", time: "O(n²)", space: "O(n)" }
+  - { id: inorder, name: "In-order neighbours", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Next to each other. If a value sat between them, it would be closer to both. A B
 
 Collect the values and compare every pair, keeping the smallest gap. It ignores that the tree is sorted.
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** n(n − 1)/2 pairs: **O(n²)**.
 
@@ -46,8 +46,6 @@ Collect the values and compare every pair, keeping the smallest gap. It ignores 
 
 Walk the tree in order, remembering the previous value. Each new value's gap to the previous one is a candidate.
 
-<Viz client:visible approach="inorder" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -55,10 +53,6 @@ Walk the tree in order, remembering the previous value. Each new value's gap to 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Comparing each node only with its children.** The closest value to a node can be far away in the tree, like a node and the smallest value of its right subtree.
 - **Forgetting the previous value between calls.** It must carry across the whole walk, not reset in each call.
 - **Using abs() and comparing in the wrong order.** In order, each value is bigger than the previous one, so node.val − prev is never negative.
-
-## Check yourself
-
-<Quiz client:visible title="Minimum Absolute Difference in BST" questions={questions} />
 
 ## Related problems
 

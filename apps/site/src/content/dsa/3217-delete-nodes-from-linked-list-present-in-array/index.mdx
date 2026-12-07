@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Delete every node of a linked list whose value appears in an array, and return the list. Goes from reading through the whole array for every node, to putting the array in a hash set first so each check is one lookup.
 insight: "Turn the array into a hash set, so 'should this node go?' is O(1). Then do the usual unlinking walk with a dummy node in front, in case the head goes too."
 best: { time: "O(n + m)", space: "O(m)" }
+view: focus
+tabs:
+  - { id: scan, name: "Scan nums each time", time: "O(n · m)", space: "O(1)" }
+  - { id: withSet, name: "Set of nums", time: "O(n + m)", space: "O(m)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ with a [dummy node](/concepts/dummy-head/) in front. What changes the cost is ho
 
 For each node, read through `nums` to see whether its value is there.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** For each of the `n` nodes, the check reads up to `m` values of `nums`: **O(n · m)**. With 100,000 of each,
 that's 10 billion checks.
@@ -49,8 +50,6 @@ Put every value of `nums` into a [hash set](/concepts/how-hash-maps-work/) once.
 O(1) lookup. The walk itself is unchanged: `curr` starts on the dummy and looks at `curr.next`. If it must go, point
 `curr.next` past it and stay put; otherwise move on.
 
-<Viz client:visible approach="withSet" />
-
 <Complexity time="O(n + m)" space="O(m)">
 **Time.** Building the set is `m` adds, and the walk is `n` checks, each O(1) on average: **O(n + m)**.
 
@@ -58,10 +57,6 @@ O(1) lookup. The walk itself is unchanged: `curr` starts on the dummy and looks 
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

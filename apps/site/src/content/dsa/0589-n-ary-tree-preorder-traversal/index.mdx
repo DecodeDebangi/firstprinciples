@@ -9,10 +9,11 @@ insight: "Pre-order is the same with many children as with two: write the node, 
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: recursive, name: "Recursive", time: "O(n)", space: "O(h)" }
+  - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ Only the loop: instead of visiting left then right, visit each child in turn. Wi
 
 Write the node, then call the same function on each child, left to right.
 
-<Viz client:visible approach="recursive" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -45,8 +44,6 @@ Write the node, then call the same function on each child, left to right.
 
 Keep a stack of nodes to visit. Pop one, write it, and push its children from right to left, so the leftmost child is on top and comes next.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each node is pushed and popped once: **O(n)**.
 
@@ -54,10 +51,6 @@ Keep a stack of nodes to visit. Pop one, write it, and push its children from ri
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart. They differ in where 
 - **Pushing the children left to right.** The rightmost would then be popped first, and the order would come out mirrored.
 - **Writing a node after its children.** That's post-order.
 - **Reading the list as a binary tree's.** Here a null ends a group of children; it doesn't mark one missing child.
-
-## Check yourself
-
-<Quiz client:visible title="N-ary Tree Preorder Traversal" questions={questions} />
 
 ## Related problems
 

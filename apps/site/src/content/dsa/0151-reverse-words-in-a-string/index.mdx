@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Reverse the order of the words in a string, with exactly one space between them and none at the ends, however messy the spacing was. Goes from splitting into a list of words, reversing it and joining, to doing it inside the character list itself - reverse everything, then reverse each word back.
 insight: "Reversing the whole string puts the words in the right order but spells each one backwards. Reversing each word again fixes the spelling, and copying with a write pointer squeezes out the extra spaces."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: splitJoin, name: "Split and join", time: "O(n)", space: "O(n)" }
+  - { id: inPlace, name: "In place", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -29,8 +32,6 @@ See [Reading text apart](/concepts/reading-text-apart/) for splitting text into 
 Split into words, skipping every run of spaces, so the messy spacing disappears. Reverse the list by swapping from both
 ends, then join with one space between.
 
-<Viz client:visible approach="splitJoin" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Splitting reads each character once, reversing the list is O(number of words), and joining writes each
 character once: **O(n)**.
@@ -48,8 +49,6 @@ each is spelled backwards. Then walk with a read pointer `r` and a write pointer
 place](/concepts/rewriting-arrays-in-place/)): skip spaces, write one space before every word except the first, copy
 the word to `w`, and reverse it back. The answer is the first `w` characters.
 
-<Viz client:visible approach="inPlace" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Every character is reversed twice and copied at most once: **O(n)**.
 
@@ -58,10 +57,6 @@ be changed, you'd first copy into a list, which is O(n).
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same string:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

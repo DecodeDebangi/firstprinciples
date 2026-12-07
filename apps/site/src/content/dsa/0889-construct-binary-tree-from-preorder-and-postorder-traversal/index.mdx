@@ -9,10 +9,12 @@ insight: "In pre-order the value after a root is its left child; in post-order a
 reads: [trees-from-scratch, trees-from-traversals, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan for each root", time: "O(n²)", space: "O(n)" }
+  - { id: map, name: "Position map", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The value after a root in pre-order is its left child, and in post-order that ch
 
 Take the next root, then scan the other list's current range to find where it splits.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each scan can run across its whole range. On a tree that leans one way the ranges shrink by one each time:
 n + (n − 1) + … + 1, **O(n²)**.
@@ -47,8 +47,6 @@ n + (n − 1) + … + 1, **O(n²)**.
 
 Record every value's position once, in a map. Then each root's split point is a single lookup.
 
-<Viz client:visible approach="map" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Building the map is O(n), and each of the `n` nodes costs O(1): **O(n)**.
 
@@ -56,10 +54,6 @@ Record every value's position once, in a map. Then each root's split point is a 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -73,10 +67,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Copying sub-lists for each call.** Pass ranges (`lo`, `hi`) and one shared position for the next root instead.
 - **Off-by-one ranges.** The root itself belongs to neither subtree.
 - **Building the subtrees in the wrong order.** The next root must come from the side the list reaches next.
-
-## Check yourself
-
-<Quiz client:visible title="Construct Binary Tree from Preorder and Postorder Traversal" questions={questions} />
 
 ## Related problems
 

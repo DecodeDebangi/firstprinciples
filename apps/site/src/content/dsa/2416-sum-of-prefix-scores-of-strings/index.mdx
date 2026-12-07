@@ -9,10 +9,12 @@ insight: "A trie node's count is how many words start with the letters on its pa
 reads: [tries, trie-counts]
 best: { time: "O(total letters)", space: "O(total letters)" }
 study: true
+view: focus
+tabs:
+  - { id: map, name: "Map of prefixes", time: "O(Σ L²)", space: "O(Σ L²)" }
+  - { id: trie, name: "Counting trie", time: "O(total letters)", space: "O(total letters)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ In a trie that counts: each node's count is exactly that number for the prefix s
 
 For every word, copy out each of its prefixes and count it in a map. Then, for every word, look up each of its prefixes and add the counts.
 
-<Viz client:visible approach="map" />
-
 <Complexity time="O(Σ L²)" space="O(Σ L²)">
 **Time.** A word of length L has L prefixes of lengths 1 to L, and copying them costs about L²/2 letters: **O(Σ L²)** over all words.
 
@@ -46,8 +46,6 @@ For every word, copy out each of its prefixes and count it in a map. Then, for e
 
 Insert every word, adding 1 to each node on its path. Then walk each word's path again, adding up the counts.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(total letters)" space="O(total letters)">
 **Time.** Each word is walked twice, one step per letter: **O(total letters)**.
 
@@ -55,10 +53,6 @@ Insert every word, adding 1 to each node on its path. Then walk each word's path
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Counting each prefix once per word, not once per occurrence.** A word that appears twice counts twice; the trie handles it with no special case.
 - **Scoring while inserting.** A word's score depends on words inserted later; insert everything first.
 - **Using the end-of-word marks.** The score counts words that start with the prefix, which is the pass-through count, not whether a word ends there.
-
-## Check yourself
-
-<Quiz client:visible title="Sum of Prefix Scores of Strings" questions={questions} />
 
 ## Related problems
 

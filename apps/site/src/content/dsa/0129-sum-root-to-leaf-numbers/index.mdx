@@ -9,10 +9,12 @@ insight: "Pass the number spelled so far down to each child, which appends its d
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: collect, name: "Collect paths", time: "O(n · h)", space: "O(n · h)" }
+  - { id: carry, name: "Carry the number", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Only the number spelled above it. Appending a digit is `num · 10 + digit`, so t
 
 Collect every root-to-leaf path as a list of digits, copying the list at each step down. Then read each list as a number and add them up.
 
-<Viz client:visible approach="collect" />
-
 <Complexity time="O(n · h)" space="O(n · h)">
 **Time.** Copying the path at every node, then reading each path again: **O(n · h)**.
 
@@ -46,8 +46,6 @@ Collect every root-to-leaf path as a list of digits, copying the list at each st
 
 Pass the number so far down to each child. A child computes `num · 10 + its digit`; a leaf returns that number; a parent returns the sum of what its two children return.
 
-<Viz client:visible approach="carry" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One visit per node, O(1) each: **O(n)**.
 
@@ -55,10 +53,6 @@ Pass the number so far down to each child. A child computes `num · 10 + its dig
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Adding a digit instead of appending it.** Going down a level shifts the number: multiply by 10 first.
 - **Counting a node with one child as a leaf.** Only nodes with no children end a number.
 - **Returning 0 for a missing child and adding it at a leaf twice.** Return the number only at real leaves.
-
-## Check yourself
-
-<Quiz client:visible title="Sum Root to Leaf Numbers" questions={questions} />
 
 ## Related problems
 

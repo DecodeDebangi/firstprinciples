@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: Merge one sorted array into another that has empty room at its end. Goes from copying in and re-sorting to filling from the back with three pointers, in place.
 insight: "The free room is at the end, so fill from the back: compare the two largest values left and place the bigger one last."
 best: { time: "O(m + n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: sort, name: "Copy, then sort", time: "O((m + n) log(m + n))", space: "O(1)*" }
+  - { id: back, name: "From the back", time: "O(m + n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +35,6 @@ Merging from the front would overwrite `nums1`'s own values before they're place
 
 Drop `nums2` into the empty slots and sort the whole array.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O((m + n) log(m + n))" space="O(1)*">
 **Time.** The copy is O(n); sorting `m + n` values dominates: **O((m + n) log(m + n))**.
 
@@ -49,8 +50,6 @@ Keep `i` at the last real value of `nums1`, `j` at the last value of `nums2`, an
 larger of `nums1[i]` and `nums2[j]` into slot `k`, then step those pointers left. When `nums2` runs out, whatever
 is left of `nums1` is already in place.
 
-<Viz client:visible approach="back" />
-
 <Complexity time="O(m + n)" space="O(1)">
 **Time.** Each step fills one slot: at most `m + n` steps, **O(m + n)**.
 
@@ -59,10 +58,6 @@ unread value is ever overwritten.
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

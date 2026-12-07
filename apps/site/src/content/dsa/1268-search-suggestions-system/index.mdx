@@ -9,10 +9,13 @@ insight: "Sorted, the products that start with a prefix sit in one block, beginn
 reads: [tries, trie-counts, binary-search-invariants]
 best: { time: "O(n log n + L · log n · L)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan products", time: "O(n log n + L · n · L)", space: "O(n)" }
+  - { id: binary, name: "Binary search", time: "O(n log n + L · log n · L)", space: "O(n)" }
+  - { id: trie, name: "Trie with top three", time: "O(n log n + total letters)", space: "O(total letters)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +35,6 @@ Together, in one block, starting exactly where the prefix itself would be insert
 
 Sort the products so matches come out in alphabetical order. For each prefix of the word, check every product and keep the first three that start with it.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n log n + L · n · L)" space="O(n)">
 **Time.** Sorting is O(n log n) comparisons. Then each of the L typed prefixes checks all n products, comparing up to L letters: **O(L · n · L)**.
 
@@ -45,8 +46,6 @@ Sort the products so matches come out in alphabetical order. For each prefix of 
 ## Approach 2: Sort, then binary search to each prefix (optimal)
 
 Sort the products. For each prefix, binary search for the first position whose product is ≥ the prefix. The products starting with the prefix begin there, so check at most the next three.
-
-<Viz client:visible approach="binary" />
 
 <Complexity time="O(n log n + L · log n · L)" space="O(n)">
 **Time.** After sorting, each prefix costs a binary search of log n comparisons of up to L letters, plus three checks: **O(L · log n · L)**.
@@ -60,8 +59,6 @@ Insert the sorted products into a trie, and give every node a short list: the fi
 it. Because the products arrive sorted, each list fills with the smallest ones. Then typing a letter is one step: move
 to that child and read its list.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(n log n + total letters)" space="O(total letters)">
 **Time.** Sorting, then one step per stored letter to build. After that, each typed letter is **O(1)**.
 
@@ -72,10 +69,6 @@ problem, building the trie costs more than it saves, so the binary search is the
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -90,10 +83,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Not sorting first.** Without it, the first three matches found aren't the three smallest.
 - **Checking more than three after the binary search.** The block may be long; only its first three items matter.
 - **Rebuilding for each prefix.** Each typed letter extends the last prefix: the trie walk continues from the previous node, and the binary search can only move right.
-
-## Check yourself
-
-<Quiz client:visible title="Search Suggestions System" questions={questions} />
 
 ## Related problems
 

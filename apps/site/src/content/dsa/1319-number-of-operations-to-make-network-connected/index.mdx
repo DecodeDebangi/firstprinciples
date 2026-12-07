@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Computers are joined by cables, and you may unplug any cable and use it elsewhere. Find the fewest moves to connect every computer, or -1 if there aren't enough cables. The answer is the number of separate groups minus one, counted either with a search or with union-find.
 insight: "n computers need at least n − 1 cables. If there are that many, spare cables always exist, and each move joins two groups, so the answer is the number of groups minus one."
 best: { time: "O(n + m)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: dfs, name: "Depth-first", time: "O(n + m)", space: "O(n + m)" }
+  - { id: unionFind, name: "Union-find", time: "O(n + m)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -34,8 +37,6 @@ With enough, every group that has a loop has a spare cable, and there are always
 
 Check the cable count first. Then start a search from every computer not yet reached; each start is a new group.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n + m)" space="O(n + m)">
 **Time.** Every computer and cable is visited once: **O(n + m)**.
 
@@ -50,8 +51,6 @@ cables, with less memory.
 Start with `n` groups. For each cable, `union` its two ends; when it joins two different groups, there's one fewer
 group. Cables whose ends were already joined are the spares.
 
-<Viz client:visible approach="unionFind" />
-
 <Complexity time="O(n + m)" space="O(n)">
 **Time.** One almost-O(1) union per cable: **O(n + m)**.
 
@@ -59,10 +58,6 @@ group. Cables whose ends were already joined are the spares.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same network:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

@@ -9,10 +9,12 @@ insight: "Halving the largest pile removes the most stones, and that's the best 
 reads: [heaps, heap-greedy]
 best: { time: "O(n + k log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Scan each move", time: "O(k · n)", space: "O(1)" }
+  - { id: heap, name: "A max-heap of piles", time: "O(n + k log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ The largest: halving it removes the most stones, and since every move can only r
 
 For each of the k moves, look through every pile for the largest and halve it.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(k · n)" space="O(1)">
 **Time.** Each move scans all n piles: **O(k · n)**.
 
@@ -46,8 +46,6 @@ For each of the k moves, look through every pile for the largest and halve it.
 
 Build a max-heap of the piles. For each move, pop the largest, remove half of it, and push the rest back. Add up the heap at the end.
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Building the heap is O(n); each move is O(log n): **O(n + k log n)**.
 
@@ -55,10 +53,6 @@ Build a max-heap of the piles. For each move, pop the largest, remove half of it
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Removing half rounded up.** The pile loses floor(p / 2), so 9 keeps 5.
 - **Halving each pile at most once.** The same pile may be the largest again.
 - **Pushing nothing back.** The halved pile stays in play.
-
-## Check yourself
-
-<Quiz client:visible title="Remove Stones to Minimize the Total" questions={questions} />
 
 ## Related problems
 

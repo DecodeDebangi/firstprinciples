@@ -9,10 +9,12 @@ insight: "Smaller values are always on the left and bigger ones on the right, so
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: every, name: "Check every node", time: "O(n)", space: "O(h)" }
+  - { id: follow, name: "Follow the order", time: "O(h)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -35,8 +37,6 @@ on the right, so one comparison rules out a whole side.
 
 Search the way you would in any binary tree: the node, then all of its left subtree, then all of its right subtree.
 
-<Viz client:visible approach="every" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** When the value isn't there, every one of the `n` nodes is checked: **O(n)**.
 
@@ -49,8 +49,6 @@ Search the way you would in any binary tree: the node, then all of its left subt
 
 Start at the root. Smaller: go left. Bigger: go right. Stop when you find it or fall off the tree.
 
-<Viz client:visible approach="follow" />
-
 <Complexity time="O(h)" space="O(1)">
 **Time.** One node per level: **O(h)**, the tree's height. That's O(log n) when the tree is balanced, and O(n) when it
 has become a chain (see [Balanced trees](/concepts/balanced-trees/)).
@@ -59,10 +57,6 @@ has become a chain (see [Balanced trees](/concepts/balanced-trees/)).
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -76,10 +70,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Searching both sides.** That's correct but throws away the whole point of a BST.
 - **Returning the value instead of the node.** The answer is the node, with its subtree attached.
 - **Forgetting the empty case.** Falling off the tree means the value isn't there: return `none`.
-
-## Check yourself
-
-<Quiz client:visible title="Search in a Binary Search Tree" questions={questions} />
 
 ## Related problems
 

@@ -25,7 +25,7 @@ const brute: Approach<Input> = {
     if (t.record) t.step({ line: 2, array: nums, vars: { out: list(out) }, message: "For each number, count how many numbers to its right are smaller. The direct way looks at every later number." });
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) { t.op(); if (nums[j] < nums[i]) out[i]++; }
-      if (t.record) t.step({ line: 6, array: nums, pointers: { i }, tones: { [i]: "active", ...Object.fromEntries(nums.map((x, j) => [j, j > i ? (x < nums[i] ? "found" : "discard") : "idle"]).filter(([, x]) => x !== "idle")) }, vars: { i, checked: n - 1 - i, out: list(out) },
+      if (t.record) t.step({ title: `Count for ${nums[i]}`, line: 6, array: nums, pointers: { i }, tones: { [i]: "active", ...Object.fromEntries(nums.map((x, j) => [j, j > i ? (x < nums[i] ? "found" : "discard") : "idle"]).filter(([, x]) => x !== "idle")) }, vars: { i, checked: n - 1 - i, out: list(out) },
         message: `${nums[i]}: of the ${n - 1 - i} number${n - 1 - i === 1 ? "" : "s"} after it, ${out[i]} ${out[i] === 1 ? "is" : "are"} smaller.` });
     }
     if (t.record) t.step({ line: 7, array: nums, vars: { out: list(out) }, done: "found", message: `${list(out)}. That compared every pair: n(n − 1)/2 checks, O(n²).` });
@@ -64,7 +64,7 @@ const fenwick: Approach<Input> = {
       out[i] = total;
       const smaller = seen.slice(0, r - 1).reduce((a, b) => a + b, 0);
       const ask = t.record && asked < 2 && i < n - 1 ? (asked++, { ask: { q: `${nums[i]} has rank ${r}. Ranks 1 to ${r - 1} have been seen ${smaller} time${smaller === 1 ? "" : "s"} in all. What is out[${i}]?`, options: [String(smaller), String(n - 1 - i), String(r - 1), String(smaller + 1)].filter((x, k, a) => a.indexOf(x) === k).slice(0, 3), answer: 0 } }) : {};
-      if (t.record) t.step({ ...ask, line: 9, array: nums, pointers: { i }, tones: { [i]: "active", ...Object.fromEntries(nums.map((_, j) => [j, "settled" as Tone]).slice(i + 1)) }, grid: g({ ...Object.fromEntries(Array.from({ length: r - 1 }, (_, k) => [`1,${k}`, "side-a" as Tone])), ...Object.fromEntries(hits.map((k) => [`2,${k - 1}`, "found" as Tone])), [`0,${r - 1}`]: "active" }), vars: { "nums[i]": nums[i], rank: r, "out[i]": total, out: list(out) },
+      if (t.record) t.step({ title: `Count for ${nums[i]}`, ...ask, line: 9, array: nums, pointers: { i }, tones: { [i]: "active", ...Object.fromEntries(nums.map((_, j) => [j, "settled" as Tone]).slice(i + 1)) }, grid: g({ ...Object.fromEntries(Array.from({ length: r - 1 }, (_, k) => [`1,${k}`, "side-a" as Tone])), ...Object.fromEntries(hits.map((k) => [`2,${k - 1}`, "found" as Tone])), [`0,${r - 1}`]: "active" }), vars: { "nums[i]": nums[i], rank: r, "out[i]": total, out: list(out) },
         message: r === 1 ? `${nums[i]} is the smallest value (rank 1): nothing can be smaller, so out[${i}] = 0.` : `${nums[i]} has rank ${r}. Already seen with a smaller rank: prefix(${r - 1}) = ${hits.map((k) => `tree[${k}]`).join(" + ")} = ${total}. So out[${i}] = ${total}.` });
       const up: number[] = [];
       for (let k = r; k <= m; k += lowbit(k)) { t.op(); tree[k]++; up.push(k); }

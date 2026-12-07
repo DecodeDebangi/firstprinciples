@@ -9,11 +9,12 @@ insight: "Swap a node's left and right children, then do the same for each child
 reads: [trees-from-scratch, tree-recursion, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: dfs, name: "Recursive", time: "O(n)", space: "O(h)" }
+  - { id: bfs, name: "Queue", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
-import { Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -35,8 +36,6 @@ At each node, swap `left` and `right`, then invert both children. Watch whole su
 
 Each call fixes its own node, then trusts the calls on its children to fix their subtrees: the recursive habit that [Tree recursion](/concepts/tree-recursion/) builds on.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One swap per node: **O(n)**.
 
@@ -47,8 +46,6 @@ Each call fixes its own node, then trusts the calls on its children to fix their
 
 The order of the swaps doesn't matter, so visit the nodes level by level with a queue instead of recursion.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** One swap per node: **O(n)**.
 
@@ -56,10 +53,6 @@ The order of the swaps doesn't matter, so visit the nodes level by level with a 
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Note |
 |---|---|---|---|
@@ -73,10 +66,6 @@ Both perform exactly one swap per node, so there's no growth chart: the two line
 - **Swapping one side at a time.** `root.left ← invert(root.right)` followed by `root.right ← invert(root.left)` uses the *new* left. Swap both at once, or save one first.
 - **Swapping values instead of children.** Only the shape changes; each node keeps its own value.
 - **Forgetting to return the root.** The problem expects the (same) root back.
-
-## Check yourself
-
-<Quiz client:visible title="Invert Binary Tree" questions={questions} />
 
 ## Related problems
 

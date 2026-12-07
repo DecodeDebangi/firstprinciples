@@ -7,8 +7,12 @@ added: 2026-11-19
 summary: Remove every copy of a value from an array in place, and report how many values are left. Goes from copying the keepers to a second list, to a read pointer and a write pointer, to covering each unwanted value with the last one.
 insight: "Read every value with one index and write the keepers with a second one, which never passes the first. Or, since the order doesn't matter, cover each unwanted value with the last value and shrink the array."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copyBack, name: "Copy out and back", time: "O(n)", space: "O(n)" }
+  - { id: readWrite, name: "Read and write", time: "O(n)", space: "O(1)" }
+  - { id: swapEnd, name: "Swap with end", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +35,6 @@ in how much copying they do.
 
 Collect every value that isn't `val` in a separate list, then copy that list back over the front of `nums`.
 
-<Viz client:visible approach="copyBack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to collect, one to copy back: **O(n)**.
 
@@ -46,8 +48,6 @@ front of `nums` while reading.
 
 `r` reads every position. `w` is where the next value worth keeping goes. When `nums[r]` isn't `val`, write it at
 `nums[w]` and move `w` on. `w` never passes `r`, so nothing is overwritten before it's been read.
-
-<Viz client:visible approach="readWrite" />
 
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass: **O(n)**.
@@ -64,8 +64,6 @@ The order of the kept values doesn't matter. So when `nums[i]` must go, cover it
 shrink the count by one. Don't move `i` afterwards: the value just pulled in hasn't been checked yet. Kept values are
 never moved at all.
 
-<Viz client:visible approach="swapEnd" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Every step either moves `i` forward or shrinks `n`, and they meet after at most `n` steps: **O(n)**.
 
@@ -74,10 +72,6 @@ cheaper when only a few values need removing.
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same array:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Keeps the order? | Writes |
 |---|---|---|---|---|

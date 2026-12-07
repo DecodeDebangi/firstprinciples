@@ -7,8 +7,12 @@ added: 2026-11-16
 summary: Remove every node holding a given value from a linked list and return the new head. Goes from copying the nodes you keep into a new list, to unlinking in place with a separate loop for the head, to one loop with a dummy head.
 insight: "Put a dummy node in front of the head and look one node ahead. Every node, the head included, then has a node before it to rewire, so one loop removes them all."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: copy, name: "Copy kept nodes", time: "O(n)", space: "O(n)" }
+  - { id: twoLoops, name: "Unlink, head first", time: "O(n)", space: "O(1)" }
+  - { id: dummy, name: "Dummy head", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +35,6 @@ be removed too, possibly several times in a row.
 Walk the list and copy each value you keep into a brand-new list. Removed values are simply never copied. A `tail`
 pointer remembers the new list's last node so the next copy can be attached after it.
 
-<Viz client:visible approach="copy" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass over the n nodes, O(1) work per node: **O(n)**.
 
@@ -51,8 +53,6 @@ moves `head` forward past any `val`s at the front.
 After unlinking, `curr` stays where it is: the node that slid into `curr.next` hasn't been checked yet, and could
 be another `val`.
 
-<Viz client:visible approach="twoLoops" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** The two loops together visit each node once: **O(n)**.
 
@@ -68,8 +68,6 @@ Put a fake node, the **dummy**, in front of the head. Now the head has a node be
 so the second loop of approach 2 handles everything and the first loop disappears. Return `dummy.next`, which is
 wherever the real list starts now. The read [The dummy head](/concepts/dummy-head/) covers this trick in detail.
 
-<Viz client:visible approach="dummy" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One loop, each node checked once: **O(n)**.
 
@@ -77,10 +75,6 @@ wherever the real list starts now. The read [The dummy head](/concepts/dummy-hea
 </Complexity>
 
 ## Comparing the approaches
-
-All three on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | |
 |---|---|---|---|

@@ -9,11 +9,12 @@ insight: "Treat every tree node as a possible start. From a start, walk down the
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n · m)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: paths, name: "Every path", time: "O(n · h · m)", space: "O(n · h)" }
+  - { id: tryEach, name: "Match from each node", time: "O(n · m)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
-import { Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 
 ## The problem
 
@@ -51,8 +52,6 @@ usually the very first value rules a start out.
 Every downward path lies on some path from the root to a leaf. So write out each root-to-leaf path's values and
 check whether the list's values appear in it as a run.
 
-<Viz client:visible approach="paths" />
-
 <Complexity time="O(n · h · m)" space="O(n · h)">
 **Time.** A tree of height `h` has up to `n` leaves, so up to `n` paths of up to `h` values each. Searching each for
 a run of `m` values: **O(n · h · m)** in the worst case.
@@ -74,8 +73,6 @@ Visit every tree node as a possible start, with a [depth-first](/concepts/tree-t
 
 Walking two structures together, one step in each per call, is the "recurse on two nodes at once" shape from [Tree recursion](/concepts/tree-recursion/).
 
-<Viz client:visible approach="tryEach" />
-
 <Complexity time="O(n · m)" space="O(h)">
 **Time.** A match that starts at some node only ever goes `m` levels below it. So a tree node can be reached only by
 matches that started at one of its ancestors at most `m` levels up, and it has at most `min(m, h)` of those. Over all
@@ -91,10 +88,6 @@ O(n + m). Interviews rarely expect it for this problem.
 
 ## Comparing the approaches
 
-Both on the same list and tree:
-
-<Compare client:visible />
-
 | Approach | Time | Space | |
 |---|---|---|---|
 | Search every root-to-leaf path | O(n · h · m) | O(n · h) | copies paths, searches each |
@@ -108,10 +101,6 @@ Both on the same list and tree:
   nodes.
 - **Requiring the path to end at a leaf.** The list can end anywhere: when `node = none`, it's a match.
 - **Checking only one child.** At each step, the next value may be in the left child or the right child; try both.
-
-## Check yourself
-
-<Quiz client:visible title="Linked List in Binary Tree" questions={questions} />
 
 ## Related problems
 

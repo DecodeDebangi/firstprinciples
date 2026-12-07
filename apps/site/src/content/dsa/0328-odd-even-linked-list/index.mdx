@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Rearrange a linked list so the nodes at odd positions come first, followed by the nodes at even positions, each group in its original order. Goes from collecting the values into two lists and writing them back, to building an odd chain and an even chain in place and joining them.
 insight: "Walk the list once, keeping two chains: every other node joins the odd chain, the rest join the even chain. At the end, point the last odd node at the first even one."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: arrays, name: "Collect values", time: "O(n)", space: "O(n)" }
+  - { id: chains, name: "Two chains", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +36,6 @@ groups live while they're being built.
 
 Walk the list, counting positions, and copy each value into one of two lists: `odds` or `evens`. Then walk the
 list a second time and overwrite the values in the new order.
-
-<Viz client:visible approach="arrays" />
 
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to collect, one pass to write back: about 2n steps, **O(n)**.
@@ -61,8 +62,6 @@ starts, so the last step is `odd.next ← evenHead`.
 In the animation, the top row is the odd chain and the bottom row is the even chain followed by the nodes not
 sorted yet.
 
-<Viz client:visible approach="chains" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each round moves one node into each chain, so the loop runs about n / 2 times: **O(n)**.
 
@@ -70,10 +69,6 @@ sorted yet.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | Moves nodes? |
 |---|---|---|---|

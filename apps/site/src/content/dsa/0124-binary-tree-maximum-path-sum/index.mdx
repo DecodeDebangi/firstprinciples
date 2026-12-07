@@ -9,10 +9,12 @@ insight: "Each node returns the best path going down from it, which can only use
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: every, name: "Every node as top", time: "O(n²)", space: "O(h)" }
+  - { id: once, name: "One-sided gains", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ A parent can extend a path through only one side of its child, so the child retu
 
 For each node, measure the best path going down its left side and its right side (from scratch), skip a side worth less than 0, and add the node's value.
 
-<Viz client:visible approach="every" />
-
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Each node measures both of its subtrees again: **O(n²)** on a chain.
 
@@ -46,8 +46,6 @@ For each node, measure the best path going down its left side and its right side
 
 One bottom-up walk. Each call gets the best gain from each child (0 if that side is negative), updates the best with `node + left + right`, and returns `node + max(left, right)`.
 
-<Viz client:visible approach="once" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** One visit per node: **O(n)**.
 
@@ -55,10 +53,6 @@ One bottom-up walk. Each call gets the best gain from each child (0 if that side
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Returning the bending path to the parent.** A path can't go down both sides and then up; return only one side.
 - **Starting best at 0.** If every value is negative, the answer is the largest single value, so start at −∞.
 - **Not skipping negative sides.** A side worth less than 0 should count as 0: the path simply doesn't go there.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Maximum Path Sum" questions={questions} />
 
 ## Related problems
 

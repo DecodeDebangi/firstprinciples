@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Arrange a list of non-negative whole numbers so that, written one after another, they form the largest possible number. Goes from trying every order to sorting with a rule that compares two numbers by gluing them both ways.
 insight: "Put a before b when a then b, as text, is bigger than b then a. Sorting by that pairwise rule gives the largest number."
 best: { time: "O(d · n log n)", space: "O(n · d)" }
+view: focus
+tabs:
+  - { id: orders, name: "Every order", time: "O(n · d · n!)", space: "O(n · d)" }
+  - { id: rule, name: "Pairwise rule", time: "O(d · n log n)", space: "O(n · d)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -33,8 +36,6 @@ d below is the most digits any one number has.
 
 Glue the numbers together in every possible order and keep the biggest result.
 
-<Viz client:visible approach="orders" />
-
 <Complexity time="O(n · d · n!)" space="O(n · d)">
 **Time.** There are n! orders, and gluing one builds a string of up to n · d digits: **O(n · d · n!)**. At n = 10
 that's 3.6 million orders; at n = 20, more than the number of seconds since the universe began.
@@ -51,8 +52,6 @@ Decide the order of any two numbers by gluing them both ways: `a` goes before `b
 `b` then `a`. For 9 and 90, `990` beats `909`, so 9 goes first; for 4 and 42, `442` beats `424`, so 4 goes first.
 Sort by that rule and glue. See [Sorting as a tool](/concepts/sorting-as-a-tool/) for sorting with your own rule.
 
-<Viz client:visible approach="rule" />
-
 Why does a pairwise rule give the best **whole** arrangement? The rule is consistent (if `a` beats `b` and `b` beats
 `c`, then `a` beats `c`), so sorting by it is possible. And in any arrangement where a neighbouring pair breaks the
 rule, swapping those two makes the number bigger without touching anything else. So the best arrangement has no
@@ -68,10 +67,6 @@ compare digit by digit without building them, but it doesn't change the bound.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

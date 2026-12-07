@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Find the longest beginning that every word in a list shares. Goes from trying the first word's prefixes from longest to shortest, to comparing the words one column at a time and stopping at the first column where any of them disagrees.
 insight: "Line the words up and read down the columns. A column belongs to the answer only if every word has the same character there, so the first column where one word differs or runs out is where the prefix ends."
 best: { time: "O(n · m)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: longestFirst, name: "Longest first", time: "O(n · L²)", space: "O(1)" }
+  - { id: columns, name: "Columns", time: "O(n · m)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -34,8 +37,6 @@ particular of the first one. `first[0..len-1]` means its first `len` characters,
 
 Take the first word's prefixes from longest to shortest, and return the first one that every word starts with.
 
-<Viz client:visible approach="longestFirst" />
-
 <Complexity time="O(n · L²)" space="O(1)">
 **Time.** Let `L` be the length of the first word. Up to `L` prefixes are tried, longest first, and checking one reads
 up to `n · L` characters before it succeeds or fails: **O(n · L²)**. The worst case is a long first word with a short
@@ -53,8 +54,6 @@ each column once and stops as soon as the words disagree.
 Walk column `i = 0, 1, 2, …` of the first word. For each column, check that every word is long enough and has the same
 character there. The first column that fails ends the prefix; if none fails, the whole first word is the answer.
 
-<Viz client:visible approach="columns" />
-
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** Columns `0` to `m` are each checked in all `n` words, then it stops: **O(n · m)**. No approach can do better,
 since every character of the answer has to be checked in every word.
@@ -67,10 +66,6 @@ least what those two share. It's neat, but sorting costs O(n log n) comparisons 
 reading the columns.
 
 ## Comparing the approaches
-
-Both on the same words:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

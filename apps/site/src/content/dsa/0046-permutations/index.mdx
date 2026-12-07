@@ -7,8 +7,11 @@ added: 2026-11-13
 summary: List every ordering of a set of distinct numbers. Goes from inserting each new number into every gap to backtracking, filling one position at a time and undoing each choice.
 insight: "Fill the positions one at a time: try each unused number, go deeper, then take it back and try the next one."
 best: { time: "O(n · n!)", space: "O(n) extra" }
+view: focus
+tabs:
+  - { id: insert, name: "Insert into gaps", time: "O(n · n!)", space: "O(n · n!)" }
+  - { id: backtrack, name: "Used list", time: "O(n · n!)", space: "O(n) extra" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -30,8 +33,6 @@ aim is to generate each one exactly once.
 Start with one empty arrangement. For each new number, slot it into every gap of every arrangement so far. An
 arrangement of k numbers has k + 1 gaps, so the count multiplies by 1, then 2, then 3…
 
-<Viz client:visible approach="insert" />
-
 <Complexity time="O(n · n!)" space="O(n · n!)">
 **Time.** The final step builds n! arrangements of n items each, and the earlier steps are smaller: **O(n · n!)**.
 
@@ -48,8 +49,6 @@ Only the leaves are answers here.
 
 If the input repeats a value, this builds the same permutation more than once. [Backtracking with rules](/concepts/backtracking-with-rules/) shows how to skip repeats before they're built.
 
-<Viz client:visible approach="backtrack" />
-
 <Complexity time="O(n · n!)" space="O(n) extra">
 **Time.** There are n! leaves and fewer than e · n! calls in total, and each leaf copies n items: **O(n · n!)**.
 
@@ -57,10 +56,6 @@ If the input repeats a value, this builds the same permutation more than once. [
 </Complexity>
 
 ## Comparing the approaches
-
-Step through both side by side. Both share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

@@ -34,12 +34,12 @@ const recount: Approach<Input> = {
   run({ s1, s2 }, t) {
     const a = [...s2], m = s1.length, need = counts(s1);
     t.op(m);
-    t.step({ line: 3, array: a, map: panel(new Map(), need), vars: { m },
+    t.step({ title: "Start", line: 3, array: a, map: panel(new Map(), need), vars: { m },
       message: `A rearrangement (permutation) of "${s1}" has exactly its letter counts. Check every window of ${m} letters in "${s2}", counting each from scratch.` });
     for (let i = 0; i + m <= a.length; i++) {
       t.op(m + 26);
       const have = counts(s2.slice(i, i + m)), ok = same(have, need);
-      t.step({ line: ok ? 6 : 5, array: a, range: [i, i + m - 1], tones: win(a.length, i, i + m - 1, ok ? "found" : "compare"), map: panel(have, need), vars: { i }, ...(ok ? { done: "found" as const } : {}),
+      t.step({ title: ok ? `"${s2.slice(i, i + m)}" matches` : `"${s2.slice(i, i + m)}" differs`, line: ok ? 6 : 5, array: a, range: [i, i + m - 1], tones: win(a.length, i, i + m - 1, ok ? "found" : "compare"), map: panel(have, need), vars: { i }, ...(ok ? { done: "found" as const } : {}),
         message: ok ? `"${s2.slice(i, i + m)}" has the same counts as "${s1}": it's a rearrangement. Return true.` : `"${s2.slice(i, i + m)}" has different counts. ${m} letters counted for this window.` });
       if (ok) return;
     }

@@ -9,10 +9,12 @@ insight: "Pre-order lists a node, then its whole left subtree (values below it),
 reads: [trees-from-scratch, binary-search-trees, trees-from-traversals]
 best: { time: "O(n)", space: "O(h)" }
 study: true
+view: focus
+tabs:
+  - { id: insert, name: "Insert one by one", time: "O(n²)", space: "O(h)" }
+  - { id: bounds, name: "Upper bound", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ At the first value that's too big for it. A left subtree ends at the first value
 
 Pre-order puts every node before anything below it, so inserting the values in the given order into an empty BST rebuilds the same tree.
 
-<Viz client:visible approach="insert" />
-
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Each insert walks down from the root; an increasing list makes a chain: **O(n²)** in the worst case.
 
@@ -46,8 +46,6 @@ Pre-order puts every node before anything below it, so inserting the values in t
 
 Read the list with one index. build(bound) makes a node from the next value if it's below bound, then builds its left subtree with the node's value as the new bound, and its right subtree with the old bound.
 
-<Viz client:visible approach="bounds" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each value is read once: **O(n)**.
 
@@ -55,10 +53,6 @@ Read the list with one index. build(bound) makes a node from the next value if i
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Passing the node's value as the right subtree's bound.** The right subtree's values are above the node; their limit is the node's own bound.
 - **Searching the list for where the left part ends.** That's O(n) per node; the bound makes each call stop on its own.
 - **Forgetting that the index is shared.** Every call reads from the same position, which moves forward as nodes are made.
-
-## Check yourself
-
-<Quiz client:visible title="Construct Binary Search Tree from Preorder Traversal" questions={questions} />
 
 ## Related problems
 

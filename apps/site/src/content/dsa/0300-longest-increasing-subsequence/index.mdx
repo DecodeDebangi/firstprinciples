@@ -7,8 +7,12 @@ added: 2026-11-22
 summary: Find the length of the longest subsequence whose values strictly increase. Goes from checking every subsequence, to a DP table of the best run ending at each position, to keeping the smallest possible ending for each run length and placing each number with binary search.
 insight: "Let dp[i] be the longest increasing run ending exactly at i: one more than the best dp[j] over earlier, smaller nums[j]. Faster still, keep the smallest ending for each length and binary search into it."
 best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: everySub, name: "Every subsequence", time: "O(n · 2ⁿ)", space: "O(n)" }
+  - { id: table, name: "Best run ending here", time: "O(n²)", space: "O(n)" }
+  - { id: tails, name: "Smallest endings", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import Complexity from "../../../components/Complexity.astro";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -29,8 +33,6 @@ For `[3, 8, 4, 9, 5, 6, 2]` the answer is **4**: `3, 4, 5, 6`.
 
 Each number is either in or out, so there are 2ⁿ subsequences. Check each one for increasing, and keep the longest.
 
-<Viz client:visible approach="everySub" />
-
 <Complexity time="O(n · 2ⁿ)" space="O(n)">
 **Time.** 2ⁿ subsequences, each checked in up to n steps: **O(n · 2ⁿ)**.
 
@@ -44,8 +46,6 @@ Each number is either in or out, so there are 2ⁿ subsequences. Check each one 
 Let `dp[i]` be the length of the longest increasing run that **ends exactly at position i**. To end at `i`, the number
 before it must be an earlier, smaller one, so `dp[i]` is one more than the best `dp[j]` among those. The answer is the
 largest `dp` value. This is the "best ending here" shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
-
-<Viz client:visible approach="table" />
 
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each position looks back at every earlier one: **O(n²)**.
@@ -63,8 +63,6 @@ far. A smaller ending is always better, because more numbers can follow it. The 
 number `x` can find its place with [binary search](/concepts/binary-search-invariants/): the first entry that's at
 least `x`. If there's none, `x` extends the longest run; otherwise `x` becomes a smaller ending for that length.
 
-<Viz client:visible approach="tails" />
-
 The length of `tails` is the answer. The list itself isn't necessarily a real subsequence (its entries can come from
 different runs), but its length is always right.
 
@@ -77,10 +75,6 @@ different runs), but its length is always right.
 </Complexity>
 
 ## Comparing the approaches
-
-Step through all three side by side. They share one clock that ticks once per operation.
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | Idea |
 |---|---|---|---|

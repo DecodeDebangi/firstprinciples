@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Count how many bits of a number are 1. Goes from checking the last bit and shifting, once per bit, to removing the lowest 1 with n & (n − 1), once per 1.
 insight: "n & (n − 1) is n with its lowest 1 bit removed. Repeat until n is 0, and the number of steps is the number of 1s, however many 0s there are."
 best: { time: "O(k)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: shift, name: "Shift", time: "O(b)", space: "O(1)" }
+  - { id: drop, name: "Drop lowest 1", time: "O(k)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ for removing the lowest 1.
 `n & 1` is the last bit. Add it to the count, then shift `n` right by one so the next bit takes its place. Stop when
 `n` is 0.
 
-<Viz client:visible approach="shift" />
-
 <Complexity time="O(b)" space="O(1)">
 **Time.** One loop per bit up to the highest 1. With `b` bits that's **O(b)**, at most 32.
 
@@ -48,8 +49,6 @@ needs the full walk.
 
 `n & (n − 1)` removes the lowest 1 bit of `n` and leaves the rest alone. Do it until `n` is 0, counting the steps.
 
-<Viz client:visible approach="drop" />
-
 <Complexity time="O(k)" space="O(1)">
 **Time.** One loop per 1 bit. With `k` ones that's **O(k)**, never more than approach 1.
 
@@ -59,10 +58,6 @@ needs the full walk.
 Many languages and processors also have a built-in "population count" that does it in one instruction.
 
 ## Comparing the approaches
-
-Both on the same number:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

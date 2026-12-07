@@ -9,10 +9,11 @@ insight: "At the start of each round the queue holds exactly one level: take tha
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: bfs, name: "Breadth-first", time: "O(n)", space: "O(w)" }
+  - { id: dfs, name: "Depth-first", time: "O(n)", space: "O(h)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ Count. When a round starts, every node in the queue is on the same level, and no
 
 Start with the root in a queue. Each round, take as many nodes as the queue holds right now, which is one whole level, write their values as a list, and queue their children.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Each node enters and leaves the queue once: **O(n)**.
 
@@ -45,8 +44,6 @@ Start with the root in a queue. Each round, take as many nodes as the queue hold
 
 Walk depth-first, children left to right, passing each node its depth. The first node seen at a new depth starts a new list; others are added to the end of their depth's list.
 
-<Viz client:visible approach="dfs" />
-
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is visited once: **O(n)**.
 
@@ -54,10 +51,6 @@ Walk depth-first, children left to right, passing each node its depth. The first
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches are O(n) time, so there's no growth chart. The breadth-first que
 - **Checking the queue length after starting to take nodes.** Their children are being added, so read the length once, at the start of the round.
 - **Thinking depth-first gives the wrong order within a level.** Children are visited left to right, so each level's nodes are still met left to right.
 - **Reading the list as a binary tree's.** Here a null ends a group of children.
-
-## Check yourself
-
-<Quiz client:visible title="N-ary Tree Level Order Traversal" questions={questions} />
 
 ## Related problems
 

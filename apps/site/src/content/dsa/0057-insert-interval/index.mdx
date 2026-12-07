@@ -7,8 +7,11 @@ added: 2026-11-22
 summary: Insert a new interval into a sorted list of separate intervals, merging where it overlaps, and keep the list sorted and separate. Goes from adding it, re-sorting and merging everything, to one pass in three parts - copy what's before, merge what overlaps, copy what's after.
 insight: "The list is already sorted and separate, so it splits into three runs around the new interval: those that end before it, those that overlap it, and those that start after it. Copy, merge, copy: O(n)."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: sortAll, name: "Add, sort, merge", time: "O(n log n)", space: "O(n)" }
+  - { id: onePass, name: "One pass", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -31,8 +34,6 @@ Only one unbroken run of them. See [Greedy in practice](/concepts/greedy-in-prac
 
 Append the new interval, sort by start, and run [Merge Intervals](/dsa/merge-intervals/).
 
-<Viz client:visible approach="sortAll" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** The sort is **O(n log n)**.
 
@@ -46,8 +47,6 @@ Append the new interval, sort by start, and run [Merge Intervals](/dsa/merge-int
 Copy every interval that ends before the new one starts. Then, while the next interval starts no later than the new one
 ends, merge it in (take the smaller start and the larger end). Add the merged interval, then copy the rest.
 
-<Viz client:visible approach="onePass" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each interval is looked at once: **O(n)**.
 
@@ -55,10 +54,6 @@ ends, merge it in (take the smaller start and the larger end). Add the merged in
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same intervals:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

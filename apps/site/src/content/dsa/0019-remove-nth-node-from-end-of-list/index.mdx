@@ -7,8 +7,11 @@ added: 2026-11-16
 summary: Remove the node that is n places from the end of a linked list and return the list. Goes from counting the length and walking back in, to two pointers kept a fixed distance apart that find the spot in a single pass.
 insight: "Start a fast pointer n + 1 nodes ahead of a slow one, then move both together. When fast falls off the end, slow is sitting right before the node to remove."
 best: { time: "O(L)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: twoPass, name: "Count, then walk", time: "O(L)", space: "O(1)" }
+  - { id: gap, name: "Two pointers", time: "O(L)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -33,8 +36,6 @@ You can't count back from the end, but you can count forwards. Walk the whole li
 The nth from the end is then node `L − n + 1` from the front, so the node before it is `L − n` steps from the
 dummy. Walk there and unlink the next node.
 
-<Viz client:visible approach="twoPass" />
-
 <Complexity time="O(L)" space="O(1)">
 **Time.** The counting pass visits all `L` nodes, and the second walk takes `L − n` steps: under `2L` steps in
 total, **O(L)**.
@@ -53,8 +54,6 @@ time, until `fast` is `none`. They stay `n + 1` steps apart the whole way, so wh
 Why `n + 1` and not `n`? With a gap of `n`, `slow` would stop *on* the node to remove. The extra step leaves it
 one node earlier, where it can do the rewiring.
 
-<Viz client:visible approach="gap" />
-
 <Complexity time="O(L)" space="O(1)">
 **Time.** `fast` walks from the dummy to `none`, `L + 1` steps, and `slow` follows: **O(L)**, in a single pass.
 
@@ -62,10 +61,6 @@ one node earlier, where it can do the rewiring.
 </Complexity>
 
 ## Comparing the approaches
-
-Both on the same list:
-
-<Compare client:visible />
 
 | Approach | Time | Space | Passes over the list |
 |---|---|---|---|

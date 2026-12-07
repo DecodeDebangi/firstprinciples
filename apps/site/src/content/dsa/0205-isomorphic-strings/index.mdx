@@ -7,8 +7,11 @@ added: 2026-11-21
 summary: Decide whether one string can be turned into another by consistently swapping characters - every copy of a character must become the same character, and no two different characters may become the same one. Goes from comparing every pair of positions, to one pass with a map in each direction.
 insight: "Pair the strings up position by position. Each character of s must always meet the same character of t, and each character of t the same character of s. A map for each direction catches a broken pairing the moment it happens."
 best: { time: "O(n)", space: "O(1)" }
+view: focus
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
+  - { id: twoMaps, name: "Two maps", time: "O(n)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ appearances; `level` and `madam` both give `0 1 2 1 0`.
 For every two positions `i` and `j`, `s` must repeat a character there exactly when `t` does. If `s[i] = s[j]` but
 `t[i] ≠ t[j]`, or the other way round, the shapes differ.
 
-<Viz client:visible approach="pairs" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** `n(n − 1) / 2` pairs: **O(n²)**.
 
@@ -55,8 +56,6 @@ One map isn't enough. With only `sToT`, the strings `ab` and `cc` would pass (`a
 characters must not turn into the same one. In the example, `lever` against `madam` fails only at the last position,
 where `tToS` notices that `m` already belongs to `l`.
 
-<Viz client:visible approach="twoMaps" />
-
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass with a few O(1) map lookups per position: **O(n)**.
 
@@ -68,10 +67,6 @@ Comparing first-appearance patterns works too: build both patterns in O(n) and c
 two pattern lists, but no reverse map.
 
 ## Comparing the approaches
-
-Both on the same strings:
-
-<Compare client:visible />
 
 | Approach | Time | Extra space | |
 |---|---|---|---|

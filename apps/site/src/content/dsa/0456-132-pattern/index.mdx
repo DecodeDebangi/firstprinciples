@@ -7,8 +7,11 @@ added: 2026-11-25
 summary: Decide whether a list has three values, in order, shaped low, high, middle. Goes from fixing the high value and scanning right for a middle one, to a single walk from the right with a monotonic stack and the best "middle" value so far.
 insight: "Walk from the right. Whenever a value pops smaller values off the stack, it's a \"3\" for them, and the biggest popped value is the best \"2\". Any later value below it is the \"1\"."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: scan, name: "Scan", time: "O(n²)", space: "O(1)" }
+  - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -35,8 +38,6 @@ becomes the "2" to beat.
 Treat each position `j` as the "3". The best "1" for it is the smallest value before it, which a running minimum
 gives for free. Then scan everything after `j` for a value strictly between the two.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each `j` can scan all the values after it: about `n²/2` checks when there's no pattern, **O(n²)**.
 
@@ -60,8 +61,6 @@ For each value:
 `two` never goes down, so no better "2" is ever thrown away. [Monotonic stack
 patterns](/concepts/monotonic-stack-patterns/) covers walking in either direction.
 
-<Viz client:visible approach="stack" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each value is pushed once and popped at most once: **O(n)**.
 
@@ -69,10 +68,6 @@ patterns](/concepts/monotonic-stack-patterns/) covers walking in either directio
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

@@ -56,7 +56,7 @@ const sortNeighbours: Approach<Input> = {
     const a = pairs.map((p) => p[0]);
     const labels = pairs.map((p) => `was ${p[1]}`);
     t.op(Math.ceil(n * Math.log2(Math.max(n, 2))));
-    t.step({ line: 3, array: a, labels, vars: { i: null }, message: `Sorted (about n·log₂n comparisons). The label shows where each number started.` });
+    t.step({ title: "Sorted", line: 3, array: a, labels, vars: { i: null }, message: `Sorted (about n·log₂n comparisons). The label shows where each number started.` });
     for (let i = 1; i < n; i++) {
       t.op();
       const same = a[i] === a[i - 1];

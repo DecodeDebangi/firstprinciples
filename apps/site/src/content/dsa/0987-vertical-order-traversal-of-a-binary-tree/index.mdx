@@ -9,10 +9,12 @@ insight: "Record each node's column, row and value in one walk (left child: colu
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n log n)", space: "O(n)" }
 study: true
+view: focus
+tabs:
+  - { id: perColumn, name: "Walk per column", time: "O(n · w)", space: "O(n)" }
+  - { id: sortOnce, name: "One walk + sort", time: "O(n log n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Yes: record each node as (column, row, value) and sort those triples. Sorting by
 
 Find the leftmost and rightmost columns. Then, for each column, walk the whole tree collecting its nodes, and sort them by row and value.
 
-<Viz client:visible approach="perColumn" />
-
 <Complexity time="O(n · w)" space="O(n)">
 **Time.** Each of the `w` columns walks all `n` nodes: **O(n · w)**, which is O(n²) for a tree leaning to one side, where every node has its own column.
 
@@ -46,8 +46,6 @@ Find the leftmost and rightmost columns. Then, for each column, walk the whole t
 
 Walk once, recording (column, row, value) for every node. Sort the list by column, then row, then value, and cut it into groups at each new column.
 
-<Viz client:visible approach="sortOnce" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** The walk is O(n) and the sort **O(n log n)**.
 
@@ -55,10 +53,6 @@ Walk once, recording (column, row, value) for every node. Sort the list by colum
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Breaking ties by order of discovery.** Two nodes in the same row and column go smallest value first.
 - **Sorting by row before column.** The column decides the group; row and value only order within it.
 - **Assuming columns start at 0.** Left children go negative; group by the sorted columns, not by index.
-
-## Check yourself
-
-<Quiz client:visible title="Vertical Order Traversal of a Binary Tree" questions={questions} />
 
 ## Related problems
 

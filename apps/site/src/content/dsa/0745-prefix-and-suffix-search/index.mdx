@@ -9,10 +9,12 @@ insight: "For every word, store keys made of one of its endings, a #, then the w
 reads: [tries, reversed-tries]
 best: { time: "O(L) per query", space: "O(n · L²)" }
 study: true
+view: focus
+tabs:
+  - { id: scan, name: "Check every word", time: "O(n · L) per query", space: "O(1) extra" }
+  - { id: trie, name: "Suffix#word trie", time: "O(L) per query", space: "O(n · L²)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
-import { questions } from "./quiz";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
@@ -32,8 +34,6 @@ Change what's stored so both appear at the front. A key like "le#maple" starts w
 
 For each query, look at the words from the last one back, and return the first that starts with the prefix and ends with the suffix.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(n · L) per query" space="O(1) extra">
 **Time.** A query may check every word, comparing up to L letters at each end: **O(n · L)**.
 
@@ -46,8 +46,6 @@ For each query, look at the words from the last one back, and return the first t
 
 For each word w at index i, and each of its endings e (including the empty one), insert the key e + "#" + w, writing i on every node along the way. Later words overwrite, so each node holds the largest index. A query walks suff + "#" + pref and returns the index there.
 
-<Viz client:visible approach="trie" />
-
 <Complexity time="O(L) per query" space="O(n · L²)">
 **Time.** Building inserts L + 1 keys of up to 2L + 1 letters per word: O(L²). Each query is one walk: **O(L)**.
 
@@ -55,10 +53,6 @@ For each word w at index i, and each of its endings e (including the empty one),
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -72,10 +66,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Walking pref#suff.** The key starts with the ending, so the walk is suff + "#" + pref.
 - **Keeping the first index instead of the largest.** Insert in order and overwrite, so later words win.
 - **Forgetting the empty ending.** Without "#word", nothing would answer an empty suffix.
-
-## Check yourself
-
-<Quiz client:visible title="Prefix and Suffix Search" questions={questions} />
 
 ## Related problems
 

@@ -9,11 +9,13 @@ insight: "A queue hands nodes back in the order they joined, which is level by l
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(w)" }
 study: true
+view: focus
+tabs:
+  - { id: rewalk, name: "One walk per level", time: "O(n · h)", space: "O(h)" }
+  - { id: bfs, name: "Queue by level", time: "O(n)", space: "O(w)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
-import { questions } from "./quiz";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -34,8 +36,6 @@ exactly what a **queue** does.
 For depth 0, 1, 2, …, walk down from the root and collect the nodes at exactly that depth. Stop when a depth comes
 back empty. The shaded nodes show what each walk had to pass through again.
 
-<Viz client:visible approach="rewalk" />
-
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** The walk for depth `d` passes every node above it again. Over `h` levels that's up to `n · h` visits:
 **O(n²)** for a tree shaped like a chain.
@@ -50,8 +50,6 @@ back empty. The shaded nodes show what each walk had to pass through again.
 Put the root in a queue. Repeatedly: note how many nodes are in the queue (that's one whole level), take exactly
 that many from the front, record their values, and add their children to the back.
 
-<Viz client:visible approach="bfs" />
-
 <Complexity time="O(n)" space="O(w)">
 **Time.** Every node enters and leaves the queue once: **O(n)**.
 
@@ -59,10 +57,6 @@ that many from the front, record their values, and add their children to the bac
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind. Choose any pair, or type your own input.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -76,10 +70,6 @@ Race two approaches on the same input. Both share one clock that ticks once per 
 - **Not fixing the level size first.** Read `length(queue)` *before* the inner loop; children added during it belong to the next level.
 - **Using a plain array as a queue.** Removing from the front (`list.pop(0)` in Python, `shift()` in JavaScript) is O(n); use a real queue (`collections.deque`, Java's `ArrayDeque`).
 - **Empty tree.** Return `[]`, not `[[]]`.
-
-## Check yourself
-
-<Quiz client:visible title="Binary Tree Level Order Traversal" questions={questions} />
 
 ## Related problems
 

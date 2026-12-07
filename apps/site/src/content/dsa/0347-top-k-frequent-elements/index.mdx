@@ -7,8 +7,12 @@ added: 2026-11-13
 summary: Return the k values that appear most often. Every approach counts first; the difference is how you pick the top k. Goes from sorting the counts, to a size-k heap, to buckets indexed by count.
 insight: "Count every value first. Then drop each value into a bucket numbered by its count, and read the buckets from the highest count down."
 best: { time: "O(n)", space: "O(n)" }
+view: focus
+tabs:
+  - { id: sort, name: "Count, then sort", time: "O(n log n)", space: "O(n)" }
+  - { id: heap, name: "Heap of size k", time: "O(n log k)", space: "O(n)" }
+  - { id: bucket, name: "Buckets", time: "O(n)", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +36,6 @@ picking the top k.
 
 Sort the distinct values by count, most frequent first, and take the first `k`.
 
-<Viz client:visible approach="sort" />
-
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Counting is O(n). Sorting the `m` distinct values is O(m log m), and `m` can be as large as `n`:
 **O(n log n)**.
@@ -50,8 +52,6 @@ pop the least frequent: it can't be in the answer, because `k` others appear at 
 
 A heap of size k is the "top k" pattern from [Heaps in practice](/concepts/heaps-in-practice/).
 
-<Viz client:visible approach="heap" />
-
 <Complexity time="O(n log k)" space="O(n)">
 **Time.** Counting is O(n). Each of the `m` distinct values is pushed (and maybe popped) on a heap of at most
 `k + 1` items: O(m log k). Together **O(n + m log k)**, which is at most O(n log k). When `k` is small, that's
@@ -65,8 +65,6 @@ close to linear.
 A value can appear at most `n` times. So instead of sorting counts, make `n + 1` **buckets** where bucket `c` holds
 the values that appear exactly `c` times. Then walk the buckets from `n` down and collect values until you have `k`.
 
-<Viz client:visible approach="bucket" />
-
 <Complexity time="O(n)" space="O(n)">
 **Time.** Counting is O(n), filling the buckets is O(m), and walking them is O(n) for the bucket indices plus O(m)
 for the values inside: **O(n)** overall.
@@ -78,10 +76,6 @@ This works because counts are small whole numbers with a known maximum, so they 
 indices. That's the idea behind counting sort and bucket sort, which beat the O(n log n) limit for comparison sorts.
 
 ## Comparing the approaches
-
-Race any two on the same input. Both share one clock that ticks once per operation. On ten numbers the three are close, and buckets can even lose to their fixed overhead (walking every bucket). What matters is how the cost **grows**, in the chart below.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|

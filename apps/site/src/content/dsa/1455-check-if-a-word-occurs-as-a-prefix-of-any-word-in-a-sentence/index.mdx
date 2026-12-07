@@ -9,10 +9,11 @@ insight: "Read the letters once, counting words at each space and tracking how m
 reads: [tries]
 best: { time: "O(length of sentence)", space: "O(1)" }
 study: true
+view: focus
+tabs:
+  - { id: split, name: "Split", time: "O(length of sentence)", space: "O(length of sentence)" }
+  - { id: scan, name: "One pass", time: "O(length of sentence)", space: "O(1)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
-import { questions } from "./quiz";
-import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
 
 ## The problem
@@ -31,8 +32,6 @@ No. Reading the sentence letter by letter, a space ends a word, and a running co
 
 Split the sentence at the spaces, then check each word's start against the search word, returning the first match's position.
 
-<Viz client:visible approach="split" />
-
 <Complexity time="O(length of sentence)" space="O(length of sentence)">
 **Time.** Splitting and checking read each letter a fixed number of times: **O(length)**.
 
@@ -45,8 +44,6 @@ Split the sentence at the spaces, then check each word's start against the searc
 
 Walk the letters with a word counter and a count of letters matched. A space starts the next word; a matching letter extends the match; a mismatch marks the word as hopeless until the next space.
 
-<Viz client:visible approach="scan" />
-
 <Complexity time="O(length of sentence)" space="O(1)">
 **Time.** One pass over the sentence: **O(length)**.
 
@@ -54,10 +51,6 @@ Walk the letters with a word counter and a count of letters matched. A space sta
 </Complexity>
 
 ## Comparing the approaches
-
-Race two approaches on the same input. Both share one clock that ticks once per operation, so the one doing extra work visibly falls behind.
-
-<Compare client:visible />
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
@@ -71,10 +64,6 @@ Both approaches read the sentence once, so there's no growth chart. The differen
 - **Returning a position counted from 0.** The first word is position 1.
 - **Finding the search word in the middle of a word.** It must be at a word's start.
 - **Returning the last match.** The first matching word wins.
-
-## Check yourself
-
-<Quiz client:visible title="Check If a Word Occurs As a Prefix of Any Word in a Sentence" questions={questions} />
 
 ## Related problems
 

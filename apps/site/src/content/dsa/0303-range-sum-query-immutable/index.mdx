@@ -7,8 +7,11 @@ added: 2026-11-18
 summary: Build a small class that's given an array once and then answers many questions of the form "what do positions l to r add up to?". Goes from adding up the range on every call, to building prefix sums once so every call is a single subtraction.
 insight: "The array never changes, so do all the adding once in the constructor: prefix[k] is the sum of the first k values. Then any range l..r is prefix[r + 1] − prefix[l]."
 best: { time: "O(1) per query", space: "O(n)" }
+view: focus
+tabs:
+  - { id: loop, name: "Add every call", time: "O(n) per query", space: "O(1)" }
+  - { id: prefix, name: "Prefix sums", time: "O(1) per query", space: "O(n)" }
 ---
-import Viz, { Compare } from "./Viz.tsx";
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -33,8 +36,6 @@ worth precomputing is the [prefix sums](/concepts/prefix-sums/).
 
 Store the array, and on each call loop from `l` to `r` adding values.
 
-<Viz client:visible approach="loop" />
-
 <Complexity time="O(n) per query" space="O(1)">
 **Time.** The constructor is O(1). Each call adds up to `n` values: **O(n)** per query, **O(n · q)** for `q` queries.
 
@@ -49,8 +50,6 @@ In the constructor, build `prefix`, one slot longer than `nums`, where `prefix[k
 values. Then `sumRange(l, r)` is everything up to `r` minus everything before `l`:
 `prefix[r + 1] − prefix[l]`.
 
-<Viz client:visible approach="prefix" />
-
 <Complexity time="O(1) per query" space="O(n)">
 **Time.** The constructor makes one pass: **O(n)**, once. Each call is one subtraction: **O(1)**. For `q` queries,
 **O(n + q)**.
@@ -59,10 +58,6 @@ values. Then `sumRange(l, r)` is everything up to `r` minus everything before `l
 </Complexity>
 
 ## Comparing the approaches
-
-Both, on the same array and calls:
-
-<Compare client:visible />
 
 | Approach | Constructor | Each query | Extra space |
 |---|---|---|---|
