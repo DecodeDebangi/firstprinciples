@@ -79,7 +79,7 @@ export const GET: APIRoute = async () => {
     ["Cheat sheet", "/cheatsheet/", "Every pattern on one printable page, plus the toolbox in your language"],
     ["Glossary", "/glossary/", "Every term in plain English"],
     ["RSS feed", "/feed/", "Get new problems in a feed reader"],
-    ["Roadmap", "/#roadmap", "Start here: the suggested order"],
+    ["Roadmap", "/topics/", "Start here: the suggested order"],
   ];
   for (const [t, u, s] of pages) items.push({ k: "page", t, u, s, w: "", b: s });
 

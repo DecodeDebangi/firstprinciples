@@ -64,7 +64,7 @@ Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with three files,
    - `summary:` starts with one sentence saying what the problem asks; the "In one minute" box at the top shows it.
    - `insight:` is the key idea in one plain sentence (the "trick" in that box), for someone who has never seen the
      problem. It's a spoiler, so try-it-first mode hides it.
-   - `added:` is the date the page goes up. It puts the problem under "Recently added" on the home page.
+   - `added:` is the date the page goes up. It orders the RSS feed and the "newest" sort on `/problems/`.
    - `leetcode:` is required: `{ number, url: "https://leetcode.com/problems/<slug>/" }`. It drives the
      "Solve on LeetCode" button at the top and the "Your turn" box at the end.
    - `reel:` (optional) is the problem's Instagram reel, as the clean URL `https://www.instagram.com/reel/<id>/`.
@@ -74,7 +74,7 @@ Before finishing: run each approach's tracer on the example plus edge cases (no 
 duplicates), and check every `ask` has a valid `answer` index and no duplicate options. Run `npm run build` (it type-checks first). Screenshot a mid-animation step at 1280px and 390px
 wide.
 
-Use topic tags that the home page's study roadmap (`apps/site/src/data/roadmap.ts`) recognises, e.g.
+Use topic tags that the study roadmap (`apps/site/src/data/roadmap.ts`) recognises, e.g.
 "Sliding window", "Stack", "Linked list", "Tree", "Graph", "Dynamic programming". A problem is listed under ONE topic: its
 first specific tag (generic tags like "Array", "String" and "Math" count only when nothing else matches), and
 other topics it practises show it as "Also used in". Put the main technique first in `topics`. If you use a new
@@ -146,6 +146,11 @@ glossary-marked, so a term like "LRU cache" must be explained on the page or in 
 options shouldn't introduce unexplained terms either. It appears automatically under "Read first" on its
 topic page, on the roadmap card ("1 read"), at `/concepts/`, and as background reading on every problem that
 practises its topic. Test any algorithm it animates against a reference, and check every quiz answer.
+
+## The front door
+There is no landing page: `/` (`pages/index.astro`) goes straight into a lesson. Every problem page saves its slug as
+`firstprinciples:last`, so returning readers land where they left off; new readers start at the first problem of the
+roadmap. The roadmap itself lives at `/topics/` (the "Roadmap" link in the header).
 
 ## Progress and practice
 Readers can mark a problem solved or shaky, and practise on `/practice/`. Everything is stored in the reader's

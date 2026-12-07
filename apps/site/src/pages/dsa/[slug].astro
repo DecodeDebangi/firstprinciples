@@ -43,6 +43,10 @@ const added = p.data.added.toLocaleDateString("en-GB", { day: "numeric", month: 
 <Base title={p.data.title} description={p.data.summary} type="article"
   image={`/og/${p.id}.png`}
   imageAlt={`${p.data.title}: from brute force to ${p.data.best.time}, with step-by-step animations`} wide={study} bleed={focus}>
+  <script is:inline define:vars={{ slug: p.id }}>
+    // "/" reopens the last problem the reader was on.
+    try { localStorage.setItem("firstprinciples:last", slug); } catch {}
+  </script>
   {focus ? (
     <FocusPage p={p} background={background}><Content /></FocusPage>
   ) : (

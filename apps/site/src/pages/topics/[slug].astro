@@ -43,7 +43,7 @@ const count = (n: number) => `${n} problem${n === 1 ? "" : "s"}`;
     <p class="eyebrow">Step {stepIndex + 1} · {step.title}</p>
     <h1>{topic.name}</h1>
     <p class="lead">{guide?.idea ?? topic.blurb}</p>
-    <p class="meta">{reads.length > 0 && `${reads.length} read${reads.length === 1 ? "" : "s"} · `}{count(all.length)} · <a href="/#roadmap">See it on the roadmap</a></p>
+    <p class="meta">{reads.length > 0 && `${reads.length} read${reads.length === 1 ? "" : "s"} · `}{count(all.length)} · <a href="/topics/">See it on the roadmap</a></p>
 
     {reads.length > 0 && (
       <section class="reads">
