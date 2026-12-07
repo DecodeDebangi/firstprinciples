@@ -1,0 +1,82 @@
+---
+title: Best Time to Buy and Sell Stock III
+leetcode: { number: 123, url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/" }
+difficulty: Hard
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Make at most two trades, holding one share at a time. Find the best profit. Goes from a table that tries every buy day for each sell day to a running best buy for each trade."
+insight: "Fill one row for one trade and one for two. A second trade ending on day j adds p[j] to the best value of (one-trade profit by day i) - p[i] over earlier days, so carry that best along."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(n)", space: "O(n)" }
+view: focus
+brief: "prices[i] is a share's price on day i. Make at most two trades (each a buy then a later sale), holding at most one share at a time. Return the most profit."
+tabs:
+  - { id: pairs, name: "Every buy day", time: "O(n²)", space: "O(n)" }
+  - { id: running, name: "Running best buy", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`prices[i]` is a share's price on day `i`. You may complete at most two trades, each a buy followed by a later sale,
+holding at most one share at a time. Return the most profit you can make.
+
+With prices `[3, 8, 2, 5, 1, 7]`, the best is 11: buy at 3 and sell at 8, then buy at 1 and sell at 7. One trade alone
+can make at most 6.
+
+## The key question
+
+> **If the second trade ends on day j, what came before it?**
+
+The best single trade finished by the day the second one was bought. So work out the one-trade row first, then build
+the two-trade row on top of it.
+
+## Approach 1: Every buy day
+
+`f[t][j]` is the best profit with at most `t` trades by day `j` (here `t` is 1 or 2). Either no sale on day `j`, or the
+last trade was bought on day `i` and sold on `j`: `f[t - 1][i] + prices[j] - prices[i]`. Try every `i`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Two rows, each day trying every buy day: **O(n²)**.
+
+**Space.** Three rows of n: **O(n)**.
+
+**What it wastes:** the best `f[t - 1][i] - prices[i]` is recomputed for every day `j`.
+</Complexity>
+
+## Approach 2: Running best buy
+
+Fill each row left to right with a running `buy`, the best `f[t - 1][i] - prices[i]` so far. Then
+`f[t][j] = max(f[t][j - 1], buy + prices[j])`.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Two passes: **O(n)**.
+
+**Space.** **O(n)** for the rows; four running numbers (buy and sell for each trade) bring it down to O(1).
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every buy day | O(n²) | O(n) | Each sell day tries every buy day |
+| Running best buy | **O(n)** | O(n) | Carry the best buy along each row |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the two biggest rises.** Rises that are next to each other may be better as one trade, and two separate trades
+  can't overlap.
+- **Splitting at one point only, without care.** The "best before day i plus best after day i" split works, but both
+  sides need a full pass.
+- **Allowing the second buy before the first sale.** Building row 2 from row 1 enforces the order.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock IV](/dsa/best-time-to-buy-and-sell-stock-iv/). Any number k of trades.
+- [Best Time to Buy and Sell Stock](/dsa/best-time-to-buy-and-sell-stock/). Just one trade.

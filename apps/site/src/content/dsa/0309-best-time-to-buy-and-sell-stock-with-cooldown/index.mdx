@@ -1,0 +1,83 @@
+---
+title: Best Time to Buy and Sell Stock with Cooldown
+leetcode: { number: 309, url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Trade a share as often as you like, but after each sale you must rest a day before buying again. Find the best profit. Goes from a table that tries every buy day for each sell day to three running states."
+insight: "At the end of each day you hold a share, have just sold, or are resting and free to buy. Keep the best profit for each; buying is only allowed from resting, which enforces the cooldown."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "prices[i] is a share's price on day i. Trade as often as you like, holding at most one share, but after selling you can't buy on the next day. Return the most profit."
+tabs:
+  - { id: pairs, name: "Every trade", time: "O(n²)", space: "O(n)" }
+  - { id: states, name: "Three states", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`prices[i]` is a share's price on day `i`. You may buy and sell as often as you like, holding at most one share, but
+after a sale you must wait a day (a cooldown) before buying again. Return the most profit you can make.
+
+With prices `[2, 5, 1, 4, 6, 3, 7]`, the best is 7: buy at 1 and sell at 4, rest on day 4, then buy at 3 and sell at 7.
+Selling at 5 on day 1 would block buying at 1 on day 2.
+
+## The key question
+
+> **What do you need to remember about yesterday?**
+
+Whether you ended it holding a share, having just sold, or resting. Those three states, with the best profit for
+each, decide everything that can happen today.
+
+## Approach 1: Best profit by each day
+
+`f[j]` is the best profit by day `j` with no share. Either day `j` has no sale, or a trade bought on day `i` ends on
+`j`; because of the cooldown, the profit before it is `f[i - 2]`. Try every `i`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each sell day tries every buy day: **O(n²)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** each sell day recomputes the best "profit before minus buy price", which only grows by one
+candidate per day.
+</Complexity>
+
+## Approach 2: Hold, just sold, or resting
+
+Keep three numbers: `hold` (own a share), `sold` (sold today) and `rest` (no share, free to buy). Each day:
+`sold = hold + price`, `hold = max(hold, rest - price)`, and `rest = max(rest, yesterday's sold)`. Since buying only
+comes from `rest`, a sale is always followed by a rest day.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Three numbers: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every trade | O(n²) | O(n) | Each sell day tries every buy day |
+| Three states | **O(n)** | **O(1)** | Hold, sold and rest, updated daily |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Buying from sold.** That skips the cooldown; buying must come from `rest`.
+- **Using today's values on the right.** All three updates need yesterday's numbers; save `sold` before overwriting it.
+- **Returning hold.** You should end without a share: the answer is `max(sold, rest)`.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock with Transaction Fee](/dsa/best-time-to-buy-and-sell-stock-with-transaction-fee/).
+  The same idea with two states and a fee.
+- [House Robber](/dsa/house-robber/). Another "can't act two days in a row" DP.

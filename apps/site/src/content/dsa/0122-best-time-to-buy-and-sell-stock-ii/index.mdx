@@ -1,0 +1,79 @@
+---
+title: Best Time to Buy and Sell Stock II
+leetcode: { number: 122, url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Greedy, Array]
+added: 2026-12-07
+summary: "Buy and sell a share as many times as you like, holding at most one at a time. Find the best total profit. Goes from a table that tries every buy day for each sell day to simply adding up every price rise."
+insight: "A trade from day i to day j earns the sum of the day-to-day changes in between. So collect every rise and skip every fall."
+reads: [one-dimensional-dp, greedy-in-practice]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "prices[i] is a share's price on day i. Buy and sell as often as you like, holding at most one share at a time. Return the most profit you can make."
+tabs:
+  - { id: pairs, name: "Every trade", time: "O(n²)", space: "O(n)" }
+  - { id: rises, name: "Every rise", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`prices[i]` is the price of a share on day `i`. You may buy and sell as many times as you like, but you can hold at
+most one share at a time (selling and buying again on the same day is fine). Return the most profit you can make.
+
+With prices `[3, 5, 2, 4, 6, 1, 3]`, buy at 3 and sell at 5, buy at 2 and sell at 6, buy at 1 and sell at 3: 2 + 4 + 2 = 8.
+
+## The key question
+
+> **What does a trade from day i to day j really earn?**
+
+`prices[j] - prices[i]`, which equals the sum of every day-to-day change in between. Falls can only reduce that sum, so
+the best plan collects exactly the rises.
+
+## Approach 1: Best profit by each day
+
+`f[j]` is the best profit by the end of day `j` holding nothing. Either day `j` has no sale (`f[j - 1]`), or a trade
+bought on some earlier day `i` ends on day `j` (`f[i] + prices[j] - prices[i]`). Try every `i`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each sell day tries every earlier buy day: **O(n²)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** almost all of those trades are worse than just following the rises.
+</Complexity>
+
+## Approach 2: Add up every rise
+
+Walk through the days. Whenever the price goes up from one day to the next, add the rise.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass: **O(n)**.
+
+**Space.** One running total: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every trade | O(n²) | O(n) | Each sell day tries every buy day |
+| Every rise | **O(n)** | **O(1)** | Profit is the sum of the rises |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Only buying at the lowest and selling at the highest.** That's the one-trade problem; here several trades can earn more.
+- **Thinking you must find each low and high.** Adding each daily rise gives the same total with less work.
+- **Collecting falls.** A drop from one day to the next is never part of the best plan.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock](/dsa/best-time-to-buy-and-sell-stock/). Only one trade.
+- [Best Time to Buy and Sell Stock with Transaction Fee](/dsa/best-time-to-buy-and-sell-stock-with-transaction-fee/).
+  Each trade costs a fee, so small rises aren't worth it.

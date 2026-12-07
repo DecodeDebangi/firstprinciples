@@ -1,0 +1,82 @@
+---
+title: Best Time to Buy and Sell Stock with Transaction Fee
+leetcode: { number: 714, url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/" }
+difficulty: Medium
+topics: [Dynamic programming, Greedy, Array]
+added: 2026-12-07
+summary: "Trade a share as often as you like, but every completed trade costs a fee. Find the best profit. Goes from a table that tries every buy day for each sell day to two running numbers: the best profit holding a share and not holding one."
+insight: "At the end of each day you either hold a share or you don't. Keep the best profit for each of those two states; each day, selling moves you from holding to not, and buying the other way."
+reads: [one-dimensional-dp, greedy-in-practice]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "prices[i] is a share's price on day i. Trade as often as you like, holding at most one share, but each completed trade costs fee. Return the most profit."
+tabs:
+  - { id: pairs, name: "Every trade", time: "O(n²)", space: "O(n)" }
+  - { id: states, name: "Holding or not", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`prices[i]` is a share's price on day `i`. You may buy and sell as often as you like, holding at most one share at a
+time, but each completed trade (a buy and its sale) costs `fee`. Return the most profit you can make.
+
+With prices `[2, 6, 5, 4, 9, 3, 8]` and a fee of 2, the best is 8: trade 2 → 6 (earning 2 after the fee), 4 → 9 (3)
+and 3 → 8 (3).
+
+## The key question
+
+> **What do you need to know at the end of each day?**
+
+Just two numbers: the best profit if you're holding a share, and the best if you aren't. Tomorrow's choices depend
+only on which of those you're in.
+
+## Approach 1: Best profit by each day
+
+`f[j]` is the best profit by day `j` holding nothing: either no sale on day `j`, or a trade bought on day `i` and sold
+on `j`, worth `f[i] + prices[j] - prices[i] - fee`. Try every `i`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Each sell day tries every buy day: **O(n²)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** for each sell day it only needs the best `f[i] - prices[i]` so far, which could be kept as one running number.
+</Complexity>
+
+## Approach 2: Holding or not
+
+Keep `cash` (best profit with no share) and `hold` (best profit while holding one, after paying for it). Each day:
+selling gives `hold + price - fee`, buying gives `cash - price`. Keep the better of staying or switching for each.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Two numbers: **O(1)**.
+
+**What it wastes:** nothing. `hold` is exactly that running best of `f[i] - prices[i]`.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every trade | O(n²) | O(n) | Each sell day tries every buy day |
+| Holding or not | **O(n)** | **O(1)** | Two states, updated daily |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding every rise.** With a fee, a rise of 1 or 2 isn't worth a trade; several rises may be better as one trade.
+- **Charging the fee twice.** It's per completed trade: charge it on the sale (or on the buy), not both.
+- **Updating cash before computing the buy.** Using the new cash for buying on the same day would let you sell and buy again
+  for no gain; compute both from yesterday's values.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock II](/dsa/best-time-to-buy-and-sell-stock-ii/). No fee: every rise counts.
+- [Best Time to Buy and Sell Stock with Cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/). A rest day after
+  each sale, with three states.

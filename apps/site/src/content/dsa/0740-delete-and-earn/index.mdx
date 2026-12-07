@@ -1,0 +1,78 @@
+---
+title: Delete and Earn
+leetcode: { number: 740, url: "https://leetcode.com/problems/delete-and-earn/" }
+difficulty: Medium
+topics: [Dynamic programming, Hash map, Array]
+added: 2026-12-07
+summary: "Taking a number earns its value but deletes every number one above or below it. Find the most you can earn. Goes from recursion over values to House Robber on a table of points per value."
+insight: "Once you take a value, take all its copies. Then values next to each other can't both be taken, which is House Robber with the values as houses."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(n + m)", space: "O(m)" }
+view: focus
+brief: "Repeatedly pick a number x from nums to earn x points; every copy of x - 1 and x + 1 is then deleted. Return the most points you can earn."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.6ᵐ)", space: "O(m)" }
+  - { id: sweep, name: "House Robber", time: "O(n + m)", space: "O(m)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You may repeatedly choose a number `x` from `nums`, earning `x` points. Doing so deletes it and every copy of `x - 1`
+and `x + 1`. Return the most points you can earn. Below, `m` is the largest value in `nums`.
+
+With `[3, 4, 2, 4, 1, 3]`, take both 4s and the 2 for 8 + 2 = 10. Taking the 3s (6) would delete the 2 and both 4s.
+
+## The key question
+
+> **Once you take one copy of a value, what about the other copies?**
+
+Take them all: the neighbours are already deleted, so they cost nothing more. Now each value is all or nothing, and
+values next to each other can't both be taken. That's House Robber, with value `v` as a house worth `v × count(v)`.
+
+## Approach 1: Plain recursion over values
+
+Build `earn[v]`, the points for all copies of `v`. Then `best(v) = max(best(v - 1), best(v - 2) + earn[v])`: skip `v`,
+or take it and give up `v - 1`.
+
+<Complexity time="O(1.6ᵐ)" space="O(m)">
+**Time.** Two calls per call, like Fibonacci: **O(1.6ᵐ)**, plus O(n) to build `earn`.
+
+**Space.** `earn` and the call stack: **O(m)**.
+
+**What it wastes:** best(2) is worked out twice for m = 4, and exponentially often for larger m.
+</Complexity>
+
+## Approach 2: House Robber over values
+
+Fill `earn`, then walk `v` from 0 to `m` with two running numbers: the best up to `v - 2` and up to `v - 1`.
+
+<Complexity time="O(n + m)" space="O(m)">
+**Time.** **O(n)** to fill `earn`, **O(m)** for the walk.
+
+**Space.** The `earn` array: **O(m)**. (Sorting the distinct values instead avoids depending on m.)
+
+**What it wastes:** nothing for small values.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.6ᵐ) | O(m) | Take or skip each value, recomputing |
+| House Robber | **O(n + m)** | O(m) | Two running bests over the values |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking copies one at a time.** After the first, the rest are free; count `v × count(v)` at once.
+- **Treating the list positions as houses.** The neighbours that matter are values `v ± 1`, not positions in `nums`.
+- **Skipping missing values.** A missing value has `earn = 0`, but it still separates its neighbours; keep it in the walk.
+
+## Related problems
+
+- [House Robber](/dsa/house-robber/). The same take-or-skip rule on a row of houses.
+- [House Robber II](/dsa/house-robber-ii/). Houses in a circle.

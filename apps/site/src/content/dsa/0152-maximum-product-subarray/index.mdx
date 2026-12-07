@@ -1,0 +1,79 @@
+---
+title: Maximum Product Subarray
+leetcode: { number: 152, url: "https://leetcode.com/problems/maximum-product-subarray/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Find the largest product of any run of neighbouring numbers, where negatives and zeros are allowed. Goes from multiplying out every subarray to one pass that tracks both the largest and smallest product ending at each point."
+insight: "A negative number turns the smallest product into the largest. So at each point keep both the largest and the smallest product of a subarray ending there."
+reads: [one-dimensional-dp, greedy-in-practice]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Return the largest product of a non-empty subarray (a run of neighbouring numbers) of nums. Numbers can be negative or zero."
+tabs:
+  - { id: allSubarrays, name: "Every subarray", time: "O(n²)", space: "O(1)" }
+  - { id: hiLo, name: "Largest and smallest", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a list of whole numbers, which may be negative or zero, return the largest product of any non-empty subarray: a
+run of neighbouring numbers.
+
+With `[3, -2, -4, 0, 2, -5]`, the answer is 24, from `3 × -2 × -4`. The two negatives cancel out.
+
+## The key question
+
+> **Why isn't the best product ending here enough to carry along?**
+
+Because a negative number flips everything: the smallest (most negative) product so far becomes the largest once
+multiplied by a negative. So carry the smallest too.
+
+## Approach 1: Every subarray
+
+For each start, multiply rightwards and keep the largest product seen.
+
+<Complexity time="O(n²)" space="O(1)">
+**Time.** n(n + 1) / 2 subarrays, each extended in O(1): **O(n²)**.
+
+**Space.** **O(1)**.
+
+**What it wastes:** every start multiplies the same numbers again.
+</Complexity>
+
+## Approach 2: Track the largest and smallest
+
+Keep `hi` and `lo`, the largest and smallest products of a subarray ending at the current number. For the next number
+`x`, the best subarray ending at `x` is either `x` alone or extends the previous one: `hi = max(x, hi × x)` and
+`lo = min(x, lo × x)`. If `x` is negative, swap `hi` and `lo` first, since multiplying by it reverses their order.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** One pass: **O(n)**.
+
+**Space.** Three numbers: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every subarray | O(n²) | O(1) | Multiply out each subarray |
+| Largest and smallest | **O(n)** | O(1) | Carry both extremes; negatives swap them |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Tracking only the largest.** `[-2, 3, -4]` has answer 24, built from the smallest product -6.
+- **Updating hi before computing lo.** Both new values need the old `hi` and `lo`; compute them together.
+- **Starting best at 0.** If every number is negative and alone, like `[-3]`, the answer is -3.
+
+## Related problems
+
+- [Maximum Subarray](/dsa/maximum-subarray/). The sum version, where only the largest needs tracking.
+- [Best Time to Buy and Sell Stock](/dsa/best-time-to-buy-and-sell-stock/). Another one-pass running best.

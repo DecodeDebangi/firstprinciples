@@ -1,0 +1,83 @@
+---
+title: Best Time to Buy and Sell Stock IV
+leetcode: { number: 188, url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/" }
+difficulty: Hard
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Make at most k trades, holding one share at a time. Find the best profit. Goes from a table that tries every buy day for each sell day and trade count to keeping a running best buy, one pass per trade count."
+insight: "f[t][j] is the best with at most t trades by day j. A trade ending on day j adds p[j] to the best value of f[t - 1][i] - p[i] over earlier days, so keep that best as you go."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(k · n)", space: "O(k · n)" }
+view: focus
+brief: "prices[i] is a share's price on day i. Make at most k trades (each a buy then a later sale), holding at most one share at a time. Return the most profit."
+tabs:
+  - { id: pairs, name: "Every buy day", time: "O(k · n²)", space: "O(k · n)" }
+  - { id: running, name: "Running best buy", time: "O(k · n)", space: "O(k · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`prices[i]` is a share's price on day `i`. You may complete at most `k` trades, each a buy followed by a later sale,
+and you can hold at most one share at a time. Return the most profit you can make.
+
+With `k = 2` and prices `[4, 1, 5, 3, 6, 2, 4]`, the best is 7: buy at 1 and sell at 5, then buy at 3 and sell at 6.
+A third trade (2 → 4) would need k = 3.
+
+## The key question
+
+> **If the last trade ends on day j, what came before it?**
+
+The best you could do with one trade fewer, up to the day you bought. So the answer for `t` trades builds on the row
+for `t - 1`.
+
+## Approach 1: Every buy day
+
+`f[t][j]` is the best profit with at most `t` trades by day `j`, holding nothing. Either no sale on day `j`
+(`f[t][j - 1]`), or the last trade was bought on day `i` and sold on `j`: `f[t - 1][i] + prices[j] - prices[i]`.
+Try every `i`.
+
+<Complexity time="O(k · n²)" space="O(k · n)">
+**Time.** k rows of n days, each trying up to n buy days: **O(k · n²)**.
+
+**Space.** The table: **O(k · n)**.
+
+**What it wastes:** for day `j` it recomputes the best `f[t - 1][i] - prices[i]` over all earlier `i`, though only one
+new `i` appears each day.
+</Complexity>
+
+## Approach 2: Running best buy
+
+Fill each row left to right, carrying `buy`, the best `f[t - 1][i] - prices[i]` seen so far. Then
+`f[t][j] = max(f[t][j - 1], buy + prices[j])`, and afterwards `buy` takes day `j` into account.
+
+<Complexity time="O(k · n)" space="O(k · n)">
+**Time.** k passes of n days: **O(k · n)**.
+
+**Space.** The table: **O(k · n)**; keeping only two rows makes it O(n).
+
+**What it wastes:** nothing, except when `k ≥ n / 2`: then the limit never binds, and adding every rise (O(n)) gives the
+same answer.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every buy day | O(k · n²) | O(k · n) | Each sell day tries every buy day |
+| Running best buy | **O(k · n)** | O(k · n) | Carry the best buy along the row |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using row t instead of t - 1 for the buy.** The trade being added is the t-th, so what came before used at most t - 1.
+- **Forgetting the no-sale option.** `f[t][j]` must be at least `f[t][j - 1]`.
+- **Huge k.** With k far above n / 2 the table is wasteful; switch to the add-every-rise rule.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock III](/dsa/best-time-to-buy-and-sell-stock-iii/). The same with k = 2.
+- [Best Time to Buy and Sell Stock II](/dsa/best-time-to-buy-and-sell-stock-ii/). No limit on trades.

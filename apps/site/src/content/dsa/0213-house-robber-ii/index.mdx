@@ -1,0 +1,82 @@
+---
+title: House Robber II
+leetcode: { number: 213, url: "https://leetcode.com/problems/house-robber-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Rob houses arranged in a circle without robbing two neighbours, so the first and last house can't both be taken. Goes from trying every allowed set to solving two straight rows."
+insight: "The circle only adds one rule: not both the first and the last house. So solve the straight-row problem twice, once without the last house and once without the first, and take the better."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Houses stand in a circle, each holding some money. Robbing two neighbouring houses sets off an alarm, and the first and last houses are neighbours. Return the most you can rob."
+tabs:
+  - { id: subsets, name: "Every set", time: "O(2ⁿ · n)", space: "O(n)" }
+  - { id: twoLines, name: "Two rows", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Houses stand in a circle, and `nums[i]` is the money in house `i`. You can't rob two neighbouring houses, and because it's
+a circle, the last house is a neighbour of the first. Return the most money you can rob.
+
+With `[6, 1, 1, 5, 7]`, the answer is 11 (houses 0 and 3). In a straight row you could take 6 + 1 + 7 = 14, but here
+houses 0 and 4 are neighbours.
+
+## The key question
+
+> **What does the circle change compared with a straight row?**
+
+Only one thing: the first and last house can't both be robbed. So at least one of them is skipped, and without it the
+rest is a straight row.
+
+## Approach 1: Try every allowed set
+
+Go through every set of houses, keep the ones with no two neighbours (counting the last and first as neighbours), and
+track the best total.
+
+<Complexity time="O(2ⁿ · n)" space="O(n)">
+**Time.** 2ⁿ sets, each checked in O(n): **O(2ⁿ · n)**.
+
+**Space.** One set at a time: **O(n)**.
+
+**What it wastes:** most sets are invalid or clearly worse, and the good choices for each house depend only on the
+houses just before it.
+</Complexity>
+
+## Approach 2: Two straight rows
+
+Solve the straight-row House Robber on houses `0` to `n - 2` (skipping the last) and on houses `1` to `n - 1`
+(skipping the first). In a straight row, the best up to house `i` is either the best up to `i - 1` (skip it) or the
+best up to `i - 2` plus `nums[i]` (rob it), so two running numbers are enough. Return the larger result.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Two passes: **O(n)**.
+
+**Space.** Two numbers per pass: **O(1)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every set | O(2ⁿ · n) | O(n) | Check each set of houses |
+| Two rows | **O(n)** | **O(1)** | Skip the first or the last, then solve a row |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Solving it as a straight row.** That can take both ends, like 6 + 1 + 7 in the example.
+- **Forgetting a single house.** With one house, both rows are empty; return `nums[0]`.
+- **Skipping both ends.** Not needed: each of the two rows already allows one end.
+
+## Related problems
+
+- [House Robber](/dsa/house-robber/). The straight-row version this builds on.
+- [Delete and Earn](/dsa/delete-and-earn/). House Robber in disguise.
