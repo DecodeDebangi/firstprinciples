@@ -1,0 +1,84 @@
+---
+title: Cherry Pickup II
+leetcode: { number: 1463, url: "https://leetcode.com/problems/cherry-pickup-ii/" }
+difficulty: Hard
+topics: [Dynamic programming, Matrix]
+added: 2026-12-07
+summary: "Two robots walk down a grid of cherries from the two top corners, one row at a time, and you want the most cherries they can collect together. Goes from trying every pair of paths to a table over the two robots' columns, one row at a time."
+insight: "The robots are always on the same row, so the state is (row, column of A, column of B). Fill a table of column pairs for each row from the bottom up, each entry adding the best of the 9 pairs it can step to."
+reads: [dp-on-a-grid]
+best: { time: "O(m · n²)", space: "O(n²)" }
+view: focus
+brief: "Robot A starts top-left and robot B top-right. Each row, each moves down to the column below-left, below or below-right. They collect the cherries on their cells, counted once if they share one. Return the most cherries."
+tabs:
+  - { id: pairs, name: "Every pair of paths", time: "O(9^m · m)", space: "O(m)" }
+  - { id: table, name: "Table of column pairs", time: "O(m · n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A grid holds cherry counts. Robot A starts in the top-left cell and robot B in the top-right cell. Every step, both move
+down one row, each to the cell below-left, directly below or below-right, staying inside the grid. They pick up the
+cherries on every cell they visit; if both are on the same cell, its cherries count once. Return the most cherries they
+can collect by the bottom row.
+
+With rows `2 1 1 3`, `1 5 1 1`, `1 1 4 2`, they collect 17: A goes down columns 0, 1, 2 (2 + 5 + 4) and B down columns
+3, 2, 3 (3 + 1 + 2).
+
+## The key question
+
+> **What do you need to know to finish from the middle of the walk?**
+
+Only the row and the two robots' columns: they move down together, so they're always on the same row. That's m · n²
+states, far fewer than the pairs of whole paths.
+
+## Approach 1: Every pair of paths
+
+List every path for A and every path for B (up to 3 choices per row each), and score each pair, counting a shared cell
+once. Keep the best.
+
+<Complexity time="O(9^m · m)" space="O(m)">
+**Time.** Up to 3ᵐ paths per robot, so up to 9ᵐ pairs, each scored in m steps.
+
+**Space.** The two paths being scored: **O(m)** (plus the lists, if you build them).
+
+**What it wastes:** pairs that end the same way from the same row and columns re-add the same cherries below.
+</Complexity>
+
+## Approach 2: Table of column pairs
+
+Work from the bottom row up. For row `r`, entry `[a][b]` is the most cherries from row `r` down with A in column `a`
+and B in column `b`: the cherries at `a` and `b` (once if equal), plus the best of the up to 9 entries in row `r + 1`'s
+table they can step to. The answer is row 0's entry for columns 0 and `n - 1`.
+
+<Complexity time="O(m · n²)" space="O(n²)">
+**Time.** m rows, n² column pairs, 9 moves each: **O(m · n²)**.
+
+**Space.** Only the table for the row below is needed: **O(n²)**.
+
+**What it wastes:** nothing more to cut: every reachable pair of columns in every row matters.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every pair of paths | O(9^m · m) | O(m) |
+| Table of column pairs | O(m · n²) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Planning the two robots one after the other.** The best path for A alone can take the cherries B needed; plan them
+  together.
+- **Counting a shared cell twice.** When `a = b`, add its cherries once.
+- **Letting a robot step outside the grid.** Skip moves to column -1 or n.
+
+## Related problems
+
+- [Minimum Path Sum](/dsa/minimum-path-sum/): one walker on a grid, one row of the table at a time.
+- [Triangle](/dsa/triangle/): walking down rows to the cell below or below-right, filled from the bottom up.

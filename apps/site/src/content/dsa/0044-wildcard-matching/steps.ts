@@ -32,7 +32,7 @@ const pair = (s: string, p: string, i: number, j: number) => {
   const tones: Record<string, Tone> = {};
   for (let k = 0; k < s.length; k++) tones[`0,${k}`] = k < i ? "discard" : k === i ? "compare" : "active";
   for (let k = 0; k < p.length; k++) tones[`1,${k}`] = k < j ? "discard" : k === j ? "compare" : "active";
-  return { title: "s and pattern", rows: [pad(s), pad(p)], rowLabels: ["s", "p"], dense: true, tones };
+  return { title: "s (top), pattern", rows: [pad(s), pad(p)], dense: true, tones };
 };
 const tf = (b: boolean) => (b ? "true" : "false");
 

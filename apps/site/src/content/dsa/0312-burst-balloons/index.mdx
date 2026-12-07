@@ -1,0 +1,81 @@
+---
+title: Burst Balloons
+leetcode: { number: 312, url: "https://leetcode.com/problems/burst-balloons/" }
+difficulty: Hard
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Burst a row of numbered balloons in the order that earns the most coins, where each burst pays its number times its current neighbours'. Goes from trying every last balloon to a table over ranges, filled from narrow to wide."
+insight: "Choose the balloon burst LAST in a range: by then its neighbours are the range's fixed ends, and the two sides are independent. So best(l, r) = max over k of best(l, k) + v[l]·v[k]·v[r] + best(k, r)."
+reads: [dp-on-a-grid, recursion]
+best: { time: "O(n³)", space: "O(n²)" }
+view: focus
+brief: "Bursting balloon i earns nums[left] × nums[i] × nums[right], using its current neighbours (1 past either end). Then the neighbours touch. Return the most coins from bursting them all."
+tabs:
+  - { id: recursion, name: "Choose the last balloon", time: "exponential", space: "O(n)" }
+  - { id: table, name: "Table by range size", time: "O(n³)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A row of balloons each has a number. Bursting one earns its number times the numbers of the balloons currently next to
+it; past either end counts as 1. Then it's gone, and its two neighbours become next to each other. Burst them all, in
+the order that earns the most coins, and return that total.
+
+With `[4, 1, 3]`: burst 1 (4 × 1 × 3 = 12), then 3 (4 × 3 × 1 = 12), then 4 (1 × 4 × 1 = 4), for 28.
+
+## The key question
+
+> **Which balloon in a range should you think about: the first burst, or the last?**
+
+The first burst changes who neighbours whom, tangling the two sides. The last one is different: when it bursts,
+everything else in the range is gone, so its neighbours are the range's two ends. And the balloons on its left and right
+never touch each other, so each side is its own smaller problem.
+
+## Approach 1: Choose the last balloon
+
+Add a 1 at each end: `v`. `best(l, r)` is the most coins from bursting every balloon strictly between `l` and `r`. Try
+each `k` in between as the last one: `best(l, k) + v[l] × v[k] × v[r] + best(k, r)`, and keep the largest.
+
+<Complexity time="exponential" space="O(n)">
+**Time.** Each range tries every balloon as last, each splitting into two ranges: the calls grow exponentially.
+
+**Space.** The ranges shrink with each call: **O(n)** open at once.
+
+**What it wastes:** there are only about n² / 2 ranges, and each is solved many times.
+</Complexity>
+
+## Approach 2: Table by range size
+
+`dp[l][r]` stores `best(l, r)`, 0 when `l` and `r` are neighbours. Fill ranges 2 apart, then 3, and so on, so both
+sides are always ready. The answer is `dp[0][n + 1]`.
+
+<Complexity time="O(n³)" space="O(n²)">
+**Time.** About n² / 2 ranges, each trying up to n last balloons: **O(n³)**.
+
+**Space.** The table: **O(n²)**.
+
+**What it wastes:** nothing simple: this is the usual cost of a table over ranges with a split point.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Choose the last balloon | exponential | O(n) |
+| Table by range size | O(n³) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Choosing the first balloon to burst.** Its neighbours change afterwards, and the two sides depend on each other.
+- **Forgetting the 1s at the ends.** They make the formula work for the balloons at the edges.
+- **Filling the table row by row.** A range needs smaller ranges inside it; fill by width.
+
+## Related problems
+
+- [Minimum Cost to Cut a Stick](/dsa/minimum-cost-to-cut-a-stick/): the same range table with a split point, choosing the first cut.
+- [Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/): a range table filled from short to long.

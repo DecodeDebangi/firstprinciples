@@ -1,0 +1,81 @@
+---
+title: 01 Matrix
+leetcode: { number: 542, url: "https://leetcode.com/problems/01-matrix/" }
+difficulty: Medium
+topics: [Dynamic programming, Matrix, Graph]
+added: 2026-12-07
+summary: "For every cell of a 0/1 grid, find how many steps it is to the nearest 0. Goes from measuring every 0 for every cell to two sweeps of the grid, one from each corner."
+insight: "A cell's distance is 1 + the smallest distance among its neighbours. One sweep from the top-left handles neighbours above and to the left; a second from the bottom-right handles below and to the right."
+reads: [dp-on-a-grid]
+best: { time: "O(m · n)", space: "O(m · n)" }
+view: focus
+brief: "Given a grid of 0s and 1s, return a grid where each cell holds the number of up, down, left or right steps to its nearest 0."
+tabs:
+  - { id: each, name: "Every 0, every cell", time: "O((m · n)²)", space: "O(m · n)" }
+  - { id: passes, name: "Two passes", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a grid of 0s and 1s with at least one 0. For each cell, count the steps to the nearest 0, moving up, down, left
+or right. A 0 is 0 steps from itself. Return the grid of distances.
+
+For rows `1 1 0 1`, `1 1 1 1`, `1 0 1 1`, the answer is `2 1 0 1`, `2 1 1 2`, `1 0 1 2`.
+
+## The key question
+
+> **How does a cell's distance relate to its neighbours'?**
+
+Any path to the nearest 0 starts with a step to a neighbour, so a 1 is 1 + the smallest distance among its four
+neighbours. The trouble is that the neighbours depend on it too; two sweeps in opposite directions break the circle.
+
+## Approach 1: Every 0 for every cell
+
+There are no walls, so the steps between two cells are the rows apart plus the columns apart. For each cell, measure
+that to every 0 and keep the smallest.
+
+<Complexity time="O((m · n)²)" space="O(m · n)">
+**Time.** Up to m · n cells, each compared with up to m · n zeros: **O((m · n)²)**.
+
+**Space.** The answer grid: **O(m · n)**.
+
+**What it wastes:** neighbouring cells have almost the same answer, but each starts over and checks every 0.
+</Complexity>
+
+## Approach 2: Two passes
+
+Pass 1 goes row by row from the top-left: a 0 gets 0, and a 1 gets `1 + min(up, left)`, which counts the 0s that can be
+reached by going up and left. Pass 2 goes back from the bottom-right and takes `min(itself, 1 + min(down, right))`. A
+neighbour to the right already knows about the 0s above it from pass 1, so every direction ends up covered.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** Two sweeps with O(1) per cell: **O(m · n)**.
+
+**Space.** The answer grid: **O(m · n)**, and nothing else.
+
+**What it wastes:** nothing more to cut. A breadth-first search from all the 0s at once is the other O(m · n) answer.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every 0, every cell | O((m · n)²) | O(m · n) |
+| Two passes | O(m · n) | O(m · n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Doing only one pass.** After pass 1, a cell whose nearest 0 is below or to the right still has the wrong value, or ∞.
+- **Adding 1 to ∞ in a language with fixed-size numbers.** Use a large value like m + n instead, which no real distance reaches.
+- **Searching outwards from every 1 separately.** That's the slow approach again; search from all the 0s at once, or sweep.
+
+## Related problems
+
+- [Unique Paths II](/dsa/unique-paths-ii/): another grid filled from the cells above and to the left.
+- [Count Square Submatrices with All Ones](/dsa/count-square-submatrices-with-all-ones/): a 0/1 grid with a 1 + min rule.
+- [Rotting Oranges](/dsa/rotting-oranges/): a breadth-first search that starts from many cells at once, the other O(m · n) way here.

@@ -30,7 +30,7 @@ const wordsPanel = (s: string, t: string, i: number, j: number) => {
   const tones: Record<string, Tone> = {};
   for (let k = 0; k < s.length; k++) tones[`0,${k}`] = k < i ? "discard" : k === i ? (s[i] === t[j] ? "found" : "compare") : "active";
   for (let k = 0; k < t.length; k++) tones[`1,${k}`] = k < j ? "settled" : k === j ? (s[i] === t[j] ? "found" : "compare") : "active";
-  return { title: "s and t", rows: [pad(s), pad(t)], rowLabels: ["s", "t"], dense: true, tones };
+  return { title: "s (top) and t", rows: [pad(s), pad(t)], dense: true, tones };
 };
 
 const recursion: Approach<Input> = {

@@ -1,0 +1,81 @@
+---
+title: Super Ugly Number
+leetcode: { number: 313, url: "https://leetcode.com/problems/super-ugly-number/" }
+difficulty: Medium
+topics: [Dynamic programming, Math]
+added: 2026-12-07
+summary: "Find the nth number whose prime factors all come from a given list. Goes from testing 1, 2, 3, … one by one to building the numbers in order from smaller ones, with one pointer per prime."
+insight: "Every such number after 1 is a smaller one times one of the primes. Keep one pointer per prime into the list built so far, and repeatedly append the smallest candidate."
+reads: [one-dimensional-dp]
+best: { time: "O(n · k)", space: "O(n + k)" }
+view: focus
+brief: "A super ugly number has no prime factors outside the given list of k primes (1 counts). Return the nth one in increasing order."
+tabs:
+  - { id: check, name: "Check every number", time: "grows with the answer", space: "O(1)" }
+  - { id: pointers, name: "One pointer per prime", time: "O(n · k)", space: "O(n + k)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of `k` primes. A super ugly number is a positive whole number whose prime factors all come from that
+list; 1 counts, having none. Return the `n`th one, counting from 1.
+
+With primes `[2, 5, 7]` the numbers go 1, 2, 4, 5, 7, 8, 10, 14, … so the 8th is 14.
+
+## The key question
+
+> **Where does each of these numbers come from?**
+
+Every one after 1 is a smaller one times one of the primes. So instead of searching, build them: the next number is the
+smallest "earlier number × prime" not used yet.
+
+## Approach 1: Check every number
+
+Go through 1, 2, 3, … and for each, divide out every listed prime as often as it goes in. If 1 is left, count it. Stop
+at the `n`th.
+
+<Complexity time="grows with the answer" space="O(1)">
+**Time.** Every number up to the answer is tested, and the answer grows much faster than n (with primes 3, 5, 7 the
+12th is 49 and the 24th is 245). The work depends on the size of the answer, not on n.
+
+**Space.** A few counters: **O(1)**.
+
+**What it wastes:** almost every number tested is rejected.
+</Complexity>
+
+## Approach 2: One pointer per prime
+
+Keep the list `ugly`, starting with 1, and a pointer for each prime into it. Each prime's next candidate is
+`ugly[pointer] × prime`. Append the smallest candidate, then move every pointer whose candidate equals it, so a number
+made in two ways (like 10 = 2 × 5 = 5 × 2) is added once.
+
+<Complexity time="O(n · k)" space="O(n + k)">
+**Time.** n numbers, k candidates each: **O(n · k)**.
+
+**Space.** The list and the pointers: **O(n + k)**.
+
+**What it wastes:** with many primes, finding the smallest of k candidates each time adds up; a min-heap of candidates
+makes it O(n log k).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Check every number | grows with the answer | O(1) |
+| One pointer per prime | O(n · k) | O(n + k) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Moving only one pointer on a tie.** The same number is then appended twice.
+- **Forgetting 1.** It's the first super ugly number, and the start of every chain.
+- **Multiplying the prime by the last number added.** Each prime needs its own place in the list.
+
+## Related problems
+
+- [Ugly Number II](/dsa/ugly-number-ii/): the same idea with the primes fixed at 2, 3 and 5.

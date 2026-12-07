@@ -1,0 +1,85 @@
+---
+title: Minimum Cost to Cut a Stick
+leetcode: { number: 1547, url: "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/" }
+difficulty: Hard
+topics: [Dynamic programming, Array]
+added: 2026-12-07
+summary: "Make every cut on a stick, where each cut costs the length of the piece it splits, in the cheapest order. Goes from trying every first cut to a table over pieces between two marks, filled from short pieces to long."
+insight: "Whatever the first cut on a piece is, it costs the piece's length, and splits it into two independent pieces. So the cost of a piece between two marks is its length plus the cheapest pair of halves."
+reads: [dp-on-a-grid, recursion]
+best: { time: "O(k³)", space: "O(k²)" }
+view: focus
+brief: "A stick of length n has marks where it must be cut. Each cut costs the length of the piece being cut. Return the smallest total cost to make all the cuts, in any order."
+tabs:
+  - { id: recursion, name: "Every first cut", time: "exponential", space: "O(k)" }
+  - { id: table, name: "Table by piece size", time: "O(k³)", space: "O(k²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A wooden stick runs from 0 to `n`, and `cuts` lists the marks where it must be cut. You may make the cuts in any order.
+Each cut costs the length of the piece you are cutting at that moment. Return the cheapest total. Below, `k` is the
+number of marks.
+
+With `n = 8` and marks at 5, 2 and 3: cut at 5 first (cost 8), then the 0-to-5 piece at 3 (cost 5), then the 0-to-3
+piece at 2 (cost 3), for 16. Cutting at 2 first costs 17.
+
+## The key question
+
+> **After the first cut on a piece, how do the two halves depend on each other?**
+
+They don't. Each half has its own marks and its own cheapest order. And the first cut always costs the whole piece's
+length, wherever it is. So a piece's cost is its length plus the cheapest pair of halves over every possible first cut.
+
+## Approach 1: Every first cut
+
+Sort the marks and add 0 and `n` at the ends: `c`. `cost(a, b)` is the cheapest way to make every cut strictly between
+`c[a]` and `c[b]`: 0 if there are none, otherwise `c[b] - c[a]` plus the smallest `cost(a, k) + cost(k, b)`.
+
+<Complexity time="exponential" space="O(k)">
+**Time.** Every mark can be the first cut, then every mark in each half, and so on: the number of calls grows
+exponentially with k.
+
+**Space.** The pieces shrink with every call: **O(k)** calls open at once.
+
+**What it wastes:** there are only about k² / 2 pieces between two marks, but each is reached from many different
+larger pieces.
+</Complexity>
+
+## Approach 2: Table by piece size
+
+`dp[a][b]` stores `cost(a, b)`. Neighbouring marks give 0. Then fill pieces whose ends are 2 marks apart, then 3, and so
+on, so the halves are always ready: `dp[a][b] = min over k of dp[a][k] + dp[k][b]`, plus `c[b] - c[a]`. The answer is
+the whole stick, `dp[0][m - 1]`.
+
+<Complexity time="O(k³)" space="O(k²)">
+**Time.** About k² / 2 pieces, each trying up to k first cuts: **O(k³)**. Sorting adds O(k log k).
+
+**Space.** The table: **O(k²)**. It doesn't depend on n at all, only on the number of marks.
+
+**What it wastes:** nothing simple to cut: interval tables like this are usually O(k³).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every first cut | exponential | O(k) |
+| Table by piece size | O(k³) | O(k²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Building the table over every position 0 to n.** n can be huge; only the marks matter, so index by mark.
+- **Cutting nearest the middle first.** It's often good, but not always optimal; try every first cut.
+- **Filling the table row by row.** A piece needs shorter pieces inside it, so fill by distance between the ends.
+
+## Related problems
+
+- [Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/): another table over ranges, filled short to long.
+- [Palindrome Partitioning II](/dsa/palindrome-partitioning-ii/): choosing where to cut a string, for the fewest pieces.
+- [Burst Balloons](/dsa/burst-balloons/): the same table, choosing the balloon burst last.

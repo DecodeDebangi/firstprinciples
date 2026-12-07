@@ -1,0 +1,86 @@
+---
+title: Palindrome Partitioning II
+leetcode: { number: 132, url: "https://leetcode.com/problems/palindrome-partitioning-ii/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-07
+summary: "Cut a string into pieces that are all palindromes, using as few cuts as possible. Goes from trying every first piece to a table that remembers which ranges are palindromes and the fewest pieces for every suffix."
+insight: "The first piece is some palindrome starting at 0; the rest is the same problem. Fill the fewest pieces for every suffix from the right, with a table that says in O(1) whether s[i..j] is a palindrome."
+reads: [one-dimensional-dp, dp-on-a-grid]
+best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "Cut s into pieces so that every piece reads the same forwards and backwards. Return the fewest cuts needed."
+tabs:
+  - { id: recursion, name: "Every first piece", time: "O(2ⁿ · n)", space: "O(n)" }
+  - { id: table, name: "Two tables", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Cut a string `s` into pieces so that every piece is a palindrome (reads the same forwards and backwards). Return the
+fewest cuts that do it. A string that is already a palindrome needs 0 cuts; single letters are always palindromes, so
+`n - 1` cuts always work.
+
+`"abaab"` needs just 1 cut: `"a" | "baab"`. Taking the longest palindrome first, `"aba"`, leaves `"ab"`, which needs
+another cut, for 2.
+
+## The key question
+
+> **Once you pick the first piece, what's left?**
+
+The same question on a shorter string. So the fewest pieces for `s[i..]` is 1 plus the fewest for what follows the
+best first piece. The cuts are the pieces minus one.
+
+## Approach 1: Try every first piece
+
+`parts(i)` is the fewest palindromes that make up `s[i..]`. For each `j` where `s[i..j]` is a palindrome, try
+`1 + parts(j + 1)`, and keep the smallest. The answer is `parts(0) - 1`.
+
+<Complexity time="O(2ⁿ · n)" space="O(n)">
+**Time.** In a string like `"aaaa"` every prefix is a palindrome, so every way to cut it is tried: 2ⁿ⁻¹ of them, each
+with palindrome checks of up to n letters.
+
+**Space.** At most n calls are open: **O(n)**.
+
+**What it wastes:** parts(i) depends only on i, and it's worked out once for every way of reaching i. The palindrome
+checks repeat too.
+</Complexity>
+
+## Approach 2: Two tables
+
+Go from the right. `pal[i][j]` is true when `s[i] = s[j]` and the inside is a palindrome (`pal[i + 1][j - 1]`, or
+nothing/one letter inside), which row `i + 1` has already worked out. Whenever it's true, `s[i..j]` can be the first
+piece: `parts[i] = min(parts[i], 1 + parts[j + 1])`.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** Each (i, j) is checked once in O(1): **O(n²)**.
+
+**Space.** The palindrome table: **O(n²)**, plus O(n) for `parts`.
+
+**What it wastes:** the palindrome table can be dropped by growing palindromes outwards from each centre, which keeps
+O(n²) time with O(n) space.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every first piece | O(2ⁿ · n) | O(n) |
+| Two tables | O(n²) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the longest palindrome first.** In `"abaab"` that's `"aba"`, and it costs an extra cut.
+- **Returning pieces instead of cuts.** The cuts are one fewer.
+- **Checking each piece letter by letter.** That adds a factor of n; the palindrome table answers in O(1).
+
+## Related problems
+
+- [Palindromic Substrings](/dsa/palindromic-substrings/): the same palindrome table, counting the true cells.
+- [Longest Palindromic Substring](/dsa/longest-palindromic-substring/): the longest true cell in that table.
+- [Partition Array for Maximum Sum](/dsa/partition-array-for-maximum-sum/): another "choose the next piece" table.

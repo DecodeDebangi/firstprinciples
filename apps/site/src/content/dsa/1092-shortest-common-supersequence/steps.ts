@@ -31,7 +31,7 @@ const wordsPanel = (a: string, b: string, i: number, j: number) => {
   for (let k = 0; k < a.length; k++) tones[`0,${k}`] = k < i ? "discard" : k === i ? "compare" : "active";
   for (let k = 0; k < b.length; k++) tones[`1,${k}`] = k < j ? "discard" : k === j ? "compare" : "active";
   if (i < a.length && j < b.length && a[i] === b[j]) { tones[`0,${i}`] = "found"; tones[`1,${j}`] = "found"; }
-  return { title: "a and b", rows: [pad(a), pad(b)], rowLabels: ["a", "b"], dense: true, tones };
+  return { title: "a (top) and b", rows: [pad(a), pad(b)], dense: true, tones };
 };
 
 const recursion: Approach<Input> = {
