@@ -1,0 +1,78 @@
+---
+title: N-Queens II
+leetcode: { number: 52, url: "https://leetcode.com/problems/n-queens-ii/" }
+difficulty: Hard
+topics: [Backtracking]
+added: 2026-12-07
+summary: "Count the ways to put n queens on an n × n board so none attack each other. Goes from trying every column order to backtracking row by row with sets of taken columns and diagonals."
+insight: "Place one queen per row. Keep the taken columns and both diagonals (r − c and r + c) in sets, skip attacked squares, and add up the ways from each safe square."
+reads: [recursion, backtracking-with-rules]
+best: { time: "O(n!)", space: "O(n)" }
+view: focus
+brief: "On an n × n chessboard, how many ways can you place n queens so that no two share a row, a column or a diagonal?"
+tabs:
+  - { id: perms, name: "Every column order", time: "O(n² · n!)", space: "O(n)" }
+  - { id: sets, name: "Backtracking with sets", time: "O(n!)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A queen attacks every square in its row, its column and both diagonals. Return how many ways there are to place `n`
+queens on an `n × n` board so that no queen attacks another.
+
+On a 4 × 4 board there are 2 ways: queens in columns 1, 3, 0, 2 (row by row), or 2, 0, 3, 1. On 5 × 5 there are 10.
+
+## The key question
+
+> **How do you avoid building boards that are already broken?**
+
+Place queens row by row and never put one on an attacked square. A square's diagonals are identified by `r − c` and
+`r + c`, so three sets answer "is this square attacked?" in O(1).
+
+## Approach 1: Every column order
+
+One queen per row and per column means the queens' columns, read row by row, are an ordering of 0 to n − 1. Try all n!
+orderings and count the ones where no two queens share a diagonal.
+
+<Complexity time="O(n² · n!)" space="O(n)">
+**Time.** n! orderings, each checked pair by pair: **O(n² · n!)**.
+
+**Space.** One ordering at a time: **O(n)**.
+
+**What it wastes:** if the first two queens already clash, every ordering starting that way is still built and checked.
+</Complexity>
+
+## Approach 2: Backtracking with three sets (optimal)
+
+`place(r)` tries each column of row `r`. A square is skipped if its column, its `r − c` diagonal or its `r + c`
+diagonal is taken. Otherwise mark all three, add `place(r + 1)`, and unmark. Reaching `r = n` counts 1 way.
+
+<Complexity time="O(n!)" space="O(n)">
+**Time.** Row r has at most n − r free columns, so there are at most n! paths, and in practice far fewer:
+**O(n!)** as an upper bound.
+
+**Space.** The three sets and the recursion, n deep: **O(n)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every column order | O(n² · n!) | O(n) | Build full boards, then check |
+| Backtracking with sets | **O(n!)** | O(n) | Never step on an attacked square |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Mixing up the diagonals.** Along a ↘ diagonal `r − c` is constant; along a ↙ one `r + c` is. Two sets, not one.
+- **Forgetting to unmark.** After `place(r + 1)` returns, remove the column and both diagonals, or later branches see
+  queens that aren't there.
+
+## Related problems
+
+- [N-Queens](/dsa/n-queens/). The same search, returning the boards.
+- [Sudoku Solver](/dsa/sudoku-solver/). Backtracking with row, column and box sets.

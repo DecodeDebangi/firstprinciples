@@ -1,0 +1,85 @@
+---
+title: Word Ladder II
+leetcode: { number: 126, url: "https://leetcode.com/problems/word-ladder-ii/" }
+difficulty: Hard
+topics: [Backtracking, BFS, Graph]
+added: 2026-12-07
+summary: "List every shortest sequence from one word to another, changing one letter at a time through words in a list. Goes from trying every path to a layer-by-layer search that remembers each word's parents, then walks back from the end."
+insight: "Search layer by layer from the start, and for each newly reached word remember all the words one layer back that lead to it. Stop at the end word's layer, then backtrack from the end through those parents: every walk is a shortest sequence."
+reads: [graphs, bfs-over-states, recursion]
+best: { time: "O(n² · L + answer)", space: "O(n²)" }
+view: focus
+brief: "Change one letter at a time to get from begin to end, and every word along the way must be in the word list. Return all of the shortest such sequences."
+tabs:
+  - { id: dfs, name: "Try every path", time: "exponential", space: "O(n)" }
+  - { id: bfs, name: "Layers, then walk back", time: "O(n² · L + answer)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a start word, an end word and a word list, all the same length. A sequence starts at the start word and changes
+exactly one letter at each step; every word after the start must be in the list. Return every sequence with the fewest
+steps (an empty list if the end can't be reached).
+
+From `cold` to `warm` with the list `cord card ward warm corm worm word` there are four shortest sequences, each of 5
+words: `cold → cord → card → ward → warm`, `cold → cord → corm → worm → warm`, `cold → cord → word → ward → warm` and
+`cold → cord → word → worm → warm`.
+
+## The key question
+
+> **How do you find every shortest sequence without exploring long ones?**
+
+Search layer by layer, so the first layer that holds the end gives the shortest length. Along the way, remember every
+way into each word from the layer before; those links contain exactly the shortest sequences.
+
+## Approach 1: Try every path
+
+Depth-first search from the start word through unused neighbours, recording paths that reach the end and dropping any
+path longer than the best found so far.
+
+<Complexity time="exponential" space="O(n)">
+**Time.** The number of simple paths can grow exponentially with the number of words, and the search may walk many long
+ones before finding the short ones.
+
+**Space.** The current path and recursion: **O(n)** besides the answer.
+
+**What it wastes:** it can wander far down long paths before it knows how short the best one is.
+</Complexity>
+
+## Approach 2: Layers, then walk back (optimal)
+
+Do a breadth-first search one layer at a time. For each word `x` first reached in this layer, add every word `w` of the
+previous layer that is one letter away to `parents[x]`. Mark the whole layer as seen only after building it, so a word
+can collect several parents. Stop once the end word appears. Then backtrack from the end through `parents` to the start;
+each walk, reversed, is a shortest sequence.
+
+<Complexity time="O(n² · L + answer)" space="O(n²)">
+**Time.** With n words of length L, finding neighbours by comparing pairs costs **O(n² · L)** (trying all 26 letters at
+each position is the usual alternative). Walking back costs only the total size of the answer.
+
+**Space.** The parent links: up to **O(n²)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every path | exponential | O(n) | Walk everything, keep the shortest |
+| Layers, then walk back | **O(n² · L + answer)** | O(n²) | Only links that lie on shortest paths |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Marking a word seen as soon as it's found.** A second word in the same layer then can't record it as a child, and
+  sequences go missing. Mark the layer after it's built.
+- **Building full paths during the search.** Storing a path per queue entry blows up memory; store parents and rebuild
+  paths at the end.
+
+## Related problems
+
+- [Word Ladder](/dsa/word-ladder/). Only the length of the shortest sequence.
+- [Clone Graph](/dsa/clone-graph/). Another search that has to remember what it has already reached.

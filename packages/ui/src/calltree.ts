@@ -7,9 +7,13 @@ export interface CallEvent {
   kind: "call" | "solution" | "prune";
   line: number;
   message: string;
+  /** Short name for the step strip in the focus view ("Take 3"). */
+  title?: string;
   vars?: ArrayStep["vars"];
   ask?: ArrayStep["ask"];
   grid?: ArrayStep["grid"];
+  /** A key moment, marked on the slider. */
+  key?: boolean;
   /** A short label left under the node from now on (e.g. the path so far, or ✗). */
   note?: string;
 }
@@ -73,7 +77,7 @@ export class CallTree {
       if (e.kind === "solution") solved.add(e.id);
       const now: Tone = e.kind === "solution" ? "found" : e.kind === "prune" ? "miss" : "active";
       if (e.grid) lastGrid = e.grid;
-      t.step({ line: e.line, message: e.message, vars: e.vars, ...(e.ask ? { ask: e.ask } : {}), grid: lastGrid, array: [], trees: view({ [e.id]: now }), stack: path.map(opts.stackLabel) });
+      t.step({ ...(e.title ? { title: e.title } : {}), line: e.line, message: e.message, vars: e.vars, ...(e.ask ? { ask: e.ask } : {}), grid: lastGrid, array: [], trees: view({ [e.id]: now }), stack: path.map(opts.stackLabel), ...(e.key ? { key: true } : {}) });
       tones[e.id] = e.kind === "solution" ? "settled" : e.kind === "prune" ? "visited" : "side-a";
     }
     for (const id of onPath) tones[id] = solved.has(id) ? "settled" : "visited";

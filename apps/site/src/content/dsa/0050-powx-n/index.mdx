@@ -1,0 +1,77 @@
+---
+title: Pow(x, n)
+leetcode: { number: 50, url: "https://leetcode.com/problems/powx-n/" }
+difficulty: Medium
+topics: [Recursion, Math]
+added: 2026-12-07
+summary: "Compute x to the power n, where n can be negative and huge. Goes from multiplying n times to fast power: square the half power, which takes O(log n) steps."
+insight: "x^n = (x^(n/2))², times one extra x when n is odd. Each step halves the power, so there are only about log₂ n of them."
+reads: [recursion]
+best: { time: "O(log n)", space: "O(log n)" }
+view: focus
+brief: "Compute x raised to the power n. n is a whole number that can be negative (meaning one over the positive power) and as large as about two billion."
+tabs:
+  - { id: loop, name: "Multiply n times", time: "O(n)", space: "O(1)" }
+  - { id: fast, name: "Halve the power", time: "O(log n)", space: "O(log n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Write `myPow(x, n)` to compute xⁿ without a built-in power function. `x` is a decimal number and `n` is a whole number
+from about −2 billion to 2 billion. A negative power means one over the positive power: x⁻ⁿ = 1 / xⁿ.
+
+3¹³ = 1,594,323, and 2⁻³ = 1/8 = 0.125.
+
+## The key question
+
+> **How do you reach a power of 13 without 13 multiplications?**
+
+Reuse work: x¹³ = x⁶ · x⁶ · x, and x⁶ = x³ · x³, and x³ = x¹ · x¹ · x. Each step halves the power.
+
+## Approach 1: Multiply n times
+
+Flip a negative power to a positive one with 1/x, then multiply 1 by x, n times.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** n multiplications: **O(n)**, about two billion in the worst case.
+
+**Space.** **O(1)**.
+
+**What it wastes:** it computes x², x³, x⁴, … one by one, though x⁸ is just x⁴ squared.
+</Complexity>
+
+## Approach 2: Halve the power (optimal)
+
+`power(x, n)` returns 1 for n = 0. Otherwise it computes `half = power(x, floor(n / 2))` and returns `half × half`
+when n is even, or `half × half × x` when it's odd. For a negative n, return `1 / power(x, −n)`.
+
+<Complexity time="O(log n)" space="O(log n)">
+**Time.** The power halves at each call, so there are about log₂ n calls, with at most two multiplications each:
+**O(log n)**.
+
+**Space.** The recursion is log₂ n deep: **O(log n)**. A loop over the binary digits of n brings it to O(1).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Multiply n times | O(n) | O(1) | One multiplication per power |
+| Halve the power | **O(log n)** | O(log n) | Square the half power |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Negating the smallest negative n.** In languages with 32-bit integers, −(−2³¹) doesn't fit; use a 64-bit copy of
+  n, or flip x first.
+- **Calling power(x, n / 2) twice.** Computing the half once and squaring it is what makes this O(log n); calling it
+  twice brings back O(n).
+
+## Related problems
+
+- [Sqrt(x)](/dsa/sqrtx/). The reverse question: which number squared gives x.
+- [Power of Three](/dsa/power-of-three/). Checking powers instead of computing them.

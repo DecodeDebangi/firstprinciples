@@ -1,0 +1,77 @@
+---
+title: Power of Three
+leetcode: { number: 326, url: "https://leetcode.com/problems/power-of-three/" }
+difficulty: Easy
+topics: [Recursion, Math]
+added: 2026-12-07
+summary: "Decide whether a number is a power of 3 (1, 3, 9, 27, …). Goes from dividing by 3 until something other than 0 is left over, to one check: does it divide 3¹⁹, the largest power of 3 that fits in 32 bits?"
+insight: "A power of 3 divides down to exactly 1. Or, since 3 is prime, the numbers that divide 3¹⁹ are exactly the powers of 3 up to it."
+reads: [recursion]
+best: { time: "O(1)", space: "O(1)" }
+view: focus
+brief: "Given a whole number n (possibly zero or negative), return true if n is 3 to some whole power: 1, 3, 9, 27, 81, …"
+tabs:
+  - { id: divide, name: "Divide by 3", time: "O(log n)", space: "O(log n)" }
+  - { id: biggest, name: "Divides 3¹⁹", time: "O(1)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+`n` is a 32-bit whole number. Return true if `n = 3ᵏ` for some whole `k ≥ 0`, and false otherwise. Zero and negative
+numbers are never powers of 3.
+
+243 is 3⁵, so it's true. 45 is 3 × 3 × 5, so it's false.
+
+## The key question
+
+> **What does being a power of 3 mean for division?**
+
+Dividing by 3 must always come out exact, all the way down to 1. Turned around: a power of 3 divides every bigger power
+of 3 exactly.
+
+## Approach 1: Divide by 3
+
+If `n < 1`, false. If `n = 1`, true. If `n` isn't divisible by 3, false. Otherwise ask the same question about `n / 3`.
+
+<Complexity time="O(log n)" space="O(log n)">
+**Time.** Each call divides by 3, so at most log₃ n calls: **O(log n)** (about 20 for 32-bit numbers).
+
+**Space.** The recursion: **O(log n)**; a loop instead makes it O(1).
+
+**What it wastes:** nothing much, but there's a single-check version.
+</Complexity>
+
+## Approach 2: Divides the largest power of 3 (optimal)
+
+3¹⁹ = 1,162,261,467 is the largest power of 3 that fits in a 32-bit integer. Because 3 is prime, the only numbers that
+divide it exactly are 3⁰, 3¹, …, 3¹⁹. So return `n > 0 and 1162261467 mod n = 0`.
+
+<Complexity time="O(1)" space="O(1)">
+**Time.** One remainder: **O(1)**.
+
+**Space.** **O(1)**.
+</Complexity>
+
+The trick needs a prime base. For powers of 6 it would fail: 2 divides 6¹⁰, but 2 isn't a power of 6.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Divide by 3 | O(log n) | O(log n) | Divide down to 1 |
+| Divides 3¹⁹ | **O(1)** | O(1) | Only powers of 3 divide a power of 3 |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting n ≤ 0.** 0 mod 3 is 0, so a plain "divide while divisible" loop would never end on 0.
+- **Using logarithms.** log(n) / log(3) can land just off a whole number because of rounding.
+
+## Related problems
+
+- [Power of Two](/dsa/power-of-two/). The same question for 2, with a bit trick.
+- [Pow(x, n)](/dsa/powx-n/). Computing powers quickly.

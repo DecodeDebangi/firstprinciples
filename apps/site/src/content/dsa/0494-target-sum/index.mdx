@@ -1,0 +1,79 @@
+---
+title: Target Sum
+leetcode: { number: 494, url: "https://leetcode.com/problems/target-sum/" }
+difficulty: Medium
+topics: [Backtracking, Dynamic programming]
+added: 2026-12-07
+summary: "Put a + or − in front of every number; count the ways the total equals a target. Goes from trying every sign to counting subsets with a fixed sum, a small dynamic programming table."
+insight: "The + numbers P and the − numbers M satisfy P + M = total and P − M = target, so P = (total + target) / 2. Count the subsets with that sum."
+reads: [recursion]
+best: { time: "O(n · total)", space: "O(total)" }
+view: focus
+brief: "Give every number in nums a + or a − sign. How many of the sign choices make the expression add up to target?"
+tabs:
+  - { id: signs, name: "Try every sign", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: subset, name: "Count subsets", time: "O(n · total)", space: "O(total)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have a list of non-negative whole numbers `nums` and a `target`. Put a `+` or a `−` in front of each number, in
+order, and add everything up. Return how many of the sign choices give exactly `target`.
+
+With `nums = [3, 1, 2]` and `target = 0` there are 2 ways: `+3 −1 −2` and `−3 +1 +2`.
+
+## The key question
+
+> **Which numbers get a +?**
+
+If the + numbers add up to P and the − numbers to M, then P + M is the total and P − M is the target. So P is fixed:
+(total + target) / 2. The question becomes "how many subsets add up to P?"
+
+## Approach 1: Try every sign
+
+Recurse through the numbers, branching on + and −, and count the leaves whose sum equals the target.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Two branches per number: **O(2ⁿ)** sign choices.
+
+**Space.** The recursion is n deep: **O(n)**.
+
+**What it wastes:** many branches reach the same running sum at the same index and redo the same work.
+</Complexity>
+
+## Approach 2: Count subsets with that sum (optimal)
+
+If `total + target` is odd, or `|target| > total`, the answer is 0. Otherwise let `want = (total + target) / 2` and keep
+`ways[s]`, the number of subsets so far that add up to `s`, starting with `ways[0] = 1`. For each number `x`, go from
+`s = want` down to `x` and add `ways[s − x]` to `ways[s]`; going down means each number is used at most once.
+
+<Complexity time="O(n · total)" space="O(total)">
+**Time.** For each of n numbers, up to `want` sums, and `want` is at most the total: **O(n · total)**.
+
+**Space.** The `ways` array: **O(total)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every sign | O(2ⁿ) | O(n) | Branch on + and − |
+| Count subsets | **O(n · total)** | O(total) | The + side has a fixed sum |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Going upwards through s.** Then `ways[s − x]` may already include `x`, counting it twice; go from `want` down.
+- **Skipping the odd check.** If `total + target` is odd, no subset can have half of it.
+- **Zeros.** A 0 can be +0 or −0, two different choices with the same sum; the DP counts both because `ways[s]` adds
+  `ways[s − 0]` to itself.
+
+## Related problems
+
+- [Subsets](/dsa/subsets/). Every subset, by backtracking.
+- [Coin Change](/dsa/coin-change/). Another table filled one amount at a time.
+- [Combination Sum II](/dsa/combination-sum-ii/). List the subsets with a given sum.

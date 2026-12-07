@@ -1,0 +1,82 @@
+---
+title: Sudoku Solver
+leetcode: { number: 37, url: "https://leetcode.com/problems/sudoku-solver/" }
+difficulty: Hard
+topics: [Backtracking, Matrix]
+added: 2026-12-07
+summary: "Fill the blanks of a Sudoku so every row, column and 3 × 3 box has the digits 1 to 9 once. Goes from backtracking through the blanks in reading order to always filling the blank with the fewest options."
+insight: "Try a digit that fits, recurse, and undo when some blank runs out of options. Filling the most constrained blank first means most moves are forced, so there's far less undoing."
+reads: [recursion, backtracking-with-rules]
+best: { time: "O(9^b)", space: "O(b)" }
+view: focus
+brief: "Fill every blank of a 9 × 9 Sudoku so each row, each column and each of the nine 3 × 3 boxes contains the digits 1 to 9 exactly once."
+tabs:
+  - { id: scan, name: "Row by row", time: "O(9^b · 27)", space: "O(b)" }
+  - { id: fewest, name: "Fewest options first", time: "O(9^b)", space: "O(b)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A Sudoku is a 9 × 9 grid split into nine 3 × 3 boxes. Some cells hold digits; the rest are blank. Fill every blank so
+that each row, each column and each box contains every digit from 1 to 9 exactly once. The puzzle has one solution;
+change the board in place.
+
+The example here has 10 blanks. Filling them left to right, the first blank in row 1 has two digits that fit, 2 and 8.
+Trying 2 looks fine until a later blank in that row has nothing left, so the solver comes back and uses 8.
+
+## The key question
+
+> **Which blank should you fill next?**
+
+Any order works with backtracking: guess, recurse, undo on a dead end. But a blank with only one allowed digit is not a
+guess at all, so filling the most constrained blank first avoids most wrong turns.
+
+## Approach 1: Row by row, check by scanning
+
+Find the first blank in reading order. For each digit 1 to 9 not already in its row, column or box (a scan of 27
+cells), place it and recurse; if the recursion fails, clear it and try the next. If no digit fits, return false.
+
+<Complexity time="O(9^b · 27)" space="O(b)">
+**Time.** With b blanks, up to 9 choices each, and every check scans 27 cells: **O(9^b · 27)** in the worst case,
+though real puzzles prune most of it.
+
+**Space.** The recursion goes one level per blank: **O(b)**.
+
+**What it wastes:** it guesses at a blank with two options while another blank has only one, and pays for the wrong
+guess later.
+</Complexity>
+
+## Approach 2: Fewest options first
+
+Before each placement, count the allowed digits for every blank and fill the one with the fewest. If that count is 0,
+return false at once. Keeping the used digits of each row, column and box in sets makes each check O(1).
+
+<Complexity time="O(9^b)" space="O(b)">
+**Time.** The worst case is still exponential, **O(9^b)**, but forced moves come first, so the search tree is usually
+tiny. Each call also rescans the blanks, O(b · 9).
+
+**Space.** The recursion: **O(b)**.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Row by row | O(9^b · 27) | O(b) | Guess in reading order |
+| Fewest options first | **O(9^b)**, far fewer in practice | O(b) | Forced moves first |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting the box.** A digit must be new to its row, its column and its 3 × 3 box: the box starts at
+  row `r − r mod 3`, column `c − c mod 3`.
+- **Not undoing.** Clear the cell when a guess fails, or the next try sees a digit that isn't really there.
+
+## Related problems
+
+- [N-Queens II](/dsa/n-queens-ii/). Backtracking with sets of taken lines.
+- [Valid Sudoku](/dsa/valid-sudoku/). Checking rows, columns and boxes.
