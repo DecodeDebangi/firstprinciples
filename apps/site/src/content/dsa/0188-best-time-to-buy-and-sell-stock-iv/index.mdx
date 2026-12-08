@@ -6,7 +6,7 @@ topics: [Dynamic programming, Array]
 added: 2026-12-07
 summary: "Make at most k trades, holding one share at a time. Find the best profit. Goes from a table that tries every buy day for each sell day and trade count to keeping a running best buy, one pass per trade count."
 insight: "f[t][j] is the best with at most t trades by day j. A trade ending on day j adds p[j] to the best value of f[t - 1][i] - p[i] over earlier days, so keep that best as you go."
-reads: [one-dimensional-dp, dp-on-a-grid]
+reads: [state-machine-dp, one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(k · n)", space: "O(k · n)" }
 view: focus
 brief: "prices[i] is a share's price on day i. Make at most k trades (each a buy then a later sale), holding at most one share at a time. Return the most profit."

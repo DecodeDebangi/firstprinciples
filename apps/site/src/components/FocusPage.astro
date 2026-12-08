@@ -117,7 +117,7 @@ const info: LessonInfo = {
   // Keep the current problem in view inside the tree (scrolling only the tree, not the page).
   const here = document.querySelector<HTMLElement>(".tree__list .is-here");
   const body = document.querySelector<HTMLElement>(".tree__body");
-  if (here && body) body.scrollTop = here.offsetTop - body.offsetTop - body.clientHeight / 2;
+  if (here && body) body.scrollTop = here.offsetTop + here.offsetHeight / 2 - body.clientHeight / 2;
 </script>
 
 <style>
@@ -125,7 +125,10 @@ const info: LessonInfo = {
   .fs { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 14px; height: calc(100vh - 61px - 28px); min-height: 640px; }
   @media (max-width: 1100px) { .fs { grid-template-columns: minmax(0, 1fr); height: auto; gap: 10px; } }
 
-  .tree { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px 8px; }
+  /* overflow: hidden keeps a long list inside the box. Browsers that wrap a details element's content in
+     ::details-content need that wrapper to be the flex column, or the list never gets a height to scroll in. */
+  .tree { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px 8px; }
+  .tree[open]::details-content { display: flex; flex-direction: column; flex: 1; min-height: 0; }
   .tree__sum { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 8px 8px; cursor: pointer; }
   .tree__sum::-webkit-details-marker { display: none; }
   @media (min-width: 1101px) { .tree__sum { pointer-events: none; cursor: default; } .tree__here { display: none; } }

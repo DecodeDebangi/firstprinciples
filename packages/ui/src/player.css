@@ -127,7 +127,7 @@
 .fp-panel--wide { flex-basis: 100%; }
 .fp-grid { display: grid; gap: 4px; justify-items: center; overflow-x: auto; padding: 2px; }
 .fp-grid__row { display: flex; gap: 4px; }
-.fp-grid.has-rowlabels { justify-content: center; justify-items: stretch; }
+.fp-grid.has-rowlabels { justify-content: safe center; justify-items: stretch; }
 .fp-grid.has-rowlabels .fp-grid__row { display: contents; }
 .fp-grid.has-rowlabels .fp-gcell.is-rowlabel { justify-content: end; padding-right: 6px; white-space: nowrap; }
 .fp-gcell {
@@ -487,7 +487,7 @@
   display: flex; flex-direction: column; min-width: 0; min-height: 0;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 16px 18px 14px;
 }
-.fp-lesson__stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; overflow: auto; padding: 6px 0; }
+.fp-lesson__stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow: auto; padding: 6px 0; }
 /* The graph grows to the room there is, keeping its shape. */
 .is-lesson .fp-graph { max-width: min(780px, calc((100vh - 330px) * 1.6)); }
 .is-lesson .fp-graphs { padding-bottom: 12px; }
@@ -568,3 +568,5 @@
   .fp-stagegrid .fp-gcell, .fp-stagegrid .fp-grid.is-dense .fp-gcell { min-width: 32px; height: 32px; font-size: 14px; }
   .fp-stagegrid .fp-grid, .fp-stagegrid .fp-grid.is-dense, .fp-stagegrid .fp-grid.is-dense .fp-grid__row { gap: 4px; }
 }
+/* A row label keeps its text width: an `auto` column otherwise shrinks to the cells' 32/44px minimum and clips it. */
+.fp-stagegrid .fp-grid .fp-gcell.fp-glabel { min-width: max-content; }

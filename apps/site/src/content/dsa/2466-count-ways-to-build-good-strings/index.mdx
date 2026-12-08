@@ -1,0 +1,87 @@
+---
+title: Count Ways To Build Good Strings
+leetcode: { number: 2466, url: "https://leetcode.com/problems/count-ways-to-build-good-strings/" }
+difficulty: Medium
+topics: [Dynamic programming]
+added: 2026-12-08
+summary: "Count the strings you can build by adding blocks of zeros or ones whose length lands between low and high. Goes from a recursion over lengths to a table of how many strings have each length."
+insight: "Only the length matters. Every string ends with a block of zeros or ones, so dp[len] = dp[len − zero] + dp[len − one], starting from dp[0] = 1; add up dp[low..high]."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(high)", space: "O(high)" }
+view: focus
+brief: "Start with an empty string and keep adding a block of zero 0s or a block of one 1s. How many different strings can you build whose length is between low and high?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^high) or so", space: "O(high)" }
+  - { id: table, name: "Table of lengths", time: "O(high)", space: "O(high)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Start with an empty string. Each move adds either a block of `zero` copies of `0` or a block of `one` copies of `1` to
+the end. A string is good if its length is between `low` and `high`, inclusive. Count the different good strings you
+can build; the real problem asks for the count modulo 10⁹ + 7.
+
+With blocks `00` and `111`, `low = 5` and `high = 7` there are **7**: two of length 5 (`00111`, `11100`), two of
+length 6 (`000000`, `111111`) and three of length 7 (`0000111`, `0011100`, `1110000`).
+
+## The key question
+
+> **What does a string of length len look like just before its last block?**
+
+It's a string of length `len − zero` (if the last block was zeros) or `len − one` (if it was ones). So only the
+length matters, and the count for each length comes from two shorter lengths, like
+[Climbing Stairs](/dsa/climbing-stairs/) with steps of `zero` and `one`.
+
+## Approach 1: Plain recursion on the length
+
+`ways(len)` counts the good strings that can grow from a string of length `len`: 1 if `len` itself is good, plus
+`ways(len + zero)` and `ways(len + one)`. Past `high` nothing is good any more: 0.
+
+<Complexity time="O(2^high) or so" space="O(high)">
+**Time.** Two calls per length, and each length is reached by many different orders of blocks: exponential in high
+when the blocks are short.
+
+**Space.** The call chain grows by at least one per call: **O(high)**.
+
+**What it wastes:** ways(len) depends only on len, yet it's worked out again for every way of reaching it.
+</Complexity>
+
+## Approach 2: Count strings of each length
+
+`dp[len]` counts the strings of exactly length `len`: `dp[0] = 1` (the empty string), and
+`dp[len] = dp[len − zero] + dp[len − one]`, skipping a term when the block doesn't fit. The answer is the sum of
+`dp[low]` to `dp[high]`.
+
+<Complexity time="O(high)" space="O(high)">
+**Time.** Two additions per length: **O(high)**.
+
+**Space.** The table: **O(high)**. Each entry reads entries up to `max(zero, one)` back, so a small circular buffer
+would do.
+
+**What it wastes:** nothing for these limits.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^high) or so | O(high) | Re-solves the same lengths |
+| Table of lengths | **O(high)** | O(high) | One count per length |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting only length high.** Every length from low to high counts; add them all.
+- **Worrying about duplicates.** A string's blocks can be read off it uniquely, so different block orders always give
+  different strings, even when `zero = one`.
+- **Taking the remainder only at the end.** Reduce after every addition, including the final sum.
+
+## Related problems
+
+- [Climbing Stairs](/dsa/climbing-stairs/). The same count with steps of 1 and 2.
+- [Decode Ways](/dsa/decode-ways/). Counting by the last piece, where a piece may not fit.
+- [Combination Sum IV](/dsa/combination-sum-iv/). Counting ordered sums with any set of step sizes.

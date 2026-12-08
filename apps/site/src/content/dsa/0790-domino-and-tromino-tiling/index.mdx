@@ -1,0 +1,94 @@
+---
+title: Domino and Tromino Tiling
+leetcode: { number: 790, url: "https://leetcode.com/problems/domino-and-tromino-tiling/" }
+difficulty: Medium
+topics: [Dynamic programming]
+added: 2026-12-08
+summary: "Count the ways to cover a 2 × n board with dominoes and L-shaped trominoes. Goes from placing pieces one by one to two counts per column: boards with a flat edge and boards with one cell sticking out."
+insight: "Filling from the left, the edge of the covered part is either flat or has one cell sticking out. Count both: full[i] = full[i − 1] + full[i − 2] + 2 · jag[i − 2], and jag[i] = full[i − 1] + jag[i − 1]."
+reads: [state-machine-dp, one-dimensional-dp]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Cover a board 2 cells tall and n wide with dominoes (2 cells) and L-shaped trominoes (3 cells), turned any way. How many different tilings are there?"
+tabs:
+  - { id: place, name: "Place pieces", time: "O(2ⁿ) or so", space: "O(n)" }
+  - { id: states, name: "Flat or jagged", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A board is 2 cells tall and `n` cells wide. Cover it exactly, with no overlaps, using two kinds of piece, each turned
+any way you like: a **domino** (2 cells in a line) and an **L-shaped tromino** (3 cells of a 2 × 2 square). Count the
+different tilings; the real problem asks for the count modulo 10⁹ + 7.
+
+A 2 × 3 board has **5** tilings: three upright dominoes; one upright and two flat (two ways, upright on the left or
+the right); and two Ls fitted together (two ways, as mirror images).
+
+## The key question
+
+> **Filling from the left, what can the edge of the covered part look like?**
+
+Either it's **flat** (the first `i` columns done) or **jagged**, with one cell sticking out into the next column. Those
+two states are all the next piece needs to know: the [state-machine DP](/concepts/state-machine-dp/) shape.
+
+## Approach 1: Place pieces one by one
+
+Find the first empty cell, column by column, and try every piece that covers it without overlapping. A full board counts
+1; a cell no piece can cover is a dead end.
+
+<Complexity time="O(2ⁿ) or so" space="O(n)">
+**Time.** One call per partial tiling, and the number of tilings itself more than doubles with each column.
+
+**Space.** The board and the call chain: **O(n)**.
+
+**What it wastes:** two partial tilings with the same edge finish in exactly the same ways, but each is finished
+separately.
+</Complexity>
+
+## Approach 2: Flat or jagged edge
+
+Let `full[i]` count the ways to fill the first `i` columns exactly, and `jag[i]` the ways to fill them plus the top
+cell of column `i` (the bottom version is a mirror image with the same count). Look at the last piece placed:
+
+- A **flat edge** at `i` ends with an upright domino (`full[i − 1]`), two flat dominoes (`full[i − 2]`), or an L
+  that fills in a jagged edge from the top or the bottom (`2 · jag[i − 2]`).
+- A **jagged edge** at `i` ends with an L placed on a flat edge (`full[i − 1]`), or a flat domino placed on the
+  opposite jagged edge (`jag[i − 1]`).
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Two sums per column: **O(n)**.
+
+**Space.** Two arrays of n + 1. Each step reads only the last two columns, so a few variables bring it to **O(1)**.
+
+**What it wastes:** nothing for these limits.
+</Complexity>
+
+Folding `jag` back into `full` gives the one-line rule `full[n] = 2 · full[n − 1] + full[n − 3]`. It's correct and
+short, but the two states are how you find it.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Place pieces | O(2ⁿ) or so | O(n) | One call per partial tiling |
+| Flat or jagged | **O(n)** | O(n), or O(1) | Two counts per column |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Forgetting the mirror image.** An L can stick out at the top or the bottom; counting one and doubling it is fine,
+  forgetting to double isn't.
+- **Thinking an L alone can finish a column.** It always leaves one cell sticking out or a hole; two Ls (or an L and a
+  flat domino) are needed.
+- **Taking the remainder only at the end.** The counts overflow quickly; reduce after every sum.
+
+## Related problems
+
+- [Climbing Stairs](/dsa/climbing-stairs/). With dominoes only, the counts are the same as climbing 1 or 2 steps.
+- [Count Vowels Permutation](/dsa/count-vowels-permutation/). Five states per step instead of two.
+- [Best Time to Buy and Sell Stock with Cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/). Three states
+  per day.

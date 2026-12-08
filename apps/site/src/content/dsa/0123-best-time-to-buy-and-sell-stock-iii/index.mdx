@@ -6,7 +6,7 @@ topics: [Dynamic programming, Array]
 added: 2026-12-07
 summary: "Make at most two trades, holding one share at a time. Find the best profit. Goes from a table that tries every buy day for each sell day to a running best buy for each trade."
 insight: "Fill one row for one trade and one for two. A second trade ending on day j adds p[j] to the best value of (one-trade profit by day i) - p[i] over earlier days, so carry that best along."
-reads: [one-dimensional-dp, dp-on-a-grid]
+reads: [state-machine-dp, one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(n)", space: "O(n)" }
 view: focus
 brief: "prices[i] is a share's price on day i. Make at most two trades (each a buy then a later sale), holding at most one share at a time. Return the most profit."

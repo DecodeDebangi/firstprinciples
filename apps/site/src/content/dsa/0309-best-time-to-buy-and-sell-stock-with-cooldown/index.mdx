@@ -6,7 +6,7 @@ topics: [Dynamic programming, Array]
 added: 2026-12-07
 summary: "Trade a share as often as you like, but after each sale you must rest a day before buying again. Find the best profit. Goes from a table that tries every buy day for each sell day to three running states."
 insight: "At the end of each day you hold a share, have just sold, or are resting and free to buy. Keep the best profit for each; buying is only allowed from resting, which enforces the cooldown."
-reads: [one-dimensional-dp, memoisation-vs-tabulation]
+reads: [state-machine-dp, one-dimensional-dp, memoisation-vs-tabulation]
 best: { time: "O(n)", space: "O(1)" }
 view: focus
 brief: "prices[i] is a share's price on day i. Trade as often as you like, holding at most one share, but after selling you can't buy on the next day. Return the most profit."

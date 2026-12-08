@@ -1,0 +1,93 @@
+---
+title: Count Vowels Permutation
+leetcode: { number: 1220, url: "https://leetcode.com/problems/count-vowels-permutation/" }
+difficulty: Hard
+topics: [Dynamic programming]
+added: 2026-12-08
+summary: "Count the words of n vowels where each letter must be allowed to follow the one before it. Goes from building every word to keeping five counts, one per last letter, and updating them once per added letter."
+insight: "What may come next depends only on the last letter, so count words by their last letter: five numbers. Each new count is the sum of the counts for the letters that may come before it."
+reads: [state-machine-dp, one-dimensional-dp]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Count the words of n letters, all vowels, where each letter is allowed after the one before it: after a only e; after e, a or i; after i anything but i; after o, i or u; after u only a."
+tabs:
+  - { id: build, name: "Build every word", time: "O(2ⁿ) or so", space: "O(n)" }
+  - { id: states, name: "Count by last letter", time: "O(n)", space: "O(1)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Count the words of length `n` made only of the vowels a, e, i, o, u, where every letter is allowed to follow the one
+before it:
+
+- after **a**, only e;
+- after **e**, a or i;
+- after **i**, anything except another i;
+- after **o**, i or u;
+- after **u**, only a.
+
+The count gets huge, so the real problem asks for it modulo 10⁹ + 7. For `n = 3` there are **19** words, such as
+"aea", "iou" and "uae".
+
+## The key question
+
+> **What do you need to know about a word to decide how it can continue?**
+
+Only its last letter. So instead of the words themselves, keep **five counts**: how many words end in each vowel. That's
+a small set of states updated once per step, the [state-machine DP](/concepts/state-machine-dp/) shape.
+
+## Approach 1: Build every word
+
+Start from each vowel and add every allowed letter until the word has `n` letters, counting the finished words.
+
+<Complexity time="O(2ⁿ) or so" space="O(n)">
+**Time.** One call per word prefix. Each letter allows 2 choices on average, so the number of words (and calls)
+roughly doubles with every extra letter.
+
+**Space.** The call chain is n deep: **O(n)**.
+
+**What it wastes:** "aei" and "uei" end in the same letter, so they continue in exactly the same ways, yet each is
+extended separately.
+</Complexity>
+
+## Approach 2: Count by last letter
+
+Read the rules backwards: a word ending in `a` is a shorter word ending in e, i or u, plus `a`. So the new count for
+`a` is `e + i + u`, and likewise `e ← a + i`, `i ← e + o`, `o ← i`, `u ← i + o`. Start with 1 each for length 1, apply
+the rules `n − 1` times (all five at once, from the old values), and add up.
+
+<Complexity time="O(n)" space="O(1)">
+**Time.** Five sums per added letter: **O(n)**.
+
+**Space.** Five counts and their next values: **O(1)**.
+
+**What it wastes:** nothing for this problem's limits. For enormous `n`, the same update can be written as a 5 × 5
+matrix and raised to a power in O(log n) steps.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Build every word | O(2ⁿ) or so | O(n) | One call per word |
+| Count by last letter | **O(n)** | **O(1)** | Five counts per length |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Updating in place.** Computing the new `a` and then using it for the new `e` mixes two lengths. Work out all five
+  new values from the old ones first.
+- **Reading the rules the wrong way round.** The rules say what may come *after* a letter; the update needs what may
+  come *before* it. "After e: a or i" means e contributes to both a and i.
+- **Taking the remainder only at the end.** The counts overflow long before that; reduce after every sum.
+
+## Related problems
+
+- [Best Time to Buy and Sell Stock with Cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/). Three states per
+  day instead of five per letter.
+- [Domino and Tromino Tiling](/dsa/domino-and-tromino-tiling/). Two states: a flat edge or a jagged one.
+- [Climbing Stairs](/dsa/climbing-stairs/). The simplest count built from the previous steps.

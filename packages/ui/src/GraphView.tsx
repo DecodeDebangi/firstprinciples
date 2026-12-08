@@ -50,7 +50,10 @@ function Graph({ g }: { g: GraphData }) {
           const a = at.get(e.a), b = at.get(e.b);
           if (!a || !b) return null;
           const tone = g.edgeTones?.[`${e.a}>${e.b}`];
-          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          // A directed edge with a twin going the other way bends to its own side, so the two arrows don't overlap.
+          const twin = g.directed && g.edges.some((f) => f.a === e.b && f.b === e.a);
+          const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, bend = twin ? 4 : 0;
+          const mid = { x: (a.x + b.x) / 2 - (dy / len) * bend, y: (a.y + b.y) / 2 + (dx / len) * bend };
           return (
             <polyline key={`${e.a}>${e.b}`} className={`fp-gedge${tone ? ` fp-gedge--${tone}` : ""}`}
               points={`${a.x},${a.y} ${mid.x},${mid.y} ${b.x},${b.y}`} markerMid={g.directed ? `url(#arrow-${uid})` : undefined} />

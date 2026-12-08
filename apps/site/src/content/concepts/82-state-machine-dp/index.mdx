@@ -1,0 +1,85 @@
+---
+title: "State-machine DP: a few states per step"
+topic: Dynamic programming
+kind: Explainer
+order: 9
+summary: "When what you may do next depends on more than your position (holding a share or not, the last letter written, the shape of an edge), keep one answer per state per step. Draw the states and the moves between them, and the code writes itself."
+added: 2026-12-08
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## When one number per step isn't enough
+
+In [Designing a 1D DP](/concepts/one-dimensional-dp/), `dp[i]` is one number: the best (or the count) for the first
+`i` items. That works when every way of reaching step `i` can continue in the same ways.
+
+Often it can't. If you own a share, you may sell but not buy; if a word ends in `a`, only `e` may follow; if the
+covered part of a board has a cell sticking out, only certain pieces fit next. Those situations must be kept apart, so
+the DP keeps **one value per state** at every step: `hold[i]` and `free[i]`, or five counts, one per last letter.
+
+## Draw it first
+
+List the states, then draw an arrow for every move from one state at step `i` to a state at step `i + 1`, labelled
+with what it costs or earns. Each state's new value is then the best of (or the sum over) the arrows coming into it.
+
+For [Best Time to Buy and Sell Stock with Cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/) the states
+at the end of each day are **hold** (own a share), **sold** (sold today) and **rest** (no share, free to buy):
+
+- hold ← hold (keep it) or rest − price (buy);
+- sold ← hold + price (sell);
+- rest ← rest (do nothing) or sold (the cooldown day after a sale).
+
+<Viz client:visible approach="stock" />
+
+## Counting works the same way
+
+When the question is "how many", arrows add instead of competing. In
+[Count Vowels Permutation](/dsa/count-vowels-permutation/) the states are the five possible last letters, and each new
+count adds up the counts of the letters allowed just before it. The graph on the stage *is* the state machine.
+
+<Viz client:visible approach="vowels" />
+
+## The recipe
+
+1. **Name the states**: what must you remember about the past to know what's allowed next? Keep it to what matters.
+2. **Draw the moves** between them, and what each costs, earns or counts.
+3. **Set the start**: which states are possible before anything happens (a state that's impossible gets −∞ for a
+   maximum, ∞ for a minimum, 0 for a count).
+4. **Update all states from the old values**, once per step.
+5. **Read the answer** from the states allowed at the end (for the stocks, not holding a share).
+
+With k states and n steps that's **O(n · k)** time, and only the current k values need keeping: **O(k)** space.
+
+## Where it turns up
+
+- **Stocks:** [with cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/),
+  [with a fee](/dsa/best-time-to-buy-and-sell-stock-with-transaction-fee/), and
+  [at most k trades](/dsa/best-time-to-buy-and-sell-stock-iv/), whose states also count the trades used.
+- **Words and patterns:** [Count Vowels Permutation](/dsa/count-vowels-permutation/), where the state is the last
+  letter.
+- **Tilings:** [Domino and Tromino Tiling](/dsa/domino-and-tromino-tiling/), where the state is the shape of the edge
+  (flat or jagged).
+
+## Interview theory
+
+<QA q="How do you choose the states?">
+Ask what you'd need to know about everything so far to decide what's allowed next. That, and nothing more, is the
+state. If two situations always continue in the same ways, they can share a state.
+</QA>
+
+<QA q="Why do the updates need temporary copies?">
+Each new value must come from the previous step. Overwriting `hold` and then using it to compute `sold` mixes today
+into today. Compute every new value first (or save the old ones), then assign.
+</QA>
+
+<QA q="How can a counting state machine handle a huge n, like 10¹⁸?">
+The update is the same linear step every time, so it can be written as a k × k matrix. Raising that matrix to the n-th
+power by repeated squaring takes O(k³ log n) time.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />
