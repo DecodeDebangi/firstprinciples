@@ -1,0 +1,90 @@
+---
+title: Critical Connections in a Network
+leetcode: { number: 1192, url: "https://leetcode.com/problems/critical-connections-in-a-network/" }
+difficulty: Hard
+topics: [Graph, DFS]
+added: 2026-12-08
+summary: "Find every connection whose loss would cut some servers off from the others. Goes from removing each connection and searching again to Tarjan's single depth-first search with visit times and low-links."
+insight: "Number the servers in the order a depth-first search reaches them. A connection u–v is critical exactly when nothing at or below v can reach back to u or anything visited before it by another route."
+reads: [graphs]
+best: { time: "O(V + E)", space: "O(V + E)" }
+view: focus
+brief: "Servers joined by two-way connections, all reachable from each other. Which connections, if cut, would split the network into pieces?"
+tabs:
+  - { id: removeEach, name: "Remove each", time: "O(E · (V + E))", space: "O(V + E)" }
+  - { id: tarjan, name: "Tarjan's low-link", time: "O(V + E)", space: "O(V + E)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` servers, numbered 0 to n − 1, and a list of two-way connections between them; every server can reach
+every other. A connection is **critical** if removing it leaves some server unable to reach some other. Return all the
+critical connections, in any order.
+
+With 7 servers and connections `0-1`, `1-2`, `2-0`, `1-3`, `3-4`, `4-5`, `5-3`, `5-6`, the critical ones are `1-3` and
+`5-6`. Every other connection sits on a loop, so there's always a second way round.
+
+## The key question
+
+> **When is there no second way round?**
+
+A connection on a loop is never critical: the rest of the loop replaces it. So the question is whether the part of the
+network beyond u–v has any other connection leading back. One depth-first search can answer that for every connection
+at once.
+
+## Approach 1: Remove each
+
+Take each connection out in turn, search from one of its ends, and see whether the other end is still reachable.
+
+<Complexity time="O(E · (V + E))" space="O(V + E)">
+**Time.** One full search per connection: **O(E · (V + E))**.
+
+**Space.** The neighbour lists and one search's seen set: **O(V + E)**.
+
+**What it wastes:** each search rediscovers almost the same network as the one before.
+</Complexity>
+
+## Approach 2: Tarjan's low-link
+
+Search depth-first from server 0. Give each server `tin`, the time the search first reaches it, and `low`, the smallest
+`tin` reachable from it or anything the search reaches through it, by going down the search's own connections and
+then using one connection back up. When the call for v returns to u:
+
+- `low[u] ← min(low[u], low[v])`, since whatever v's part can reach, u can too.
+- If `low[v] > tin[u]`, nothing at or below v reaches u or anything earlier without u–v: it's critical.
+
+A connection to a server reached earlier (other than the one the search came from) is a way back up:
+`low[u] ← min(low[u], tin[v])`.
+
+<Complexity time="O(V + E)" space="O(V + E)">
+**Time.** One search, looking at each connection from both ends: **O(V + E)**.
+
+**Space.** The neighbour lists, `tin`, `low` and up to V calls: **O(V + E)**.
+
+**What it wastes:** nothing more to cut: every connection has to be looked at.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Remove each | O(E · (V + E)) | O(V + E) |
+| Tarjan's low-link | **O(V + E)** | O(V + E) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Using the connection you arrived by as a way back.** Skip the parent, or every connection looks like it's on a loop.
+- **Comparing with ≥ instead of >.** `low[v] = tin[u]` means v's part reaches u itself another way, so u–v isn't critical.
+- **Updating low from `low[v]` for a server reached earlier.** For a way back up use `tin[v]`, the time of that server
+  itself.
+
+## Related problems
+
+- [Redundant Connection](/dsa/redundant-connection/): the opposite question, a connection that closes a loop.
+- [Number of Provinces](/dsa/number-of-provinces/): searching to find which servers are connected at all.
+- [Course Schedule](/dsa/course-schedule/): another depth-first search that reasons about what a call reaches.

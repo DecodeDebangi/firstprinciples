@@ -1,0 +1,86 @@
+---
+title: Smallest String With Swaps
+leetcode: { number: 1202, url: "https://leetcode.com/problems/smallest-string-with-swaps/" }
+difficulty: Medium
+topics: [Union-find, Graph, Sorting]
+added: 2026-12-08
+summary: "Some pairs of positions in a string may swap their letters, any number of times. Find the smallest string, in dictionary order, you can reach. Goes from exploring every reachable string to grouping positions with union-find and sorting each group."
+insight: "Pairs chain together: positions joined through any path of pairs can arrange their letters in any order. Group them with union-find, then sort each group's letters into its positions."
+reads: [union-find, graphs]
+best: { time: "O(n log n + P)", space: "O(n)" }
+view: focus
+brief: "A string, and pairs of positions whose letters you may swap as often as you like. What's the smallest string in dictionary order you can make?"
+tabs:
+  - { id: explore, name: "Every reachable string", time: "O(n! · P · n)", space: "O(n! · n)" }
+  - { id: unionFind, name: "Union-find + sort", time: "O(n log n + P)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a string `s` of lowercase letters and a list of pairs `[a, b]` of positions. You may swap the letters at
+positions a and b of any pair, as many times as you like and in any order. Return the smallest string, in dictionary
+order, that you can make.
+
+For `s = "dbeca"` with pairs `0-3`, `3-4` and `1-2`, the answer is `"abecd"`: positions 0, 3 and 4 share the letters
+d, c and a, and positions 1 and 2 share b and e.
+
+## The key question
+
+> **Which positions can end up holding which letters?**
+
+Think of positions as nodes and pairs as edges. Inside one connected group, swaps along the edges can arrange the
+group's letters in any order at all. Letters never leave their group. So each group just needs its own letters sorted.
+
+## Approach 1: Every reachable string
+
+Search outwards from `s`: make every string one swap away, then every string one swap from those, until nothing new
+appears, and keep the smallest.
+
+<Complexity time="O(n! · P · n)" space="O(n! · n)">
+**Time.** A group of k positions can be arranged in up to k! ways, so there can be up to n! strings, each trying all
+P pairs and building an n-letter string: **O(n! · P · n)**.
+
+**Space.** Every string seen: **O(n! · n)**.
+
+**What it wastes:** it lists every arrangement when only the sorted one matters.
+</Complexity>
+
+## Approach 2: Union-find, then sort
+
+Union the two positions of every pair. Then gather the positions by their root: each list is one group. Sort each
+group's letters and write them back into its positions from left to right.
+
+<Complexity time="O(n log n + P)" space="O(n)">
+**Time.** P unions, nearly O(1) each, and sorting the letters of every group, **O(n log n)** in all.
+
+**Space.** The parent array and the groups: **O(n)**.
+
+**What it wastes:** nothing that matters. With only 26 letters, counting each group's letters instead of sorting makes
+it O(n + P).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every reachable string | O(n! · P · n) | O(n! · n) |
+| Union-find + sort | **O(n log n + P)** | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Swapping a pair only when it helps.** With pairs 0-1 and 0-2 and `s = "acb"`, neither swap makes the string
+  smaller on its own, yet `"abc"` is reachable. Think in groups, not single swaps.
+- **Treating each pair as its own group.** Pairs that share a position join into one bigger group.
+- **Writing the sorted letters back out of order.** The smallest letter goes to the group's leftmost position.
+
+## Related problems
+
+- [Accounts Merge](/dsa/accounts-merge/): union-find grouping things that are linked through shared items.
+- [Most Stones Removed with Same Row or Column](/dsa/most-stones-removed-with-same-row-or-column/): union-find, then a
+  count per group.
+- [Number of Provinces](/dsa/number-of-provinces/): counting the groups union-find builds.

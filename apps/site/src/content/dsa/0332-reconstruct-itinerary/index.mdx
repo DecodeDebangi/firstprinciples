@@ -1,0 +1,86 @@
+---
+title: Reconstruct Itinerary
+leetcode: { number: 332, url: "https://leetcode.com/problems/reconstruct-itinerary/" }
+difficulty: Hard
+topics: [Graph, DFS, Backtracking]
+added: 2026-12-08
+summary: "Use every plane ticket exactly once, starting from JFK, and of all the ways to do it return the one that reads smallest alphabetically. Goes from backtracking, smallest destination first, to Hierholzer's algorithm, which never undoes a step."
+insight: "Fly smallest-first without undoing anything, and write an airport down only when it has no tickets left. That writes the route backwards; reversed, it uses every ticket and is the smallest."
+reads: [graphs]
+best: { time: "O(E log E)", space: "O(E)" }
+view: focus
+brief: "A pile of one-way tickets between airports. Starting at JFK, use every ticket exactly once. If several routes work, return the one that comes first alphabetically."
+tabs:
+  - { id: backtrack, name: "Backtracking", time: "exponential", space: "O(E)" }
+  - { id: hierholzer, name: "Hierholzer's", time: "O(E log E)", space: "O(E)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of tickets `[from, to]` between airports with three-letter codes. Starting at `JFK`, put every ticket into
+one trip, each used exactly once. At least one such trip exists. If there are several, return the one whose list of
+airports comes first in alphabetical order, compared airport by airport.
+
+For `JFK-ATL`, `ATL-DFW`, `JFK-MIA`, `MIA-ORD`, `ORD-JFK`, the answer is `JFK MIA ORD JFK ATL DFW`. Going to ATL first
+looks smaller, but DFW has no way out, and the tickets to MIA would never be used.
+
+## The key question
+
+> **What do you do when the smallest choice leads to a dead end?**
+
+Backtracking undoes it and tries the next choice. Hierholzer's algorithm notices that a dead end can only be the very
+end of the trip, so it writes that airport down as the last one and carries on, without undoing anything.
+
+## Approach 1: Backtracking
+
+Sort every airport's destinations. From the current airport, try its unused tickets smallest first. If every ticket is
+used, the route is done; if you're stuck with tickets left, hand the last ticket back and try the next one.
+
+<Complexity time="exponential" space="O(E)">
+**Time.** Each dead end is explored and then undone; with many tickets between the same airports the number of tries
+grows **exponentially** in the worst case.
+
+**Space.** The route, the used marks and up to E calls: **O(E)**.
+
+**What it wastes:** it throws away work that was right, just in the wrong order.
+</Complexity>
+
+## Approach 2: Hierholzer's
+
+Sort the destinations. `visit(a)` keeps taking a's smallest unused ticket and visiting where it leads. When a has no
+tickets left, add a to the route. Every airport is added only after every trip it starts has been added, so the route
+comes out back to front: reverse it.
+
+<Complexity time="O(E log E)" space="O(E)">
+**Time.** Sorting the destinations is **O(E log E)**, then each ticket is used exactly once.
+
+**Space.** The ticket lists, the route and up to E calls: **O(E)**.
+
+**What it wastes:** nothing more to cut: the tickets have to be sorted to know which is smallest.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Backtracking | exponential | O(E) |
+| Hierholzer's | **O(E log E)** | O(E) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the smallest destination and never looking back.** It can strand tickets, as with ATL above.
+- **Adding an airport when you arrive instead of when it runs out of tickets.** Hierholzer's only works if an airport is
+  written down after everything that leaves it.
+- **Forgetting to reverse.** The route is built from the last airport to the first.
+- **Losing duplicate tickets.** Two tickets JFK-ATL are two separate flights; keep a list, not a set.
+
+## Related problems
+
+- [Course Schedule II](/dsa/course-schedule-ii/): another order built from a depth-first search, written down as each
+  call finishes.
+- [Evaluate Division](/dsa/evaluate-division/): searching a graph of named nodes.

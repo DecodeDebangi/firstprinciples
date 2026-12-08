@@ -1,0 +1,86 @@
+---
+title: Evaluate Division
+leetcode: { number: 399, url: "https://leetcode.com/problems/evaluate-division/" }
+difficulty: Medium
+topics: [Graph, Union-find, DFS]
+added: 2026-12-08
+summary: "Given equations like x / y = 2, answer questions like x / z. Goes from searching a graph of ratios for every question to a union-find that stores each variable's ratio to its group's root."
+insight: "Treat each equation as an arrow worth ×k one way and ×1/k the other. A question is the product along a path; storing every variable's ratio to one shared root answers it in two lookups."
+reads: [graphs, union-find]
+best: { time: "O((E + Q) · α(V))", space: "O(V)" }
+view: focus
+brief: "Equations like x / y = 2 and y / z = 4. Using only them, what is x / z, z / x, and so on? Answer -1 when it can't be worked out."
+tabs:
+  - { id: search, name: "Search per query", time: "O(Q · (V + E))", space: "O(V + E)" }
+  - { id: unionFind, name: "Weighted union-find", time: "O((E + Q) · α(V))", space: "O(V)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get equations `a / b = k`, each between two named variables with k above 0, and a list of queries `x / y`. Answer
+each query from the equations, or with -1 if it can't be worked out (a variable that never appears in an equation is
+unknown, even in `q / q`). The equations never contradict each other.
+
+With `x / y = 2`, `y / z = 4`, `w / v = 3` and `x / z = 8`, the queries `x / z`, `z / x`, `y / v`, `w / w`, `q / q`
+give `8`, `0.125`, `-1`, `1`, `-1`: nothing links y to v, and q never appears.
+
+## The key question
+
+> **How do two equations combine?**
+
+`x / y = 2` and `y / z = 4` multiply: x / z = (x / y) · (y / z) = 8. So draw each equation as an arrow a → b worth
+×k, plus b → a worth ×1/k. Any path from x to y multiplies out to x / y.
+
+## Approach 1: Search per query
+
+For each query, search the graph from x with a running product, multiplying by each arrow's ratio as you go. Reaching
+y gives the answer; running out of paths gives -1.
+
+<Complexity time="O(Q · (V + E))" space="O(V + E)">
+**Time.** Each of the Q queries may search the whole graph: **O(Q · (V + E))**.
+
+**Space.** The arrows, plus the seen set and the calls of one search: **O(V + E)**.
+
+**What it wastes:** every query walks the same equations again from scratch.
+</Complexity>
+
+## Approach 2: Weighted union-find
+
+Put the variables in union-find groups, and store with each variable `ratio[v] = v / parent[v]`. `find(v)` walks up to
+the root multiplying the ratios, which gives v / root, and path compression points v straight at the root with that
+product. For an equation `a / b = k` with roots ra and rb, hang ra under rb with ratio `k · wb / wa`, where wa = a / ra
+and wb = b / rb. A query is then `wx / wy` if x and y share a root, and -1 otherwise.
+
+<Complexity time="O((E + Q) · α(V))" space="O(V)">
+**Time.** Two finds per equation and per query, each nearly O(1) (α is the very slowly growing inverse Ackermann
+function): **O((E + Q) · α(V))**.
+
+**Space.** The parent and ratio of each variable: **O(V)**.
+
+**What it wastes:** nothing more to cut: each equation and query has to be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Search per query | O(Q · (V + E)) | O(V + E) |
+| Weighted union-find | **O((E + Q) · α(V))** | O(V) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Adding only the forward arrow.** `a / b = k` also means `b / a = 1 / k`; without the back arrow many queries fail.
+- **Answering 1 for an unknown variable divided by itself.** `q / q` is -1 when q never appears in an equation.
+- **Forgetting to multiply while compressing.** When find points a variable straight at the root, its stored ratio must
+  become the product of the whole path, or later answers are wrong.
+
+## Related problems
+
+- [Accounts Merge](/dsa/accounts-merge/): union-find grouping items linked through each other.
+- [Network Delay Time](/dsa/network-delay-time/): a weighted graph where paths add their weights instead.
+- [Number of Provinces](/dsa/number-of-provinces/): searching versus union-find on the same graph.
