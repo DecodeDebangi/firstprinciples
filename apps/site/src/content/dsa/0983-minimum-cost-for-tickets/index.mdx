@@ -1,0 +1,90 @@
+---
+title: Minimum Cost For Tickets
+leetcode: { number: 983, url: "https://leetcode.com/problems/minimum-cost-for-tickets/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-08
+summary: "Cover a list of travel days with 1-, 7- and 30-day passes as cheaply as possible. Goes from a recursion that tries each pass on the next uncovered day to a table over the calendar that looks back 1, 7 and 30 days."
+insight: "On a travel day d, the pass covering it ended today and started 1, 7 or 30 days back. So dp[d] = the cheapest of dp[d − 1] + 1-day, dp[d − 7] + 7-day and dp[d − 30] + 30-day; on other days dp[d] = dp[d − 1]."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(last day)", space: "O(last day)" }
+view: focus
+brief: "You'll travel on certain days of the year. Passes last 1, 7 or 30 days and each has a price. What's the least you can spend to cover every travel day?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(3ⁿ)", space: "O(n)" }
+  - { id: table, name: "Calendar table", time: "O(last day)", space: "O(last day)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're given the days of the year you'll travel (increasing, from 1 to 365) and three prices: a 1-day pass, a 7-day
+pass and a 30-day pass. A pass bought on day `d` covers `d` and the days after it, up to its length. Return the least
+total price that covers every travel day.
+
+For travel days `[1, 2, 4, 6, 7, 10]` and prices `[2, 7, 15]` the answer is **9**: a 7-day pass on day 1 covers days
+1 to 7, and a 1-day pass covers day 10. Six 1-day passes would cost 12.
+
+## The key question
+
+> **Which pass covers the latest travel day so far, and when did it start?**
+
+It ended no earlier than today, so it started 1, 7 or 30 days ago. Before that start, everything had to be covered as
+cheaply as possible on its own. Three looks back, one choice.
+
+## Approach 1: Plain recursion
+
+`cost(i)` is the cheapest way to cover travel days `i` onwards. The first of them needs a pass: try each of the three,
+skip past the travel days it covers, and price the rest the same way. When none are left, the cost is 0.
+
+<Complexity time="O(3ⁿ)" space="O(n)">
+**Time.** Each call tries three passes, and a chain of 1-day passes goes through all n travel days: up to
+**O(3ⁿ)** calls.
+
+**Space.** The deepest chain is one call per travel day: **O(n)**.
+
+**What it wastes:** there are only n + 1 places to start from, but each is priced again every time a different mix of
+passes leads there.
+</Complexity>
+
+## Approach 2: Fill a table over the calendar
+
+`dp[d]` is the cheapest cover for every travel day up to day `d`, with `dp[0] = 0`. A day without travel costs nothing
+new: `dp[d] = dp[d − 1]`. A travel day takes the cheapest of a 1-day pass after `dp[d − 1]`, a 7-day pass after
+`dp[d − 7]` and a 30-day pass after `dp[d − 30]` (using day 0 when that's before the year starts).
+
+<Complexity time="O(last day)" space="O(last day)">
+**Time.** Three looks per calendar day: **O(last day)**, at most 365.
+
+**Space.** The table: **O(last day)**. Only the last 30 entries are ever read, so a rolling window of 30 would do.
+
+**What it wastes:** days without travel each get an entry. Working over the travel days instead (as the recursion
+does) also works, with a pointer for "30 days back".
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(3ⁿ) | O(n) | Re-price the same remaining days |
+| Calendar table | **O(last day)** | O(last day) | Each day looks back 1, 7 and 30 days |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Buying the cheapest pass per day.** A 7-day pass can beat seven 1-day passes or lose to two; only comparing whole
+  plans gives the answer.
+- **Looking back 6 days instead of 7.** A 7-day pass ending on day `d` covers `d − 6` to `d`, so the cost before it is
+  `dp[d − 7]`.
+- **Indexes before day 0.** `d − 30` is negative early in the year; use `dp[0]`, as nothing needed covering yet.
+- **Forgetting that a long pass can be cheaper than a short one.** Prices aren't sorted; always try all three.
+
+## Related problems
+
+- [Coin Change](/dsa/coin-change/). The fewest pieces to make an amount: the same "try each last piece" table.
+- [Climbing Stairs](/dsa/climbing-stairs/). Look back a fixed number of steps and combine.
+- [Best Time to Buy and Sell Stock with Cooldown](/dsa/best-time-to-buy-and-sell-stock-with-cooldown/). Another
+  day-by-day table with choices that reach back.

@@ -1,0 +1,89 @@
+---
+title: Regular Expression Matching
+leetcode: { number: 10, url: "https://leetcode.com/problems/regular-expression-matching/" }
+difficulty: Hard
+topics: [Dynamic programming, String, Recursion]
+added: 2026-12-08
+summary: "Decide whether a pattern with '.' (any letter) and '*' (zero or more of the letter before) matches a whole text. Goes from a recursion that walks along both and tries every way to use each star to a table over every pair of prefixes."
+insight: "A starred letter either matches nothing (skip the pair: dp[i][j − 2]) or takes one more matching letter and stays (dp[i − 1][j]). A plain letter or '.' must match the text's last letter and pass the rest to dp[i − 1][j − 1]."
+reads: [dp-on-two-strings, recursion]
+best: { time: "O(m · n)", space: "O(m · n)" }
+view: focus
+brief: "In a pattern, '.' stands for any one letter and 'x*' for any number of x's (even none). Does the pattern match the whole text?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Table", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're given a text `s` of lowercase letters and a pattern `p` of lowercase letters, `.` and `*`. A letter in the
+pattern matches that same letter, `.` matches any single letter, and `*` means "zero or more of the character just
+before it" (each `*` follows a letter or a `.`). Return whether the pattern matches the **whole** text.
+
+For `s = "aab"` and `p = "a*.b"` the answer is **true**: `a*` takes one `a`, `.` takes the second `a`, and `b` matches
+`b`. Letting `a*` take both `a`s fails (then `.` takes the `b` and the pattern's `b` has nothing left), and so does
+letting it take none.
+
+## The key question
+
+> **What can a starred letter do at this point?**
+
+Match nothing, so the pattern moves past the pair, or match one more text letter (if it fits) and **stay** on the star,
+ready to take another. Those two choices, plus "a plain letter must match", are the whole problem.
+
+## Approach 1: Plain recursion
+
+`match(i, j)` asks whether the text from `i` matches the pattern from `j`. If the pattern is used up, the text must be
+too. If the next pattern character is followed by `*`, first try skipping the pair, then (if it fits) take one text
+letter and stay. Otherwise the characters must fit and both move on.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** Each star can branch into "skip" and "take one more", so patterns like `a*a*a*…` against `aaaa…b` try
+exponentially many splits: up to **O(2^(m+n))**.
+
+**Space.** Every call moves along the text or the pattern: **O(m + n)** deep.
+
+**What it wastes:** different splits reach the same pair of positions and redo it.
+</Complexity>
+
+## Approach 2: Fill a table of prefixes
+
+`dp[i][j]` is true when the first `j` characters of the pattern match exactly the first `i` letters of the text.
+`dp[0][0]` is true. For a `*` at `j − 1`: `dp[i][j − 2]` (use the pair zero times), or, if the starred character fits
+`s[i − 1]`, `dp[i − 1][j]` (one more). For anything else: it must fit `s[i − 1]`, and then `dp[i − 1][j − 1]`. Row 0
+matters: `a*b*` matches the empty text.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** Constant work per cell: **O(m · n)**.
+
+**Space.** The table: **O(m · n)**. Two rows are enough, since row `i` reads only rows `i` and `i − 1`.
+
+**What it wastes:** nothing for these limits.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^(m+n)) | O(m + n) | Try every way to use each star |
+| Table | **O(m · n)** | O(m · n) | One answer per pair of prefixes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Treating `*` on its own.** It always belongs to the character before it; handle the pair together.
+- **Letting a star match only one or more.** Zero is allowed: `c*` can vanish, which is why row 0 isn't all false.
+- **Moving past the star after taking a letter.** After taking one letter, stay on the same star (`dp[i − 1][j]`, not
+  `dp[i − 1][j − 2]`), or `a*` could never take two.
+- **Matching only a prefix.** The whole text must be used: `dp[m][n]`, not "any dp[i][n]".
+
+## Related problems
+
+- [Wildcard Matching](/dsa/wildcard-matching/). `*` matches any run of letters on its own, and `?` any one letter.
+- [Edit Distance](/dsa/edit-distance/). Another table over the prefixes of two strings.
+- [Interleaving String](/dsa/interleaving-string/). A true/false table over two words' prefixes.

@@ -1,0 +1,87 @@
+---
+title: Decode Ways
+leetcode: { number: 91, url: "https://leetcode.com/problems/decode-ways/" }
+difficulty: Medium
+topics: [Dynamic programming, String]
+added: 2026-12-08
+summary: "Count the ways a string of digits can be read back as letters, where A is 1 and Z is 26. Goes from a recursion that tries a one- and two-digit letter at every position to a table filled left to right."
+insight: "The last letter used either the last digit or the last two. So the count for the first i digits is the count for i − 1 (if that digit isn't 0) plus the count for i − 2 (if those two digits make 10 to 26)."
+reads: [one-dimensional-dp, memoisation-vs-tabulation, recursion]
+best: { time: "O(n)", space: "O(1)" }
+view: focus
+brief: "Letters were written as numbers (A = 1 … Z = 26) and the spaces were lost. In how many ways can the digits be read back?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A message of capital letters was turned into digits, writing A as 1, B as 2 and so on up to Z as 26, with nothing
+between the letters. Given the digit string `s`, return how many different letter messages could have produced it.
+A piece can't start with 0, so "06" is not a letter; return 0 if no reading works.
+
+For `"226107"` there are 3: 2 2 6 10 7 (BBFJG), 22 6 10 7 (VFJG) and 2 26 10 7 (BZJG). The 0 must pair with the 1
+before it, and 61 is too big to be one letter.
+
+## The key question
+
+> **How many digits did the last letter use?**
+
+One (any digit but 0) or two (a number from 10 to 26). Those two cases never overlap, so their counts add, just like
+the stairs in [Climbing Stairs](/dsa/climbing-stairs/), except some steps are blocked.
+
+## Approach 1: Plain recursion
+
+`count(i)` is the number of ways to decode the digits from position `i` on. Take one digit (if it isn't 0) and count
+the rest, then take two digits (if they make 26 or less) and count the rest. Reaching the end is one complete way.
+
+<Complexity time="O(1.6ⁿ)" space="O(n)">
+**Time.** On a string like "1111…" both choices always work, so each call makes two more and the count grows like the
+Fibonacci numbers: **O(1.6ⁿ)**.
+
+**Space.** The deepest chain of calls is one per digit: **O(n)**.
+
+**What it wastes:** there are only n + 1 starting positions, but the same position is reached by many different
+paths and decoded from scratch every time.
+</Complexity>
+
+## Approach 2: Fill a table left to right
+
+`dp[i]` is the number of ways to decode the first `i` digits, with `dp[0] = 1` for the empty prefix. For each `i`,
+add `dp[i − 1]` if digit `i` isn't 0, and `dp[i − 2]` if the last two digits make 10 to 26.
+
+<Complexity time="O(n)" space="O(n)">
+**Time.** Two checks per digit: **O(n)**.
+
+**Space.** The table is **O(n)**. Each entry reads only the two before it, so two numbers slid along (as in
+[Climbing Stairs](/dsa/climbing-stairs/)) bring it down to **O(1)**.
+
+**What it wastes:** nothing in time; every digit has to be looked at.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(1.6ⁿ) | O(n) | Re-decode the same suffix again and again |
+| Table | **O(n)** | O(n), or O(1) with two numbers | Count each prefix once |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Treating "0" as a letter.** 0 alone is never a letter; it only works as the second digit of 10 or 20.
+- **Allowing "05" as a two-digit letter.** A two-digit piece must be 10 to 26, not just 26 or less.
+- **Returning 1 for an empty prefix only by accident.** `dp[0] = 1` is what makes "the first two digits form one
+  letter" count as one way; set it on purpose.
+- **Stopping at the first 0.** "100" has no reading, but "10" and "2101" do; check the pair before giving up.
+
+## Related problems
+
+- [Climbing Stairs](/dsa/climbing-stairs/). The same "one or two" recurrence, with nothing blocked.
+- [Word Break](/dsa/word-break/). Split a string into allowed pieces, with a dictionary instead of 1–26.
+- [House Robber](/dsa/house-robber/). Another table where each entry reads the two before it.

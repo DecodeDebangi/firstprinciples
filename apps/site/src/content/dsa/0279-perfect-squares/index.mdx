@@ -1,0 +1,84 @@
+---
+title: Perfect Squares
+leetcode: { number: 279, url: "https://leetcode.com/problems/perfect-squares/" }
+difficulty: Medium
+topics: [Dynamic programming, Math]
+added: 2026-12-08
+summary: "Find the fewest square numbers (1, 4, 9, …) that add up to n. Goes from a recursion that tries every square as the last one to a table filled for every amount up to n, the same shape as Coin Change."
+insight: "The last square used is some k² ≤ n, so the answer for n is 1 + the best answer for n − k², over every k. Work it out for every amount from 1 up."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(n√n)", space: "O(n)" }
+view: focus
+brief: "Write n as a sum of square numbers (1, 4, 9, 16, …), repeats allowed. What's the fewest squares you need?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(√nⁿ)", space: "O(n)" }
+  - { id: table, name: "Table", time: "O(n√n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a whole number `n ≥ 1`, return the smallest count of square numbers (1, 4, 9, 16, …) that add up to exactly
+`n`. The same square may be used more than once.
+
+For `n = 8` the answer is **2**: 4 + 4. For `n = 7` it's 4 (4 + 1 + 1 + 1), since no two or three squares make 7.
+
+## The key question
+
+> **What was the last square added?**
+
+Some k² that fits. Whatever it was, the rest, n − k², must itself be made with as few squares as possible. Trying
+every k² gives the answer: it's [Coin Change](/dsa/coin-change/) with the squares as coins.
+
+## Approach 1: Plain recursion
+
+`numSquares(n)` tries each square k² ≤ n as the last one and recurses on n − k², keeping the smallest 1 + result.
+`numSquares(0)` is 0.
+
+<Complexity time="O(√nⁿ)" space="O(n)">
+**Time.** Each call branches into up to √n calls, and the chain of 1s can go n deep, so the tree has up to about
+**(√n)ⁿ** nodes. Already at n = 12 it makes 104 calls, and at n = 20 it makes 1,701.
+
+**Space.** The deepest chain subtracts 1 each time: **O(n)**.
+
+**What it wastes:** only n + 1 different amounts exist, but each is solved again every time it's reached.
+</Complexity>
+
+## Approach 2: Fill a table for every amount
+
+`dp[a]` is the fewest squares adding to `a`. Start from `dp[0] = 0` and, for each `a` from 1 to `n`, take the minimum
+of `dp[a − k²] + 1` over every square k² ≤ a.
+
+<Complexity time="O(n√n)" space="O(n)">
+**Time.** Amount `a` tries about √a squares, and there are n amounts: **O(n√n)**.
+
+**Space.** The table: **O(n)**.
+
+**What it wastes:** for big n, a number-theory fact (every number is a sum of at most four squares, and which counts
+are possible can be tested directly) gives an O(√n) answer. It's a nice aside, but the table is what interviews
+expect, and it works for any set of allowed pieces.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(√nⁿ) | O(n) | Re-solve the same remainders |
+| Table | **O(n√n)** | O(n) | Solve each amount once, smallest first |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the biggest square first.** For 12, the biggest square gives 9 + 1 + 1 + 1 (four squares), but 4 + 4 + 4
+  needs only three. Greedy choices fail here, which is why every square is tried.
+- **Starting the table at ∞ for dp[0].** `dp[0]` must be 0, or nothing else can ever be built.
+- **Stopping the inner loop too early.** Include k² = a itself: a perfect square needs just 1.
+
+## Related problems
+
+- [Coin Change](/dsa/coin-change/). The same table, with any coin values instead of squares.
+- [Climbing Stairs](/dsa/climbing-stairs/). Count the ways instead of finding the fewest pieces.
+- [Coin Change II](/dsa/coin-change-ii/). Count the combinations of coins that make an amount.

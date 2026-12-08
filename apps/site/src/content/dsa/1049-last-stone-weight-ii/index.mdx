@@ -1,0 +1,91 @@
+---
+title: Last Stone Weight II
+leetcode: { number: 1049, url: "https://leetcode.com/problems/last-stone-weight-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-08
+summary: "Smash stones together, two at a time, so that what's left is as light as possible. Goes from trying every way to split the stones into two piles to a 0/1 knapsack table that finds the pile closest to half the total."
+insight: "However the smashes go, each stone ends up added or subtracted: the result is the difference between two piles. So find the heaviest pile that's at most half the total; the answer is total − 2 × that pile."
+reads: [knapsack, one-dimensional-dp]
+best: { time: "O(n · total)", space: "O(total)" }
+view: focus
+brief: "Smashing two stones leaves one weighing their difference (or nothing if equal). Pick the smashes well: how light can the last stone be?"
+tabs:
+  - { id: recurse, name: "Every split", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: sums, name: "Knapsack", time: "O(n · total)", space: "O(total)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You have stones with whole-number weights. Each turn, pick any two and smash them: if they weigh the same, both are
+gone; otherwise the lighter one is gone and the heavier one now weighs the difference. Keep going until at most one
+stone is left. Return the smallest weight it can have (0 if none is left).
+
+For `[4, 7, 2, 6]` the answer is **1**: piles {4, 6} and {7, 2} weigh 10 and 9. Smash 7 with 6 (1 left), 4 with 2
+(2 left), then 2 with 1: a stone of 1. The total is 19, which is odd, so 0 is impossible.
+
+## The key question
+
+> **What does a sequence of smashes actually compute?**
+
+Each smash subtracts one weight from another, and the result can be smashed again, so every stone ends up with a plus
+or a minus sign in front of it. The leftover is (stones with +) − (stones with −): the difference between two piles.
+And any split into two piles can be reached by some order of smashes. So the question is really: **split the stones
+into two piles as evenly as possible.**
+
+## Approach 1: Try every split
+
+Put each stone into pile A or pile B, keeping track of A − B, and at the end return the absolute difference. Take the
+smaller result of the two choices at every stone.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Two choices per stone: **2ⁿ** splits.
+
+**Space.** The recursion is one call deep per stone: **O(n)**.
+
+**What it wastes:** different splits often reach the same difference after the same stones, and each is followed
+through to the end separately.
+</Complexity>
+
+## Approach 2: The pile closest to half
+
+The lighter pile weighs at most half the total, and the leftover is `total − 2 × lighter`. So find the heaviest pile
+weight up to `floor(total / 2)` that some stones can make. That's a [0/1 knapsack](/concepts/knapsack/): `can[s]` says
+whether some stones weigh exactly `s`, and each stone is added going **down** from `half` so it's used at most once.
+
+<Complexity time="O(n · total)" space="O(total)">
+**Time.** Each stone runs over up to `total / 2` weights: **O(n · total)**. With up to 30 stones of up to 100 that's at
+most 30 × 1,500 steps.
+
+**Space.** One row of `total / 2 + 1` cells: **O(total)**.
+
+**What it wastes:** nothing that matters for these limits.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every split | O(2ⁿ) | O(n) | Try both piles for each stone |
+| Knapsack | **O(n · total)** | O(total) | Reachable pile weights up to half |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Smashing the two heaviest each time.** That's [Last Stone Weight](/dsa/last-stone-weight/)'s rule, and it isn't
+  optimal here: for `[2, 3, 3, 4, 4]` it smashes 4 with 4 and 3 with 3 and is stuck with the 2, but piles
+  {2, 3, 3} and {4, 4} weigh 8 each and leave 0.
+- **Counting a stone twice.** In the one-row table, loop the weights from high to low; going up would let a stone be
+  added again.
+- **Returning the pile instead of the difference.** The answer is `total − 2 × best`, not `best`.
+
+## Related problems
+
+- [Partition Equal Subset Sum](/dsa/partition-equal-subset-sum/). The same table, asking whether half is reachable
+  exactly.
+- [Target Sum](/dsa/target-sum/). Plus and minus signs again, counting the ways to hit a target.
+- [Last Stone Weight](/dsa/last-stone-weight/). The same smashing with a fixed rule, solved with a heap.

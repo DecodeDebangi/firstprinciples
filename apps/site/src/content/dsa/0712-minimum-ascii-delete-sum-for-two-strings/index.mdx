@@ -1,0 +1,85 @@
+---
+title: Minimum ASCII Delete Sum for Two Strings
+leetcode: { number: 712, url: "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/" }
+difficulty: Medium
+topics: [Dynamic programming, String]
+added: 2026-12-08
+summary: "Make two words equal by deleting letters, where each deletion costs that letter's ASCII code, and pay as little as possible. Goes from a recursion on the last letters to a table over every pair of prefixes."
+insight: "The same table as counting deletions, but each deletion costs the letter's code: dp[i][j] = dp[i − 1][j − 1] on a match, else the smaller of dp[i − 1][j] + code(a's letter) and dp[i][j − 1] + code(b's letter)."
+reads: [dp-on-two-strings, dp-on-a-grid]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "Delete letters from either word until both read the same. Each deletion costs the letter's ASCII code (a = 97 … z = 122). What's the cheapest total?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Table", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given two lowercase words `a` and `b`, you may delete letters from either. Deleting a letter costs its ASCII code
+(`a` is 97, `b` 98, …, `z` 122). Return the smallest total cost that makes the two words identical.
+
+For `"dog"` and `"god"` the answer is **406**. The two words share only single letters in the same order, and keeping
+`o` (111, the most valuable) means deleting `d` (100) and `g` (103) from both: 2 × 203 = 406. Keeping `d` instead would
+cost 428.
+
+## The key question
+
+> **Isn't this just [Delete Operation for Two Strings](/dsa/delete-operation-for-two-strings/)?**
+
+Almost. The choices are the same (keep matching last letters, otherwise delete one of them), but a deletion costs the
+letter's code instead of 1. So the cheapest plan isn't always the one with the fewest deletions: it keeps the most
+*valuable* common letters, not the most of them.
+
+## Approach 1: Plain recursion
+
+`del(i, j)` is the cheapest cost for the first `i` letters of `a` and the first `j` of `b`. An empty side costs the sum
+of the other side's codes; matching last letters are kept for free; otherwise try deleting either last letter, paying
+its code.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** Each mismatch makes two calls: up to **O(2^(m+n))**.
+
+**Space.** The call chain: **O(m + n)**.
+
+**What it wastes:** the same pairs of prefixes are solved again and again.
+</Complexity>
+
+## Approach 2: Fill a table
+
+Row 0 and column 0 add up the codes (everything must go); every other cell copies its up-left neighbour on a match, or
+takes the cheaper of "above + code of a's letter" and "left + code of b's letter".
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** One step per cell: **O(m · n)**.
+
+**Space.** **O(m · n)** for the table; two rows are enough, for **O(n)**.
+
+**What it wastes:** nothing.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^(m+n)) | O(m + n) | Re-solve the same pairs of prefixes |
+| Table | **O(m · n)** | O(m · n), or O(n) | One cost per pair of prefixes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Keeping the longest common subsequence.** Fewest deletions isn't cheapest: two cheap common letters can be worth
+  less than one expensive one.
+- **Starting row 0 at 0s.** Against an empty prefix every letter must be deleted, so the edges add up codes.
+- **Using 1 per deletion.** That answers the other problem; use the letter's code.
+
+## Related problems
+
+- [Delete Operation for Two Strings](/dsa/delete-operation-for-two-strings/). Every deletion costs 1.
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/). The same table, keeping the most letters.
+- [Edit Distance](/dsa/edit-distance/). Deletions, insertions and replacements.

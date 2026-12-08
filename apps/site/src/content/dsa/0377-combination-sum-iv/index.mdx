@@ -1,0 +1,89 @@
+---
+title: Combination Sum IV
+leetcode: { number: 377, url: "https://leetcode.com/problems/combination-sum-iv/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-08
+summary: "Count the ordered sequences of numbers from a list that add up to a target, reusing numbers freely. Goes from a recursion that tries every first number to a table over every total, with the totals in the outer loop because order matters."
+insight: "Whatever the sequence, its last number is one of nums. So the count for total a is the sum of the counts for a − x over every x that fits. Fill totals from small to large."
+reads: [one-dimensional-dp, memoisation-vs-tabulation]
+best: { time: "O(target · n)", space: "O(target)" }
+view: focus
+brief: "Using numbers from a list as often as you like, how many different ordered sequences add up to the target? 1 + 3 and 3 + 1 count separately."
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(n^target)", space: "O(target)" }
+  - { id: table, name: "Table", time: "O(target · n)", space: "O(target)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a list of distinct positive whole numbers `nums` and a `target`, count the sequences of numbers from the list
+that add up to exactly `target`. A number may be used any number of times, and **order matters**: 1 + 4 and 4 + 1
+are two different sequences. (Despite the name, these are sequences, not combinations.)
+
+For `nums = [1, 3, 4]` and `target = 5` there are **6**: 1+1+1+1+1, 1+1+3, 1+3+1, 3+1+1, 1+4 and 4+1.
+
+## The key question
+
+> **What can the last number be?**
+
+Any `x` in `nums` that's no bigger than the total. Sequences ending in different numbers are different, and the part
+before `x` is any sequence adding to `total − x`. So the counts for `total − x` simply add up.
+
+## Approach 1: Plain recursion
+
+`ways(t)` tries each number that fits as the first one and counts the sequences for what's left; `ways(0)` is 1, the
+empty sequence. (First or last makes no difference to the count; the code picks the first.)
+
+<Complexity time="O(n^target)" space="O(target)">
+**Time.** Each call branches up to n ways, and with a 1 in the list a chain can be `target` deep: up to
+**O(n^target)** calls.
+
+**Space.** The deepest chain: **O(target)**.
+
+**What it wastes:** only `target + 1` different totals exist, but each is recounted every time it's reached.
+</Complexity>
+
+## Approach 2: Fill a table, totals on the outside
+
+`dp[a]` is the number of sequences adding to `a`, with `dp[0] = 1`. For each total `a` from 1 up, add `dp[a − x]` for
+every `x ≤ a`.
+
+<Complexity time="O(target · n)" space="O(target)">
+**Time.** Each total tries each number once: **O(target · n)**.
+
+**Space.** The table: **O(target)**.
+
+**What it wastes:** nothing; each total is worked out once.
+</Complexity>
+
+**Why the loop order matters.** Here the totals are the outer loop, so when `dp[a]` is filled every number can be the
+last one: 1 + 4 and 4 + 1 both count. [Coin Change II](/dsa/coin-change-ii/) puts the coins on the outside instead, so
+each coin is only added after the ones before it, and every mix is counted once, in one order. Same code, loops
+swapped, different question.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(n^target) | O(target) | Recount the same totals |
+| Table | **O(target · n)** | O(target) | Count each total once, smallest first |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Swapping the loops.** Numbers on the outside counts each mix once, ignoring order: that's Coin Change II's
+  answer (3 for this example: 1+1+1+1+1, 1+1+3 and 1+4), not this one.
+- **Setting dp[0] to 0.** Then nothing ever gets counted; the empty sequence is the one way to make 0.
+- **Overflow in other languages.** The counts can get huge even when the answer fits; in a fixed-size integer type,
+  skip sums that pass the limit.
+
+## Related problems
+
+- [Coin Change II](/dsa/coin-change-ii/). The same table with the loops swapped: counts mixes, not orders.
+- [Climbing Stairs](/dsa/climbing-stairs/). This problem with `nums = [1, 2]`.
+- [Coin Change](/dsa/coin-change/). The fewest pieces instead of the number of sequences.

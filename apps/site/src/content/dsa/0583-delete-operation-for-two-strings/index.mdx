@@ -1,0 +1,90 @@
+---
+title: Delete Operation for Two Strings
+leetcode: { number: 583, url: "https://leetcode.com/problems/delete-operation-for-two-strings/" }
+difficulty: Medium
+topics: [Dynamic programming, String]
+added: 2026-12-08
+summary: "Find the fewest single-letter deletions, from either word, that make two words the same. Goes from a recursion on the last letters to a table over every pair of prefixes, the same table as Longest Common Subsequence."
+insight: "If the last letters match, keep them; otherwise one of them must be deleted. So dp[i][j] = dp[i − 1][j − 1] on a match, else 1 + the smaller of dp[i − 1][j] and dp[i][j − 1]. Equivalently, the answer is m + n − 2 × LCS."
+reads: [dp-on-two-strings, dp-on-a-grid]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "Delete letters from either word, one at a time, until both read the same. What's the fewest deletions needed?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Table", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given two words `a` and `b`, one step deletes a single letter from either of them. Return the fewest steps that make
+the two words identical (possibly both empty).
+
+For `"sing"` and `"sign"` the answer is **2**: delete the `g` from "sing" and the `g` from "sign", and both read "sin".
+(Deleting both `n`s, leaving "sig", also takes 2.)
+
+## The key question
+
+> **What happens to the last letters?**
+
+If they're equal, keep both: they can end the shared word for free. If they differ, they can't both be last, so one
+of them is deleted. Either way, what's left is the same problem on shorter prefixes, which is the [DP on two
+strings](/concepts/dp-on-two-strings/) shape.
+
+## Approach 1: Plain recursion
+
+`del(i, j)` is the fewest deletions making the first `i` letters of `a` equal to the first `j` letters of `b`. An empty
+side means deleting everything on the other: `i + j`. Matching last letters cost nothing; otherwise take
+`1 + min(del(i − 1, j), del(i, j − 1))`.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** Each mismatch makes two calls, and each call shortens one word by a letter: up to **O(2^(m+n))**.
+
+**Space.** The call chain removes one letter per call: **O(m + n)**.
+
+**What it wastes:** only (m + 1)(n + 1) different pairs of prefixes exist, and they are reached again and again.
+</Complexity>
+
+## Approach 2: Fill a table
+
+`dp[i][j]` holds the same quantity for every pair of prefixes. Row 0 and column 0 are `i + j` (delete everything);
+every other cell copies its up-left neighbour on a match, or takes 1 + the smaller of above and left.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** One step per cell: **O(m · n)**.
+
+**Space.** The table: **O(m · n)**. Each row only reads the row above, so two rows bring it to **O(n)**.
+
+**What it wastes:** nothing; every pair of letters may matter.
+</Complexity>
+
+**The shortcut through LCS.** The letters that survive in both words form a common subsequence, and the fewest
+deletions keep the longest one. So the answer is `m + n − 2 × LCS(a, b)`, using the [Longest Common
+Subsequence](/dsa/longest-common-subsequence/) table: here 4 + 4 − 2 × 3 = 2.
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^(m+n)) | O(m + n) | Re-solve the same pairs of prefixes |
+| Table | **O(m · n)** | O(m · n), or O(n) | One answer per pair of prefixes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting replacements.** Only deletions are allowed; changing `g` into `n` isn't one step. That's [Edit
+  Distance](/dsa/edit-distance/).
+- **Forgetting the empty prefixes.** `dp[i][0] = i` and `dp[0][j] = j`; without them the first row and column are
+  wrong.
+- **Deleting both letters on a mismatch.** That's never better than deleting one and trying again.
+
+## Related problems
+
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/). The same table, counting what's kept.
+- [Minimum ASCII Delete Sum for Two Strings](/dsa/minimum-ascii-delete-sum-for-two-strings/). Each deletion costs the
+  letter's code instead of 1.
+- [Edit Distance](/dsa/edit-distance/). Deletions, insertions and replacements.

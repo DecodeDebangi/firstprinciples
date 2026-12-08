@@ -1,0 +1,90 @@
+---
+title: Russian Doll Envelopes
+leetcode: { number: 354, url: "https://leetcode.com/problems/russian-doll-envelopes/" }
+difficulty: Hard
+topics: [Dynamic programming, Binary search, Sorting]
+added: 2026-12-08
+summary: "Find the most envelopes that can be nested one inside the next, where each must be strictly narrower and shorter than the one around it. Goes from sorting plus the O(n²) longest-chain table to sorting plus the O(n log n) smallest-ending trick."
+insight: "Sort by width, and on equal widths put the taller first. Then widths take care of themselves, and the answer is the longest strictly increasing subsequence of the heights."
+reads: [lis-patterns, binary-search-invariants]
+best: { time: "O(n log n)", space: "O(n)" }
+view: focus
+brief: "Each envelope has a width and a height. One fits inside another only if it's narrower and shorter. How many can you nest, one inside the next?"
+tabs:
+  - { id: table, name: "Sort + chain table", time: "O(n²)", space: "O(n)" }
+  - { id: tails, name: "Sort + smallest endings", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're given envelopes as pairs (width, height). Envelope A fits inside envelope B only if A's width is smaller than
+B's **and** A's height is smaller than B's (no rotating). Return the largest number of envelopes that can be nested,
+each inside the next.
+
+For `3×5, 4×6, 4×2, 1×1, 6×7, 2×8` the answer is **4**: 1×1 inside 3×5 inside 4×6 inside 6×7. The 2×8 is too tall to
+go inside any other envelope, and 4×2 can't hold 3×5.
+
+## The key question
+
+> **With two sizes to compare, how do I get back to a one-number chain?**
+
+Sort by width. Then anything that can go inside an envelope comes before it in the list, and only heights need
+comparing, as in [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/). The one trap is equal widths:
+two envelopes of the same width can't nest, so sort those **taller first**, and the strictly increasing heights will
+never pick both.
+
+## Approach 1: Sort, then the best chain ending at each envelope
+
+After sorting, `dp[i]` is the most envelopes in a chain ending with envelope `i`: 1 + the best `dp[j]` over earlier
+envelopes that fit inside it. The answer is the largest `dp[i]`. This is the table from [Increasing
+subsequences](/concepts/lis-patterns/).
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Sorting is O(n log n); then each envelope checks every earlier one: **O(n²)**. With up to 100,000 envelopes
+that's too slow.
+
+**Space.** The dp array: **O(n)**.
+
+**What it wastes:** it looks at every earlier envelope, when all that matters is the lowest height that ends a chain
+of each length.
+</Complexity>
+
+## Approach 2: Sort, then the smallest ending height for each length
+
+Keep `tails[k]`, the smallest height that ends a chain of length `k + 1`. For each height in sorted order, binary search
+for the first ending that is not below it: replace that ending, or add the height at the end if it's above them all.
+The length of `tails` is the answer.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** The sort and one binary search per envelope: **O(n log n)**.
+
+**Space.** `tails` and the sorted list: **O(n)**.
+
+**What it wastes:** nothing for the count. It doesn't say which envelopes form the chain; keep indexes beside `tails` if
+you need them.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Sort + chain table | O(n²) | O(n) | Look back at every smaller envelope |
+| Sort + smallest endings | **O(n log n)** | O(n) | Binary search the best ending for each length |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Sorting equal widths shortest first.** Then 4×2 and 4×6 look like a chain of heights 2, 6 and get nested, though
+  their widths are equal.
+- **Allowing equal heights.** Nesting needs strictly smaller, so search for the first ending **≥** the height, not >.
+- **Rotating envelopes.** Width and height stay as given.
+
+## Related problems
+
+- [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/). The one-number version of the same chain.
+- [Largest Divisible Subset](/dsa/largest-divisible-subset/). Another "sort, then longest chain", with divisibility.
+- [Longest String Chain](/dsa/longest-string-chain/). Chains of words, each one letter longer.

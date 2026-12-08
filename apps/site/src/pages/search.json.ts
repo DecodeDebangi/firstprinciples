@@ -26,7 +26,7 @@ const plain = (src = "") =>
 
 /** Short forms people type, mapped onto the words they stand for. */
 const ALIASES: Record<string, string> = {
-  "Dynamic programming": "dp memo memoization memoisation tabulation",
+  "Dynamic programming": "dp memo memoization memoisation tabulation knapsack",
   "Graphs": "bfs dfs breadth depth adjacency mst spanning kruskal prim",
   "Trees": "bst binary tree traversal dfs bfs",
   "Heaps": "priority queue pq",

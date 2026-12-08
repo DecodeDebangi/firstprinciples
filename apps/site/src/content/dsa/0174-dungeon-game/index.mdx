@@ -1,0 +1,96 @@
+---
+title: Dungeon Game
+leetcode: { number: 174, url: "https://leetcode.com/problems/dungeon-game/" }
+difficulty: Hard
+topics: [Dynamic programming, Matrix]
+added: 2026-12-08
+summary: "Find the least starting health that gets a knight from the top-left room to the bottom-right one, moving right or down, without ever dropping to 0. Goes from a recursion that asks what each room needs to a table filled backwards from the last room."
+insight: "Work backwards. The health needed on entering a room is what the cheaper next room needs, minus what this room gives (or plus what it takes), and never less than 1: dp[r][c] = max(1, min(down, right) − room)."
+reads: [dp-on-a-grid, memoisation-vs-tabulation]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "A knight crosses a grid of rooms, right or down only. Some rooms take health, some give it, and it must stay at 1 or more throughout. What's the least it can start with?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Backwards table", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A knight starts in the top-left room of an `m × n` grid and must reach the bottom-right room, moving only right or
+down. Each room holds a whole number: a negative number takes that much health, a positive one restores it, 0 does
+nothing. The first and last rooms count too. If the knight's health ever drops to 0 or below, the run fails. Return
+the smallest starting health that lets the knight get through.
+
+For the grid below the answer is **5**: along -3 → 1 → -2 → 2 → -1 the health goes 5, 2, 3, 1, 3, 2 and never drops
+below 1. Starting with 4 fails on every route.
+
+```
+-3  1 -4
+-6 -2  2
+ 5 -8 -1
+```
+
+## The key question
+
+> **Why not just go forwards, keeping the best route to each room?**
+
+Because "best" needs two numbers: the health a route has now, and how low it dipped on the way. A route with more
+health now may have needed more to start. Going **backwards** needs just one: the health required on entering a
+room. The last room needs enough to leave with 1, and every earlier room needs what the cheaper next room needs,
+adjusted by its own value.
+
+## Approach 1: Plain recursion
+
+`need(r, c)` is the least health on entering `(r, c)` that gets through. It takes the smaller of `need` below and `need`
+to the right, subtracts the room's value, and rounds up to at least 1. The last room needs `max(1, 1 − value)`.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** Each call makes two, and a route is m + n − 1 rooms long: up to **O(2^(m+n))** calls.
+
+**Space.** The call chain follows one route: **O(m + n)**.
+
+**What it wastes:** there are only m · n rooms, but each is reached by many routes and worked out every time.
+</Complexity>
+
+## Approach 2: Fill a table backwards
+
+`dp[r][c]` is the same "health needed on entering". Fill it from the bottom-right corner, row by row going up and
+right to left, so the rooms below and to the right are always ready. Treat rooms outside the grid as needing ∞, so
+they're never chosen.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** Constant work per room: **O(m · n)**.
+
+**Space.** The table: **O(m · n)**. Each row only reads the row below, so one row brings it down to **O(n)**.
+
+**What it wastes:** nothing; every room must be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^(m+n)) | O(m + n) | Re-solve rooms shared by many routes |
+| Backwards table | **O(m · n)** | O(m · n), or O(n) | Each room needs what the cheaper next room needs |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Filling forwards.** Tracking the most health left at each room can pick a route that dipped too low earlier; only
+  the backwards table has one number that means the same thing everywhere.
+- **Forgetting the max with 1.** A big healing room can make `next − value` zero or negative, but the knight still
+  needs at least 1 health to be alive on entering.
+- **Ignoring the first or last room.** Both rooms' values apply; the last room needs `max(1, 1 − value)`, not 1.
+- **Answering with the lowest total along a route.** The order matters: a route that heals late can't use that
+  healing to survive an early trap.
+
+## Related problems
+
+- [Minimum Path Sum](/dsa/minimum-path-sum/). The same grid and moves, filled forwards because a total is one number.
+- [Unique Paths](/dsa/unique-paths/). Counting the routes on the same grid.
+- [Cherry Pickup II](/dsa/cherry-pickup-ii/). Another grid DP where choosing the state well is the whole problem.

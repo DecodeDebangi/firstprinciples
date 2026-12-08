@@ -1,0 +1,85 @@
+---
+title: Longest String Chain
+leetcode: { number: 1048, url: "https://leetcode.com/problems/longest-string-chain/" }
+difficulty: Medium
+topics: [Dynamic programming, Hash map, String, Sorting]
+added: 2026-12-08
+summary: "Find the longest chain of words where each word is the previous one with one letter inserted. Goes from comparing every word with every shorter one to removing each letter in turn and looking the shorter word up in a map."
+insight: "Sort by length so every predecessor comes first. For each word, try removing each of its letters; if the result is a word already seen, the chain can grow by one from there. Keep the best chain for every word in a map."
+reads: [lis-patterns, how-hash-maps-work]
+best: { time: "O(n · L²)", space: "O(n · L)" }
+view: focus
+brief: "Grow a word one letter at a time (t, at, eat, …), using only words from the list. What's the longest chain you can build?"
+tabs:
+  - { id: table, name: "Compare with every shorter word", time: "O(n² · L)", space: "O(n)" }
+  - { id: lookup, name: "Remove a letter, look it up", time: "O(n · L²)", space: "O(n · L)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're given a list of distinct lowercase words. Word A is a **predecessor** of word B if inserting exactly one letter
+somewhere in A, without changing the order of its other letters, gives B. A word chain is a sequence where each word is
+a predecessor of the next. Return the length of the longest chain you can make from the list (a single word is a chain
+of 1).
+
+For `east, bat, t, beast, os, eat, at` the answer is **5**: t → at → eat → east → beast. "bat" also grows from "at",
+but nothing grows from it, and "os" has no predecessor in the list.
+
+## The key question
+
+> **Where can a chain ending at this word have come from?**
+
+From a word that's one letter shorter: this word with one letter removed. So it's the [longest chain
+table](/concepts/lis-patterns/) again, once the words are sorted by length so every possible predecessor comes first.
+
+## Approach 1: Compare with every shorter word
+
+Sort by length. `dp[i]` is the longest chain ending at word `i`: 1 + the best `dp[j]` over earlier words that are word
+`i` minus one letter. Checking that takes one pass over the two words.
+
+<Complexity time="O(n² · L)" space="O(n)">
+**Time.** Every pair of words is compared, each in O(L) for words of length up to L: **O(n² · L)**. With 1,000 words of
+up to 16 letters, that's about 16 million steps.
+
+**Space.** The dp array: **O(n)**, plus the sort.
+
+**What it wastes:** most pairs can't possibly match: only words exactly one letter shorter, and only L particular ones,
+can be predecessors.
+</Complexity>
+
+## Approach 2: Remove a letter, look it up
+
+Sort by length and keep a map from each word seen to its best chain. For each word, build the L words you get by
+removing one letter; any of them in the map can be extended by one. Store the best for this word.
+
+<Complexity time="O(n · L²)" space="O(n · L)">
+**Time.** Each word makes L shorter strings of length L − 1 and looks each up: **O(n · L²)**, plus the sort.
+
+**Space.** The map holds every word: **O(n · L)**.
+
+**What it wastes:** nothing for these limits; L is small (at most 16), so L² beats n.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Compare with every shorter word | O(n² · L) | O(n) | Check every pair |
+| Remove a letter, look it up | **O(n · L²)** | O(n · L) | Only L possible predecessors |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Not sorting by length.** A word's best chain needs its predecessor's best chain already worked out.
+- **Allowing letters to move.** "tab" is not a predecessor of "bat" plus a letter; the other letters keep their order.
+- **Only adding letters at the end.** The new letter can go anywhere: "at" → "eat" adds it at the front.
+
+## Related problems
+
+- [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/). The same chain table on numbers.
+- [Word Ladder](/dsa/word-ladder/). Words one letter apart, searched breadth-first instead.
+- [Largest Divisible Subset](/dsa/largest-divisible-subset/). Another "sort, then longest chain".

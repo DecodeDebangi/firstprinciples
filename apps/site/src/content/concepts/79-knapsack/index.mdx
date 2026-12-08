@@ -1,0 +1,94 @@
+---
+title: "Knapsack DP: pick items under a limit, once each or as often as you like"
+topic: Dynamic programming
+kind: Explainer
+order: 6
+summary: "Many problems are a bag with a size limit and a pile of items: which ones fit best, or which add up exactly? The table has one column per capacity, and the direction you fill it decides whether each item can be used once (0/1 knapsack) or again and again (unbounded)."
+added: 2026-12-08
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## The shape
+
+A **knapsack** problem has a limit (a bag's capacity, a target sum, an amount of money) and a list of items, each
+with a size. You choose some items, and the question is about the choices that fit: the best total value, whether
+some choice hits the limit exactly, or how many choices do.
+
+Trying every subset of n items is 2ⁿ choices. The table idea from
+[Designing a 1D DP](/concepts/one-dimensional-dp/) cuts that down: go through the items one at a time, and keep
+**one answer per capacity**, from 0 up to the limit.
+
+## The full table: items down the side, capacities across
+
+Let `dp[i][c]` be the answer using only the first `i` items with capacity `c`. Item `i` (with size `w`) is either
+**skipped**, giving `dp[i − 1][c]`, or **taken**, giving `dp[i − 1][c − w]` plus its value. Each row is built from
+the row above it, like [DP on a grid](/concepts/dp-on-a-grid/).
+
+That's **O(n · limit)** time and space: one cell per item per capacity. It's fast when the limit is small, which is why
+these problems keep their limits in the hundreds or thousands.
+
+## One row is enough, if you fill it in the right direction
+
+Every row reads only the row above, so keep a single row and overwrite it item by item. The catch is the order.
+
+**Each item at most once (0/1 knapsack): go from high capacities down.** When `can[s]` reads `can[s − x]`, that cell
+still holds the value from *before* this item, because it's at a smaller capacity and hasn't been updated yet. So `x`
+is never counted twice. This is [Partition Equal Subset Sum](/dsa/partition-equal-subset-sum/): can some of the
+numbers add up to half the total?
+
+<Viz client:visible approach="once" />
+
+**Items as often as you like (unbounded): go from low capacities up.** Now `ways[a − c]` has already been updated for
+coin `c`, so it may already include `c`, and adding `c` again is exactly what's wanted. This is [Coin Change
+II](/dsa/coin-change-ii/): how many mixes of coins pay an amount?
+
+<Viz client:visible approach="reuse" />
+
+The code is the same except for one loop's direction, and that direction is the whole difference between "once" and
+"any number of times".
+
+## Which question, which rule
+
+| Question | Start | Rule when taking item of size w |
+|---|---|---|
+| Can some items fill exactly s? | `can[0] = true` | `can[s] ← can[s] or can[s − w]` |
+| How many ways fill exactly s? | `ways[0] = 1` | `ways[s] += ways[s − w]` |
+| Fewest items to fill exactly s | `dp[0] = 0`, others ∞ | `dp[s] ← min(dp[s], dp[s − w] + 1)` |
+| Most value within capacity c | all 0 | `dp[c] ← max(dp[c], dp[c − w] + value)` |
+
+[Coin Change](/dsa/coin-change/) is the third row with reuse; [Target Sum](/dsa/target-sum/) turns into the second row
+once you notice the plus-signed numbers must add to a fixed amount.
+
+**Order of the loops.** With items on the outside, each *mix* of items is counted once. With capacities on the
+outside and items inside, every order counts separately, which is a different question:
+[Combination Sum IV](/dsa/combination-sum-iv/).
+
+## Two limits at once
+
+Some items have two sizes, say a count of 0s and a count of 1s, and two limits. Then the table needs a cell per pair of
+capacities, `dp[a][b]`, and a 0/1 item is applied by going **down** in both. The idea doesn't change; the table just
+gains a dimension.
+
+## Interview theory
+
+<QA q="How do you recognise a knapsack problem?">
+There's a limit (capacity, target sum, budget), a list of items with sizes, and each item is either taken or not. If
+the question is "best / possible / how many" over the choices that fit, a table over capacities usually works.
+</QA>
+
+<QA q="Why does a 0/1 knapsack loop over capacities from high to low?">
+Each update reads a smaller capacity. Going down, those cells still hold the values from before this item, so the item
+is used at most once. Going up, they might already include it, which allows reuse.
+</QA>
+
+<QA q="Is O(n · capacity) polynomial?">
+It depends on the size of the number, not the number of items, so it's called pseudo-polynomial. It's fast when the
+capacity is small; for huge capacities the table is too big and other ideas are needed.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

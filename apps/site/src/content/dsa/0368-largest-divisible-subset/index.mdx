@@ -1,0 +1,85 @@
+---
+title: Largest Divisible Subset
+leetcode: { number: 368, url: "https://leetcode.com/problems/largest-divisible-subset/" }
+difficulty: Medium
+topics: [Dynamic programming, Sorting, Math]
+added: 2026-12-08
+summary: "Pick the most numbers from a list such that, of any two picked, one divides the other. Goes from trying subsets from the biggest size down to sorting and finding the longest chain where each number divides the next, with links to rebuild it."
+insight: "In a sorted set where every pair divides, each number divides the next, and a chain like that is enough, since dividing carries along the chain. So sort, find the longest chain ending at each number (looking at the smaller numbers that divide it), and follow the links back."
+reads: [lis-patterns, one-dimensional-dp]
+best: { time: "O(n²)", space: "O(n)" }
+view: focus
+brief: "From a list of distinct positive numbers, pick as many as you can so that for any two you picked, the bigger is a multiple of the smaller."
+tabs:
+  - { id: bySize, name: "Subsets, biggest first", time: "O(2ⁿ · n²)", space: "O(n)" }
+  - { id: chain, name: "Sort + chain table", time: "O(n²)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given a list of distinct positive whole numbers, return the largest subset in which every pair `(x, y)` has `x`
+dividing `y` or `y` dividing `x`. If several are equally large, any one will do.
+
+For `[3, 4, 16, 8, 2]` the answer is **{2, 4, 8, 16}**: each divides the next, so every pair divides. The 3 divides none
+of the others.
+
+## The key question
+
+> **Do I really need to check every pair?**
+
+No. Sort the numbers. If `a` divides `b` and `b` divides `c`, then `a` divides `c`, so a sorted set where each number
+divides the **next** one already has every pair dividing. That turns the problem into the longest chain, the same table
+as [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/) with "divides" in place of "is smaller".
+
+## Approach 1: Subsets, biggest first
+
+Try every subset of size n, then n − 1, and so on, checking all its pairs. The first one that works is as large as
+possible.
+
+<Complexity time="O(2ⁿ · n²)" space="O(n)">
+**Time.** Up to 2ⁿ subsets, each checking up to n² / 2 pairs: **O(2ⁿ · n²)**, hopeless beyond about 20 numbers.
+
+**Space.** One subset at a time: **O(n)**.
+
+**What it wastes:** it rechecks the same pairs in thousands of subsets, and ignores that dividing carries along a chain.
+</Complexity>
+
+## Approach 2: Sort, then the longest chain ending at each number
+
+After sorting, `dp[i]` is the longest chain ending at `nums[i]`: 1 + the best `dp[j]` over smaller `nums[j]` that divide
+it. Store `prev[i] = j` for the best choice. The largest `dp` marks where the answer ends; following `prev` back from
+there lists it.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Sorting, then each number checks every smaller one: **O(n²)**, about 500,000 checks for 1,000 numbers.
+
+**Space.** `dp` and `prev`: **O(n)**.
+
+**What it wastes:** nothing that matters at these sizes. Unlike plain LIS there's no binary search shortcut, because
+"divides" isn't an order you can search along.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Subsets, biggest first | O(2ⁿ · n²) | O(n) | Check every pair of every subset |
+| Sort + chain table | **O(n²)** | O(n) | Each number divides the next |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Not sorting.** The chain needs every possible smaller divisor to come earlier in the list.
+- **Returning only the size.** The question wants the numbers; keep `prev` links to rebuild them.
+- **Checking `nums[j] mod nums[i]`.** After sorting, the smaller one (`nums[j]`) must divide the bigger: test
+  `nums[i] mod nums[j] = 0`.
+
+## Related problems
+
+- [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/). The same chain table with "smaller than".
+- [Russian Doll Envelopes](/dsa/russian-doll-envelopes/). Sort first, then the longest chain.
+- [Longest String Chain](/dsa/longest-string-chain/). Chains of words, each one letter longer.

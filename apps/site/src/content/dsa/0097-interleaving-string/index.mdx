@@ -1,0 +1,84 @@
+---
+title: Interleaving String
+leetcode: { number: 97, url: "https://leetcode.com/problems/interleaving-string/" }
+difficulty: Medium
+topics: [Dynamic programming, String]
+added: 2026-12-08
+summary: "Decide whether a string can be made by weaving two others together, keeping each one's letters in order. Goes from a recursion that takes the next letter from either word to a table over how much of each word is used."
+insight: "Once i letters of a and j of b are used, they've made exactly the first i + j letters of s. So dp[i][j] is true when s's letter i + j − 1 is a's letter i − 1 with dp[i − 1][j] true, or b's letter j − 1 with dp[i][j − 1] true."
+reads: [dp-on-two-strings, dp-on-a-grid]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "Shuffle two words together like two halves of a deck of cards, keeping each word's letters in order. Can you get the third word?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }
+  - { id: table, name: "Table", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given three strings `a`, `b` and `s`, return whether `s` can be formed by interleaving `a` and `b`: every letter of
+`a` and of `b` is used exactly once, and each word's letters keep their order, like riffling two halves of a deck.
+
+For `a = "aby"`, `b = "acx"` and `s = "acabxy"` the answer is **true**: take `a`, `c` from b, then `a`, `b` from a, then
+`x` from b and `y` from a. Taking the first `a` from a instead leads nowhere, since neither word then offers `c`.
+
+## The key question
+
+> **After using i letters of a and j letters of b, what have I built?**
+
+Exactly the first `i + j` letters of `s`, whatever the order of choices. So the state is just the pair `(i, j)`, and
+the next letter of `s` has to come from `a[i]` or `b[j]`.
+
+## Approach 1: Plain recursion
+
+`can(i, j)` asks whether the rest of `s` can be made from `a` starting at `i` and `b` starting at `j`. If `a[i]` matches
+the next letter of `s`, try taking it; if that fails and `b[j]` matches, try that. Using everything means success.
+
+<Complexity time="O(2^(m+n))" space="O(m + n)">
+**Time.** When both words offer the same letter, it tries both: up to **O(2^(m+n))** calls on strings like
+"aaaa…".
+
+**Space.** The call chain uses one letter per call: **O(m + n)**.
+
+**What it wastes:** different orders of choices reach the same `(i, j)`, and each solves it again.
+</Complexity>
+
+## Approach 2: Fill a table of prefixes
+
+`dp[i][j]` is true when the first `i` letters of `a` and the first `j` of `b` interleave into the first `i + j` of `s`.
+`dp[0][0]` is true; any other cell is true if its last letter can come from `a` (and the cell above is true) or from
+`b` (and the cell to the left is true). First check that the lengths add up.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** Constant work per cell: **O(m · n)**.
+
+**Space.** The table: **O(m · n)**. Each row reads only itself and the row above, so one row is enough: **O(n)**.
+
+**What it wastes:** nothing for these limits.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(2^(m+n)) | O(m + n) | Re-solve the same (i, j) |
+| Table | **O(m · n)** | O(m · n), or O(n) | One true/false per pair of prefixes |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking from a whenever it matches.** In the example that fails at once; when both match, both must be tried.
+- **Using three indexes.** The position in `s` is always `i + j`, so it adds nothing to the state.
+- **Skipping the length check.** If `length(a) + length(b) ≠ length(s)` the answer is false, and the table's indexes
+  would run past the end of `s`.
+
+## Related problems
+
+- [Longest Common Subsequence](/dsa/longest-common-subsequence/). The same kind of table over two words' prefixes.
+- [Edit Distance](/dsa/edit-distance/). Another two-word table, with three moves per cell.
+- [Distinct Subsequences](/dsa/distinct-subsequences/). Counting ways one word sits inside another.

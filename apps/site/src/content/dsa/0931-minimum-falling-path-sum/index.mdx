@@ -1,0 +1,92 @@
+---
+title: Minimum Falling Path Sum
+leetcode: { number: 931, url: "https://leetcode.com/problems/minimum-falling-path-sum/" }
+difficulty: Medium
+topics: [Dynamic programming, Matrix]
+added: 2026-12-08
+summary: "Fall from the top row of a square grid to the bottom, one row at a time, moving straight down or diagonally, and make the numbers passed add up to as little as possible. Goes from a recursion that asks where each fall came from to one row of best totals carried downwards."
+insight: "The cheapest fall to a cell is the cell's value plus the cheapest fall to one of the (up to) three cells above it. Fill the rows from the top; the answer is the smallest value in the last row."
+reads: [dp-on-a-grid, memoisation-vs-tabulation]
+best: { time: "O(n²)", space: "O(n)" }
+view: focus
+brief: "Start anywhere in the top row of an n × n grid and drop one row at a time, straight down or one step sideways. What's the smallest total you can collect?"
+tabs:
+  - { id: recurse, name: "Recursion", time: "O(n · 3ⁿ)", space: "O(n)" }
+  - { id: rows, name: "Row by row", time: "O(n²)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You're given an `n × n` grid of whole numbers (some may be negative). A falling path starts at any cell of the top row
+and visits one cell in each row below: from `(r, c)` it moves to `(r + 1, c − 1)`, `(r + 1, c)` or `(r + 1, c + 1)`.
+Return the smallest possible sum of the cells on a falling path.
+
+For the grid below the answer is **6**: 3, then 2 (down and right), then 1 (down and left).
+
+```
+5 3 8
+4 7 2
+6 1 9
+```
+
+## The key question
+
+> **Where could the fall into this cell have come from?**
+
+From one of the (up to) three cells above it. Whichever it was, the fall up to there should have been as cheap as
+possible, so the best fall to a cell is its value plus the cheapest of those three.
+
+## Approach 1: Plain recursion
+
+`best(r, c)` is the cheapest fall ending at `(r, c)`: the top row returns its own value, and every other cell adds its
+value to the smallest `best` among the cells above it. Try every cell of the bottom row and keep the smallest.
+
+<Complexity time="O(n · 3ⁿ)" space="O(n)">
+**Time.** Each call makes up to 3 calls on the row above, n rows deep, for each of the n bottom cells: up to
+**O(n · 3ⁿ)**.
+
+**Space.** The call chain is one call per row: **O(n)**.
+
+**What it wastes:** there are only n² cells, but neighbouring cells share the cells above them, and each is worked out
+again every time.
+</Complexity>
+
+## Approach 2: Row by row
+
+Keep the best fall to each cell of the current row. Start with the top row itself; for each row below, a cell's best is
+its value plus the smallest of the up to three best values above it. After the last row, take the minimum.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** Three looks per cell: **O(n²)**.
+
+**Space.** Only the previous row of best values: **O(n)** (or O(1) extra by writing into the grid, if changing the
+input is allowed).
+
+**What it wastes:** nothing; every cell must be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | O(n · 3ⁿ) | O(n) | Re-solve shared cells above |
+| Row by row | **O(n²)** | O(n) | Best fall to each cell, one row at a time |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Picking the smallest cell in each row.** Those cells may be too far apart to fall between; the rule allows only
+  one step sideways per row.
+- **Going off the grid.** The first and last columns have only two cells above them.
+- **Starting the totals at 0 instead of the top row.** The top row's values are part of every path.
+- **Returning the last row's first value.** The fall can end anywhere in the bottom row; take the minimum.
+
+## Related problems
+
+- [Triangle](/dsa/triangle/). The same top-to-bottom table on a triangle, with two cells above each one.
+- [Minimum Path Sum](/dsa/minimum-path-sum/). Cheapest path with right and down moves.
+- [Cherry Pickup II](/dsa/cherry-pickup-ii/). Two falling paths at once, each with three moves per row.

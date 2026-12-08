@@ -1,0 +1,84 @@
+---
+title: "Increasing subsequences: the best chain ending here, and its relatives"
+topic: Dynamic programming
+kind: Explainer
+order: 7
+summary: "Many problems ask for the longest chain of items where each one fits after the one before: bigger numbers, nesting envelopes, divisible numbers, words one letter longer. They all use the same table, the best chain ending at each item, and some can be sped up from O(n²) to O(n log n) by keeping the smallest possible ending for every length."
+added: 2026-12-08
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## The shape
+
+A **subsequence** keeps some items of a list in their original order, skipping any. An **increasing subsequence**
+keeps them so each is bigger than the one before. "Longest increasing subsequence" (LIS for short) asks for the
+longest such chain, and it's the parent of a whole family: whenever items can be put in a line and the question is "the
+longest chain where each item fits after the previous one", it's this problem with a different idea of "fits".
+
+## The best chain ending at each item
+
+Let `dp[i]` be the length of the longest chain that **ends with item i**. Whatever comes before item `i` in that chain
+is some earlier item `j` that item `i` fits after, and the best chain ending at `j` is the best way to get there. So
+
+`dp[i] = 1 + max(dp[j])` over earlier `j` that `i` fits after (or just 1 if there are none),
+
+and the answer is the largest `dp[i]`, since the longest chain can end anywhere. That's the "best that ends exactly
+at i" shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
+
+<Viz client:visible approach="table" />
+
+**O(n²)** time: each item looks at every item before it. **O(n)** space.
+
+## Faster: the smallest ending for each length
+
+For plain numbers there's a sharper idea. Keep `tails[k]`: the **smallest** number that can end an increasing chain of
+length `k + 1` among the items seen so far. A small ending is better, because more later numbers can follow it. The
+list `tails` is always increasing, so for each new number, binary search for the first ending that is not smaller than
+it and replace it (or add it at the end if it's bigger than all of them).
+
+<Viz client:visible approach="tails" />
+
+**O(n log n)** time. The length of `tails` is the answer; `tails` itself is usually **not** an actual chain, just the
+best ending for each length.
+
+## The relatives
+
+| Problem | Items | "fits after" means | Trick |
+|---|---|---|---|
+| [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/) | numbers in order | bigger | tails + binary search |
+| [Number of Longest Increasing Subsequence](/dsa/number-of-longest-increasing-subsequence/) | numbers in order | bigger | keep a count beside each length |
+| [Russian Doll Envelopes](/dsa/russian-doll-envelopes/) | envelopes, any order | wider **and** taller | sort, then LIS on heights |
+| [Largest Divisible Subset](/dsa/largest-divisible-subset/) | numbers, any order | divisible by the previous | sort, keep a "previous" link to rebuild it |
+| [Longest String Chain](/dsa/longest-string-chain/) | words, any order | one letter longer, rest in order | sort by length, look up each word with one letter removed |
+
+**When the items come in any order, sort first.** Sorting puts every possible "before" item earlier in the list, so the
+same left-to-right table works. Choose the sort so items that can't follow each other don't get chained by accident:
+for envelopes of equal width, putting the taller first stops two of them from nesting.
+
+**To return the chain itself, keep a link.** Beside `dp[i]`, store the `j` that gave the best value. Following the links
+back from the best ending rebuilds the chain.
+
+## Interview theory
+
+<QA q="Why does dp[i] mean the best chain ending at i, rather than within the first i items?">
+To extend a chain you need to know its last item, because the next item has to fit after it. Fixing the ending makes
+that check possible; the best within the first i items doesn't say what it ends with.
+</QA>
+
+<QA q="Is the tails list a longest increasing subsequence?">
+No. Its length is the right answer, but each entry is the best ending for a different length, and they can come from
+different chains. To recover an actual chain, keep links from the O(n²) table or store indexes next to tails.
+</QA>
+
+<QA q="When does the O(n log n) trick apply?">
+When "fits after" is a single comparison of one number, so the endings can be kept sorted and binary searched. For a
+relation like divisibility or "one letter longer", there's no such order, and the O(n²) table (or a lookup by key, as in
+the string chain) is used instead.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

@@ -1,0 +1,94 @@
+---
+title: Maximal Square
+leetcode: { number: 221, url: "https://leetcode.com/problems/maximal-square/" }
+difficulty: Medium
+topics: [Dynamic programming, Matrix]
+added: 2026-12-08
+summary: "Find the area of the biggest square made only of 1s in a grid of 0s and 1s. Goes from growing a square from every cell to a table holding, for each cell, the biggest square whose bottom-right corner is there."
+insight: "A square of side k can end at a cell only if squares of side k − 1 end just above it, just left of it and diagonally up-left. So dp[r][c] = 1 + the smallest of those three."
+reads: [dp-on-a-grid, grids]
+best: { time: "O(m · n)", space: "O(n)" }
+view: focus
+brief: "A grid of 0s and 1s. What's the area of the biggest square that contains only 1s?"
+tabs:
+  - { id: grow, name: "Grow from every corner", time: "O(m · n · s²)", space: "O(1)" }
+  - { id: table, name: "Square ending here", time: "O(m · n)", space: "O(m · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Given an `m × n` grid of 0s and 1s, return the area of the largest square (sides along the grid) whose cells are all 1.
+Return 0 if there are no 1s.
+
+For the grid below the answer is **9**: two different 3 × 3 squares of 1s fit, one in the top-left corner and one in
+the bottom-right. No 4 × 4 square does, because of the 0s in two corners.
+
+```
+1 1 1 0
+1 1 1 1
+1 1 1 1
+0 1 1 1
+```
+
+## The key question
+
+> **If a big square of 1s ends at this cell, what must be true of the cells next to it?**
+
+A k × k square with its bottom-right corner here contains three (k − 1)-squares ending just above, just left and
+diagonally up-left. And if those three exist and this cell is a 1, they cover everything a k-square needs. So the
+smallest of the three decides.
+
+## Approach 1: Grow a square from every corner
+
+Treat each 1 as a top-left corner and grow a square from it: each step adds one row and one column, checking only the
+new edge, until it would hit a 0 or leave the grid.
+
+<Complexity time="O(m · n · s²)" space="O(1)">
+**Time.** Each of the m · n cells grows a square up to side s (the smaller of m and n), checking about 2k new cells
+at size k: **O(m · n · s²)**. On an all-1 grid that's the worst case.
+
+**Space.** A few counters: **O(1)**.
+
+**What it wastes:** neighbouring corners grow almost the same squares, rechecking the same cells.
+</Complexity>
+
+## Approach 2: The biggest square ending at each cell
+
+`dp[r][c]` is the side of the biggest all-1 square with its bottom-right corner at `(r, c)`. A 0 gets 0; a 1 gets
+`1 + min(above, left, up-left)`, treating cells outside the grid as 0. Fill row by row, left to right, so all three are
+ready; the answer is the biggest value, squared.
+
+<Complexity time="O(m · n)" space="O(m · n)">
+**Time.** Constant work per cell: **O(m · n)**.
+
+**Space.** The table: **O(m · n)**. Each row only reads the row above, so one row (plus the saved up-left value) brings
+it down to **O(n)**, as in [DP on a grid](/concepts/dp-on-a-grid/).
+
+**What it wastes:** nothing; every cell has to be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Grow from every corner | O(m · n · s²) | O(1) | Recheck shared cells |
+| Square ending here | **O(m · n)** | O(m · n), or O(n) | Three neighbours decide |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Returning the side instead of the area.** The table holds sides; the answer is the biggest side squared.
+- **Using only above and left.** Without the up-left cell, an L-shape of 1s around a 0 would look like a square.
+- **Taking the maximum of the three.** The square is only as big as its weakest neighbour allows: use the minimum.
+- **Reading characters as numbers.** If the grid holds the characters "0" and "1", compare with "1", not 1.
+
+## Related problems
+
+- [Count Square Submatrices with All Ones](/dsa/count-square-submatrices-with-all-ones/). The same table; add up every
+  entry instead of taking the largest.
+- [Maximal Rectangle](/dsa/maximal-rectangle/). Rectangles instead of squares, solved with histograms and a stack.
+- [Minimum Path Sum](/dsa/minimum-path-sum/). Another grid table filled from the cells above and to the left.
