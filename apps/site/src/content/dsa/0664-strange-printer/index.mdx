@@ -1,0 +1,86 @@
+---
+title: Strange Printer
+leetcode: { number: 664, url: "https://leetcode.com/problems/strange-printer/" }
+difficulty: Hard
+topics: [Dynamic programming, String]
+added: 2026-12-08
+summary: "Find the fewest turns a printer needs to print a word, when each turn prints one letter over any stretch and covers what was there. Goes from a recursion on the first letter to a table over every stretch of the word."
+insight: "The first letter's stroke either covers only it, or reaches on to a later copy of the same letter, which then comes free. So turns(i, j) = min of 1 + turns(i + 1, j) and, for each k with s[k] = s[i], turns(i + 1, k − 1) + turns(k, j)."
+reads: [interval-dp, recursion]
+best: { time: "O(n³)", space: "O(n²)" }
+view: focus
+brief: "Each turn, a printer prints one letter over any stretch of the paper, covering what was there. What's the fewest turns to print the word s?"
+tabs:
+  - { id: recursion, name: "Recursion", time: "exponential", space: "O(n)" }
+  - { id: table, name: "Table of stretches", time: "O(n³)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A printer works in turns. In one turn it picks a letter and a stretch of positions, and prints that letter on every
+position in the stretch, covering whatever was there before. Return the fewest turns that print the word `s`.
+
+For `"abcba"` the answer is **3**: print `aaaaa`, then `bbb` over positions 1 to 3, then `c` in the middle. Printing
+each letter separately would take 5.
+
+## The key question
+
+> **What happens to the first letter's stroke?**
+
+Some stroke prints `s[i]` and stays visible there. Either it prints only that letter, or it reaches right to a later
+position `k` with the same letter, and the letters in between are printed on top of it afterwards. That splits the
+stretch into `i + 1..k − 1` and `k..j`: the [interval DP](/concepts/interval-dp/) split shape.
+
+## Approach 1: Plain recursion on the first letter
+
+`turns(i, j)` is the fewest turns for `s[i..j]`, and an empty stretch takes 0. Printing `s[i]` alone costs
+`1 + turns(i + 1, j)`. For each later `k` with `s[k] = s[i]`, one stroke can do both, so the cost is
+`turns(i + 1, k − 1) + turns(k, j)`: the stroke counted for `s[k]` simply starts at `i`. Keep the smallest.
+
+<Complexity time="exponential" space="O(n)">
+**Time.** Every matching letter adds two more calls, and those calls branch again: exponential when letters repeat.
+
+**Space.** Each call is on a shorter stretch, so the chain is at most about n deep: **O(n)**.
+
+**What it wastes:** only about n² / 2 stretches exist, and they're reached again and again.
+</Complexity>
+
+## Approach 2: Table of stretches
+
+`dp[i][j]` stores `turns(i, j)`. Each cell reads row `i + 1` and cells to its left in its own row, so fill the rows from
+the bottom up, each left to right.
+
+<Complexity time="O(n³)" space="O(n²)">
+**Time.** About n² / 2 stretches, each checking up to n positions for a matching letter: **O(n³)**.
+
+**Space.** The table: **O(n²)**.
+
+**What it wastes:** runs of the same letter. Squashing `"aaabb"` to `"ab"` first changes nothing and shrinks n.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Recursion | exponential | O(n) | Re-solves the same stretches |
+| Table of stretches | **O(n³)** | O(n²) | One answer per stretch |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Counting runs of letters.** `"abcba"` has 5 runs but needs only 3 turns, because strokes can lie under later ones.
+- **Charging for the shared stroke twice.** When `s[i] = s[k]`, it's `turns(i + 1, k − 1) + turns(k, j)` with no `+ 1`:
+  the stroke is already counted in `turns(k, j)`.
+- **Filling row 0 first.** `dp[0][j]` needs row 1, so start from the bottom row (or fill by length).
+
+## Related problems
+
+- [Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/). A table of stretches that looks at the
+  two ends.
+- [Burst Balloons](/dsa/burst-balloons/). A table of stretches with a split point.
+- [Minimum Score Triangulation of Polygon](/dsa/minimum-score-triangulation-of-polygon/). The same table, splitting at
+  a triangle's corner.

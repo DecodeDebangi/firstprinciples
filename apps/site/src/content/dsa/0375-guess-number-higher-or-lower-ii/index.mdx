@@ -1,0 +1,85 @@
+---
+title: Guess Number Higher or Lower II
+leetcode: { number: 375, url: "https://leetcode.com/problems/guess-number-higher-or-lower-ii/" }
+difficulty: Medium
+topics: [Dynamic programming, Math]
+added: 2026-12-08
+summary: "Find how much money guarantees a win at a guessing game where every wrong guess costs its own value. Goes from trying every first guess to a table over ranges of possible numbers, filled from short to long."
+insight: "Plan for the worst: a first guess k in the range l..r costs k + the dearer of the two sides it leaves. So cost(l, r) = min over k of k + max(cost(l, k − 1), cost(k + 1, r)), filled from short ranges up."
+reads: [interval-dp, recursion]
+best: { time: "O(n³)", space: "O(n²)" }
+view: focus
+brief: "A number from 1 to n is hidden. Each wrong guess k costs k coins, and you're told higher or lower. How much money guarantees a win, however unlucky you are?"
+tabs:
+  - { id: recursion, name: "Try every first guess", time: "exponential", space: "O(n)" }
+  - { id: table, name: "Table by range", time: "O(n³)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Someone hides a number from 1 to `n`. You guess; a right guess ends the game, and a wrong guess `k` costs you `k` coins,
+after which you're told whether the hidden number is higher or lower. Return the smallest amount of money that is
+enough to win **whatever** the hidden number is, playing as well as possible.
+
+For `n = 5` the answer is **6**: guess 2 first. If it's lower, the number is 1. If it's higher, guess 4, and whatever
+the reply, you know the number. The worst you ever pay is 2 + 4.
+
+## The key question
+
+> **If the number is somewhere in l to r and you guess k first, what's the worst that can happen?**
+
+You pay `k`, then play on in `l` to `k − 1` or in `k + 1` to `r`, and the worst case is the dearer of the two. Every
+range splits into two smaller ranges around the guess: the [interval DP](/concepts/interval-dp/) split shape.
+
+## Approach 1: Try every first guess
+
+`cost(l, r)` is the money that guarantees a win when the number is in `l` to `r`. With one number left there's nothing
+to pay. Otherwise try each first guess and keep the smallest `k + max(cost(l, k − 1), cost(k + 1, r))`.
+
+<Complexity time="exponential" space="O(n)">
+**Time.** Each call tries every number in its range and makes up to two calls for each: the number of calls roughly
+triples with every extra number.
+
+**Space.** The chain of calls is at most n deep: **O(n)**.
+
+**What it wastes:** only about n² / 2 ranges exist, and the same range is reached through many different guesses.
+</Complexity>
+
+## Approach 2: Table by range
+
+`dp[l][r]` stores `cost(l, r)`. Each cell reads shorter ranges, so fill by length: pairs, then triples, up to
+`dp[1][n]`. An empty range or a single number counts as 0.
+
+<Complexity time="O(n³)" space="O(n²)">
+**Time.** About n² / 2 ranges, each trying up to n first guesses: **O(n³)**.
+
+**Space.** The table: **O(n²)**.
+
+**What it wastes:** nothing big; this is the expected solution for n up to a few hundred.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every first guess | exponential | O(n) | Re-solves the same ranges |
+| Table by range | **O(n³)** | O(n²) | One answer per range |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Guessing the middle.** Halving the range is best for the number of guesses, not for the money: for `n = 5`,
+  guessing 3 first risks 3 + 4 = 7.
+- **Adding both sides.** Only one side is ever played, so take the `max` of the two, not the sum.
+- **Paying for the last number.** Once one number is left you say it and win; a range of one costs 0.
+
+## Related problems
+
+- [Minimum Score Triangulation of Polygon](/dsa/minimum-score-triangulation-of-polygon/). The same split rule over a
+  polygon's corners.
+- [Burst Balloons](/dsa/burst-balloons/). A range table, choosing the balloon burst last.
+- [Binary Search](/dsa/binary-search/). The plain game, where only the number of guesses matters.

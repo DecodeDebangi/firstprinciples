@@ -6,7 +6,7 @@ topics: [Dynamic programming, String]
 added: 2026-12-07
 summary: "Find the fewest letters to insert anywhere in a string to make it a palindrome. Goes from plain recursion on the two ends to a table of ranges."
 insight: "Matching ends cost nothing; different ends cost one insertion, after which one end is matched. Fill the answers for short ranges first. It also equals n minus the longest palindromic subsequence."
-reads: [one-dimensional-dp, dp-on-a-grid]
+reads: [interval-dp, one-dimensional-dp]
 best: { time: "O(n²)", space: "O(n²)" }
 view: focus
 brief: "You may insert any letter at any position of s. Return the fewest insertions that make s read the same forwards and backwards."

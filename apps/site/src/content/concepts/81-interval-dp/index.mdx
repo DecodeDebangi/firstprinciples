@@ -1,0 +1,84 @@
+---
+title: "Interval DP: answers for every stretch of a row"
+topic: Dynamic programming
+kind: Explainer
+order: 8
+summary: "Some problems are about a row (a string, a line of balloons, a polygon's corners) where the best way to handle the whole row depends on how its inner stretches are handled. Keep one answer per stretch, dp[i][j], and fill them from short stretches to long."
+added: 2026-12-08
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## The shape
+
+Some problems hand you a row of things and ask for the best way to deal with the **whole row**, where dealing with
+part of it changes what's left: two letters at the ends pair up, a balloon bursts and its neighbours meet, a cut splits
+a stick in two. The natural smaller problem isn't "the first i items", as in
+[Designing a 1D DP](/concepts/one-dimensional-dp/), but "the items from position i to position j".
+
+So the table has one cell per **stretch** (also called an interval or a range): `dp[i][j]` is the answer for the part
+of the row from `i` to `j`. There are about n² / 2 stretches, and the answer to the whole problem sits in the corner,
+`dp[0][n − 1]`.
+
+## Fill short stretches first
+
+Every rule reads only stretches **inside** `[i, j]`, which are shorter. So fill the table by length: all stretches of
+length 1, then length 2, and so on. In the picture that's one diagonal at a time, moving towards the top-right corner.
+(Going `i` from n − 1 down to 0 and `j` from `i` up works too, for the same reason.)
+
+## Kind 1: look at the two ends
+
+Often the two ends of the stretch decide everything. In
+[Longest Palindromic Subsequence](/dsa/longest-palindromic-subsequence/), if `s[i] = s[j]` they can wrap whatever is
+best inside, `dp[i + 1][j − 1] + 2`; if not, one of them is left out, so take the better of `dp[i + 1][j]` and
+`dp[i][j − 1]`. Each cell does a fixed amount of work: **O(n²)** in all.
+
+<Viz client:visible approach="ends" />
+
+## Kind 2: try every split point
+
+Other times you choose a position `k` inside the stretch that splits it into two independent halves, and try them all:
+
+`dp[i][j] = best over k of dp[i][k] + dp[k][j] + the cost of k itself`
+
+The art is choosing what `k` means so the halves really are independent. In [Burst Balloons](/dsa/burst-balloons/),
+`k` is the balloon burst **last**: by then its neighbours are the stretch's ends, whatever happened inside. Trying
+every `k` in every stretch is **O(n³)** time, with **O(n²)** space for the table.
+
+<Viz client:visible approach="split" />
+
+The same split rule turns up in [Minimum Cost to Cut a Stick](/dsa/minimum-cost-to-cut-a-stick/) (`k` is the first
+cut), [Minimum Score Triangulation of Polygon](/dsa/minimum-score-triangulation-of-polygon/) (`k` is the corner that
+forms a triangle with the edge from `i` to `j`) and
+[Guess Number Higher or Lower II](/dsa/guess-number-higher-or-lower-ii/) (`k` is the first guess).
+
+## How to spot it
+
+- The input is a row, and the answer for the whole row depends on how its **inner** stretches are handled, not just
+  its start.
+- Removing or merging something makes its neighbours **meet**, so a simple left-to-right scan can't track what's next to
+  what.
+- n is small: a few hundred for O(n³), a few thousand for O(n²).
+
+## Interview theory
+
+<QA q="How is interval DP different from DP on two strings?">
+Both use a 2D table, but on two strings `dp[i][j]` means a prefix of each word, filled row by row. In interval DP,
+`dp[i][j]` is one stretch of a single row, filled by length, and only cells with `i ≤ j` are used.
+</QA>
+
+<QA q="What goes wrong if you fill the table row by row from the top?">
+`dp[0][j]` needs stretches like `dp[1][j]` or `dp[k][j]`, which sit in lower rows and haven't been computed yet. Fill
+by length, or go through `i` from the bottom row up.
+</QA>
+
+<QA q="How do you choose the split point's meaning?">
+Pick the choice that makes the two sides independent. If choosing something first changes the sides (the neighbours
+of a burst balloon meet), try choosing it last instead, or think of the one piece that touches both ends.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

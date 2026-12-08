@@ -6,7 +6,7 @@ topics: [Dynamic programming, Array]
 added: 2026-12-07
 summary: "Make every cut on a stick, where each cut costs the length of the piece it splits, in the cheapest order. Goes from trying every first cut to a table over pieces between two marks, filled from short pieces to long."
 insight: "Whatever the first cut on a piece is, it costs the piece's length, and splits it into two independent pieces. So the cost of a piece between two marks is its length plus the cheapest pair of halves."
-reads: [dp-on-a-grid, recursion]
+reads: [interval-dp, recursion]
 best: { time: "O(k³)", space: "O(k²)" }
 view: focus
 brief: "A stick of length n has marks where it must be cut. Each cut costs the length of the piece being cut. Return the smallest total cost to make all the cuts, in any order."

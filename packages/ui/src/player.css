@@ -542,6 +542,8 @@
 .is-lesson .fp-panels { gap: 8px; }
 .is-lesson .fp-panel { flex: 1 1 110px; min-width: 0; }
 .is-lesson .fp-panel--ops { flex: 0 1 96px; }
+/* A table keeps its natural width, moving to its own line when it does not fit beside the others. */
+.is-lesson .fp-panel--wide { flex: 1 1 max-content; }
 
 @media (max-width: 900px) {
   .fp-player.is-lesson { grid-template-columns: minmax(0, 1fr); height: auto; }

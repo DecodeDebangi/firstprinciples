@@ -6,7 +6,7 @@ topics: [Dynamic programming, String]
 added: 2026-12-07
 summary: "Find the length of the longest palindrome you can get from a string by deleting letters without reordering the rest. Goes from plain recursion on the two ends to a table of ranges."
 insight: "Look at the two ends: if they match, they wrap the best palindrome inside; if not, one end is left out. Fill the answers for short ranges first."
-reads: [one-dimensional-dp, dp-on-a-grid]
+reads: [interval-dp, one-dimensional-dp]
 best: { time: "O(n²)", space: "O(n²)" }
 view: focus
 brief: "Delete any letters you like from s, keeping the rest in order. Return the length of the longest result that reads the same forwards and backwards."

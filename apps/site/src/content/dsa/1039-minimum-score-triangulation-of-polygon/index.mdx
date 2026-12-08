@@ -1,0 +1,87 @@
+---
+title: Minimum Score Triangulation of Polygon
+leetcode: { number: 1039, url: "https://leetcode.com/problems/minimum-score-triangulation-of-polygon/" }
+difficulty: Medium
+topics: [Dynamic programming, Array]
+added: 2026-12-08
+summary: "Cut a convex polygon into triangles so that the total of each triangle's corner-value product is as small as possible. Goes from trying every triangle on one edge to a table over pieces of the polygon, filled from small to large."
+insight: "The edge from corner i to corner j sits in exactly one triangle; try each third corner k, which splits the piece into i..k and k..j. So best(i, j) = min over k of best(i, k) + v[i]·v[k]·v[j] + best(k, j)."
+reads: [interval-dp, recursion]
+best: { time: "O(n³)", space: "O(n²)" }
+view: focus
+brief: "Each corner of a convex polygon has a value. Cut it into triangles using straight lines between corners; a triangle scores the product of its three values. Return the lowest possible total."
+tabs:
+  - { id: recursion, name: "Try every triangle", time: "exponential", space: "O(n)" }
+  - { id: table, name: "Table by piece size", time: "O(n³)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A convex polygon (every corner points outwards) has `n` corners, listed in order round the edge, and each corner has a
+value. Cut it into triangles with straight lines between corners that don't cross; that always makes `n − 2` triangles.
+A triangle scores the product of its three corner values. Return the lowest total score.
+
+For the values `[2, 5, 3, 4, 1]` the answer is **37**: the triangles (2, 5, 1), (5, 3, 1) and (3, 4, 1) score
+10 + 15 + 12.
+
+## The key question
+
+> **Which triangle holds the edge from the first corner to the last?**
+
+Exactly one triangle uses that edge, and its third corner `k` can be any corner in between. Once it's fixed, the
+corners from `0` to `k` and from `k` to the last form two smaller polygons that are cut independently: the
+[interval DP](/concepts/interval-dp/) split shape.
+
+## Approach 1: Try every triangle on one edge
+
+`best(i, j)` is the lowest score for the piece from corner `i` round to corner `j`, closed by the edge `i-j`. With only
+two corners there's no triangle: 0. Otherwise try each `k` between them:
+`best(i, k) + v[i] · v[k] · v[j] + best(k, j)`, and keep the smallest.
+
+<Complexity time="exponential" space="O(n)">
+**Time.** Each call tries up to n corners and makes two calls for each, so the number of calls grows exponentially with
+n.
+
+**Space.** The chain of calls is at most n deep: **O(n)**.
+
+**What it wastes:** only about n² / 2 pieces exist, and the same piece is reached through many different cuts.
+</Complexity>
+
+## Approach 2: Table by piece size
+
+`dp[i][j]` stores `best(i, j)`. Every rule reads smaller pieces, so fill by the gap `j − i`: 2 (single triangles), then
+3, up to the whole polygon `dp[0][n − 1]`.
+
+<Complexity time="O(n³)" space="O(n²)">
+**Time.** About n² / 2 pieces, each trying up to n corners: **O(n³)**.
+
+**Space.** The table: **O(n²)**.
+
+**What it wastes:** nothing big; this is the expected solution for n up to about 50.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every triangle | exponential | O(n) | Re-solves the same pieces |
+| Table by piece size | **O(n³)** | O(n²) | One answer per piece |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Cutting from one corner only.** Fanning every line out of corner 0 is one triangulation, not always the best: for
+  `[2, 5, 3, 4, 1]` the fan from corner 0 scores 30 + 24 + 8 = 62.
+- **Filling the table row by row from the top.** `dp[0][4]` needs `dp[1][4]`, which is lower down. Fill by gap.
+- **Wrapping round.** The pieces are always `i < j` along the listed order; the edge from the last corner back to the
+  first is handled because the first call is `best(0, n − 1)`.
+
+## Related problems
+
+- [Burst Balloons](/dsa/burst-balloons/). The same split rule, choosing the balloon burst last.
+- [Minimum Cost to Cut a Stick](/dsa/minimum-cost-to-cut-a-stick/). A range table, choosing the first cut.
+- [Guess Number Higher or Lower II](/dsa/guess-number-higher-or-lower-ii/). A range table, choosing the first guess.
