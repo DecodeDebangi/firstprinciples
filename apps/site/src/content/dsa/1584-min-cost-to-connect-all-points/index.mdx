@@ -1,0 +1,104 @@
+---
+title: Min Cost to Connect All Points
+leetcode: { number: 1584, url: "https://leetcode.com/problems/min-cost-to-connect-all-points/" }
+difficulty: Medium
+topics: [Minimum spanning tree, Graph, Union-find]
+added: 2026-12-08
+summary: "Join every point on a grid with links that cost their x distance plus their y distance, as cheaply as possible. Goes from scanning every link out of a growing tree, to Kruskal's sorted links with union-find, to Prim's array of cheapest links."
+insight: "The cheapest set of links that connects everything is a minimum spanning tree. Grow one tree and always add the cheapest link out of it (Prim's), or take links cheapest first and skip any that would close a loop (Kruskal's)."
+reads: [minimum-spanning-trees, union-find]
+best: { time: "O(n²)", space: "O(n)" }
+view: focus
+brief: "Points on a grid. Linking two of them costs |x1 − x2| + |y1 − y2|. What's the cheapest total cost to connect every point, directly or through others?"
+tabs:
+  - { id: scan, name: "Scan every link", time: "O(n³)", space: "O(n)" }
+  - { id: kruskal, name: "Kruskal's", time: "O(n² log n)", space: "O(n²)" }
+  - { id: prim, name: "Prim's", time: "O(n²)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get `n` different points `[x, y]`. A link between two points costs `|x1 − x2| + |y1 − y2|`. Choose links so that
+every point can reach every other, directly or through other points, and return the smallest possible total cost.
+
+For points `(0, 1)`, `(3, 2)`, `(1, 5)`, `(4, 4)`, `(8, 3)` (numbered 0 to 4), the answer is 16: links 1–3 (3), 0–1 (4),
+2–3 (4) and 3–4 (5).
+
+## The key question
+
+> **Which link is always safe to take?**
+
+Split the points into two groups any way you like. The cheapest link crossing between the groups is part of some
+cheapest answer: any answer without it must cross with a pricier link, which can be swapped for it. Every approach
+here takes such a link again and again.
+
+The answer always uses exactly n − 1 links: fewer can't connect n points, and more would close a loop.
+
+## Approach 1: Scan every link out
+
+Keep a tree that starts with point 0. Each round, look at every link from a point in the tree to a point outside it,
+and add the cheapest. After n − 1 rounds every point is in.
+
+<Complexity time="O(n³)" space="O(n)">
+**Time.** n − 1 rounds, each looking at up to (points in) × (points out) ≤ n² / 4 links: **O(n³)**.
+
+**Space.** The set of points in the tree: **O(n)**.
+
+**What it wastes:** each round measures again links it already measured the round before.
+</Complexity>
+
+## Approach 2: Kruskal's
+
+List all n(n − 1) / 2 links and sort them, cheapest first. Go down the list and take each link unless its two points
+are already joined by links taken earlier (union-find answers that), because then it would only close a loop. Stop
+after n − 1 links.
+
+<Complexity time="O(n² log n)" space="O(n²)">
+**Time.** Sorting about n² / 2 links is **O(n² log n)**; each find and union is nearly O(1).
+
+**Space.** The list of links: **O(n²)**.
+
+**What it wastes:** here every pair of points can be linked, so the list is huge, and sorting it costs more than needed.
+</Complexity>
+
+## Approach 3: Prim's
+
+Grow one tree from point 0, but remember for every point outside it `near[v]`, the cheapest link from the tree to v
+so far. Each round, the outside point with the smallest `near` joins, and then every point still outside checks
+whether the newcomer is closer than its `near`.
+
+<Complexity time="O(n²)" space="O(n)">
+**Time.** n rounds, each scanning the n values of `near` twice: **O(n²)**. Every pair of points has to be measured
+once anyway, so this can't be beaten.
+
+**Space.** The `near` array and the in-tree marks: **O(n)**, with no list of links.
+
+**What it wastes:** nothing here. On a graph with few edges, a heap instead of the scan makes Prim's O(E log V).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Scan every link | O(n³) | O(n) |
+| Kruskal's | O(n² log n) | O(n²) |
+| Prim's | **O(n²)** | O(n) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Taking the cheapest link out of each point.** Two points can choose each other, leaving the groups unjoined; the
+  links must be chosen one at a time against what's already connected.
+- **Forgetting the loop check in Kruskal's.** A cheap link between two points that are already joined adds cost and
+  connects nothing.
+- **Using a heap on a complete graph.** With about n² links, a heap of links is slower than Prim's plain array.
+
+## Related problems
+
+- [Redundant Connection](/dsa/redundant-connection/): union-find spotting a link that closes a loop.
+- [Number of Provinces](/dsa/number-of-provinces/): union-find counting the groups that are joined.
+- [Network Delay Time](/dsa/network-delay-time/): Dijkstra's algorithm, which also grows outwards by the cheapest choice.

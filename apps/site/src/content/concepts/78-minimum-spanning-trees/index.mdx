@@ -1,0 +1,88 @@
+---
+title: "Minimum spanning trees: connecting everything as cheaply as possible"
+topic: Graphs
+kind: Explainer
+order: 7
+summary: When every edge has a cost and you need to connect all the nodes, the cheapest set of edges is a minimum spanning tree. Why it never has a loop, the one rule that makes greedy choices safe, and the two classic ways to build one, Kruskal's (sort the edges, skip loops) and Prim's (grow one tree outwards).
+added: 2026-12-08
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## The problem it solves
+
+You have nodes, like towns or computers or points on a map, and a cost for each edge you could build between two of them. You
+want every node to reach every other, directly or through others, for the smallest total cost. This isn't a
+shortest-path question: nobody cares how long one particular trip is, only what the whole network costs.
+
+The cheapest answer never contains a **loop** (a cycle). If it did, you could remove any edge of the loop and
+everything would still be connected, for less. A connected set of edges with no loop is a **tree**, and one that
+reaches every node is a **spanning tree**. With n nodes it always has exactly **n − 1 edges**. The cheapest one is the
+**minimum spanning tree** (MST).
+
+## The rule that makes greedy safe
+
+Split the nodes into two groups, any way you like. Some edges cross from one group to the other, and the network must
+use at least one of them. The **cheapest crossing edge** is always part of some minimum spanning tree.
+
+Why? Take a cheapest network that doesn't use it. Adding the cheap edge creates a loop, and that loop has to cross back
+between the groups somewhere else, through an edge that costs at least as much. Remove that one instead: still
+connected, no more expensive. This is called the **cut property**, and both algorithms below are just two ways of
+choosing which split to look at.
+
+## Kruskal's: cheapest edges first, skipping loops
+
+Sort all the edges by cost. Go down the list and take each edge **unless its two ends are already connected** by the
+edges taken so far, because then it would close a loop. Checking "already connected?" is exactly what
+[union-find](/concepts/union-find/) does in nearly O(1). Stop after n − 1 edges.
+
+Here it is on [Min Cost to Connect All Points](/dsa/min-cost-to-connect-all-points/), where linking two points costs
+their x distance plus their y distance. Watch the two links it skips: their points were joined a step earlier.
+
+<Viz client:visible approach="kruskal" />
+
+Sorting dominates: **O(E log E)**. It suits graphs given as a list of edges, especially when there aren't many.
+
+## Prim's: grow one tree outwards
+
+Start a tree from any node. Repeatedly add the **cheapest edge from the tree to a node outside it**: that's the cut
+property with the split "in the tree / not yet". Keep, for each outside node, `near`, the cheapest edge into the
+tree found so far, and update it whenever a node joins.
+
+<Viz client:visible approach="prim" />
+
+Finding the smallest `near` by scanning an array costs O(V) per round: **O(V²)** in all, the best possible when almost
+every pair of nodes has an edge, as with points on a map. With fewer edges, keep the candidates in a min-heap
+instead: **O(E log V)**, the same shape as [Dijkstra's algorithm](/concepts/dijkstra/), except a node's priority is
+the one edge into the tree, not the whole path from the start.
+
+## When to reach for it
+
+- **Connect everything for the least total cost**: cables, roads, pipes, linking points.
+- The answer is one number for the whole network, not a route between two places.
+- Many edges, or all pairs of points: **Prim's with an array**. An edge list with few edges: **Kruskal's**.
+- If the question is the cheapest trip from A to B, that's a shortest path instead: Dijkstra's algorithm.
+
+## Interview theory
+
+<QA q="How many edges does a spanning tree of n nodes have, and why?">
+Exactly n − 1. Each edge that joins two separate groups reduces the number of groups by one, starting from n groups
+of one node; reaching one group takes n − 1 such edges. Any extra edge would join two nodes already connected, which
+makes a loop.
+</QA>
+
+<QA q="Is the minimum spanning tree unique?">
+Not always: when two edges cost the same, there can be several trees with the same, smallest total. If every edge cost
+is different, the minimum spanning tree is unique.
+</QA>
+
+<QA q="Does the minimum spanning tree give the shortest path between two nodes?">
+No. It minimises the total of all its edges, not any one route. The path between two nodes inside the tree can be much
+longer than their shortest path in the full graph.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />
