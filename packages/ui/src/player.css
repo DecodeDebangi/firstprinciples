@@ -549,3 +549,20 @@
   .is-lesson .fp-code { flex: none; max-height: 420px; }
   .is-lesson .fp-graph { max-width: 560px; }
 }
+@media (max-width: 560px) {
+  /* A side grid needs the full width; the small panels share the row above it. */
+  .is-lesson .fp-panel--wide { flex-basis: 100%; order: 1; }
+  .is-lesson .fp-code { font-size: 11px; }
+}
+
+/* A table-only step in the lesson layout: the table itself is the stage, drawn large. */
+.fp-stagegrid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.fp-stagegrid .fp-panel__title { text-align: center; }
+.fp-stagegrid .fp-grid { max-width: 100%; }
+.fp-stagegrid .fp-gcell, .fp-stagegrid .fp-grid.is-dense .fp-gcell { min-width: 44px; height: 44px; font-size: 16px; }
+.fp-stagegrid .fp-gcell.fp-glabel { font-size: 14px; }
+.fp-stagegrid .fp-grid, .fp-stagegrid .fp-grid.is-dense, .fp-stagegrid .fp-grid.is-dense .fp-grid__row { gap: 6px; }
+@media (max-width: 560px) {
+  .fp-stagegrid .fp-gcell, .fp-stagegrid .fp-grid.is-dense .fp-gcell { min-width: 32px; height: 32px; font-size: 14px; }
+  .fp-stagegrid .fp-grid, .fp-stagegrid .fp-grid.is-dense, .fp-stagegrid .fp-grid.is-dense .fp-grid__row { gap: 4px; }
+}

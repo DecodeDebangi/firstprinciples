@@ -272,6 +272,38 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
             </>
     )
   );
+  // In the lesson layout, a step with only a table (nothing else to draw) shows the table on the stage, large.
+  const gridOnStage = !!lesson && !!step.grid && !step.scene && !step.trees && !step.graphs && !step.board && !step.lists && (!!step.hideStage || step.array.length === 0);
+  const gridInner = step.grid && (
+    <>
+                <div className="fp-panel__title">{step.grid.title}</div>
+                {step.grid.rows.length === 0 ? (
+                  <div className="fp-empty">empty</div>
+                ) : (
+                  <div className={`fp-grid${step.grid.dense ? " is-dense" : ""}${step.grid.rowLabels ? " has-rowlabels" : ""}`} role="img"
+                    // With row labels, one CSS grid keeps every column lined up, however wide each label is.
+                    style={step.grid.rowLabels ? { gridTemplateColumns: `auto repeat(${Math.max(...step.grid.rows.map((r) => r.length), step.grid.colLabels?.length ?? 0)}, auto)` } : undefined}
+                    aria-label={`${step.grid.title}: ${step.grid.rows.map((r) => r.join(" ")).join(" / ")}`}>
+                    {step.grid.colLabels && (
+                      <div className="fp-grid__row" aria-hidden="true">
+                        {step.grid.rowLabels && <span className="fp-gcell fp-glabel is-rowlabel" />}
+                        {step.grid.colLabels.map((v, c) => <span key={c} className="fp-gcell fp-glabel">{v}</span>)}
+                      </div>
+                    )}
+                    {step.grid.rows.map((row, r) => (
+                      <div className="fp-grid__row" key={r}>
+                        {step.grid!.rowLabels && <span className="fp-gcell fp-glabel is-rowlabel" aria-hidden="true">{step.grid!.rowLabels[r]}</span>}
+                        {row.map((v, c) => {
+                          const tone = step.grid!.tones?.[`${r},${c}`];
+                          return <span key={c} className={`fp-gcell${tone ? ` fp-cell--${tone}` : ""}`}>{v}</span>;
+                        })}
+                        {step.grid!.rowLabels && Array.from({ length: Math.max(0, Math.max(...step.grid!.rows.map((x) => x.length)) - row.length) }, (_, k) => <span key={`pad${k}`} className="fp-gcell" />)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+    </>
+  );
   const panelsEl = (
           <div className="fp-panels">
             {step.vars && Object.keys(step.vars).length > 0 && (
@@ -322,34 +354,9 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
                 </ol>
               </div>
             )}
-            {step.grid && (
+            {step.grid && !gridOnStage && (
               <div className="fp-panel fp-panel--wide">
-                <div className="fp-panel__title">{step.grid.title}</div>
-                {step.grid.rows.length === 0 ? (
-                  <div className="fp-empty">empty</div>
-                ) : (
-                  <div className={`fp-grid${step.grid.dense ? " is-dense" : ""}${step.grid.rowLabels ? " has-rowlabels" : ""}`} role="img"
-                    // With row labels, one CSS grid keeps every column lined up, however wide each label is.
-                    style={step.grid.rowLabels ? { gridTemplateColumns: `auto repeat(${Math.max(...step.grid.rows.map((r) => r.length), step.grid.colLabels?.length ?? 0)}, auto)` } : undefined}
-                    aria-label={`${step.grid.title}: ${step.grid.rows.map((r) => r.join(" ")).join(" / ")}`}>
-                    {step.grid.colLabels && (
-                      <div className="fp-grid__row" aria-hidden="true">
-                        {step.grid.rowLabels && <span className="fp-gcell fp-glabel is-rowlabel" />}
-                        {step.grid.colLabels.map((v, c) => <span key={c} className="fp-gcell fp-glabel">{v}</span>)}
-                      </div>
-                    )}
-                    {step.grid.rows.map((row, r) => (
-                      <div className="fp-grid__row" key={r}>
-                        {step.grid!.rowLabels && <span className="fp-gcell fp-glabel is-rowlabel" aria-hidden="true">{step.grid!.rowLabels[r]}</span>}
-                        {row.map((v, c) => {
-                          const tone = step.grid!.tones?.[`${r},${c}`];
-                          return <span key={c} className={`fp-gcell${tone ? ` fp-cell--${tone}` : ""}`}>{v}</span>;
-                        })}
-                        {step.grid!.rowLabels && Array.from({ length: Math.max(0, Math.max(...step.grid!.rows.map((x) => x.length)) - row.length) }, (_, k) => <span key={`pad${k}`} className="fp-gcell" />)}
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {gridInner}
               </div>
             )}
             <div className={`fp-panel fp-panel--ops${opsChanged ? " is-changed" : ""}`}>
@@ -383,7 +390,7 @@ export function ArrayPlayer<I extends InputValues>({ approach, initialInput, fie
         aria-label={`Animation: ${approach.name}. Use left and right arrow keys to step.`}>
         <div className="fp-lesson__main">
           {lesson.head}
-          <div className="fp-lesson__stage">{viewsEl}</div>
+          <div className="fp-lesson__stage">{gridOnStage ? <div className="fp-stagegrid">{gridInner}</div> : viewsEl}</div>
           <ol className="fp-strip" ref={stripRef} aria-label="Steps">
             {steps.map((s, k) => (
               <li key={k}>

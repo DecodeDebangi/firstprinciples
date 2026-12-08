@@ -80,7 +80,7 @@ const info: LessonInfo = {
   <h2 class="notes__title">Notes</h2>
   <p class="notes__sub">
     The problem in full, why each approach costs what it does, common mistakes and related problems.
-    {background.length > 0 && <>New to this? Read first: {background.map((c, k) => <>{k > 0 && " · "}<a href={`/concepts/${c.id}/`}>{c.data.title}</a></>)}.</>}
+    {background.length > 0 && <>{" "}New to this? Read first: {background.map((c, k) => <>{k > 0 && " · "}<a href={`/concepts/${c.id}/`}>{c.data.title}</a></>)}.</>}
   </p>
   <details class="notes__box">
     <summary>Show the full write-up</summary>
