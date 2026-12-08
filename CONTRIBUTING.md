@@ -144,13 +144,14 @@ the same questions feed the question bank on `/practice/`. Options are shown in 
 can point anywhere. **A quiz may only use words the page explains** (or that are in the glossary): quizzes aren't
 glossary-marked, so a term like "LRU cache" must be explained on the page or in the question itself, and wrong
 options shouldn't introduce unexplained terms either. It appears automatically under "Read first" on its
-topic page, on the roadmap card ("1 read"), at `/concepts/`, and as background reading on every problem that
+topic page, on its map card ("1 read"), in each lesson's "In this topic" list, and as background reading on every problem that
 practises its topic. Test any algorithm it animates against a reference, and check every quiz answer.
 
 ## The front door
 There is no landing page: `/` (`pages/index.astro`) goes straight into a lesson. Every problem page saves its slug as
 `firstprinciples:last`, so returning readers land where they left off; new readers start at the first problem of the
-roadmap. The roadmap itself lives at `/topics/` (the "Roadmap" link in the header).
+roadmap. The map of every topic lives at `/topics/` (the Map button on the icon rail); its card pictures are set in
+`apps/site/src/data/mapArt.ts`.
 
 ## Progress and practice
 Readers can mark a problem solved or shaky, and practise on `/practice/`. Everything is stored in the reader's

@@ -42,7 +42,7 @@ const added = p.data.added.toLocaleDateString("en-GB", { day: "numeric", month: 
 ---
 <Base title={p.data.title} description={p.data.summary} type="article"
   image={`/og/${p.id}.png`}
-  imageAlt={`${p.data.title}: from brute force to ${p.data.best.time}, with step-by-step animations`} wide={study} bleed={focus} rail={focus}>
+  imageAlt={`${p.data.title}: from brute force to ${p.data.best.time}, with step-by-step animations`} wide={study} bleed={focus}>
   <script is:inline define:vars={{ slug: p.id }}>
     // "/" reopens the last problem the reader was on.
     try { localStorage.setItem("firstprinciples:last", slug); } catch {}
@@ -64,7 +64,7 @@ const added = p.data.added.toLocaleDateString("en-GB", { day: "numeric", month: 
         }
       } catch {}
     </script>
-    <a class="back" href="/problems/">← All problems</a>
+    <a class="back" href="/topics/">← Map</a>
     <h1 data-pslug={p.id}>{p.data.title}</h1>
     <div class="meta">
       <span class={`pill pill--${p.data.difficulty}`}>{p.data.difficulty}</span>

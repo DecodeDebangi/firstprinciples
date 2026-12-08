@@ -11,6 +11,8 @@ export default defineConfig({
   site: "https://firstprinciples.debangi.com",
   // Astro's default Markdown processor, plus the glossary plugin (marks each term's first use on a page).
   markdown: { processor: satteri({ hastPlugins: [glossaryPlugin] }) },
+  // The map (/topics/) replaced the separate problem and read lists; old links land on it.
+  redirects: { "/problems": "/topics/", "/concepts": "/topics/" },
   integrations: [react(), mdx(), sitemap({ filter: (page) => !page.endsWith("/404/") && !page.includes("/studio/") })],
   // resvg ships a native binary; load it from node_modules instead of bundling it.
   vite: { ssr: { external: ["@resvg/resvg-js"] } },

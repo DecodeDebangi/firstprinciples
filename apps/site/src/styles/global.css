@@ -131,7 +131,7 @@ main:focus { outline: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- The icon rail (lesson pages): left on wide screens, a bottom bar on phones ---------- */
+/* ---------- The icon rail (every page): left on wide screens, a bottom bar on phones ---------- */
 .rail {
   position: fixed; z-index: 20; left: 14px; top: 14px; bottom: 14px; width: 60px; box-sizing: border-box;
   display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
@@ -146,8 +146,8 @@ main:focus { outline: none; }
 .rail a.rail__btn[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
 .rail .rail__label, .rail a.search-btn .search-btn__label, .rail a.search-btn .search-btn__kbd { display: none; }
 .rail__gap { flex: 1; }
-.has-rail main.wrap.wrap--bleed { padding-left: 88px; }
-.has-rail .site-footer { padding-left: 74px; }
+/* Room for the rail: every page's content centres in what's left of the window. */
+body.has-rail { padding-left: 74px; }
 @media (max-width: 700px) {
   .rail {
     top: auto; left: 0; right: 0; bottom: 0; width: auto; flex-direction: row; justify-content: space-around; gap: 0;
@@ -156,6 +156,7 @@ main:focus { outline: none; }
   .rail__brand, .rail__gap { display: none; }
   .rail a.rail__btn, .rail a.search-btn, .rail button.theme-toggle { width: auto; min-width: 56px; height: 48px; }
   .rail .rail__label, .rail a.search-btn .search-btn__label { display: block; font-size: 11px; font-weight: 500; }
-  .has-rail main.wrap.wrap--bleed { padding-left: 14px; padding-bottom: 96px; }
-  .has-rail .site-footer { padding-left: 0; padding-bottom: 72px; }
+  body.has-rail { padding-left: 0; }
+  .has-rail main.wrap { padding-bottom: 96px; }
+  .has-rail .site-footer { padding-bottom: 72px; }
 }

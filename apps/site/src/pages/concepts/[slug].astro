@@ -66,7 +66,7 @@ const gentle = practice.length ? [] : GENTLE.map((id) => problems.find((p) => p.
           </ul>
         </>
       ) : (
-        <p>Problems for {topic.name} are on the way. Meanwhile, <a href="/problems/">browse all problems</a>.</p>
+        <p>Problems for {topic.name} are on the way. Meanwhile, <a href="/topics/">pick another topic on the map</a>.</p>
       )}
       {practice.length > 6 && <a href={`/topics/${slug}/`}>All {practice.length} {topic.name} problems →</a>}
     </aside>

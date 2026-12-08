@@ -7,8 +7,8 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { QuizQuestion } from "@firstprinciples/ui";
-import { homeTopic, practisedTopics, topicSlug } from "../data/roadmap";
-import { practicePlan } from "../lib/plan";
+import { homeTopic, topicSlug } from "../data/roadmap";
+import { topicPath, shortTitle } from "../lib/topicPath";
 import FocusLesson, { type LessonInfo } from "./FocusLesson.tsx";
 
 interface Props { p: CollectionEntry<"dsa">; background: CollectionEntry<"concepts">[] }
@@ -18,19 +18,14 @@ const quizzes = import.meta.glob<{ questions: QuizQuestion[] }>("../content/dsa/
 
 const home = homeTopic(p.data.topics)!;
 const problems = await getCollection("dsa");
-// The topic page's practice plan, keeping only the problems that live under this topic.
-const groups = practicePlan(problems.filter((q) => practisedTopics(q.data.topics).includes(home)))
-  .map((g) => ({ ...g, list: g.list.filter((q) => homeTopic(q.data.topics) === home) }))
-  .filter((g) => g.list.length);
-const path = groups.flatMap((g) => g.list);
+const { reads, groups, path, items } = topicPath(home, problems, await getCollection("concepts"));
+const short = shortTitle;
 const next = path[path.findIndex((q) => q.id === p.id) + 1];
-// The topic's reads come first, in reading order. A read's short name is its title before the colon.
-const reads = (await getCollection("concepts")).filter((c) => c.data.topic === home.name).sort((a, b) => a.data.order - b.data.order);
-const short = (t: string) => t.split(":")[0];
-const total = reads.length + path.length;
+const total = items.length;
 const here = reads.length + path.findIndex((q) => q.id === p.id) + 1;
-const segs = [...reads.map((c) => ({ key: `r:${c.id}`, name: short(c.data.title) })), ...path.map((q) => ({ key: `p:${q.id}`, name: q.data.title }))];
-const mapHref = `/topics/${topicSlug(home.name)}/`;
+const segs = items;
+// The topic's card on the map.
+const mapHref = `/topics/#${topicSlug(home.name)}`;
 const tabs = p.data.tabs ?? [];
 if (!tabs.length) throw new Error(`${p.id}: view "focus" needs tabs in its frontmatter`);
 
@@ -52,7 +47,7 @@ const info: LessonInfo = {
 ---
 <div class="fs">
   <div class="tbar">
-    <a class="tbar__topic" href={mapHref} title={`All of ${home.name}`}>{home.name}</a>
+    <a class="tbar__topic" href={mapHref} title={`${home.name} on the map`}>{home.name}</a>
     <ol class="tbar__segs" aria-hidden="true">
       {segs.map((x, k) => <li data-seg={x.key} title={`${k + 1}. ${x.name}`} class:list={[{ "is-here": k + 1 === here }]}></li>)}
     </ol>

@@ -72,16 +72,14 @@ export const GET: APIRoute = async () => {
     items.push({ k: "term", t: g.term, u: `/glossary/#${g.id}`, s: "Glossary", w: g.match.join(" "), b: g.def });
   }
   const pages: [string, string, string][] = [
-    ["All problems", "/problems/", "Search, filter by topic, difficulty and progress"],
-    ["Concepts", "/concepts/", "Every read, by topic"],
-    ["Topics", "/topics/", "The patterns in roadmap order"],
     ["Practice", "/practice/", "Ten questions at a time, spaced repetition, progress backup"],
     ["Cheat sheet", "/cheatsheet/", "Every pattern on one printable page, plus the toolbox in your language"],
     ["Glossary", "/glossary/", "Every term in plain English"],
     ["RSS feed", "/feed/", "Get new problems in a feed reader"],
-    ["Roadmap", "/topics/", "Start here: the suggested order"],
   ];
   for (const [t, u, s] of pages) items.push({ k: "page", t, u, s, w: "", b: s });
+  items.push({ k: "page", t: "Map", u: "/topics/", s: "Every topic in order, with your progress",
+    w: "roadmap topics all problems concepts reads", b: "Every topic in the order they build on each other, and your next lesson in each." });
 
   return new Response(JSON.stringify(items), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };
