@@ -71,6 +71,12 @@ const gentle = practice.length ? [] : GENTLE.map((id) => problems.find((p) => p.
       {practice.length > 6 && <a href={`/topics/${slug}/`}>All {practice.length} {topic.name} problems →</a>}
     </aside>
   </article>
+  <span hidden data-read-id={c.id}></span>
+  <script>
+    import { markRead } from "../../lib/reads";
+    const id = document.querySelector<HTMLElement>("[data-read-id]")?.dataset.readId;
+    if (id) markRead(id);
+  </script>
 </Base>
 
 <style>

@@ -130,3 +130,32 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- The icon rail (lesson pages): left on wide screens, a bottom bar on phones ---------- */
+.rail {
+  position: fixed; z-index: 20; left: 14px; top: 14px; bottom: 14px; width: 60px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.rail__brand { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 8px; font: 700 17px var(--font-mono); color: var(--accent); text-decoration: none; }
+.rail a.rail__btn, .rail a.search-btn, .rail button.theme-toggle {
+  width: 44px; height: 44px; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; border-radius: 12px; background: none; color: var(--muted); text-decoration: none; cursor: pointer;
+}
+.rail a.rail__btn:hover, .rail a.search-btn:hover, .rail button.theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+.rail a.rail__btn[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.rail .rail__label, .rail a.search-btn .search-btn__label, .rail a.search-btn .search-btn__kbd { display: none; }
+.rail__gap { flex: 1; }
+.has-rail main.wrap.wrap--bleed { padding-left: 88px; }
+.has-rail .site-footer { padding-left: 74px; }
+@media (max-width: 700px) {
+  .rail {
+    top: auto; left: 0; right: 0; bottom: 0; width: auto; flex-direction: row; justify-content: space-around; gap: 0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0;
+  }
+  .rail__brand, .rail__gap { display: none; }
+  .rail a.rail__btn, .rail a.search-btn, .rail button.theme-toggle { width: auto; min-width: 56px; height: 48px; }
+  .rail .rail__label, .rail a.search-btn .search-btn__label { display: block; font-size: 11px; font-weight: 500; }
+  .has-rail main.wrap.wrap--bleed { padding-left: 14px; padding-bottom: 96px; }
+  .has-rail .site-footer { padding-left: 0; padding-bottom: 72px; }
+}
