@@ -278,6 +278,7 @@ export const videos: Record<number, string> = {
   1094: "1ic73n25nMg",
   1137: "Z-FLkOvGOw8",
   1143: "NPZn9jBrX8U",
+  1192: "qrAub5z8FeA",
   1200: "IsLHaZ8fHFo",
   1232: "ThUMV3bapJw",
   1248: "j_QOv9OT9Og",
