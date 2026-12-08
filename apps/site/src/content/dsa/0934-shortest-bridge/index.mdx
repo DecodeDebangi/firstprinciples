@@ -1,0 +1,92 @@
+---
+title: Shortest Bridge
+leetcode: { number: 934, url: "https://leetcode.com/problems/shortest-bridge/" }
+difficulty: Medium
+topics: [Graph, BFS, DFS, Matrix]
+added: 2026-12-08
+summary: "A grid holds exactly two islands; find the fewest water cells to turn into land so they join. Goes from measuring every pair of cells across the two islands to flooding one island and growing rings of water around it."
+insight: "Mark one whole island, then run a breadth-first search from all of its cells at once. Each ring of water is one more flip; the first ring that touches the other island gives the answer."
+reads: [graphs, searching-grids]
+best: { time: "O(n²)", space: "O(n²)" }
+view: focus
+brief: "A grid of 1s (land) and 0s (water) has exactly two islands. What is the smallest number of 0s you must turn into 1s to join them?"
+tabs:
+  - { id: pairs, name: "Every pair", time: "O(n⁴)", space: "O(n²)" }
+  - { id: rings, name: "Flood + rings", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+An n × n grid holds 1s (land) and 0s (water). Land cells that touch up, down, left or right belong to the same island,
+and the grid has exactly two islands. Turn as few 0s into 1s as you can so that the two islands become one. Return
+that number.
+
+For rows `1 1 0 0 0`, `1 0 0 0 0`, `0 0 0 0 1`, `0 0 0 1 1`, `0 0 0 0 0`, the answer is 4: the islands are at least
+5 steps apart, with 4 water cells in between.
+
+## The key question
+
+> **How far is the other island from the whole of this one?**
+
+That's a distance from a group of cells, not from one cell. A breadth-first search can start from every cell of the
+group at the same time.
+
+## Approach 1: Every pair
+
+Flood each island to list its cells. For a cell a in one island and b in the other, a walk between them takes at least
+rows apart + columns apart steps, and every cell strictly between is water that needs flipping. So the gap is that
+distance minus 1. Try every pair and keep the smallest.
+
+<Complexity time="O(n⁴)" space="O(n²)">
+**Time.** Each island can hold about n² / 2 cells, so there can be about n⁴ / 4 pairs: **O(n⁴)**.
+
+**Space.** The two lists of cells: **O(n²)**.
+
+**Why the smallest gap is enough.** If the closest pair's straight route ran through another land cell, that cell
+would make an even closer pair. So the closest pair's route is all water.
+
+**What it wastes:** most pairs are far apart, and the same water between them is measured again for every pair.
+</Complexity>
+
+## Approach 2: Flood, then grow rings
+
+Find any 1 and flood its island, marking every cell of it as A. Put all of A in a queue. Each round, every queued cell
+looks at its four neighbours: unseen water joins the next ring, which is one more flip away. As soon as a neighbour is
+land that isn't A, it belongs to the other island, and the current number of flips is the answer.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** The flood visits each cell of A once, and each cell enters the queue at most once and checks four
+neighbours: **O(n²)**.
+
+**Space.** The seen marks and the queue: **O(n²)**.
+
+**What it wastes:** nothing more to cut: every cell may need looking at once.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every pair | O(n⁴) | O(n²) |
+| Flood + rings | O(n²) | O(n²) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Starting the search from one cell of the island.** The nearest crossing may start from another of its cells; queue
+  the whole island first.
+- **Counting the step onto the other island as a flip.** Only water cells are flipped; return the ring number you were
+  growing from, not one more.
+- **Not marking cells when they're queued.** A water cell can be next to several cells of the same ring; mark it as
+  seen when it joins, or it's queued more than once.
+
+## Related problems
+
+- [Number of Islands](/dsa/number-of-islands/): flooding a grid to find groups of land.
+- [Rotting Oranges](/dsa/rotting-oranges/): a breadth-first search from many cells at once, counted in rounds.
+- [01 Matrix](/dsa/01-matrix/): the distance from every cell to its nearest 0.
+- [Number of Enclaves](/dsa/number-of-enclaves/): another flood that starts from a group of cells, the border.

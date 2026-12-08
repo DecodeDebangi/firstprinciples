@@ -1,0 +1,83 @@
+---
+title: Possible Bipartition
+leetcode: { number: 886, url: "https://leetcode.com/problems/possible-bipartition/" }
+difficulty: Medium
+topics: [Graph, DFS, BFS]
+added: 2026-12-08
+summary: "Decide whether people can be split into two groups so that no two people who dislike each other share a group. Goes from trying every split to colouring the dislike graph with a depth-first search."
+insight: "Treat each dislike as an edge. Put one person in group A; everyone they dislike is forced into B, and so on. It works exactly when this never forces two people who dislike each other into the same group."
+reads: [graphs]
+best: { time: "O(n + E)", space: "O(n + E)" }
+view: focus
+brief: "People 1 to n, and a list of pairs who dislike each other. Can everyone be put into one of two groups so that no disliking pair ends up together?"
+tabs:
+  - { id: splits, name: "Every split", time: "O(2ⁿ · E)", space: "O(n)" }
+  - { id: dfs, name: "Colour by DFS", time: "O(n + E)", space: "O(n + E)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+There are `n` people, numbered 1 to `n`, and a list of pairs `[a, b]` meaning a and b dislike each other. Return true
+if the people can be divided into two groups (either may be empty) so that no pair from the list is in the same group.
+
+With 5 people and dislikes `1-2, 1-3, 2-4, 3-4, 4-5`, the answer is true: groups `{1, 4}` and `{2, 3, 5}`. Add the
+dislike `2-3` and it becomes false: 1, 2 and 3 all dislike each other, and two of them must share a group.
+
+## The key question
+
+> **Once one person is placed, how many choices are left?**
+
+None, for everyone connected to them through dislikes: each dislike forces the other person into the opposite group.
+So instead of choosing, place people and check for a contradiction. It's the same question as
+[Is Graph Bipartite?](/dsa/is-graph-bipartite/), with people as nodes and dislikes as edges.
+
+## Approach 1: Every split
+
+Person 1 can always go in group A (swapping the two groups changes nothing). Try each of the 2^(n − 1) ways to place
+everyone else, and check every dislike against it.
+
+<Complexity time="O(2ⁿ · E)" space="O(n)">
+**Time.** Up to 2^(n − 1) splits, each checking all E dislikes: **O(2ⁿ · E)**.
+
+**Space.** The current split: **O(n)**.
+
+**What it wastes:** it chooses a group for people whose group is already forced by someone they dislike.
+</Complexity>
+
+## Approach 2: Colour by DFS
+
+For each person without a group, put them in A and call `paint`. `paint(p, c)` gives p the group c, then looks at
+everyone p dislikes: someone already in group c is a contradiction, and someone with no group yet is painted with the
+other group, recursively.
+
+<Complexity time="O(n + E)" space="O(n + E)">
+**Time.** Each person is painted once, and each dislike is looked at from both ends: **O(n + E)**.
+
+**Space.** The lists of dislikes, the groups and up to n calls on the stack: **O(n + E)**.
+
+**What it wastes:** nothing more to cut: every dislike has to be read.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space |
+| --- | --- | --- |
+| Every split | O(2ⁿ · E) | O(n) |
+| Colour by DFS | O(n + E) | O(n + E) |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Starting only from person 1.** People with no dislikes linking them to person 1 form separate pieces; start a new
+  search from everyone who still has no group.
+- **Storing each dislike one way only.** If 1 dislikes 2, 2 also has to avoid 1: add the edge to both lists.
+- **Numbering from 0.** People run from 1 to n, so the colour array needs n + 1 slots.
+
+## Related problems
+
+- [Is Graph Bipartite?](/dsa/is-graph-bipartite/): the same check on a graph given as neighbour lists.
+- [Number of Provinces](/dsa/number-of-provinces/): searching each separate piece of a graph.
