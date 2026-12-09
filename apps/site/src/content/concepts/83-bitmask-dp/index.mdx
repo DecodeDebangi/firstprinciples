@@ -1,0 +1,85 @@
+---
+title: "Bitmask DP: one answer per set of items"
+topic: Dynamic programming
+kind: Explainer
+order: 10
+summary: "When the state of a problem is which items are used or visited, and there are at most about 20 items, write that set as one integer, a bitmask, and keep one answer per mask: 2ⁿ entries instead of n! orders."
+added: 2026-12-09
+---
+import Viz from "./Viz.tsx";
+import { Quiz } from "@firstprinciples/ui";
+import QA from "../../../components/QA.astro";
+import { questions } from "./quiz";
+
+## When the state is a set
+
+Some problems care about *which* items are already used, and not about the order they were used in: which numbers are
+already in a group, which nodes a walk has already seen, which workers already have a job. Trying every order costs
+n!, but there are only 2ⁿ sets, and for 12 items that's 4,096 sets against 479 million orders.
+
+A DP over sets keeps one answer per set. To index a table by a set, the set has to become a number.
+
+## A set as one number
+
+As in [Bit tricks](/concepts/bit-tricks/#a-number-as-a-set-of-choices), give item `i` the bit `i`: 1 means it's in the
+set. With 4 items, `0101` is the set of items 0 and 2 (bits count from the right), `0000` is the empty set and `1111`
+(that's 2⁴ − 1 = 15) is all of them. Three operations are all you need:
+
+- **Is item i in?** `(mask >> i) & 1` is 1.
+- **Add item i:** `mask | (1 << i)`.
+- **Everything:** `full = 2ⁿ − 1`, every bit set.
+
+Adding an item always gives a **bigger** number, so a loop from 0 up to `full` reaches every set after all the
+smaller sets it can be built from.
+
+## A table indexed by sets
+
+In [Partition to K Equal Sum Subsets](/dsa/partition-to-k-equal-sum-subsets/) the groups are filled one at a time, so
+the set of used numbers decides everything; `fill[mask]` says how full the open group is, or −1 when that set can't be
+reached. The loop takes the masks in increasing order and, from each reached one, adds every unused number that still
+fits.
+
+<Viz client:visible approach="masks" />
+
+## A set inside a bigger state
+
+Sometimes the set is only part of the state. In
+[Shortest Path Visiting All Nodes](/dsa/shortest-path-visiting-all-nodes/) a state is (the node you stand on, the
+nodes visited so far), and stepping to node `u` sets bit `u`. The answer is a shortest path among these states, so BFS
+fills them in round by round instead of a loop over masks.
+
+<Viz client:visible approach="walk" />
+
+## The recipe
+
+1. **Spot it**: the answer depends on which items are used, n is small (LeetCode limits like n ≤ 12, 16 or 20), and
+   the order of the used items doesn't change what's possible next.
+2. **Define `dp[mask]`** (or `dp[mask][last]` when the last item also matters): the best value, count or "possible?"
+   for exactly that set.
+3. **Move from a set to a bigger set** by adding one item, or build a set from smaller ones.
+4. **Fill in increasing mask order** (or by BFS rounds for shortest paths) and read the answer at `full`.
+
+The cost is the number of states times the work per state: **O(2ⁿ · n)** for `dp[mask]` with one loop over items,
+**O(2ⁿ · n²)** for `dp[mask][last]`. 2²⁰ is about a million, so n much above 20 is out of reach.
+
+## Interview theory
+
+<QA q="How do you know a problem wants bitmask DP?">
+A tiny limit on n (up to about 20) together with a question about subsets, orders or assignments. Trying all orders
+would be n!, and the order turns out not to matter, only the set: that's the sign to index by the set.
+</QA>
+
+<QA q="Why does a loop over masks from 0 upward fill the table in a valid order?">
+Every move adds an item, and adding a bit makes the number bigger. So any set is only ever built from smaller numbers,
+which the loop has already finished.
+</QA>
+
+<QA q="How do you loop over the subsets of a mask?">
+`sub ← mask`, then repeat `sub ← (sub − 1) & mask` until it reaches 0. Each step drops to the next smaller subset. Doing
+this for every mask costs O(3ⁿ) in total, since each item is either outside the mask, in the mask but not the subset, or
+in both.
+</QA>
+
+## Check yourself
+
+<Quiz client:visible questions={questions} />

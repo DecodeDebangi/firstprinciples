@@ -1,0 +1,94 @@
+---
+title: Partition to K Equal Sum Subsets
+leetcode: { number: 698, url: "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" }
+difficulty: Medium
+topics: [Dynamic programming, Bit manipulation, Backtracking]
+added: 2026-12-09
+summary: "Decide whether a list of numbers can be split into k groups with the same sum. Goes from filling the groups by trial and undo to one table entry per set of used numbers."
+insight: "Fill the groups one at a time. Then a set of used numbers only ever leaves the open group at one fill level (its sum mod the target), so remember, for each of the 2ⁿ sets as a bitmask, whether it can be reached."
+reads: [bitmask-dp, bit-tricks]
+best: { time: "O(2ⁿ · n)", space: "O(2ⁿ)" }
+brief: "Can these numbers be split into k groups, each number used once, so that every group has the same sum?"
+tabs:
+  - { id: buckets, name: "Fill by trying", time: "O(kⁿ)", space: "O(n + k)" }
+  - { id: masks, name: "Set of used numbers", time: "O(2ⁿ · n)", space: "O(2ⁿ)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of positive whole numbers and a number `k`. Can you put every number into exactly one of `k` groups so
+that all the groups add up to the same total?
+
+For `[1, 2, 2, 3]` and `k = 2` the answer is **true**: `1 + 3` and `2 + 2` both make 4. For `[1, 2, 2, 4]` and
+`k = 3` it's false: the total, 9, means three groups of 3, and the 4 alone is already more than 3.
+
+## The key question
+
+> **Once some of the numbers are used, does it matter in which order they were placed?**
+
+If the groups are filled one at a time, no: the used numbers' sum says how many groups are full and how full the open
+one is. So the whole state is *which* numbers are used, a set that fits in one integer as a bitmask.
+
+## Approach 1: Fill the groups by trying
+
+Every group must reach `target = total / k` (if the total doesn't divide, the answer is false at once). Take the
+numbers in order; put each one into the first group with room, move on, and if a later number fits nowhere, take
+the last one out again and try the next group. Trying a number in a second *empty* group is pointless (it's the same
+split with the group names swapped), so the loop stops at the first empty group.
+
+<Complexity time="O(kⁿ)" space="O(n + k)">
+**Time.** Each of the n numbers can go into any of k groups: up to **kⁿ** placements in the worst case. Stopping at
+the first empty group and at full groups cuts a lot, but not the worst case.
+
+**Space.** The call chain is n deep, plus the k group sums: **O(n + k)**.
+
+**What it wastes:** it reaches the same set of used numbers again and again, by placing them in different orders,
+and works out the rest of the search from scratch each time.
+</Complexity>
+
+## Approach 2: Remember each set of used numbers
+
+Fill the groups one after another. A set of used numbers is a **mask**: bit `i` is 1 when `nums[i]` is used, so the
+2ⁿ masks run from 0 (nothing used) to 2ⁿ − 1 (everything). `fill[mask]` is how full the open group is when exactly
+those numbers are used, or −1 if no order of filling gets there. From a reached mask, any unused number that still
+fits in the open group leads to a bigger mask; a group that reaches `target` closes, and the fill drops back to 0.
+Bigger masks always come later in the loop, so every mask is finished before it's read. The answer is whether the
+full mask is reached with fill 0.
+
+<Complexity time="O(2ⁿ · n)" space="O(2ⁿ)">
+**Time.** 2ⁿ masks, and from each one up to n numbers to try: **O(2ⁿ · n)**, whatever k is.
+
+**Space.** One entry per mask: **O(2ⁿ)**. That is why this only works for small n (LeetCode allows up to 16).
+
+**What it wastes:** masks that are never reached are still visited and skipped. The search in Approach 1 with this
+table as a memo visits only reachable ones, for the same worst case.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Fill by trying | O(kⁿ) | O(n + k) | Place each number, undo when stuck |
+| Set of used numbers | **O(2ⁿ · n)** | O(2ⁿ) | One answer per set of used numbers |
+
+On a 1 followed by twos, in 3 groups, every group needs an odd sum that only one group can make, and the search finds
+out late. The trying approach (often fast in practice) overtakes the table's fixed cost:
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Skipping the divisibility check.** If the total doesn't split into k equal parts, nothing else matters.
+- **Forgetting a number bigger than the target.** It fits in no group; the answer is false.
+- **Keeping one sum per group in the table.** Fill the groups one at a time and the mask alone decides the state; the
+  fill is just the mask's sum mod target.
+- **Reading bits backwards.** Bit i is `(mask >> i) & 1`; in the binary form `0110`, bits 1 and 2 are set.
+
+## Related problems
+
+- [Partition Equal Subset Sum](/dsa/partition-equal-subset-sum/). k = 2, where a subset-sum table over sums is enough.
+- [Shortest Path Visiting All Nodes](/dsa/shortest-path-visiting-all-nodes/). A bitmask of visited nodes as part of a
+  BFS state.

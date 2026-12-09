@@ -1,0 +1,95 @@
+---
+title: Shortest Path Visiting All Nodes
+leetcode: { number: 847, url: "https://leetcode.com/problems/shortest-path-visiting-all-nodes/" }
+difficulty: Hard
+topics: [Dynamic programming, BFS, Bit manipulation, Graph]
+added: 2026-12-09
+summary: "Find the fewest steps in a walk that visits every node of a connected graph, starting and ending anywhere. Goes from trying every order of the nodes to a BFS whose states are (where you stand, which nodes you've seen)."
+insight: "Where you stand isn't enough to know what's left, so make the state (node, visited set), with the set as a bitmask. BFS from every node at once; the first state with every bit set is reached by a shortest walk."
+reads: [bitmask-dp, bfs-over-states]
+best: { time: "O(2ⁿ · n²)", space: "O(2ⁿ · n)" }
+brief: "A walk moves along edges and may pass through nodes and edges again. What is the fewest steps it needs to visit every node of the graph?"
+tabs:
+  - { id: orders, name: "Every order", time: "O(n! · n)", space: "O(n²)" }
+  - { id: bfs, name: "BFS over (node, set)", time: "O(2ⁿ · n²)", space: "O(2ⁿ · n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A connected graph has `n` nodes, numbered from 0, and undirected edges. A walk starts at any node and moves along one
+edge per step; it may pass through a node or an edge as often as it likes, and it may end anywhere. Return the fewest
+steps in a walk that visits every node at least once.
+
+In the graph with edges `0-1, 1-2, 2-3, 1-4` (a path 0 – 1 – 2 – 3 with node 4 hanging off node 1) the answer is
+**5**, for example `0 → 1 → 4 → 1 → 2 → 3`: the dead end at 4 costs one step back through 1.
+
+## The key question
+
+> **What do you need to know, besides where you stand, to decide how much walking is left?**
+
+Which nodes you've already visited. Standing on node 1 having seen `{0, 1}` is a different situation from standing
+on node 1 having seen `{0, 1, 4}`. Put both in the state, write the visited set as a bitmask, and "shortest walk" turns
+into "shortest path in the graph of states", which BFS solves.
+
+## Approach 1: Try every order
+
+A shortest walk visits the nodes for the first time in some order, and between two of them it takes a shortest path.
+So run BFS from every node to get `dist` between each pair, then for every order of the n nodes add up the distances
+between neighbours in the order, and keep the smallest. An order and its reverse are the same walk backwards, so only
+one of each pair is added up.
+
+<Complexity time="O(n! · n)" space="O(n²)">
+**Time.** The BFS runs cost O(n · (n + E)). Then n! orders (half of them, skipping reverses), each with n − 1
+additions: **O(n! · n)**. Already 10! is over 3.6 million orders.
+
+**Space.** The `dist` table: **O(n²)**, plus the order being built.
+
+**What it wastes:** orders that start the same way share their beginning, yet every order adds it up again. The
+walk's future depends only on where it stands and which nodes are done, not on the order those were visited in.
+</Complexity>
+
+## Approach 2: BFS over (node, visited set)
+
+A state is `(v, mask)`: standing on `v`, having visited the nodes whose bits are set in `mask`. Moving along an edge to
+`u` leads to `(u, mask with bit u set)`. Start BFS from all n states `(v, only bit v set)` at once, since the walk may
+begin anywhere, and go round by round, keeping a `seen` set so no state is queued twice. Every round is one more step,
+so the first state popped with every bit set (`2ⁿ − 1`) gives the answer.
+
+<Complexity time="O(2ⁿ · n²)" space="O(2ⁿ · n)">
+**Time.** There are n · 2ⁿ states, each queued once; popping one looks at its node's edges, at most n − 1 of them:
+**O(2ⁿ · n²)**. With n = 12 (LeetCode's limit) that's about 600,000 moves.
+
+**Space.** The `seen` set and the queue hold up to **n · 2ⁿ** states.
+
+**What it wastes:** nothing that matters at these sizes. It's dynamic programming over subsets, where the order of
+filling the table comes from BFS instead of a loop.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every order | O(n! · n) | O(n²) | Add up each order of the nodes |
+| BFS over (node, set) | **O(2ⁿ · n²)** | O(2ⁿ · n) | Shortest path among (node, visited) states |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Marking only nodes as visited.** A normal `visited[node]` blocks the walk from passing back through a node, which
+  it often must (node 1 in the example). Mark *states* as seen, never plain nodes.
+- **Starting from one node.** The walk may begin anywhere; put every `(v, only bit v)` in the queue at the start.
+- **An off-by-one answer.** Either check when popping and return the
+  round, or check when pushing and return the round + 1, but don't mix the two.
+- **Using DFS.** DFS finds *a* walk, not the shortest; the round-by-round order is what makes BFS's first answer the
+  best.
+
+## Related problems
+
+- [Open the Lock](/dsa/open-the-lock/). BFS where each state is a whole combination.
+- [Partition to K Equal Sum Subsets](/dsa/partition-to-k-equal-sum-subsets/). A table indexed by a bitmask of used
+  numbers.
+- [Word Ladder](/dsa/word-ladder/). BFS where each state is a whole word.
