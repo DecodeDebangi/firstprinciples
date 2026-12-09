@@ -136,7 +136,10 @@ Create `apps/site/src/content/concepts/<order>-<slug>/index.mdx`. Frontmatter: `
 topic name; add a topic to `roadmap.ts` if needed), `kind` (`Explainer`, `Comparison guide` or `Interview theory`),
 `order` (reading order within the topic), `summary`, `added`. Quote a title that contains a colon.
 
-A concept page explains the idea in our own words, uses animations where they help (a `steps.ts` + `Viz.tsx` like a
+A read shows as a lesson in parts (`components/ReadLesson.astro`): each `##` section is one part, its animation (any
+island except the quiz) goes on the stage and its words in the card beside it; a section with no animation shows its
+words on the stage. So give every section one idea, and put its `<Viz>` inside that section. The topic's first read
+(lowest `order`) also gets a "When to reach for it" part, built from `data/topicGuides.ts`. A concept page explains the idea in our own words, uses animations where they help (a `steps.ts` + `Viz.tsx` like a
 problem, e.g. the six sorts), and ends with `<QA q="…">answer</QA>` interview questions and a
 `<Quiz client:visible questions={questions} />`, with the questions in a `quiz.ts` next to the page
 (`export const questions: QuizQuestion[] = [{ q, options, answer, why }]`). Each `why` must make sense on its own:

@@ -1,0 +1,245 @@
+---
+/**
+ * A read as a lesson in parts, on the same one-screen layout as a problem: the topic bar and "In this topic" on the
+ * left, then the read. Each `##` section is one part. A part with an animation (any island but the quiz) puts it on
+ * the stage and the section's words in the card on the right; a part with only words puts them on the stage as a
+ * readable column. The strip under the stage lists the parts; Back / Next step through them.
+ *
+ * The page renders the whole read as a normal article first (the slot), so it works without JavaScript and keeps
+ * every `#section` link; the script below moves its pieces into the parts. A link to `#<section id>` opens that part.
+ */
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import type { RoadmapTopic } from "../data/roadmap";
+import { topicSlug } from "../data/roadmap";
+import { topicGuides } from "../data/topicGuides";
+import { topicPath } from "../lib/topicPath";
+import TopicNav from "./TopicNav.astro";
+
+interface Props { c: CollectionEntry<"concepts">; topic: RoadmapTopic }
+const { c, topic } = Astro.props;
+const { reads, items } = topicPath(topic, await getCollection("dsa"), await getCollection("concepts"));
+const at = items.findIndex((x) => x.key === `r:${c.id}`);
+const nextItem = items[at + 1] ?? { name: `${topic.name} on the map`, href: `/topics/#${topicSlug(topic.name)}` };
+const readNo = reads.findIndex((r) => r.id === c.id) + 1;
+// The topic's "when to reach for it" and template belong to its first read.
+const guide = readNo === 1 ? topicGuides[topic.name] : undefined;
+const indent = (l: string) => Math.floor((l.length - l.trimStart().length) / 4);
+---
+<script is:inline>document.documentElement.classList.add("rl-on");</script>
+<div class="fs fs--read">
+  <TopicNav home={topic} current={`r:${c.id}`} />
+  <div class="rl" data-next-name={nextItem.name} data-next-href={nextItem.href}>
+    <div class="rl__main">
+      <header class="rl__head">
+        <p class="rl__eyebrow"><span class="rl__kind">{c.data.kind}</span> · Read {readNo} of {reads.length} in {topic.name}</p>
+        <h1>{c.data.title}</h1>
+        <p class="rl__lead">{c.data.summary}</p>
+      </header>
+      <div class="rl__stage" data-rl-stage></div>
+      <ol class="rl__strip" data-rl-strip aria-label="Parts of this read"></ol>
+    </div>
+    <aside class="rl__side" aria-live="polite">
+      <div class="rl__card">
+        <p class="rl__count">Part <span data-rl-n>1</span> of <span data-rl-total>1</span></p>
+        <h2 class="rl__title" data-rl-title></h2>
+        <div class="rl__text prose" data-rl-text></div>
+        <p class="rl__hint" data-rl-hint hidden>This part is all reading, with no animation.</p>
+        <div class="rl__nav">
+          <button type="button" class="rl__back" data-rl-back>← Back</button>
+          <a class="rl__next" data-rl-next href="#">Next →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<article class="prose rl__src" data-rl-src>
+  <slot />
+  {guide && (
+    <div data-rl-guide>
+      <h2 id="when-to-reach-for-it">When to reach for it</h2>
+      <p>{guide.idea}</p>
+      <p><strong>Clues in a problem</strong> that this is the pattern:</p>
+      <ul>{guide.signals.map((s) => <li>{s}</li>)}</ul>
+      <p>{guide.payoff}</p>
+      <p><strong>The template</strong>, in the same notation as the code panels (<a href="/concepts/how-to-read-the-code/">how to read it</a>):</p>
+      <pre class="rl-tpl"><code>{guide.template.split("\n").map((l, i, all) => <>{Array.from({ length: indent(l) }, () => <span class="rl-ind">{"    "}</span>)}{l.slice(indent(l) * 4)}{i < all.length - 1 ? "\n" : ""}</>)}</code></pre>
+    </div>
+  )}
+</article>
+
+<script>
+  const src = document.querySelector<HTMLElement>("[data-rl-src]");
+  // Narrowing does not reach the functions below, so assert it here; the guard still skips pages without it.
+  const shell = document.querySelector<HTMLElement>(".rl")!;
+  if (src && shell) {
+    // The topic guide goes before the interview questions (or at the end, before "What's next").
+    const guide = src.querySelector<HTMLElement>("[data-rl-guide]");
+    if (guide) {
+      const before = src.querySelector("#interview-theory") ?? src.querySelector("#check-yourself") ?? src.querySelector("#whats-next");
+      for (const n of [...guide.childNodes]) src.insertBefore(n, before && before.parentNode === src ? before : guide);
+      guide.remove();
+    }
+
+    // Split the article into parts at each h2.
+    type Part = { id: string; title: string; nodes: Node[]; visual: Element[] };
+    const parts: Part[] = [];
+    for (const n of [...src.childNodes]) {
+      if (n instanceof HTMLHeadingElement && n.tagName === "H2") {
+        const title = [...n.childNodes].filter((x) => !(x instanceof HTMLElement && x.classList.contains("deeper"))).map((x) => x.textContent).join("").trim();
+        parts.push({ id: n.id, title, nodes: [], visual: [] });
+        continue;
+      }
+      if (!parts.length) parts.push({ id: "", title: "Introduction", nodes: [], visual: [] });
+      const part = parts[parts.length - 1];
+      const isVisual = n instanceof HTMLElement && n.tagName === "ASTRO-ISLAND" && !(n.getAttribute("opts") ?? "").includes('"Quiz"');
+      if (isVisual) part.visual.push(n as Element); else part.nodes.push(n);
+    }
+
+    const stage = shell.querySelector<HTMLElement>("[data-rl-stage]")!;
+    const text = shell.querySelector<HTMLElement>("[data-rl-text]")!;
+    const strip = shell.querySelector<HTMLElement>("[data-rl-strip]")!;
+    // One box per part on the stage and in the card; only the open part's boxes are shown.
+    const boxes = parts.map((p, k) => {
+      const s = document.createElement("div");
+      s.className = p.visual.length ? "rl__box rl__box--visual" : "rl__box rl__box--text prose";
+      const t = document.createElement("div");
+      t.className = "rl__words";
+      if (p.visual.length) { s.append(...p.visual); t.append(...p.nodes); } else s.append(...p.nodes);
+      s.hidden = t.hidden = true;
+      stage.append(s);
+      text.append(t);
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `<span class="rl__sn">${k + 1}</span><span class="rl__sname"></span>`;
+      b.querySelector(".rl__sname")!.textContent = p.title;
+      b.addEventListener("click", () => go(k));
+      li.append(b);
+      strip.append(li);
+      return { s, t, b };
+    });
+    src.remove();
+    shell.querySelector("[data-rl-total]")!.textContent = String(parts.length);
+
+    const back = shell.querySelector<HTMLButtonElement>("[data-rl-back]")!;
+    const next = shell.querySelector<HTMLAnchorElement>("[data-rl-next]")!;
+    let cur = -1;
+    function go(k: number, push = true) {
+      if (k === cur || k < 0 || k >= parts.length) return;
+      if (cur >= 0) { boxes[cur].s.hidden = boxes[cur].t.hidden = true; boxes[cur].b.removeAttribute("aria-current"); }
+      cur = k;
+      const p = parts[k], box = boxes[k];
+      box.s.hidden = box.t.hidden = false;
+      box.b.setAttribute("aria-current", "step");
+      // Centre the open part in the strip, scrolling only the strip.
+      strip.scrollLeft = box.b.parentElement!.offsetLeft - strip.clientWidth / 2 + box.b.offsetWidth / 2;
+      // On a narrow screen the buttons sit below the stage: bring the new part's top into view.
+      if (push && matchMedia("(max-width: 1100px)").matches) shell.scrollIntoView({ block: "start", behavior: "smooth" });
+      stage.classList.toggle("is-text", !p.visual.length);
+      stage.scrollTop = 0;
+      text.parentElement!.scrollTop = 0;
+      shell.querySelector("[data-rl-n]")!.textContent = String(k + 1);
+      shell.querySelector("[data-rl-title]")!.textContent = p.title;
+      shell.querySelector<HTMLElement>("[data-rl-hint]")!.hidden = !!p.visual.length;
+      back.disabled = k === 0;
+      if (k < parts.length - 1) {
+        next.href = parts[k + 1].id ? `#${parts[k + 1].id}` : "#";
+        next.textContent = `Next: ${parts[k + 1].title} →`;
+      } else {
+        next.href = shell.dataset.nextHref!;
+        next.textContent = `Next: ${shell.dataset.nextName} →`;
+      }
+      if (push && p.id) history.replaceState(null, "", `#${p.id}`);
+    }
+    back.addEventListener("click", () => go(cur - 1));
+    next.addEventListener("click", (e) => { if (cur < parts.length - 1) { e.preventDefault(); go(cur + 1); } });
+    // ← and → step through the parts, unless the reader is typing or using a player.
+    document.addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement;
+      if (e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, .fp-player, [contenteditable]")) return;
+      if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1);
+    });
+    const fromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const k = h ? parts.findIndex((p) => p.id === h || boxes[parts.indexOf(p)].s.querySelector(`[id="${CSS.escape(h)}"]`) || boxes[parts.indexOf(p)].t.querySelector(`[id="${CSS.escape(h)}"]`)) : -1;
+      return k;
+    };
+    go(Math.max(0, fromHash()), false);
+    window.addEventListener("hashchange", () => { const k = fromHash(); if (k >= 0) go(k, false); });
+  }
+</script>
+
+<style>
+  /* Without JavaScript the plain article shows; with it, the lesson does. */
+  .fs--read { display: none; }
+  :global(.rl-on) .fs--read { display: grid; }
+  :global(.rl-on) .rl__src { display: none; }
+  .rl__src { max-width: 860px; margin: 0 auto; }
+
+  .rl { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; min-height: 0; }
+  .rl__main { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; padding: 18px 20px 14px;
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .rl__eyebrow { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+  .rl__kind { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+  .rl__head h1 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+  .rl__lead { margin: 6px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.5; max-width: 90ch;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rl__stage { flex: 1; min-height: 0; overflow: auto; border-radius: 12px; scrollbar-width: thin; }
+  .rl__box--visual { display: flex; flex-direction: column; gap: 18px; justify-content: center; min-height: 100%; }
+  .rl__box--text { max-width: 70ch; margin: 0 auto; padding: 4px 8px 24px; font-size: 16.5px; }
+  .rl__box--text > :first-child { margin-top: 0; }
+
+  .rl__strip { position: relative; display: flex; gap: 4px; overflow-x: auto; list-style: none; margin: 0; padding: 6px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); scrollbar-width: thin; }
+  .rl__strip :global(button) { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 36px; padding: 0 12px 0 6px; border: 1px solid transparent; border-radius: 9px;
+    background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+  .rl__strip :global(button:hover) { color: var(--text); }
+  .rl__strip :global(button[aria-current]) { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .rl__strip :global(.rl__sn) { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); font: 500 12px var(--font-mono); }
+  .rl__strip :global(button[aria-current] .rl__sn) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .rl__side { min-height: 0; overflow: auto; scrollbar-width: thin; }
+  .rl__card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .rl__count { margin: 0; font: 13px var(--font-mono); color: var(--muted); }
+  .rl__title { margin: 0; font-size: 21px; line-height: 1.25; }
+  .rl__text { font-size: 15.5px; line-height: 1.6; }
+  .rl__text :global(.rl__words > :first-child) { margin-top: 0; }
+  .rl__text :global(.rl__words > :last-child) { margin-bottom: 0; }
+  .rl__text :global(table) { font-size: 13.5px; }
+  .rl__text :global(th), .rl__text :global(td) { padding: 7px 10px; }
+  .rl__hint { margin: 0; color: var(--muted); font-size: 14px; }
+  .rl__nav { display: flex; gap: 8px; margin-top: 4px; }
+  .rl__back { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; }
+  .rl__back:disabled { opacity: .45; cursor: default; }
+  .rl__next { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 14px; border-radius: 10px;
+    background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; text-decoration: none; line-height: 1.3; }
+  .rl__next:hover { background: var(--accent-hover); color: var(--on-accent); }
+
+  .rl-tpl { font: 14px/1.6 var(--font-mono); padding: 14px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); overflow-x: auto; }
+  .rl-ind { display: inline-block; width: 4ch; box-shadow: inset 1px 0 0 var(--border); }
+
+  @media (max-width: 1100px) {
+    .rl { grid-template-columns: minmax(0, 1fr); }
+    .rl__stage { overflow: visible; }
+    .rl__side { overflow: visible; }
+  }
+  @media (max-width: 560px) {
+    .rl__main { padding: 14px 12px 12px; }
+    .rl__head h1 { font-size: 22px; }
+    .rl__card { padding: 16px; }
+  }
+</style>
+
+<style is:global>
+  /* Reads: between 1101 and 1599px, "In this topic" folds into a row above the read (as it does on every lesson
+     below 1101px), so the stage is wide enough for an animation with its code beside it. */
+  @media (min-width: 1101px) and (max-width: 1599px) {
+    .fs.fs--read { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+    .fs.fs--read .tree { padding: 8px; }
+    .fs.fs--read .tree__sum { pointer-events: auto; cursor: pointer; padding: 2px 8px; }
+    .fs.fs--read .tree__here { display: inline; }
+    .fs.fs--read .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); }
+    .fs.fs--read .tree__body { max-height: 50vh; }
+  }
+</style>

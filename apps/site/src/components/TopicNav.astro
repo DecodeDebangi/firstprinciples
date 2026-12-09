@@ -1,0 +1,137 @@
+---
+/**
+ * A topic as one path, shown on every lesson (problems and reads): a segmented progress bar across the top and
+ * "In this topic" (the topic's reads, then its problems in practice-plan order) down the left. Renders two grid
+ * items for the page's `.fs` grid. `current` is the open item: `r:<read id>` or `p:<problem id>`.
+ */
+import { getCollection } from "astro:content";
+import { topicSlug, type RoadmapTopic } from "../data/roadmap";
+import { topicPath, shortTitle as short } from "../lib/topicPath";
+
+interface Props { home: RoadmapTopic; current: string }
+const { home, current } = Astro.props;
+const { reads, groups, path, items } = topicPath(home, await getCollection("dsa"), await getCollection("concepts"));
+const segs = items;
+const total = items.length;
+const here = items.findIndex((x) => x.key === current) + 1;
+// The topic's card on the map.
+const mapHref = `/topics/#${topicSlug(home.name)}`;
+---
+  <div class="tbar">
+    <a class="tbar__topic" href={mapHref} title={`${home.name} on the map`}>{home.name}</a>
+    <ol class="tbar__segs" aria-hidden="true">
+      {segs.map((x, k) => <li data-seg={x.key} title={`${k + 1}. ${x.name}`} class:list={[{ "is-here": k + 1 === here }]}></li>)}
+    </ol>
+    <span class="tbar__n"><span data-topic-done>0</span> / {total} done</span>
+  </div>
+  <details class="tree" open>
+    <summary class="tree__sum">
+      <span class="tree__title">In this topic</span>
+      <span class="tree__here">{home.name} · {here} of {total}</span>
+    </summary>
+    <nav class="tree__body" aria-label={`In ${home.name}`}>
+      {reads.length > 0 && (
+        <>
+          <div class="tree__head">Read first</div>
+          <ol class="tree__list">
+            {reads.map((c, k) => (
+              <li>
+                <a href={`/concepts/${c.id}/`} data-rslug={c.id} title={c.data.title} aria-current={`r:${c.id}` === current ? "page" : undefined} class:list={[{ "is-here": `r:${c.id}` === current }]}>
+                  <span class="tree__num">{k + 1}</span><span class="tree__dot" aria-hidden="true"></span><span class="tree__name">{short(c.data.title)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {groups.map((g) => (
+        <>
+          <div class="tree__head">{g.title}</div>
+          <ol class="tree__list">
+            {g.list.map((q) => {
+              const n = reads.length + path.indexOf(q) + 1;
+              return (
+                <li>
+                  <a href={`/dsa/${q.id}/`} data-pslug={q.id} aria-current={`p:${q.id}` === current ? "page" : undefined} class:list={[{ "is-here": `p:${q.id}` === current }]}>
+                    <span class="tree__num">{n}</span><span class="tree__dot" aria-hidden="true"></span><span class="tree__name">{q.data.title}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      ))}
+    </nav>
+  </details>
+
+<script>
+  import { load, onChange } from "../lib/progress";
+  import { readsSeen } from "../lib/reads";
+  // Tick what's done in "In this topic" and the progress bar: solved problems, opened reads.
+  function paint() {
+    const done = load().problems, seen = readsSeen();
+    let n = 0;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".tree__list a[data-pslug]")) {
+      const st = done[a.dataset.pslug!]?.status;
+      a.classList.toggle("is-done", st === "solved");
+      a.classList.toggle("is-shaky", st === "shaky");
+    }
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".tree__list a[data-rslug]")) a.classList.toggle("is-done", seen.has(a.dataset.rslug!));
+    for (const li of document.querySelectorAll<HTMLElement>(".tbar__segs li")) {
+      const [kind, id] = [li.dataset.seg!.slice(0, 1), li.dataset.seg!.slice(2)];
+      const st = kind === "p" ? done[id]?.status : seen.has(id) ? "solved" : undefined;
+      li.classList.toggle("is-done", st === "solved");
+      li.classList.toggle("is-shaky", st === "shaky");
+      if (st === "solved") n++;
+    }
+    const c = document.querySelector<HTMLElement>("[data-topic-done]");
+    if (c) c.textContent = String(n);
+  }
+  paint();
+  onChange(paint);
+  // Narrow screens: the list starts folded, so the lesson comes first.
+  // Reads need the width for their animations, so there the list folds below 1600px.
+  const foldAt = document.querySelector(".fs--read") ? 1599 : 1100;
+  if (matchMedia(`(max-width: ${foldAt}px)`).matches) document.querySelector(".tree")?.removeAttribute("open");
+  // Keep the current problem in view inside the list (scrolling only the list, not the page).
+  const here = document.querySelector<HTMLElement>(".tree__list .is-here");
+  const body = document.querySelector<HTMLElement>(".tree__body");
+  if (here && body) body.scrollTop = here.offsetTop + here.offsetHeight / 2 - body.clientHeight / 2;
+</script>
+
+<style>
+  .tbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 10px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .tbar__topic { font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .tbar__topic:hover { color: var(--accent); }
+  .tbar__segs { flex: 1; min-width: 0; display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .tbar__segs li { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .tbar__segs li.is-done { background: var(--tone-found-border); box-shadow: none; }
+  .tbar__segs li.is-shaky { background: var(--tone-compare-border); box-shadow: none; }
+  .tbar__segs li.is-here { background: var(--accent); box-shadow: none; }
+  .tbar__n { font: 500 13px var(--font-mono); color: var(--muted); white-space: nowrap; }
+  @media (max-width: 560px) { .tbar { gap: 10px; padding: 10px 12px; } .tbar__n { font-size: 12px; } }
+
+  /* overflow: hidden keeps a long list inside the box. Browsers that wrap a details element's content in
+     ::details-content need that wrapper to be the flex column, or the list never gets a height to scroll in. */
+  .tree { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 12px 8px; }
+  .tree[open]::details-content { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .tree__sum { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 8px 6px; cursor: pointer; }
+  .tree__sum::-webkit-details-marker { display: none; }
+  @media (min-width: 1101px) { .tree__sum { pointer-events: none; cursor: default; } .tree__here { display: none; } }
+  .tree__title { font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 1100px) { .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); } }
+  .tree__here { font-size: 13px; color: var(--muted); }
+  .tree__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
+  @media (max-width: 1100px) { .tree__body { max-height: 60vh; } }
+  .tree__head { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .tree__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .tree__list a { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 9px; text-decoration: none; font-size: 13px; color: var(--text-2); }
+  .tree__list a:hover { background: var(--surface-2); color: var(--text); }
+  .tree__list a.is-here { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .tree__num { flex: none; width: 20px; text-align: right; font: 500 11px var(--font-mono); color: var(--muted); }
+  .tree__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tree__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border); box-sizing: border-box; }
+  .is-here .tree__dot { background: var(--accent); border-color: var(--accent); }
+  .is-done .tree__dot { background: var(--tone-found-border); border-color: var(--tone-found-border); }
+  .is-shaky .tree__dot { border-color: var(--tone-compare-border); }
+</style>

@@ -1,8 +1,9 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import ConceptH2 from "../../components/ConceptH2.astro";
+import ReadLesson from "../../components/ReadLesson.astro";
 import Base from "../../layouts/Base.astro";
-import { allTopics, practisedTopics, topicSlug } from "../../data/roadmap";
+import { allTopics, practisedTopics } from "../../data/roadmap";
 
 export async function getStaticPaths() {
   const concepts = await getCollection("concepts");
@@ -16,10 +17,8 @@ interface Props {
   problems: CollectionEntry<"dsa">[];
 }
 const { c, concepts, problems } = Astro.props;
-const { Content, headings } = await render(c);
-const toc = headings.filter((h) => h.depth === 2);
+const { Content } = await render(c);
 const topic = allTopics.find((t) => t.name === c.data.topic)!;
-const slug = topicSlug(topic.name);
 const siblings = concepts.filter((x) => x.data.topic === c.data.topic).sort((a, b) => a.data.order - b.data.order);
 const byOrder = (a: typeof c, b: typeof c) => a.data.order - b.data.order;
 /** Next read: the next one in this topic, or else the first read of the next roadmap topic that has one. */
@@ -35,21 +34,15 @@ const practice = problems
   .sort((a, b) => rank[a.data.difficulty] - rank[b.data.difficulty] || a.data.leetcode.number - b.data.leetcode.number);
 const gentle = practice.length ? [] : GENTLE.map((id) => problems.find((p) => p.id === id)).filter((p) => p !== undefined);
 ---
-<Base title={c.data.title} description={c.data.summary} type="article">
-  <article class="prose">
-    <a class="back" href={`/topics/${slug}/`}>← {topic.name}</a>
-    <p class="eyebrow"><span class="kind">{c.data.kind}</span> · {topic.name}</p>
-    <h1>{c.data.title}</h1>
-    <p class="lead">{c.data.summary}</p>
-    <nav class="toc" aria-label="On this page">
-      {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-    </nav>
+<Base title={c.data.title} description={c.data.summary} type="article" bleed>
+  <ReadLesson c={c} topic={topic}>
     <Content components={{ h2: ConceptH2 }} />
-    <aside class="after">
+    <h2 id="whats-next">What's next</h2>
+    <div class="after">
       {next ? (
         <a class="next" href={`/concepts/${next.id}/`}>Next read: {next.data.title} →</a>
       ) : null}
-      <h2>Put it into practice</h2>
+      <h3>Put it into practice</h3>
       {practice.length ? (
         <ul>
           {practice.slice(0, 6).map((p) => (
@@ -68,9 +61,8 @@ const gentle = practice.length ? [] : GENTLE.map((id) => problems.find((p) => p.
       ) : (
         <p>Problems for {topic.name} are on the way. Meanwhile, <a href="/topics/">pick another topic on the map</a>.</p>
       )}
-      {practice.length > 6 && <a href={`/topics/${slug}/`}>All {practice.length} {topic.name} problems →</a>}
-    </aside>
-  </article>
+    </div>
+  </ReadLesson>
   <span hidden data-read-id={c.id}></span>
   <script>
     import { markRead } from "../../lib/reads";
@@ -80,14 +72,8 @@ const gentle = practice.length ? [] : GENTLE.map((id) => problems.find((p) => p.
 </Base>
 
 <style>
-  .back { font-size: 15px; text-decoration: none; display: inline-block; margin-bottom: 12px; }
-  .eyebrow { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-  .kind { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
-  .lead { font-size: 19px; color: var(--text-2); max-width: 64ch; margin: 0; }
-  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 20px 0 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 14px; }
-  .toc a { text-decoration: none; }
-  .after { margin-top: 56px; padding: 24px; border-radius: 20px; background: var(--accent-soft); }
-  .after h2 { margin: 0 0 10px; }
+  .after { padding: 20px 24px; border-radius: 16px; background: var(--accent-soft); }
+  .after h3 { margin: 0 0 10px; }
   .after ul { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 6px; }
   .after li { display: flex; align-items: center; gap: 10px; }
   .after li a { font-weight: 600; text-decoration: none; color: var(--text); }

@@ -63,7 +63,7 @@ export const GET: APIRoute = async () => {
     if (!hasPage) continue;
     const g = topicGuides[t.name];
     items.push({
-      k: "topic", t: t.name, u: `/topics/${topicSlug(t.name)}/`, s: "Topic: pattern, template and problems",
+      k: "topic", t: t.name, u: `/topics/#${topicSlug(t.name)}`, s: "Topic on the map",
       w: `${t.tags.join(" ")} ${ALIASES[t.name] ?? ""}`,
       b: [t.blurb, g?.idea ?? "", ...(g?.signals ?? [])].join(" "),
     });

@@ -160,3 +160,7 @@ body.has-rail { padding-left: 74px; }
   .has-rail main.wrap { padding-bottom: 96px; }
   .has-rail .site-footer { padding-bottom: 72px; }
 }
+
+/* ---------- One-screen lessons (problems and reads): topic bar on top, "In this topic" beside the lesson ---------- */
+.fs { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px 14px; height: calc(100vh - 28px); min-height: 680px; }
+@media (max-width: 1100px) { .fs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; gap: 10px; } }

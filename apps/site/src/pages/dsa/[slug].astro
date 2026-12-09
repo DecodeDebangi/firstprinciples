@@ -29,7 +29,7 @@ Astro.locals.tryFirst = {
   slug: p.id,
   leetcodeUrl: p.data.leetcode.url,
   number: p.data.leetcode.number,
-  pattern: home && { name: home.name, href: `/topics/${topicSlug(home.name)}/` },
+  pattern: home && { name: home.name, href: `/topics/#${topicSlug(home.name)}` },
   best: p.data.best,
   route: toc.filter((h) => /^Approach \d+:/.test(h.text)).map((h) => h.text.replace(/^Approach \d+:\s*/, "")),
 };

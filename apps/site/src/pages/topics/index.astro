@@ -58,7 +58,7 @@ const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
         <div class="card__body">
           <h2 class="card__name">
             <span class="card__n">{i + 1}</span>
-            <a class="card__link" href={items[0]?.href ?? `/topics/${slug}/`} data-card-link>{t.name}</a>
+            <a class="card__link" href={items[0]?.href ?? `/topics/#${slug}`} data-card-link>{t.name}</a>
           </h2>
           <p class="card__counts">{counts || "Coming soon"}</p>
           {items.length > 0 && (
@@ -70,7 +70,7 @@ const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
               <p class="card__next"><span data-card-verb>Start</span>: <span data-card-next>{items[0].name}</span></p>
             </>
           )}
-          {topicGuides[t.name] && <a class="card__guide" href={`/topics/${slug}/`}>When to use it, and a template</a>}
+          {topicGuides[t.name] && items[0]?.key.startsWith("r:") && <a class="card__guide" href={`${items[0].href}#when-to-reach-for-it`}>When to use it, and a template</a>}
         </div>
       </li>
     ))}

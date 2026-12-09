@@ -13,7 +13,7 @@ export default defineConfig({
   markdown: { processor: satteri({ hastPlugins: [glossaryPlugin] }) },
   // The map (/topics/) replaced the separate problem and read lists; old links land on it.
   redirects: { "/problems": "/topics/", "/concepts": "/topics/" },
-  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.endsWith("/404/") && !page.includes("/studio/") })],
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.endsWith("/404/") && !page.includes("/studio/") && !/\/topics\/[^/]+\/$/.test(page) })],
   // resvg ships a native binary; load it from node_modules instead of bundling it.
   vite: { ssr: { external: ["@resvg/resvg-js"] } },
 });

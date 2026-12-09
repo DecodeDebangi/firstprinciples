@@ -19,6 +19,8 @@ export interface LessonInfo {
   difficulty: string;
   brief: string;
   leetcode: { number: number; url: string };
+  /** A video walkthrough (YouTube), when the practice plan has one. */
+  video?: string;
   tabs: LessonTab[];
   best: string;
   /** Best space, to pick the opening tab when several approaches reach the best time. */
@@ -114,6 +116,7 @@ export default function FocusLesson({ info }: { info: LessonInfo }) {
         <span className={`pill pill--${info.difficulty}`}>{info.difficulty}</span>
         <span className="fl-spacer" />
         <a className="fl-lc" href={info.leetcode.url} target="_blank" rel="noopener">LeetCode {info.leetcode.number} ↗</a>
+        {info.video && <a className="fl-lc fl-vid" href={info.video} target="_blank" rel="noopener" title={`Video walkthrough of ${info.title} on YouTube`}>▶ Video</a>}
       </div>
       <p className="fl-brief">{info.brief}</p>
       <div className="fl-tabrow">

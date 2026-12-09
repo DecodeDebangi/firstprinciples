@@ -93,7 +93,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
 
     {cards.map(({ topic, guide, problems, reads }) => (
       <section class="cs-card" id={topicSlug(topic.name)}>
-        <h2><a href={`/topics/${topicSlug(topic.name)}/`}>{topic.name}</a></h2>
+        <h2><a href={`/topics/#${topicSlug(topic.name)}`}>{topic.name}</a></h2>
         <p class="cs-idea">{guide.idea}</p>
         <div class="cs-cols">
           <div>
