@@ -175,6 +175,7 @@ export const videos: Record<number, string> = {
   387: "khgf6B281tE",
   394: "ds8tHekx7E0",
   402: "1-qoF5nJLDw",
+  403: "EgG3jsGoPvQ",
   410: "thUd_WJn6wk",
   412: "6HMuhKLyKg0",
   414: "jnYHI8-ErgE",
