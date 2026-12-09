@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the length of the shortest stretch of positive numbers adding up to at least a target, or 0 if none does. Goes from extending from every start until the total is enough, to one window that grows to reach the target and shrinks while it still does.
 insight: "With positive numbers, growing a window raises its sum and shrinking lowers it. So add values on the right, and every time the sum reaches the target, record the length and drop values from the left to look for something shorter."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: window, name: "Grow and shrink", time: "O(n)", space: "O(1)" }

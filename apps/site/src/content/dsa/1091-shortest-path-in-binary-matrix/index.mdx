@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the length of the shortest clear path from the top-left to the bottom-right of a grid of open and blocked cells, moving in any of 8 directions. Goes from repeatedly improving every cell's distance until nothing changes, to one breadth-first search that reaches cells in order of distance.
 insight: "Every move costs the same, so BFS from the start reaches cells in order of path length, and the first time it reaches the bottom-right corner is the shortest path. Diagonal moves just mean 8 neighbours instead of 4."
 best: { time: "O(n²)", space: "O(n²)" }
-view: focus
 brief: "Move through 0 cells in any of 8 directions from the top-left to the bottom-right. Return the cells on the shortest path, or -1."
 tabs:
   - { id: relax, name: "Sweep until stable", time: "O(n⁴)", space: "O(n²)" }

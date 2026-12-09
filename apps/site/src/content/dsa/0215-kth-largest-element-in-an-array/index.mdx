@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the kth largest number in an unsorted list. Goes from sorting everything to keeping a min-heap of only the k largest numbers seen so far, whose top is the answer.
 insight: "Keep the k largest numbers in a min-heap. Whenever it grows past k, pop the smallest. At the end the top is the kth largest."
 best: { time: "O(n log k)", space: "O(k)" }
-view: focus
 tabs:
   - { id: sort, name: "Sort", time: "O(n log n)", space: "O(1) to O(n)" }
   - { id: heap, name: "Min-heap of k", time: "O(n log k)", space: "O(k)" }

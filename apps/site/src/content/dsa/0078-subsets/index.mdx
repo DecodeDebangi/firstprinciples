@@ -7,7 +7,6 @@ added: 2026-11-13
 summary: List every subset of a set of distinct numbers. Goes from doubling a list of subsets one number at a time to backtracking, where every call in the recursion tree is one subset.
 insight: "Every subset is a series of yes-or-no choices, one per number. Backtracking walks every series, and each call is one subset."
 best: { time: "O(n · 2ⁿ)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: iterative, name: "Copy and add", time: "O(n · 2ⁿ)", space: "O(n · 2ⁿ)" }
   - { id: backtrack, name: "Backtracking", time: "O(n · 2ⁿ)", space: "O(n) extra" }

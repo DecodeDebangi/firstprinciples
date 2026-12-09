@@ -8,8 +8,6 @@ summary: "Find the smallest gap between any two values in a binary search tree. 
 insight: "An in-order walk of a BST visits the values in sorted order, and in a sorted list the closest two values are always neighbours. So compare each value with the previous one only."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Compare every pair", time: "O(n²)", space: "O(n)" }
   - { id: inorder, name: "In-order neighbours", time: "O(n)", space: "O(h)" }

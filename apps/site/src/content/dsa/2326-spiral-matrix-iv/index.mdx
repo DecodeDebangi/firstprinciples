@@ -8,7 +8,6 @@ summary: "Pour a linked list's values into an m × n grid in clockwise spiral or
 insight: "Move in one direction until the next cell is outside the grid or already filled, then turn right. Unfilled cells start as -1, which doubles as the 'free' mark."
 reads: [searching-grids, arrays-and-indices]
 best: { time: "O(m·n)", space: "O(1)" }
-view: focus
 brief: "Fill an m × n grid with the list's values in clockwise spiral order from the top-left corner. Cells without a value are -1."
 tabs:
   - { id: layers, name: "Ring by ring", time: "O(m·n)", space: "O(L)" }

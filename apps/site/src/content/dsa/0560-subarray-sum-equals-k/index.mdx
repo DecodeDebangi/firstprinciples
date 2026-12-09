@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count the stretches of an array, with no gaps, that add up to exactly k. Goes from trying every start and end with a running total, to one pass that asks a map how many earlier running totals were exactly k less than the current one.
 insight: "A stretch ending here adds up to k exactly when the running total now, minus the running total just before the stretch, is k. So count how often each running total has appeared, and look up total − k."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: prefixMap, name: "Prefix sums + map", time: "O(n)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "Find the fewest letters to add to the end of s so that t can be picked
 insight: "Match t's letters against s in order, taking each match as early as possible. Whatever part of t is left unmatched is exactly what must be appended."
 reads: [greedy-intervals, two-pointers]
 best: { time: "O(n + m)", space: "O(1)" }
-view: focus
 brief: "Return the fewest letters you must add to the end of s so that t is a subsequence of it: t's letters appear in s in order, not necessarily side by side."
 tabs:
   - { id: prefixes, name: "Each prefix", time: "O(n · m)", space: "O(1)" }

@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Reverse a list of characters in place, using only O(1) extra memory. Goes from filling a reversed copy and copying it back, to swapping characters from both ends inwards.
 insight: "The first and last characters trade places, then the second and second-last, and so on to the middle. Two pointers and one swap per pair, no second array."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: copy, name: "Copy", time: "O(n)", space: "O(n)" }
   - { id: swap, name: "Swap ends", time: "O(n)", space: "O(1)" }

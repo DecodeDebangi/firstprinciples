@@ -8,7 +8,6 @@ summary: "Reverse a linked list k nodes at a time, leaving a short final group a
 insight: "Keep a pointer to the node before the next group. Check that k nodes follow, reverse them, and hook the reversed group back between its neighbours."
 reads: [recursion]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Reverse the nodes of the list in consecutive groups of k. If fewer than k nodes remain at the end, leave them in order. Relink nodes rather than changing values."
 tabs:
   - { id: array, name: "Via an array", time: "O(n)", space: "O(n)" }

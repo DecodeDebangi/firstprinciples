@@ -8,7 +8,6 @@ summary: "Design shuffle() and reset() for a list, where every order is equally 
 insight: "Fill the slots from the back: swap slot i with a random slot from 0 to i. Each slot gets a fair pick among the numbers not yet placed, so all n! orders are equally likely."
 reads: [arrays-and-indices]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "Given a list, design shuffle(), which returns a random order of it with every order equally likely, and reset(), which returns the original list."
 tabs:
   - { id: bag, name: "Draw from a bag", time: "O(n²)", space: "O(n)" }

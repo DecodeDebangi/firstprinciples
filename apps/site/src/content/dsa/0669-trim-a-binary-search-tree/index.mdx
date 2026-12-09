@@ -8,8 +8,6 @@ summary: "Remove every value outside a range from a binary search tree, keeping 
 insight: "A node below the range takes its whole left subtree with it, so only its trimmed right subtree survives in its place; a node above the range likewise keeps only its left."
 reads: [trees-from-scratch, binary-search-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: reinsert, name: "Insert kept values", time: "O(n · h)", space: "O(n)" }
   - { id: trim, name: "Trim recursively", time: "O(n)", space: "O(h)" }

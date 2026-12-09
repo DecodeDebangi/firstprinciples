@@ -8,7 +8,6 @@ summary: "Smash stones together, two at a time, so that what's left is as light 
 insight: "However the smashes go, each stone ends up added or subtracted: the result is the difference between two piles. So find the heaviest pile that's at most half the total; the answer is total − 2 × that pile."
 reads: [knapsack, one-dimensional-dp]
 best: { time: "O(n · total)", space: "O(total)" }
-view: focus
 brief: "Smashing two stones leaves one weighing their difference (or nothing if equal). Pick the smashes well: how light can the last stone be?"
 tabs:
   - { id: recurse, name: "Every split", time: "O(2ⁿ)", space: "O(n)" }

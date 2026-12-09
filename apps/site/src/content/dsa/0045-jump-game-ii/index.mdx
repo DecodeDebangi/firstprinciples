@@ -8,7 +8,6 @@ summary: "Each spot says how far you may jump from it. Find the fewest jumps fro
 insight: "Group spots by how many jumps they need, like breadth-first search. While walking one group, track the farthest any spot in it reaches: that's where the next group ends."
 reads: [greedy-in-practice, greedy-intervals]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "nums[i] is the longest jump you may make from spot i. Starting at spot 0, return the fewest jumps to reach the last spot (it's always reachable)."
 tabs:
   - { id: dp, name: "Every spot", time: "O(n²)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "In an undirected graph where each edge has a chance of success, find t
 insight: "A path's chance is the product of its edges' chances, and multiplying by a number at most 1 never makes it bigger. So the likeliest unfinished node can't be improved later: Dijkstra's algorithm, with a max-heap and products instead of sums."
 reads: [dijkstra, graphs]
 best: { time: "O(E log V)", space: "O(V + E)" }
-view: focus
 brief: "Each edge has a chance of getting across, and a path's chance is the product. Return the best chance of getting from start to end."
 tabs:
   - { id: rounds, name: "Sweep every edge", time: "O(V × E)", space: "O(V)" }

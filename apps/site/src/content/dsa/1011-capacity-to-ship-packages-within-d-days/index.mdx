@@ -8,7 +8,6 @@ summary: "Find the smallest ship capacity that delivers packages in order within
 insight: "A bigger ship never needs more days, so capacities go \"too small\" then \"works\". Binary search for the boundary, checking each guess by loading greedily in order."
 reads: [binary-search-on-answers]
 best: { time: "O(n log(sum))", space: "O(1)" }
-view: focus
 brief: "Packages must ship in the given order. Each day the ship carries packages in order up to its capacity. Return the smallest capacity that ships them all within days days."
 tabs:
   - { id: linear, name: "Try each capacity", time: "O(n·sum)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Find the cheapest fare from one city to another using at most k stops 
 insight: "The cheapest route overall may have too many stops, so plain Dijkstra can give a fare that isn't allowed. Instead, find the cheapest fare to every city using at most 1 flight, then at most 2, and so on: each round extends the last round's fares by one flight, judged from a copy so a round never adds two."
 reads: [bellman-ford-and-floyd-warshall, dijkstra]
 best: { time: "O(k × E)", space: "O(V)" }
-view: focus
 brief: "One-way flights with prices. Return the cheapest way from src to dst with at most k stops, or -1."
 tabs:
   - { id: dfs, name: "Every route", time: "exponential in k", space: "O(k)" }

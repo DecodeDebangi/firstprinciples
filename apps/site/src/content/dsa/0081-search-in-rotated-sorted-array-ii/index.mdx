@@ -8,7 +8,6 @@ summary: "Search a sorted list that's been rotated and may contain repeats. Goes
 insight: "At least one half around mid is in order; check whether the target fits there. When nums[lo], nums[mid] and nums[hi] are equal you can't tell, so drop both ends."
 reads: [binary-search-invariants]
 best: { time: "O(log n) usually", space: "O(1)" }
-view: focus
 brief: "nums was sorted (repeats allowed), then rotated at an unknown point. Return true if target is in it."
 tabs:
   - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }

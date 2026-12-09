@@ -8,8 +8,6 @@ summary: "Answer queries for the largest x xor a over the numbers a that don't e
 insight: "Sort the numbers and the queries by their limit. As the limit rises, numbers are only ever added to the trie, never removed, so each query finds the best partner among exactly the allowed numbers with one walk."
 reads: [binary-and-bits, tries, binary-tries]
 best: { time: "O((n + q) · B) after sorting", space: "O(n · B)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Every number", time: "O(n · q)", space: "O(1) extra" }
   - { id: trie, name: "Sort + binary trie", time: "O((n + q) · B) after sorting", space: "O(n · B)" }

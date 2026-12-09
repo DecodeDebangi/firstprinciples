@@ -8,7 +8,6 @@ summary: "Count the runs of an array that contain exactly k odd numbers. Goes fr
 insight: "Only odd or even matters, so this is counting runs with sum k in a 0/1 array. Exactly k is at most k minus at most k - 1."
 reads: [prefix-sums, two-pointers]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "A run of consecutive numbers is nice if exactly k of them are odd. Count the nice runs."
 tabs:
   - { id: brute, name: "Every start", time: "O(n²)", space: "O(1)" }

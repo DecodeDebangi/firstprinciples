@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: In a list of 0s and 1s, find the longest run of 1s you can make by flipping at most k zeros. Goes from extending from every start while the zeros stay within budget, to one window that grows every step and shrinks only when it holds too many zeros.
 insight: "Flipping at most k zeros means: the longest window containing at most k zeros. Grow the window every step; when it holds k + 1 zeros, move its left end past a zero. Its best length is the answer."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: window, name: "Grow and shrink", time: "O(n)", space: "O(1)" }

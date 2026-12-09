@@ -8,8 +8,6 @@ summary: "For each word, add up how many words start with each of its prefixes. 
 insight: "A trie node's count is how many words start with the letters on its path. A word's score is the sum of the counts along its own path, so insert everything once, then walk each word adding up counts."
 reads: [tries, trie-counts]
 best: { time: "O(total letters)", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: map, name: "Map of prefixes", time: "O(Σ L²)", space: "O(Σ L²)" }
   - { id: trie, name: "Counting trie", time: "O(total letters)", space: "O(total letters)" }

@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Rotate a linked list to the right by k places, so the last k nodes move to the front. Goes from moving the last node to the front k times, to counting the length, reducing k with a remainder, closing the list into a ring and cutting it in the right place.
 insight: "Rotating by the list's length changes nothing, so only k % n matters. Join the tail to the head to make a ring, walk n − k − 1 steps to the new tail, and cut the ring after it."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: oneAtATime, name: "Move last, k times", time: "O(n · k)", space: "O(1)" }
   - { id: ring, name: "Ring and cut", time: "O(n)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "In a directed graph, find every node from which every path ends at a d
 insight: "A node is safe when every arrow out of it leads to a safe node; dead ends are safe to start with. So walk the arrows backwards from the dead ends, marking a node safe once all its ways out are safe. Whatever is never marked can reach a loop."
 reads: [topological-sort, graphs]
 best: { time: "O(V + E)", space: "O(V + E)" }
-view: focus
 brief: "A node is safe if every path from it ends at a node with no arrows out. Return all safe nodes in order."
 tabs:
   - { id: dfs, name: "Depth-first", time: "O(V + E)", space: "O(V + E)" }

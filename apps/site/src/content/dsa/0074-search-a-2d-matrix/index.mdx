@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Decide whether a target appears in a grid whose rows are sorted and where each row starts after the previous one ends. Goes from checking every cell to treating the grid as one long sorted list and binary searching it, turning each position back into a row and a column.
 insight: "Read row by row, the grid is a single sorted list of m · n values. Binary search positions 0 to m · n − 1, and find position i at row floor(i / n), column i % n."
 best: { time: "O(log(m · n))", space: "O(1)" }
-view: focus
 tabs:
   - { id: scan, name: "Check every cell", time: "O(m · n)", space: "O(1)" }
   - { id: binary, name: "One long list", time: "O(log(m · n))", space: "O(1)" }

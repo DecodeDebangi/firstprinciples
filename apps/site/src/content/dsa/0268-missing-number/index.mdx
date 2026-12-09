@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: A list holds n different numbers from 0 to n, so exactly one is missing. Find it. Goes from remembering the numbers in a set, to subtracting the actual total from the expected one, to XORing every position with every value so that everything present cancels out.
 insight: "Every number from 0 to n should appear once. XOR the full range with the list's values: each number that's there appears twice and cancels, and only the missing one is left. The sum works too, but can overflow."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: set, name: "Set", time: "O(n)", space: "O(n)" }
   - { id: sum, name: "Sum", time: "O(n)", space: "O(1)" }

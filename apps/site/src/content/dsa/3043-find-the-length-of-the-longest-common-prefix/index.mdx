@@ -8,8 +8,6 @@ summary: "Find the longest run of leading digits shared by a number from one lis
 insight: "Insert the first list's numbers into a trie, digit by digit. Each number of the second list walks down as far as its digits match; the depth reached is its longest shared prefix with the whole first list at once."
 reads: [tries]
 best: { time: "O((n + m) · D)", space: "O(n · D)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n · m · D)", space: "O(D)" }
   - { id: trie, name: "Trie of digits", time: "O((n + m) · D)", space: "O(n · D)" }

@@ -8,7 +8,6 @@ summary: "Find the smallest positive whole number that isn't in the list, in O(n
 insight: "The answer is between 1 and n + 1, so the list can be its own set: put every value v from 1 to n into slot v, then the first slot without its number is the answer."
 reads: [rewriting-arrays-in-place, hashing-patterns]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Return the smallest positive whole number missing from an unsorted list, in O(n) time with O(1) extra space."
 tabs:
   - { id: sort, name: "Sort", time: "O(n log n)", space: "O(1)" }

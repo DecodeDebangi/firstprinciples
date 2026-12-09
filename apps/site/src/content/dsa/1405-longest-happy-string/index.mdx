@@ -8,7 +8,6 @@ summary: "Build the longest string from at most a a's, b b's and c c's with no l
 insight: "Always place the letter with the most left, unless the string already ends with two of it; then place the next most. A max-heap keeps the letters in that order."
 reads: [heaps, heap-greedy]
 best: { time: "O(a + b + c)", space: "O(1)" }
-view: focus
 brief: "Using at most a a's, b b's and c c's, build the longest string that never has the same letter three times in a row. Any longest one will do."
 tabs:
   - { id: scan, name: "Check last three", time: "O(a + b + c)", space: "O(1)" }

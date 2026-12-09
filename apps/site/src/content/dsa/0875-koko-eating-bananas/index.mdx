@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the slowest eating speed that finishes every pile of bananas within h hours, eating from one pile per hour. Goes from trying speeds 1, 2, 3, … in turn, to binary searching the possible speeds, since any speed above a fast-enough one is also fast enough.
 insight: "There's no list to search, but the answer is a speed between 1 and the biggest pile, and \"fast enough?\" runs no…no, yes…yes over the speeds. Binary search for the first yes."
 best: { time: "O(n log m)", space: "O(1)" }
-view: focus
 tabs:
   - { id: linear, name: "Try every speed", time: "O(n · m)", space: "O(1)" }
   - { id: binary, name: "Binary search", time: "O(n log m)", space: "O(1)" }

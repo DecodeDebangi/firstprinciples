@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find a target in a sorted list of different values that has been rotated, in O(log n). Goes from checking every position to a binary search that, at each step, finds which half is still sorted and checks whether the target lies within it.
 insight: "Cut a rotated sorted list anywhere and at least one half is plain sorted. If the target falls inside that half's first-to-last range, search there; otherwise it can only be in the other half."
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: scan, name: "Check every position", time: "O(n)", space: "O(1)" }
   - { id: binary, name: "Sorted half", time: "O(log n)", space: "O(1)" }

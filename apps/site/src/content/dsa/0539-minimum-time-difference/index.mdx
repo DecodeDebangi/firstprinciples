@@ -8,7 +8,6 @@ summary: "Find the smallest number of minutes between any two clock times, going
 insight: "In sorted order the closest times are neighbours, plus the last and first across midnight; and with only 1440 possible minutes, marking slots sorts them for free."
 reads: [sorting-as-a-tool, numbers-and-remainders]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Given clock times as HH:MM, return the smallest gap in minutes between any two of them. The clock wraps at midnight."
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(n)" }

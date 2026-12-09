@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count the routes from the top-left to the bottom-right of a grid, moving only right or down. Goes from plain recursion that recounts the same cells, to a table where each cell is the sum of the one above and the one to the left, to keeping just one row.
 insight: "Every route into a cell arrives from above or from the left, so its count is the sum of those two counts. Fill the grid row by row and each cell takes one addition."
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: recursion, name: "Plain recursion", time: "O(2^(m+n))", space: "O(m + n)" }
   - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }

@@ -8,7 +8,6 @@ summary: "Count the routes from the top-left to the bottom-right of a grid, movi
 insight: "Paths into a cell = paths into the cell above + paths into the cell to the left, and a rock gets 0. Fill the counts row by row, keeping one row."
 reads: [dp-on-a-grid, one-dimensional-dp]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "In an m × n grid, 0 is open and 1 is a rock. Moving only right or down, count the paths from the top-left cell to the bottom-right cell that avoid every rock."
 tabs:
   - { id: recursion, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

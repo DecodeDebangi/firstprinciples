@@ -8,7 +8,6 @@ summary: "List every shortest sequence from one word to another, changing one le
 insight: "Search layer by layer from the start, and for each newly reached word remember all the words one layer back that lead to it. Stop at the end word's layer, then backtrack from the end through those parents: every walk is a shortest sequence."
 reads: [graphs, bfs-over-states, recursion]
 best: { time: "O(n² · L + answer)", space: "O(n²)" }
-view: focus
 brief: "Change one letter at a time to get from begin to end, and every word along the way must be in the word list. Return all of the shortest such sequences."
 tabs:
   - { id: dfs, name: "Try every path", time: "exponential", space: "O(n)" }

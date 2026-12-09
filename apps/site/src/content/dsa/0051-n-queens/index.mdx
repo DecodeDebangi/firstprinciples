@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find every way to place n chess queens on an n × n board so no two attack each other. Backtracking places one queen per row; the difference between the approaches is how fast a square is checked, scanning every queen above or looking up three sets.
 insight: "Go row by row, so rows never clash. Track used columns and both diagonals in sets (a diagonal is a fixed row − column or row + column), and each check is instant."
 best: { time: "O(n!)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: scan, name: "Check every queen", time: "O(n · n!)", space: "O(n) extra" }
   - { id: sets, name: "Sets", time: "O(n!)", space: "O(n) extra" }

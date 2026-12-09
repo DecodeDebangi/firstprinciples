@@ -8,7 +8,6 @@ summary: "Water rises one level per unit of time over an n × n grid of elevatio
 insight: "A route becomes swimmable at the moment the water covers its highest cell, so the answer is the route whose highest cell is lowest. Take cells from a min-heap by the highest elevation on the way to them; when the corner comes out, that's the answer."
 reads: [dijkstra, graphs, searching-grids]
 best: { time: "O(n² log n)", space: "O(n²)" }
-view: focus
 brief: "At time t you can swim through cells no higher than t. Return the earliest time you can get from the top-left to the bottom-right."
 tabs:
   - { id: search, name: "Binary search", time: "O(n² log n)", space: "O(n²)" }

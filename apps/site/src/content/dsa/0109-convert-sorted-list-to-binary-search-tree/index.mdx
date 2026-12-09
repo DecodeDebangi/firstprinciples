@@ -8,8 +8,6 @@ summary: "Build a height-balanced BST from a sorted linked list. Goes from walki
 insight: "The finished tree's in-order walk is exactly the list's order. So build in in-order: the left part first, then a node from the next list value, then the right part. Positions decide the shape; the list just supplies values one after another."
 reads: [trees-from-scratch, balanced-trees, linked-list-basics]
 best: { time: "O(n)", space: "O(log n)" }
-study: true
-view: focus
 tabs:
   - { id: middle, name: "Find middle each time", time: "O(n log n)", space: "O(log n)" }
   - { id: inorder, name: "In-order build", time: "O(n)", space: "O(log n)" }

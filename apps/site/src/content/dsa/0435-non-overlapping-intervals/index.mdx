@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Remove the fewest intervals so that none of the rest overlap (touching is fine). Goes from finding the longest chain of non-overlapping intervals with a table, to sorting by end and keeping every interval that starts after the last kept one ends.
 insight: "Removing the fewest is keeping the most. Among intervals that could come next, keeping the one that ends earliest leaves the most room for the rest, so sort by end and keep whatever fits."
 best: { time: "O(n log n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: dp, name: "Longest chain", time: "O(n²)", space: "O(n)" }
   - { id: greedy, name: "Sort by end", time: "O(n log n)", space: "O(1)" }

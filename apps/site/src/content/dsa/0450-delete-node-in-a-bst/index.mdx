@@ -8,8 +8,6 @@ summary: Remove a value from a binary search tree so it stays a binary search tr
 insight: "Find the node like a search. A leaf just goes, a node with one child is replaced by that child's subtree, and a node with two children takes the smallest value from its right subtree."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: rebuild, name: "Rebuild", time: "O(n)", space: "O(n)" }
   - { id: walk, name: "Fill the hole", time: "O(h)", space: "O(h)" }

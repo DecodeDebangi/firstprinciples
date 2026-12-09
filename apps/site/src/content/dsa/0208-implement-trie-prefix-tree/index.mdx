@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Build a word store with three operations - insert a word, search for a whole word, and check whether any stored word starts with a prefix. Goes from a plain list that checks every word, to a trie where each operation takes one step per letter.
 insight: "Store words as paths of letters from a shared root, marking where each word ends. Then insert, search and startsWith all walk one node per letter; search also checks the end mark."
 best: { time: "O(L)", space: "O(N · L)" }
-view: focus
 tabs:
   - { id: list, name: "Plain list", time: "O(N · L)", space: "O(N · L)" }
   - { id: trie, name: "A trie", time: "O(L)", space: "O(N · L)" }

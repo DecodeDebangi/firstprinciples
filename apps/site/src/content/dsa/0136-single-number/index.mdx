@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Every value in a list appears twice except one. Find that one, using O(1) extra memory. Goes from counting each value in a map, to XORing all the values together so every pair cancels out.
 insight: "x xor x is 0, x xor 0 is x, and XOR can be done in any order. So XORing the whole list cancels every pair, and what's left is the value that appears once."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: count, name: "Count", time: "O(n)", space: "O(n)" }
   - { id: xor, name: "XOR", time: "O(n)", space: "O(1)" }

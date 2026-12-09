@@ -8,7 +8,6 @@ summary: "Reverse the digits of a 32-bit integer, returning 0 if the result does
 insight: "Take digits off the end with mod 10 and append them with rev × 10 + d, but check rev ≤ (limit − d) / 10 first, so the number never passes 32 bits."
 reads: [numbers-and-remainders]
 best: { time: "O(log x)", space: "O(1)" }
-view: focus
 brief: "Reverse the digits of a signed 32-bit integer. If the reversed number doesn't fit in 32 bits, return 0, and don't use a bigger number type along the way."
 tabs:
   - { id: text, name: "Reverse the text", time: "O(log x)", space: "O(log x)" }

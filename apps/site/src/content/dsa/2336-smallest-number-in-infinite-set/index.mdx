@@ -8,8 +8,6 @@ summary: "Design a set that starts with every positive number, can give up its s
 insight: "Everything from some number next upward has never been touched, so one counter describes it. Numbers below next that are added back go into a min-heap; the smallest in the set is the heap's top if there is one, otherwise next."
 reads: [heaps]
 best: { time: "O(log m) per operation", space: "O(m)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Count up from 1", time: "O(taken) per pop", space: "O(taken)" }
   - { id: heap, name: "Counter + heap", time: "O(log m) per operation", space: "O(m)" }

@@ -8,7 +8,6 @@ summary: "Count the ordered sequences of numbers from a list that add up to a ta
 insight: "Whatever the sequence, its last number is one of nums. So the count for total a is the sum of the counts for a − x over every x that fits. Fill totals from small to large."
 reads: [one-dimensional-dp, memoisation-vs-tabulation]
 best: { time: "O(target · n)", space: "O(target)" }
-view: focus
 brief: "Using numbers from a list as often as you like, how many different ordered sequences add up to the target? 1 + 3 and 3 + 1 count separately."
 tabs:
   - { id: recurse, name: "Recursion", time: "O(n^target)", space: "O(target)" }

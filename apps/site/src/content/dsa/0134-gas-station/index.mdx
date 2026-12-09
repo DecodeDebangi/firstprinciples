@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Gas stations stand in a loop; at each you collect some gas, then pay some to drive to the next. Find the station from which a full lap is possible, or -1. Goes from trying a lap from every station to one pass that restarts after any stretch where the tank runs dry.
 insight: "If the tank runs dry between start s and station i, every station from s to i fails too, so restart at i + 1. If total gas covers total cost, the last restart point completes the lap."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: tank, name: "One pass", time: "O(n)", space: "O(1)" }

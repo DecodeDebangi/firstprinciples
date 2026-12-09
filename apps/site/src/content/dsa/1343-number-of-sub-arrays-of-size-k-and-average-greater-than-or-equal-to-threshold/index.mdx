@@ -8,7 +8,6 @@ summary: "Count the length-k stretches whose average is at least a threshold. Go
 insight: "Compare sums with k × threshold instead of averages, and update the sum as the window slides: add the number entering, subtract the one leaving."
 reads: [prefix-sums, arrays-and-indices]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Count how many runs of k consecutive numbers in arr have an average of at least threshold."
 tabs:
   - { id: brute, name: "Sum every window", time: "O(n·k)", space: "O(1)" }

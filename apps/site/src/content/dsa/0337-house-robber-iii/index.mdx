@@ -8,8 +8,6 @@ summary: "Houses form a binary tree; robbing two houses joined directly sets off
 insight: "Each node returns two numbers: the best for its subtree if it's robbed (its value plus its children's not-robbed numbers) and if it isn't (each child's bigger number)."
 reads: [trees-from-scratch, dp-on-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: plain, name: "Recompute below", time: "O(2^n)", space: "O(h)" }
   - { id: pair, name: "Two answers", time: "O(n)", space: "O(h)" }

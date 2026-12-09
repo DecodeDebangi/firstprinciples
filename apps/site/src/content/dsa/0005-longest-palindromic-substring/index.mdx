@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the longest stretch of a string that reads the same forwards and backwards. Goes from checking every substring, to expanding outwards from each of the 2n − 1 possible centres and keeping the widest palindrome found.
 insight: "Every palindrome is centred on a character or on the gap between two. Expand from each centre while the two new ends match; the first mismatch means nothing wider around that centre can be a palindrome."
 best: { time: "O(n²)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everySub, name: "Every substring", time: "O(n³)", space: "O(1)" }
   - { id: centres, name: "Expand centres", time: "O(n²)", space: "O(1)" }

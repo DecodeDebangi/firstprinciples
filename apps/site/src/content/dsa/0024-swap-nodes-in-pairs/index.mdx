@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Swap every two neighbouring nodes of a linked list by changing links, not values. Goes from copying the nodes into an array and relinking them by position to swapping each pair in place with three link changes and a dummy head.
 insight: "With a dummy node in front, every pair has a node before it. For each pair a, b: a points past b, b points to a, and the node before points to b."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: rebuild, name: "Array of nodes", time: "O(n)", space: "O(n)" }
   - { id: relink, name: "In place", time: "O(n)", space: "O(1)" }

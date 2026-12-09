@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Pick values from a row to get the biggest total, never picking two neighbours. Goes from a recursion that tries robbing or skipping every house, which repeats the same questions exponentially often, to a table filled left to right in one pass.
 insight: "Let dp[i] be the most from the first i + 1 houses. House i is either skipped (dp[i − 1]) or robbed (its value plus dp[i − 2])."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: recurse, name: "Plain recursion", time: "O(1.6ⁿ)", space: "O(n)" }
   - { id: table, name: "Table", time: "O(n)", space: "O(1)" }

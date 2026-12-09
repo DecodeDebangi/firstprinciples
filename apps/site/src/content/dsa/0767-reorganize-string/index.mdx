@@ -8,8 +8,6 @@ summary: "Rearrange a string so no two neighbouring letters are equal, or report
 insight: "It's possible exactly when no letter appears more than ceil(n / 2) times. Then fill positions 0, 2, 4, … and afterwards 1, 3, 5, …, starting with the most frequent letter: copies of one letter always land two apart."
 reads: [heaps, heap-greedy]
 best: { time: "O(n)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: heap, name: "Most frequent first", time: "O(n log 26)", space: "O(26)" }
   - { id: evens, name: "Every other slot", time: "O(n)", space: "O(1)" }

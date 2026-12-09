@@ -8,7 +8,6 @@ summary: "Find the longest chain of words where each word is the previous one wi
 insight: "Sort by length so every predecessor comes first. For each word, try removing each of its letters; if the result is a word already seen, the chain can grow by one from there. Keep the best chain for every word in a map."
 reads: [lis-patterns, how-hash-maps-work]
 best: { time: "O(n · L²)", space: "O(n · L)" }
-view: focus
 brief: "Grow a word one letter at a time (t, at, eat, …), using only words from the list. What's the longest chain you can build?"
 tabs:
   - { id: table, name: "Compare with every shorter word", time: "O(n² · L)", space: "O(n)" }

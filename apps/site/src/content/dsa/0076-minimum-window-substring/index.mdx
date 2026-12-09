@@ -8,7 +8,6 @@ summary: "Find the shortest stretch of s containing every letter of t, repeats i
 insight: "Count what t still needs. Grow the window until nothing is missing, then shrink from the left while it stays covered, recording the shortest."
 reads: [hashing-patterns, two-pointers]
 best: { time: "O(n + m)", space: "O(1)" }
-view: focus
 brief: "Return the shortest substring of s that contains every letter of t, counting repeats, or an empty string if there is none."
 tabs:
   - { id: brute, name: "Every start", time: "O(n²)", space: "O(1)" }

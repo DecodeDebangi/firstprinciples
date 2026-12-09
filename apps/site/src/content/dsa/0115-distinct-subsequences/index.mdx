@@ -8,7 +8,6 @@ summary: "Count the different ways to find a word t inside a string s by deletin
 insight: "Each letter of s is either skipped or, if it matches the next letter of t, used for it. ways(i, j) = ways(i + 1, j), plus ways(i + 1, j + 1) on a match."
 reads: [dp-on-a-grid, recursion]
 best: { time: "O(n · m)", space: "O(n · m)" }
-view: focus
 brief: "Return how many different sets of positions in s spell out t when read left to right."
 tabs:
   - { id: recursion, name: "Skip or match", time: "O(2ⁿ)", space: "O(n)" }

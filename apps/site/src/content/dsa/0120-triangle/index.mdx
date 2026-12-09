@@ -8,7 +8,6 @@ summary: "Walk down a triangle of numbers, stepping to one of the two numbers ju
 insight: "The cheapest path from a number is that number plus the cheaper of the two paths below it. Start at the bottom row and work up, overwriting one row."
 reads: [one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 brief: "Row r of the triangle has r + 1 numbers. From position c you step to c or c + 1 in the next row. Return the smallest sum of a path from the top to the bottom row."
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2ⁿ)", space: "O(n)" }

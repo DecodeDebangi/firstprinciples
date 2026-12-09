@@ -8,7 +8,6 @@ summary: "Decide whether people can be split into two groups so that no two peop
 insight: "Treat each dislike as an edge. Put one person in group A; everyone they dislike is forced into B, and so on. It works exactly when this never forces two people who dislike each other into the same group."
 reads: [graphs]
 best: { time: "O(n + E)", space: "O(n + E)" }
-view: focus
 brief: "People 1 to n, and a list of pairs who dislike each other. Can everyone be put into one of two groups so that no disliking pair ends up together?"
 tabs:
   - { id: splits, name: "Every split", time: "O(2ⁿ · E)", space: "O(n)" }

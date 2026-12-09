@@ -8,7 +8,6 @@ summary: "A signal starts at one node of a network of one-way links, each with a
 insight: "The answer is the shortest travel time to the farthest node. Dijkstra's algorithm finds every shortest time: always finish the closest node not yet finished, since with no negative times nothing can reach it faster later."
 reads: [dijkstra, graphs]
 best: { time: "O(E log V)", space: "O(V + E)" }
-view: focus
 brief: "A signal starts at node k and travels one-way links that each take some time. Return when the last node hears it, or -1 if one never does."
 tabs:
   - { id: bellman, name: "Bellman-Ford", time: "O(V × E)", space: "O(V)" }

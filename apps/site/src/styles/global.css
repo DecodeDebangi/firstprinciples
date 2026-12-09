@@ -15,11 +15,6 @@ a:hover { color: var(--accent-hover); }
 .wrap--wide { max-width: 1240px; }
 main.wrap.wrap--bleed { max-width: none; padding: 14px 14px 56px; }
 
-.site-header { border-bottom: 1px solid var(--border); background: var(--header-bg); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { font: 600 22px var(--font-serif); color: var(--text); text-decoration: none; letter-spacing: -.01em; }
-.brand span { color: var(--accent); font-style: italic; }
-.site-header nav { display: flex; gap: 20px; margin-left: auto; }
 .theme-toggle {
   margin-left: 18px; width: 34px; height: 34px; display: inline-grid; place-items: center; flex: none;
   border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer;
@@ -27,8 +22,6 @@ main.wrap.wrap--bleed { max-width: none; padding: 14px 14px 56px; }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .theme-toggle .i-sun, [data-theme="dark"] .theme-toggle .i-moon { display: none; }
 [data-theme="dark"] .theme-toggle .i-sun { display: block; }
-.site-header nav a { color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
-.site-header nav a:hover { color: var(--accent); }
 main.wrap { padding-top: 40px; padding-bottom: 72px; }
 .site-footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: 14px; background: var(--surface-2); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
@@ -87,13 +80,6 @@ blockquote p { margin: 0; }
 .pill--Easy { color: var(--pill-easy-ink); background: var(--tone-found-bg); border-color: transparent; }
 .pill--Medium { color: var(--pill-medium-ink); background: var(--tone-compare-bg); border-color: transparent; }
 .pill--Hard { color: var(--pill-hard-ink); background: var(--tone-miss-bg); border-color: transparent; }
-/* Phones: the four nav links get their own row under the logo. */
-@media (max-width: 560px) {
-  .site-header .wrap { height: auto; flex-wrap: wrap; row-gap: 2px; padding-block: 10px; }
-  .site-header nav { width: 100%; gap: 12px; overflow-x: auto; justify-content: space-between; order: 3; margin-left: 0; }
-  .theme-toggle { margin-left: auto; width: 32px; height: 32px; }
-  .site-header nav a { font-size: 14px; white-space: nowrap; }
-}
 
 /* The reader's own progress marks (added by lib/marks.ts from this browser's storage) */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

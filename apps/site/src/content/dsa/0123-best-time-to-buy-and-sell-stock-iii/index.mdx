@@ -8,7 +8,6 @@ summary: "Make at most two trades, holding one share at a time. Find the best pr
 insight: "Fill one row for one trade and one for two. A second trade ending on day j adds p[j] to the best value of (one-trade profit by day i) - p[i] over earlier days, so carry that best along."
 reads: [state-machine-dp, one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "prices[i] is a share's price on day i. Make at most two trades (each a buy then a later sale), holding at most one share at a time. Return the most profit."
 tabs:
   - { id: pairs, name: "Every buy day", time: "O(n²)", space: "O(n)" }

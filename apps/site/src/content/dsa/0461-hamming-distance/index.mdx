@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count the places where two numbers' bits differ. Goes from comparing their last bits and shifting both, to XORing them - which leaves a 1 exactly where they differ - and counting those 1s.
 insight: "x xor y has a 1 in exactly the places where x and y differ. So the distance is the number of 1s in x xor y, which z & (z − 1) counts one difference at a time."
 best: { time: "O(1)", space: "O(1)" }
-view: focus
 tabs:
   - { id: bitByBit, name: "Bit by bit", time: "O(b)", space: "O(1)" }
   - { id: xorCount, name: "XOR + count", time: "O(1)", space: "O(1)" }

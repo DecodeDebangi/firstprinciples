@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Remove every node holding a given value from a linked list and return the new head. Goes from copying the nodes you keep into a new list, to unlinking in place with a separate loop for the head, to one loop with a dummy head.
 insight: "Put a dummy node in front of the head and look one node ahead. Every node, the head included, then has a node before it to rewire, so one loop removes them all."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: copy, name: "Copy kept nodes", time: "O(n)", space: "O(n)" }
   - { id: twoLoops, name: "Unlink, head first", time: "O(n)", space: "O(1)" }

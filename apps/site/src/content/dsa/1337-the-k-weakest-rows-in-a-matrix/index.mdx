@@ -8,7 +8,6 @@ summary: "Rank the rows of a 0/1 grid by their number of 1s (ties by index) and 
 insight: "Each row is 1s then 0s, so binary search finds its count. Keep the k weakest in a max-heap whose top is the first to throw out."
 reads: [heaps, binary-search-invariants]
 best: { time: "O(m log n + m log k)", space: "O(k)" }
-view: focus
 brief: "Each row holds 1s followed by 0s. A row is weaker if it has fewer 1s, or the same number and a smaller index. Return the indexes of the k weakest rows, weakest first."
 tabs:
   - { id: sort, name: "Count and sort", time: "O(m·n + m log m)", space: "O(m)" }

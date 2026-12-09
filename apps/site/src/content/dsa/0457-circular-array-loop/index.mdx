@@ -8,7 +8,6 @@ summary: "Decide whether jumping around a circular list can loop forever in one 
 insight: "Each spot has exactly one next spot, so this is cycle detection: slow and fast pointers find a loop, and paths that fail are set to 0 so they're never walked twice."
 reads: [fast-and-slow-pointers]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "From index i, jump nums[i] steps (forward if positive, back if negative), wrapping round the ends. Return true if some loop of jumps exists that goes one way only and visits more than one index."
 tabs:
   - { id: walk, name: "Walk from every start", time: "O(n²)", space: "O(1)" }

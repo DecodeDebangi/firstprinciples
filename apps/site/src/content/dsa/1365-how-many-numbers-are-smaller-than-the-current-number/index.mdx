@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: For each number in a list, count how many other numbers are smaller than it. Goes from comparing every pair to counting each value and keeping running totals, which answers every number with one lookup.
 insight: "Values are small (0 to 100), so count each one. A running total of the counts gives, for every value, how many numbers are below it."
 best: { time: "O(n + k)", space: "O(k)" }
-view: focus
 tabs:
   - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1) extra" }
   - { id: counting, name: "Counting", time: "O(n + k)", space: "O(k)" }

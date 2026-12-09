@@ -8,8 +8,6 @@ summary: "Group a tree's values by level when nodes can have any number of child
 insight: "At the start of each round the queue holds exactly one level: take that many nodes and queue their children. Or walk depth-first and file each node under its depth, since children are still met left to right."
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: bfs, name: "Breadth-first", time: "O(n)", space: "O(w)" }
   - { id: dfs, name: "Depth-first", time: "O(n)", space: "O(h)" }

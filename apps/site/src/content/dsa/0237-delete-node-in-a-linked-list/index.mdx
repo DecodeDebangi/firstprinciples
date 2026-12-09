@@ -8,7 +8,6 @@ summary: "Remove a node from a linked list when you're handed only that node, no
 insight: "You can't reach the node before, so don't unlink this one. Copy the next node's value into it and unlink the next node instead."
 reads: [arrays-and-indices]
 best: { time: "O(1)", space: "O(1)" }
-view: focus
 brief: "You're given one node of a linked list (never the last), but not the head. Delete its value from the list. Values are all different."
 tabs:
   - { id: shift, name: "Shift values", time: "O(n)", space: "O(1)" }

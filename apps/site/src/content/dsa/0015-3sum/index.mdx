@@ -8,7 +8,6 @@ summary: "Find every different triple of numbers that adds up to zero. Goes from
 insight: "After sorting, fix nums[i]; the other two must add up to −nums[i], which two pointers from both ends find in one pass. Skip repeated values to avoid repeated triples."
 reads: [two-pointers, sorting-as-a-tool]
 best: { time: "O(n²)", space: "O(1)" }
-view: focus
 brief: "Return every triple of numbers from nums, at three different positions, that adds up to 0. The same triple of values must not appear twice."
 tabs:
   - { id: brute, name: "Every triple", time: "O(n³)", space: "O(1)" }

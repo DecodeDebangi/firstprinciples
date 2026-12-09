@@ -8,7 +8,6 @@ summary: "Count the intervals left after removing every interval that lies insid
 insight: "Sorted by start, with longer intervals first on ties, an interval is covered exactly when an earlier one already reaches at least as far right."
 reads: [greedy-intervals, sorting-as-a-tool]
 best: { time: "O(n log n)", space: "O(1)" }
-view: focus
 brief: "Remove every interval that lies inside another interval of the list, and return how many remain."
 tabs:
   - { id: pairs, name: "All pairs", time: "O(n²)", space: "O(1)" }

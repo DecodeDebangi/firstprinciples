@@ -8,7 +8,6 @@ summary: "Write every 0 twice in place, shifting the rest right and dropping wha
 insight: "Count the zeros to know how far each number moves, then write from the back, so nothing is overwritten before it's read."
 reads: [rewriting-arrays-in-place, two-pointers]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Change arr in place so every 0 appears twice, shifting the other numbers right. The list keeps its length: numbers pushed past the end are dropped."
 tabs:
   - { id: shift, name: "Shift at each zero", time: "O(n²)", space: "O(1)" }

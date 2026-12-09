@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Decide whether a number is a power of two (1, 2, 4, 8, …). Goes from halving it while it's even and checking that 1 is left, to one bit test - a power of two has exactly one 1 bit, so n & (n − 1) is 0.
 insight: "In binary, every power of two is a single 1 followed by 0s. n & (n − 1) removes the lowest 1, so it's 0 exactly when n had only one 1."
 best: { time: "O(1)", space: "O(1)" }
-view: focus
 tabs:
   - { id: halve, name: "Halve", time: "O(log n)", space: "O(1)" }
   - { id: oneBit, name: "One 1 bit", time: "O(1)", space: "O(1)" }

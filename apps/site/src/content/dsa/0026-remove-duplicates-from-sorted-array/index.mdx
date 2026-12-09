@@ -7,7 +7,6 @@ added: 2026-11-19
 summary: In a sorted array, keep one copy of each value at the front, in place, and report how many distinct values there are. Goes from collecting the distinct values in a second list, to a read pointer and a write pointer that compare each value with the last one kept.
 insight: "In a sorted array, copies of a value sit next to each other, so a value is new exactly when it differs from the last one kept. Read every value, and write the new ones at a second index."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: withList, name: "Second list", time: "O(n)", space: "O(n)" }
   - { id: twoPointers, name: "Read and write", time: "O(n)", space: "O(1)" }

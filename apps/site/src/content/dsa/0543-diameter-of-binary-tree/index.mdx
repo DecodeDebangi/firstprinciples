@@ -8,8 +8,6 @@ summary: Find the length of the longest path between any two nodes in a binary t
 insight: "The longest path bends at some node and runs down both sides: left height + right height. One walk can return heights and check that sum at every node."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: everyNode, name: "Heights everywhere", time: "O(n²)", space: "O(h)" }
   - { id: once, name: "Return the height", time: "O(n)", space: "O(h)" }

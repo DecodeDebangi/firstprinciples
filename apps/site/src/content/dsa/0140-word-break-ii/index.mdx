@@ -8,8 +8,6 @@ summary: "List every way to cut a string into dictionary words. Goes from recurs
 insight: "The sentences for the rest of s from position i don't depend on how you got to i. Work each position out once and remember it, walking a trie along s to find the words that start there."
 reads: [tries, memoisation-vs-tabulation, backtracking]
 best: { time: "O(n · L + output)", space: "O(n + output)" }
-study: true
-view: focus
 tabs:
   - { id: plain, name: "Plain recursion", time: "exponential", space: "O(n) plus the output" }
   - { id: memo, name: "Memo + trie", time: "O(n · L + output)", space: "O(n + output)" }

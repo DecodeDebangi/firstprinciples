@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the length of the longest subsequence whose values strictly increase. Goes from checking every subsequence, to a DP table of the best run ending at each position, to keeping the smallest possible ending for each run length and placing each number with binary search.
 insight: "Let dp[i] be the longest increasing run ending exactly at i: one more than the best dp[j] over earlier, smaller nums[j]. Faster still, keep the smallest ending for each length and binary search into it."
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: everySub, name: "Every subsequence", time: "O(n · 2ⁿ)", space: "O(n)" }
   - { id: table, name: "Best run ending here", time: "O(n²)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "Count the land cells you can't walk off the map from. Goes from explor
 insight: "A land cell can leave exactly when it's connected to land on the border. Flood from the border land, remove what it reaches, and count the land left."
 reads: [graphs, searching-grids]
 best: { time: "O(rows × cols)", space: "O(rows × cols)" }
-view: focus
 brief: "A grid of 1s (land) and 0s (sea). Walking up, down, left or right on land, how many land cells can never step off the edge of the grid?"
 tabs:
   - { id: each, name: "Search from every cell", time: "O((rows × cols)²)", space: "O(rows × cols)" }

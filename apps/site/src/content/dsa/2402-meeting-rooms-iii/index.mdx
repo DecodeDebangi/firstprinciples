@@ -8,8 +8,6 @@ summary: "Assign meetings to rooms, delaying them when every room is busy, and f
 insight: "Keep free rooms in a min-heap by number and busy rooms in a min-heap by end time. Before each meeting, move every room that has freed up back to the free heap. Take the lowest free room, or, if none, the busy room that frees up first, delaying the meeting."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(m log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan every room", time: "O(m · n)", space: "O(n)" }
   - { id: heaps, name: "Two heaps", time: "O(m log n)", space: "O(n)" }

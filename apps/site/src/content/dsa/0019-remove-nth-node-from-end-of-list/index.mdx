@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Remove the node that is n places from the end of a linked list and return the list. Goes from counting the length and walking back in, to two pointers kept a fixed distance apart that find the spot in a single pass.
 insight: "Start a fast pointer n + 1 nodes ahead of a slow one, then move both together. When fast falls off the end, slow is sitting right before the node to remove."
 best: { time: "O(L)", space: "O(1)" }
-view: focus
 tabs:
   - { id: twoPass, name: "Count, then walk", time: "O(L)", space: "O(1)" }
   - { id: gap, name: "Two pointers", time: "O(L)", space: "O(1)" }

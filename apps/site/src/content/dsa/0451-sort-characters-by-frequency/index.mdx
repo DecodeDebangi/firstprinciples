@@ -8,8 +8,6 @@ summary: "Rearrange a string so the most frequent characters come first. Goes fr
 insight: "Only the different characters need ordering, not every character. Count them, put one (count, character) item each in a max-heap, and pop them in order, writing each character as many times as it appears."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + d log d)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "Sort by count", time: "O(n log n)", space: "O(n)" }
   - { id: heap, name: "Heap of counts", time: "O(n + d log d)", space: "O(n)" }

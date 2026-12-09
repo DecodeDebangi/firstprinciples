@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Design a stack that supports push, pop, top and getMin - the smallest value currently in it - all in O(1). Goes from a plain stack whose getMin searches every value, to a second stack that stores the minimum so far at every level.
 insight: "The minimum only changes when something is pushed or popped. Store, beside every value, the smallest value from the bottom up to it; the overall minimum is then always on top, and a pop restores the previous one."
 best: { time: "O(1)", space: "O(n)" }
-view: focus
 tabs:
   - { id: scan, name: "Search for min", time: "O(n) per getMin", space: "O(1)" }
   - { id: minStack, name: "Stack of minimums", time: "O(1)", space: "O(n)" }

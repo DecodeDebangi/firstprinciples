@@ -8,7 +8,6 @@ summary: "Cut a list into k pieces so the largest piece's sum is as small as pos
 insight: "Turn it around: given a limit, fill pieces greedily and count them. A higher limit never needs more pieces, so binary search for the smallest limit that needs at most k."
 reads: [binary-search-on-answers]
 best: { time: "O(n log(sum))", space: "O(1)" }
-view: focus
 brief: "Cut nums into k non-empty pieces of neighbouring numbers. Return the smallest possible value of the largest piece's sum."
 tabs:
   - { id: linear, name: "Try each limit", time: "O(n·sum)", space: "O(1)" }

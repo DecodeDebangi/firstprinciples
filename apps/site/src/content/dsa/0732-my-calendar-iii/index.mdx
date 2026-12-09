@@ -8,7 +8,6 @@ summary: "Accept every booking and report the most bookings that overlap at one 
 insight: "Only a start or an end changes how many bookings are running. Record +1 at each start and -1 at each end, and the peak of the running total is the answer."
 reads: [prefix-sums, greedy-intervals]
 best: { time: "O(n) per call", space: "O(n)" }
-view: focus
 brief: "book(start, end) always succeeds. After each booking, return the largest number of bookings that cover the same moment."
 tabs:
   - { id: count, name: "Count each unit", time: "O(end - start) per call", space: "O(range of times)" }

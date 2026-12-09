@@ -8,7 +8,6 @@ summary: "Split an even-length list into pairs so that the sum of each pair's sm
 insight: "The largest number never scores, so it should take the next largest down with it. Sorted, that pairs neighbours, and the answer is every other number."
 reads: [greedy-intervals, sorting-as-a-tool]
 best: { time: "O(n log n)", space: "O(1)" }
-view: focus
 brief: "Split the 2n numbers into n pairs. Each pair scores its smaller number. Return the largest possible total score."
 tabs:
   - { id: brute, name: "Every pairing", time: "O(n!!)", space: "O(n)" }

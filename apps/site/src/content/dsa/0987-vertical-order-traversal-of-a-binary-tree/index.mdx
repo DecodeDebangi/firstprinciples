@@ -8,8 +8,6 @@ summary: "Group a binary tree's values by column, left to right, each column top
 insight: "Record each node's column, row and value in one walk (left child: column − 1, right child: column + 1), then sort by column, row and value and group by column."
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: perColumn, name: "Walk per column", time: "O(n · w)", space: "O(n)" }
   - { id: sortOnce, name: "One walk + sort", time: "O(n log n)", space: "O(n)" }

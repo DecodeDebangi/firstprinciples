@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Each item is discounted by the price of the first later item that costs no more than it; return what you pay for each. Goes from looking right from every item to one pass with a stack of items still waiting for their discount.
 insight: "Keep items still waiting for a discount on a stack. A new price that's no higher than the top settles it, so pop and subtract."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: scan, name: "Look right", time: "O(n²)", space: "O(1) extra" }
   - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }

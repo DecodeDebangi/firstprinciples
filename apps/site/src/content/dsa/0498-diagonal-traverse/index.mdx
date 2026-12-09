@@ -8,7 +8,6 @@ summary: "Read a grid diagonal by diagonal in a zigzag, alternating up-right and
 insight: "Cells on one diagonal share r + c. Walk up-right (r − 1, c + 1) or down-left (r + 1, c − 1), and when the next step would leave the grid, move to the next diagonal and turn around."
 reads: [grids]
 best: { time: "O(m · n)", space: "O(1)" }
-view: focus
 brief: "Return all the numbers of an m × n grid in zigzag diagonal order: up-right along the first diagonal, down-left along the next, and so on."
 tabs:
   - { id: lists, name: "Collect and flip", time: "O(m · n)", space: "O(min(m, n))" }

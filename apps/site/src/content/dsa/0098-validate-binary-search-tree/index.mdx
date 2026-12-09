@@ -8,8 +8,6 @@ summary: Check that every value in a node's left subtree is smaller and every va
 insight: "Every node must fit inside a range set by the nodes above it. Pass that range down as you go, and each node is checked once."
 reads: [trees-from-scratch, binary-search-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: brute, name: "Every subtree", time: "O(n · h)", space: "O(h)" }
   - { id: inorder, name: "In-order", time: "O(n)", space: "O(h)" }

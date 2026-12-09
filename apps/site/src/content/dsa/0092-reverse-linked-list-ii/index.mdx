@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Reverse only the nodes from position left to position right of a linked list, in one pass. Goes from copying the stretch's values and writing them back reversed to relinking in place, moving each next node to the front of the stretch.
 insight: "Stop at the node before the stretch. Then, right − left times, unhook the node after the stretch's first node and insert it at the front of the stretch."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: values, name: "Copy values", time: "O(n)", space: "O(right − left)" }
   - { id: insertFront, name: "Move to front", time: "O(n)", space: "O(1)" }

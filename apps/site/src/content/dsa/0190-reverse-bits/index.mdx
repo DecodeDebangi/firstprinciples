@@ -8,7 +8,6 @@ summary: "Mirror the 32 bits of a number, so the last bit becomes the first. Goe
 insight: "Take n's bits from the right end and push each onto the right end of the answer; the order flips by itself. Faster: reversing 32 bits is swapping the two halves, then the halves of each half, down to single bits."
 reads: [binary-and-bits, bit-tricks]
 best: { time: "O(log b)", space: "O(1)" }
-view: focus
 brief: "n is a 32-bit unsigned number. Return the number whose 32 bits are n's bits in reverse order."
 tabs:
   - { id: oneByOne, name: "Bit by bit", time: "O(b)", space: "O(1)" }

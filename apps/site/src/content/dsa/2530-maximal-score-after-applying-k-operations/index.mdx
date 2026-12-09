@@ -8,7 +8,6 @@ summary: "k times, add a number to your score and replace it with a third of its
 insight: "Taking the largest number each time is always best, and a max-heap keeps the largest on top even as numbers shrink."
 reads: [heap-greedy, heaps]
 best: { time: "O(n + k log n)", space: "O(n)" }
-view: focus
 brief: "Exactly k times: pick any number, add it to your score, and replace it with ceil(number / 3). Return the highest possible score."
 tabs:
   - { id: scan, name: "Scan each time", time: "O(k·n)", space: "O(1)" }

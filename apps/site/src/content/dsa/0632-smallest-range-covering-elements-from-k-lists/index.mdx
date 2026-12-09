@@ -8,8 +8,6 @@ summary: "Find the smallest range that contains at least one number from each of
 insight: "Hold one value from each list; they span a range that covers every list. The only change that can make it tighter is replacing the smallest held value with the next from its list. A min-heap gives the smallest, a variable tracks the largest, and you stop when a list runs out."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(N log k)", space: "O(k)" }
-study: true
-view: focus
 tabs:
   - { id: window, name: "Merge + window", time: "O(N log N)", space: "O(N)" }
   - { id: heap, name: "Heap of heads", time: "O(N log k)", space: "O(k)" }

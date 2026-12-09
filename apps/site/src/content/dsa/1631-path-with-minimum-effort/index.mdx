@@ -8,7 +8,6 @@ summary: "Walk across a grid of heights from the top-left to the bottom-right ce
 insight: "A route's effort is its worst step, and walking further never makes the worst step smaller. That's all Dijkstra's algorithm needs: always finish the cell with the smallest effort so far, using max(effort so far, this climb) for each step."
 reads: [dijkstra, graphs, searching-grids]
 best: { time: "O(m × n × log(m × n))", space: "O(m × n)" }
-view: focus
 brief: "A route's effort is its biggest height change between neighbours. Return the smallest effort to get from the top-left to the bottom-right."
 tabs:
   - { id: search, name: "Binary search", time: "O(m × n × log H)", space: "O(m × n)" }

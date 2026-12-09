@@ -8,7 +8,6 @@ summary: "A string of ( ) and *, where each * may be (, ) or nothing. Can the br
 insight: "Count the open \"(\" as you read. With *s the count is uncertain, but the possible counts always form a range, so keep only its low and high ends."
 reads: [greedy-in-practice, stack-patterns]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "s holds (, ) and *. Each * can stand for (, ) or nothing. Return true if some choice makes s a balanced bracket string."
 tabs:
   - { id: sets, name: "Every count", time: "O(n²)", space: "O(n)" }

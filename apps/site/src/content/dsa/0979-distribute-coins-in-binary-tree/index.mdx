@@ -8,8 +8,6 @@ summary: "A binary tree with n nodes holds n coins spread unevenly; move one coi
 insight: "The coins crossing an edge are exactly the excess (or shortfall) of the subtree below it. Each node reports its coins plus its children's excess minus one; every report's size is the moves across that edge."
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: each, name: "Count below each edge", time: "O(n²)", space: "O(h)" }
   - { id: once, name: "Report excess", time: "O(n)", space: "O(h)" }

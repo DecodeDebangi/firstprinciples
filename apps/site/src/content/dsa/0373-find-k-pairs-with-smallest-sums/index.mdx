@@ -8,8 +8,6 @@ summary: "From two sorted lists, find the k pairs with the smallest sums. Goes f
 insight: "In the table of sums, rows and columns both increase. The next smallest untaken sum is always at the start of a row or just right of a taken pair, so a heap of those candidates, grown one cell at a time, finds the k smallest without building the table."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(k log k)", space: "O(k)" }
-study: true
-view: focus
 tabs:
   - { id: all, name: "Every pair, sorted", time: "O(m · n · log(m · n))", space: "O(m · n)" }
   - { id: heap, name: "Heap frontier", time: "O(k log k)", space: "O(k)" }

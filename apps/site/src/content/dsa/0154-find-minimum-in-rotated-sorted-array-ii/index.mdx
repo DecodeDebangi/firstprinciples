@@ -8,7 +8,6 @@ summary: "Find the smallest number in a rotated sorted list that may contain rep
 insight: "Compare nums[mid] with nums[hi]: bigger means the drop is right of mid, smaller means mid is past it. On a tie, drop hi; mid still holds that value."
 reads: [binary-search-invariants]
 best: { time: "O(log n) usually", space: "O(1)" }
-view: focus
 brief: "nums was sorted (repeats allowed), then rotated at an unknown point. Return its smallest number."
 tabs:
   - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }

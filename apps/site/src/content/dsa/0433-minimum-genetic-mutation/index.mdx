@@ -8,7 +8,6 @@ summary: "Change a gene into another one letter at a time, where every gene alon
 insight: "Each gene is a node and each single-letter mutation is an edge, so the fewest mutations is a shortest path: breadth-first search. With only 4 letters and 8 positions, each gene has just 24 possible mutations to look up."
 reads: [bfs-over-states, graphs]
 best: { time: "O(N × 8 × 4)", space: "O(N)" }
-view: focus
 brief: "Change one letter of an 8-letter gene at a time, using only genes from the bank, to reach the end gene. Return the fewest changes, or -1."
 tabs:
   - { id: compare, name: "Compare every gene", time: "O(N² × 8)", space: "O(N)" }

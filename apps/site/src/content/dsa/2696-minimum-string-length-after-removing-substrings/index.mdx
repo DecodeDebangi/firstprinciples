@@ -8,7 +8,6 @@ summary: "Keep cutting \"AB\" and \"CD\" out of a string and return the shortest
 insight: "A cut makes the letters on either side meet, which is exactly what popping a stack does: the new top meets the next letter."
 reads: [stack-patterns]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "Remove \"AB\" or \"CD\" from s, again and again, as long as one appears. Return the length of what's left."
 tabs:
   - { id: replace, name: "Cut and rescan", time: "O(n²)", space: "O(n)" }

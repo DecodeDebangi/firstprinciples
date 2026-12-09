@@ -8,8 +8,6 @@ summary: Find the node that comes right after a given node when a binary search 
 insight: "Walk down from the root. Every node bigger than p is a candidate, and going left from it looks for a smaller candidate; the last one is the answer."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: list, name: "In-order list", time: "O(n)", space: "O(n)" }
   - { id: walk, name: "Last left turn", time: "O(h)", space: "O(1)" }

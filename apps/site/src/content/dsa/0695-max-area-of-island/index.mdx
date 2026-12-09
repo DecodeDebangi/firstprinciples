@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: In a grid of land and water, find the size of the biggest island - a group of land cells joined up, down, left or right. Goes from flood-filling the island of every land cell from scratch, to measuring each island once with a shared set of visited cells.
 insight: "Every land cell belongs to exactly one island. Flood-fill an island the first time you meet one of its cells, marking all of them seen, and every cell is visited once."
 best: { time: "O(m · n)", space: "O(m · n)" }
-view: focus
 brief: "A grid of 1s (land) and 0s (water). Return the number of cells in the biggest island, or 0 if there is no land."
 tabs:
   - { id: everyCell, name: "From every cell", time: "O((m · n)²)", space: "O(m · n)" }

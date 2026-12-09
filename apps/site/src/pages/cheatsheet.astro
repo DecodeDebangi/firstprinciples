@@ -234,8 +234,8 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   }
   @media print {
     @page { size: A4; margin: 12mm 12mm 14mm; }
-    :global(.site-header), :global(.site-footer), .back, .cs-print, .cs-jump, :global(.pmark), .cs-langs { display: none !important; }
-    :global(body) { background: #fff; font-size: 9.5pt; }
+    :global(.rail), :global(.site-footer), .back, .cs-print, .cs-jump, :global(.pmark), .cs-langs { display: none !important; }
+    :global(body) { background: #fff; font-size: 9.5pt; padding-left: 0 !important; }
     .lead { font-size: 9.5pt; margin: 4px 0 10px; }
     h1 { font-size: 20pt; }
     /* Cards may split across pages; their parts (code, tables, signals) stay whole. */

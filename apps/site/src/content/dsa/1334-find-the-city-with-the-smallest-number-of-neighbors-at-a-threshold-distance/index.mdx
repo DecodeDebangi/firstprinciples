@@ -8,7 +8,6 @@ summary: "For each city, count the other cities within a distance limit along th
 insight: "This needs the distance between every pair of cities. Floyd-Warshall gets them all by letting each city in turn be a stop in the middle: if going through it shortens a route, record the shorter one."
 reads: [bellman-ford-and-floyd-warshall, dijkstra]
 best: { time: "O(V³)", space: "O(V²)" }
-view: focus
 brief: "Count the cities each city can reach within the distance limit. Return the city with the fewest, the larger number on a tie."
 tabs:
   - { id: floyd, name: "Floyd-Warshall", time: "O(V³)", space: "O(V²)" }

@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: List every value of a grid in spiral order - along the top, down the right, back along the bottom, up the left, then the same again further in. Goes from walking and turning with a grid of visited cells, to four shrinking borders that need no extra memory.
 insight: "Keep four numbers for the edges of the part not read yet. Read the top row, the right column, the bottom row and the left column, moving each edge inwards as you go, until the edges cross."
 best: { time: "O(m · n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: seen, name: "Mark visited", time: "O(m · n)", space: "O(m · n)" }
   - { id: borders, name: "Borders", time: "O(m · n)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Burst a row of numbered balloons in the order that earns the most coin
 insight: "Choose the balloon burst LAST in a range: by then its neighbours are the range's fixed ends, and the two sides are independent. So best(l, r) = max over k of best(l, k) + v[l]·v[k]·v[r] + best(k, r)."
 reads: [interval-dp, recursion]
 best: { time: "O(n³)", space: "O(n²)" }
-view: focus
 brief: "Bursting balloon i earns nums[left] × nums[i] × nums[right], using its current neighbours (1 past either end). Then the neighbours touch. Return the most coins from bursting them all."
 tabs:
   - { id: recursion, name: "Choose the last balloon", time: "exponential", space: "O(n)" }

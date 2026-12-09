@@ -8,7 +8,6 @@ summary: "Find the nth number whose prime factors all come from a given list. Go
 insight: "Every such number after 1 is a smaller one times one of the primes. Keep one pointer per prime into the list built so far, and repeatedly append the smallest candidate."
 reads: [one-dimensional-dp]
 best: { time: "O(n · k)", space: "O(n + k)" }
-view: focus
 brief: "A super ugly number has no prime factors outside the given list of k primes (1 counts). Return the nth one in increasing order."
 tabs:
   - { id: check, name: "Check every number", time: "grows with the answer", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Merge accounts that belong to the same person: two accounts are one pe
 insight: "Remember the first account that listed each email. Whenever another account lists the same email, union the two accounts. Each union-find group is one person."
 reads: [union-find, how-hash-maps-work]
 best: { time: "O(E log E)", space: "O(E)" }
-view: focus
 brief: "Each account has a name and some emails. Accounts that share an email belong to the same person. Merge them, and return each person's name with their emails sorted."
 tabs:
   - { id: repeat, name: "Merge until stable", time: "O(n³ · k)", space: "O(E)" }

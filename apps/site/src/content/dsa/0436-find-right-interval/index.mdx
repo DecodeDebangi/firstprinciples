@@ -8,7 +8,6 @@ summary: "For each interval, find the one that starts soonest at or after it end
 insight: "Sort the starts once, keeping their indices. Then each interval's answer is the first start at or after its end: a binary search."
 reads: [binary-search-invariants, sorting-as-a-tool]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "Every interval starts at a different point. For each interval i, return the index of the interval with the smallest start that is at least i's end, or -1 if there's none."
 tabs:
   - { id: scan, name: "Check all", time: "O(n²)", space: "O(1)" }

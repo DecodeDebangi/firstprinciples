@@ -8,8 +8,6 @@ summary: "Cut a string into dictionary words, leaving as few spare letters as po
 insight: "dp[i] is the fewest spare letters in s[i..end]: either s[i] is spare, or a dictionary word starts at i. Walking a trie from i finds every such word in one pass and stops as soon as no word continues, without copying anything."
 reads: [tries, memoisation-vs-tabulation]
 best: { time: "O(n · L)", space: "O(n + total letters)" }
-study: true
-view: focus
 tabs:
   - { id: set, name: "Table + set", time: "O(n³)", space: "O(n + total letters)" }
   - { id: trie, name: "Table + trie", time: "O(n · L)", space: "O(n + total letters)" }

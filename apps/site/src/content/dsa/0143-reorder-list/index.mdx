@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Reorder a linked list to take nodes alternately from the front and the back (first, last, second, second to last, …), by changing links. Goes from an array of the nodes linked from both ends to three in-place steps - find the middle, reverse the back half, weave the halves together.
 insight: "Split at the middle with fast and slow pointers, reverse the back half, then take one node from each half in turn."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: array, name: "Array of nodes", time: "O(n)", space: "O(n)" }
   - { id: threeSteps, name: "Middle, reverse, weave", time: "O(n)", space: "O(1)" }

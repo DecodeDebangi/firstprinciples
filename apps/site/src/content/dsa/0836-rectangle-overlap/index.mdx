@@ -7,7 +7,6 @@ added: 2026-12-06
 summary: "Decide whether two axis-aligned rectangles share some area. Goes from ruling out the four ways they can miss to measuring the shared width and height directly."
 insight: "Rectangles overlap exactly when their x ranges overlap and their y ranges overlap; the shared range runs from the larger start to the smaller end."
 best: { time: "O(1)", space: "O(1)" }
-view: focus
 brief: "Each rectangle is given by its bottom-left and top-right corners. Return true if the two share some area; touching at an edge or a corner doesn't count."
 tabs:
   - { id: misses, name: "Four ways to miss", time: "O(1)", space: "O(1)" }

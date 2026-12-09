@@ -8,8 +8,6 @@ summary: "Rebuild a binary search tree from its pre-order listing. Goes from ins
 insight: "Pre-order lists a node, then its whole left subtree (values below it), then its right subtree. Read the list once: a left subtree takes values while they're below its parent, a right subtree while they're below its parent's own bound."
 reads: [trees-from-scratch, binary-search-trees, trees-from-traversals]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: insert, name: "Insert one by one", time: "O(n²)", space: "O(h)" }
   - { id: bounds, name: "Upper bound", time: "O(n)", space: "O(h)" }

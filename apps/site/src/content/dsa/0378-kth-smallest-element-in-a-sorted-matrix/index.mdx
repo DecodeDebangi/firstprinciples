@@ -8,8 +8,6 @@ summary: "Find the k-th smallest value in a square matrix whose rows and columns
 insight: "Each row is a sorted list, so this is merging n sorted lists. A min-heap holds one candidate per row (its smallest value not yet taken). Pop the smallest, push the next value from its row, and after k − 1 pops the top is the answer."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + k log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "One sorted list", time: "O(n² log n)", space: "O(n²)" }
   - { id: heap, name: "Heap of row heads", time: "O(n + k log n)", space: "O(n)" }

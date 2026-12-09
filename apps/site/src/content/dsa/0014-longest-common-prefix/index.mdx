@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the longest beginning that every word in a list shares. Goes from trying the first word's prefixes from longest to shortest, to comparing the words one column at a time and stopping at the first column where any of them disagrees.
 insight: "Line the words up and read down the columns. A column belongs to the answer only if every word has the same character there, so the first column where one word differs or runs out is where the prefix ends."
 best: { time: "O(n · m)", space: "O(1)" }
-view: focus
 tabs:
   - { id: longestFirst, name: "Longest first", time: "O(n · L²)", space: "O(1)" }
   - { id: columns, name: "Columns", time: "O(n · m)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Two robots walk down a grid of cherries from the two top corners, one 
 insight: "The robots are always on the same row, so the state is (row, column of A, column of B). Fill a table of column pairs for each row from the bottom up, each entry adding the best of the 9 pairs it can step to."
 reads: [dp-on-a-grid]
 best: { time: "O(m · n²)", space: "O(n²)" }
-view: focus
 brief: "Robot A starts top-left and robot B top-right. Each row, each moves down to the column below-left, below or below-right. They collect the cherries on their cells, counted once if they share one. Return the most cherries."
 tabs:
   - { id: pairs, name: "Every pair of paths", time: "O(9^m · m)", space: "O(m)" }

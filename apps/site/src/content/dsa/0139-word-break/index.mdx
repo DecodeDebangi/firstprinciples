@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Decide whether a string can be cut into a sequence of words from a given list (words may repeat). Goes from a recursion that tries every word the string starts with, re-checking the same endings again and again, to a table that records, for each prefix, whether it can be split.
 insight: "Let dp[i] say whether the first i letters can be split. dp[i] is true when some word ends at i and the letters before that word could be split."
 best: { time: "O(n · k · L)", space: "O(n)" }
-view: focus
 tabs:
   - { id: recurse, name: "Plain recursion", time: "O(2ⁿ) worst case", space: "O(n)" }
   - { id: table, name: "Prefix table", time: "O(n · k · L)", space: "O(n)" }

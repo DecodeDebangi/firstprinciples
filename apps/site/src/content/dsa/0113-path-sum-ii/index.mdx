@@ -8,8 +8,6 @@ summary: "Find every root-to-leaf path whose values add up to a target. Goes fro
 insight: "Keep one shared path and pass down how much is still needed. At a leaf with nothing left, copy the path into the answer; pop each node on the way back up."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n + k · h)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: copy, name: "Copy at every node", time: "O(n · h)", space: "O(n · h)" }
   - { id: shared, name: "One shared path", time: "O(n + k · h)", space: "O(h)" }

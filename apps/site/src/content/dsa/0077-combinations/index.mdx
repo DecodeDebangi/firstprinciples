@@ -8,7 +8,6 @@ summary: "List every way to choose k numbers from 1 to n. Goes from building eve
 insight: "Build each combination in increasing order: choose a number, recurse on bigger ones, undo. Stop the loop early when too few numbers remain to reach k."
 reads: [recursion]
 best: { time: "O(k · C(n, k))", space: "O(k)" }
-view: focus
 brief: "Return every way to choose k different numbers from 1 to n. Order inside a combination doesn't matter, so [1, 2] and [2, 1] are the same one."
 tabs:
   - { id: every, name: "Every subset", time: "O(n · 2ⁿ)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "From a sorted list of 1 and primes, every pair makes a fraction smalle
 insight: "For a fixed denominator, the fractions grow as the numerator grows, so each denominator is a sorted row. Merge the rows with a min-heap and pop k − 1 times."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + k log n)", space: "O(n)" }
-view: focus
 brief: "arr is 1 followed by primes, sorted. Each pair i < j makes the fraction arr[i] / arr[j]. Return the kth smallest fraction as [numerator, denominator]."
 tabs:
   - { id: sort, name: "List and sort", time: "O(n² log n)", space: "O(n²)" }

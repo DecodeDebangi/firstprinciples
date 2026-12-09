@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Between every two neighbouring nodes of a linked list, insert a new node holding their greatest common divisor. Goes from finding each divisor by counting down from the smaller value, to Euclid's algorithm, which needs only a handful of steps.
 insight: "Walk the list, and for each pair insert a node in between, then jump past it. Compute each divisor with Euclid's algorithm: gcd(a, b) = gcd(b, a % b), until the remainder is 0."
 best: { time: "O(n · log m)", space: "O(1)" }
-view: focus
 tabs:
   - { id: countDown, name: "Count down for GCD", time: "O(n · m)", space: "O(1)" }
   - { id: euclidWay, name: "Euclid's algorithm", time: "O(n · log m)", space: "O(1)" }

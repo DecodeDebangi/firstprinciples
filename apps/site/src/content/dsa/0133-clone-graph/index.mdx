@@ -8,7 +8,6 @@ summary: "Make a complete copy of a connected undirected graph: new nodes with t
 insight: "Walk the graph once, and keep a map from each original node to its copy. The map tells you whether a node has been copied, which stops the walk going round cycles, and it gives you the copy to link to."
 reads: [graphs, bfs-over-states]
 best: { time: "O(V + E)", space: "O(V)" }
-view: focus
 brief: "You get one node of a connected graph. Return a deep copy: a new node for every node, linked the same way, sharing nothing with the original."
 tabs:
   - { id: dfs, name: "Depth-first", time: "O(V + E)", space: "O(V)" }

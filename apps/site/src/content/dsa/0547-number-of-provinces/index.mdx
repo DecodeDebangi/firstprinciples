@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count the groups of cities that are connected, directly or through other cities. Goes from a depth-first search started from every city not yet reached, to union-find, which starts with every city alone and merges groups pair by pair.
 insight: "Each connected pair either joins two different groups, cutting the count by one, or links two cities already in the same group. Union-find tells which, in almost O(1)."
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 tabs:
   - { id: dfs, name: "Depth-first", time: "O(n²)", space: "O(n)" }
   - { id: unionFind, name: "Union-find", time: "O(n²)", space: "O(n)" }

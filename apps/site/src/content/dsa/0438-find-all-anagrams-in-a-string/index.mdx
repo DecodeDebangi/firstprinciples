@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find every position in a string where some rearrangement of a shorter word starts. Goes from counting the letters of every window from scratch, to sliding one window of letter counts along the string with two updates per step.
 insight: "A window is a rearrangement of p exactly when it has p's letter counts. Neighbouring windows differ by one letter leaving and one arriving, so keep the counts and update just those two."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: recount, name: "Recount each window", time: "O(n · m)", space: "O(1)" }
   - { id: sliding, name: "Slide the counts", time: "O(n)", space: "O(1)" }

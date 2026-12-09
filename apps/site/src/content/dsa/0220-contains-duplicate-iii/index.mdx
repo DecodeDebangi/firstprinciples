@@ -8,8 +8,6 @@ summary: Decide whether two values at most k positions apart differ by at most t
 insight: "Bucket every value by floor(x / (t + 1)). Two values in one bucket always match, and a match can otherwise only be in the bucket on either side, so three lookups settle each value."
 reads: [sliding-window, ordered-sets]
 best: { time: "O(n)", space: "O(k)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Next k values", time: "O(n · k)", space: "O(1)" }
   - { id: ordered, name: "Sorted window", time: "O(n log k)", space: "O(k)" }

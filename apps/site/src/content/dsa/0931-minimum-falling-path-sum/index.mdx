@@ -8,7 +8,6 @@ summary: "Fall from the top row of a square grid to the bottom, one row at a tim
 insight: "The cheapest fall to a cell is the cell's value plus the cheapest fall to one of the (up to) three cells above it. Fill the rows from the top; the answer is the smallest value in the last row."
 reads: [dp-on-a-grid, memoisation-vs-tabulation]
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 brief: "Start anywhere in the top row of an n × n grid and drop one row at a time, straight down or one step sideways. What's the smallest total you can collect?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(n · 3ⁿ)", space: "O(n)" }

@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: In a grid of 0s and 1s, find the area of the largest rectangle made only of 1s. Goes from growing a rectangle upward from every corner to turning each row into a histogram and running the Largest Rectangle in Histogram stack on it.
 insight: "Stand on each row and count how many 1s stack straight up from it in each column. That's a histogram, and its largest rectangle is the best one sitting on that row."
 best: { time: "O(rows · cols)", space: "O(cols)" }
-view: focus
 tabs:
   - { id: corners, name: "Every corner", time: "O(rows² · cols)", space: "O(rows · cols)" }
   - { id: histograms, name: "Histograms", time: "O(rows · cols)", space: "O(cols)" }

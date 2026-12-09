@@ -8,8 +8,6 @@ summary: "Place as few cameras as possible on a binary tree's nodes so every nod
 insight: "Never put a camera on a leaf: its parent covers more. Bottom-up, a node with a child that needs watching takes a camera; a node with a camera below it is covered; otherwise it needs watching."
 reads: [trees-from-scratch, dp-on-trees, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: subsets, name: "Every camera set", time: "O(2^n · n)", space: "O(n)" }
   - { id: states, name: "Bottom-up states", time: "O(n)", space: "O(h)" }

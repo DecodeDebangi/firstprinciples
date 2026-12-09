@@ -8,7 +8,6 @@ summary: "Answer many questions of the form: what is the XOR of arr[l] through a
 insight: "Like prefix sums, but with XOR: pre[i] is the XOR of the first i numbers, and the shared front part cancels, so a range is pre[r + 1] xor pre[l]."
 reads: [prefix-sums, bit-tricks]
 best: { time: "O(n + q)", space: "O(n)" }
-view: focus
 brief: "For each query (l, r), return the XOR of arr[l], arr[l + 1], …, arr[r]."
 tabs:
   - { id: direct, name: "XOR each range", time: "O(n · q)", space: "O(1)" }

@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Flatten a doubly linked list whose nodes may also have a child list, which may have children of its own, so that every child list sits right after its parent. Goes from listing the nodes in depth-first order and relinking them, to splicing each child list into place as you walk.
 insight: "Walk the main list. When a node has a child, find the child list's last node, and splice the whole child list in between the node and its old next. Its own children get handled when you reach them."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: collect, name: "Collect, relink", time: "O(n)", space: "O(n)" }
   - { id: splice, name: "Splice in place", time: "O(n)", space: "O(1)" }

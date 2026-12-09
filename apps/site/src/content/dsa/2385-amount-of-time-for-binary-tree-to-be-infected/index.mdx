@@ -8,8 +8,6 @@ summary: "An infection starts at one node and spreads one edge per minute to eve
 insight: "The answer is the distance from the start to the farthest node. Add parent links, then search outward ring by ring and count the rings."
 reads: [trees-from-scratch, trees-as-graphs, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: paths, name: "Shared ancestor", time: "O(n · h)", space: "O(h)" }
   - { id: bfs, name: "Parent links + BFS", time: "O(n)", space: "O(n)" }

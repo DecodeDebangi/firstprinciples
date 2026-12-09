@@ -8,7 +8,6 @@ summary: "Accept a booking unless it would make some moment triple-booked. Goes 
 insight: "Remember the stretches that are already double-booked. A new booking fails exactly when it touches one of them."
 reads: [greedy-intervals, sorting-as-a-tool]
 best: { time: "O(n) per call", space: "O(n)" }
-view: focus
 brief: "book(start, end) reserves start up to but not including end. Two bookings may overlap; reject a booking that would put three on the same moment."
 tabs:
   - { id: count, name: "Count each unit", time: "O(end - start) per call", space: "O(range of times)" }

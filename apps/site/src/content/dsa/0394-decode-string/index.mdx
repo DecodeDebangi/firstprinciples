@@ -8,7 +8,6 @@ summary: "Expand groups like 3[ab] into ababab, even when they're nested. Goes f
 insight: "On [, save the repeat count and the text built so far; on ], repeat the group's text and glue it after what was saved. The stacks hold one entry per open group."
 reads: [stack-patterns, recursion]
 best: { time: "O(output)", space: "O(output)" }
-view: focus
 brief: "In s, k[text] means text written k times, and groups can be nested. Return the fully expanded string."
 tabs:
   - { id: inner, name: "Innermost first", time: "O(depth × output)", space: "O(output)" }

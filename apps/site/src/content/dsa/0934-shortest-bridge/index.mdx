@@ -8,7 +8,6 @@ summary: "A grid holds exactly two islands; find the fewest water cells to turn 
 insight: "Mark one whole island, then run a breadth-first search from all of its cells at once. Each ring of water is one more flip; the first ring that touches the other island gives the answer."
 reads: [graphs, searching-grids]
 best: { time: "O(n²)", space: "O(n²)" }
-view: focus
 brief: "A grid of 1s (land) and 0s (water) has exactly two islands. What is the smallest number of 0s you must turn into 1s to join them?"
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n⁴)", space: "O(n²)" }

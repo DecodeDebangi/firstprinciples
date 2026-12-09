@@ -8,7 +8,6 @@ summary: "Remove stones one at a time, each sharing a row or column with a stone
 insight: "Stones linked through shared rows or columns form groups, and each group can be removed down to one stone. Count the groups, cheapest by unioning each stone's row with its column."
 reads: [union-find, graphs]
 best: { time: "O(n · α(n))", space: "O(n)" }
-view: focus
 brief: "Stones sit on a grid, at most one per square. A stone can be removed if another remaining stone shares its row or column. What is the most stones you can remove?"
 tabs:
   - { id: dfs, name: "Search groups", time: "O(n²)", space: "O(n)" }

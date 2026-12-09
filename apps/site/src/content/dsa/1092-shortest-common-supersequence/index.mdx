@@ -8,7 +8,6 @@ summary: "Build the shortest string that contains two given words as subsequence
 insight: "A letter both words need next is written once; otherwise one word's next letter goes first. A table of shortest lengths says which choice to make at every step."
 reads: [dp-on-a-grid, recursion]
 best: { time: "O(n · m)", space: "O(n · m)" }
-view: focus
 brief: "Return a shortest string that has both a and b as subsequences: each can be found in it by deleting letters. If there are several, any one is accepted."
 tabs:
   - { id: recursion, name: "Try both letters", time: "O(2^(n+m))", space: "O(n + m)" }

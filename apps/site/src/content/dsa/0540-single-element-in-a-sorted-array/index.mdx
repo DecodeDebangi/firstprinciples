@@ -8,7 +8,6 @@ summary: "In a sorted list where every number appears twice except one, find tha
 insight: "Before the single number, pairs start at even positions; after it, at odd ones. Checking the pair at an even mid tells you which side you're on."
 reads: [binary-search-invariants]
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 brief: "nums is sorted, and every number appears exactly twice except one, which appears once. Return that one, in O(log n) time."
 tabs:
   - { id: pairs, name: "Check pairs", time: "O(n)", space: "O(1)" }

@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Rooms are locked except room 0, and each room may hold keys to other rooms. Decide whether every room can be opened. Goes from sweeping the open rooms again and again until nothing changes, to one depth-first search from room 0 that enters each room once.
 insight: "Rooms are nodes and each key is an arrow to the room it opens. The question is whether every node can be reached from room 0: one graph search, entering each room once."
 best: { time: "O(n + k)", space: "O(n)" }
-view: focus
 brief: "Room 0 is open, and each room holds keys to other rooms. Return whether you can get into every room."
 tabs:
   - { id: passes, name: "Sweep until stuck", time: "O(n · (n + k))", space: "O(n)" }

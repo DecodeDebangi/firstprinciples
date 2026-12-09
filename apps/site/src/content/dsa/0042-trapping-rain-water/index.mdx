@@ -7,7 +7,6 @@ added: 2026-11-25
 summary: Bars of different heights stand side by side; work out how much rainwater collects between them. Goes from looking left and right from every bar, to a monotonic stack that fills the water one layer at a time, to two pointers that need no extra space.
 insight: "Water above a bar rises to the lower of the tallest bar on its left and the tallest on its right. Walking in from both ends, the lower side's answer is already decided."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: brute, name: "Look both ways", time: "O(n²)", space: "O(1)" }
   - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }

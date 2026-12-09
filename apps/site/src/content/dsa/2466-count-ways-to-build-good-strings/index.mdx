@@ -8,7 +8,6 @@ summary: "Count the strings you can build by adding blocks of zeros or ones whos
 insight: "Only the length matters. Every string ends with a block of zeros or ones, so dp[len] = dp[len − zero] + dp[len − one], starting from dp[0] = 1; add up dp[low..high]."
 reads: [one-dimensional-dp, memoisation-vs-tabulation]
 best: { time: "O(high)", space: "O(high)" }
-view: focus
 brief: "Start with an empty string and keep adding a block of zero 0s or a block of one 1s. How many different strings can you build whose length is between low and high?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^high) or so", space: "O(high)" }

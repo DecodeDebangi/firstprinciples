@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Given equations like a==b and b!=c between single-letter variables, decide whether numbers can be assigned so that all of them hold. Goes from searching a graph of the == equations for every !=, to union-find - join every == first, then check that no != connects two letters in the same group.
 insight: "Equality spreads: a==b and b==c force a==c. Union all the == pairs into groups first; the equations are impossible exactly when some x!=y has x and y in the same group."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: search, name: "Search each !=", time: "O(n²)", space: "O(1)" }
   - { id: unionFind, name: "Union-find", time: "O(n)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Find the median of two sorted arrays taken together. Goes from merging
 insight: "Cut both arrays so the left parts hold half the numbers. The cut is right when every left number is ≤ every right number, and binary search finds it in the shorter array."
 reads: [binary-search-on-answers, binary-search-invariants]
 best: { time: "O(log min(m, n))", space: "O(1)" }
-view: focus
 brief: "Given two sorted arrays a and b, return the median of all their numbers together, without building the merged array."
 tabs:
   - { id: merge, name: "Merge to the middle", time: "O(m + n)", space: "O(1)" }

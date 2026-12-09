@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Repeatedly delete two equal letters that sit next to each other until none are left, and return what remains. Goes from finding a pair, deleting it and rescanning from the start, to one pass that keeps the surviving letters on a stack.
 insight: "Deleting a pair can bring two earlier letters together, so a new letter only ever needs to be compared with the last letter that survived. Keep the survivors on a stack; an equal newcomer cancels the top."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: rescan, name: "Delete and rescan", time: "O(n²)", space: "O(1)" }
   - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }

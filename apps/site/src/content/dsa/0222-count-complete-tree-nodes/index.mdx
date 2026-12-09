@@ -8,8 +8,6 @@ summary: "Count the nodes of a complete binary tree in less than O(n) time. Goes
 insight: "If the all-left path and the all-right path from a node have the same length h, its subtree is perfect and holds 2^h − 1 nodes. In a complete tree, at most one child of each node is imperfect, so only one path down the tree needs splitting."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(log² n)", space: "O(log n)" }
-study: true
-view: focus
 tabs:
   - { id: all, name: "Count every node", time: "O(n)", space: "O(log n)" }
   - { id: fast, name: "Perfect subtrees", time: "O(log² n)", space: "O(log n)" }

@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Turn a square grid a quarter turn clockwise, in place. Goes from writing every value to its new place in a copy, to two simple in-place moves - flip across the diagonal, then reverse each row.
 insight: "A clockwise quarter turn is the same as flipping the grid across its diagonal (rows become columns) and then reversing each row. Both are swaps, so no second grid is needed."
 best: { time: "O(n²)", space: "O(1)" }
-view: focus
 tabs:
   - { id: copy, name: "Copy", time: "O(n²)", space: "O(n²)" }
   - { id: transposeReverse, name: "Transpose + reverse", time: "O(n²)", space: "O(1)" }

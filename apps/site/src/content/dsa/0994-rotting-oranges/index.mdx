@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Every minute, each rotten orange in a grid rots the fresh oranges next to it. Find how many minutes until none are fresh, or -1 if some never rot. Goes from rescanning the whole grid every minute to one breadth-first search spreading from all the rotten oranges at once.
 insight: "The rot spreads one step per minute from every rotten orange at the same time: a BFS that starts with all of them in the queue. The minute an orange rots is its distance from the nearest rotten one."
 best: { time: "O(m · n)", space: "O(m · n)" }
-view: focus
 brief: "Each minute, fresh oranges next to a rotten one go rotten. Return the minutes until none are fresh, or -1 if some never rot."
 tabs:
   - { id: simulate, name: "Rescan each minute", time: "O((m · n)²)", space: "O(m · n)" }

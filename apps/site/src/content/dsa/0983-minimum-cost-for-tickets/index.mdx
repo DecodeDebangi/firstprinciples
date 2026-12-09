@@ -8,7 +8,6 @@ summary: "Cover a list of travel days with 1-, 7- and 30-day passes as cheaply a
 insight: "On a travel day d, the pass covering it ended today and started 1, 7 or 30 days back. So dp[d] = the cheapest of dp[d − 1] + 1-day, dp[d − 7] + 7-day and dp[d − 30] + 30-day; on other days dp[d] = dp[d − 1]."
 reads: [one-dimensional-dp, memoisation-vs-tabulation]
 best: { time: "O(last day)", space: "O(last day)" }
-view: focus
 brief: "You'll travel on certain days of the year. Passes last 1, 7 or 30 days and each has a price. What's the least you can spend to cover every travel day?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(3ⁿ)", space: "O(n)" }

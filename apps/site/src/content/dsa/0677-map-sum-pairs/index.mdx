@@ -8,8 +8,6 @@ summary: "Store keys with values and answer the total value of all keys that sta
 insight: "Give every trie node the total value of the keys that pass through it. A sum is then the total at the end of the prefix. When a key's value is replaced, add the difference along its path, not the new value."
 reads: [tries, trie-counts]
 best: { time: "O(L) per operation", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: map, name: "Scan the map", time: "O(n · L) per sum", space: "O(total letters)" }
   - { id: trie, name: "Trie with totals", time: "O(L) per operation", space: "O(total letters)" }

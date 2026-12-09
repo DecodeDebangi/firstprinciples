@@ -8,8 +8,6 @@ summary: "Find every word from a list that can be traced through a letter grid. 
 insight: "Put the words in a trie and search the board once, walking the trie in step with the path. A path continues only while some word starts with its letters, and words that share a beginning share the search."
 reads: [tries, backtracking]
 best: { time: "O(cells · 3^L)", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: each, name: "Search per word", time: "O(words · cells · 3^L)", space: "O(L)" }
   - { id: trie, name: "One trie search", time: "O(cells · 3^L)", space: "O(total letters)" }

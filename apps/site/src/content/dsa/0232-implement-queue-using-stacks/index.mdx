@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Build a first-in-first-out queue using only stacks. Goes from rearranging the whole stack at every push so the oldest value stays on top, to two stacks that pour values across only when the output side runs empty - O(1) per operation on average.
 insight: "Pouring one stack into another reverses its order, turning newest-on-top into oldest-on-top. Push into an in stack, pop from an out stack, and refill out only when it's empty: each value crosses once."
 best: { time: "O(1) amortised", space: "O(n)" }
-view: focus
 tabs:
   - { id: eager, name: "Reorder each push", time: "O(n) per push", space: "O(n)" }
   - { id: twoStacks, name: "Two stacks", time: "O(1) amortised", space: "O(n)" }

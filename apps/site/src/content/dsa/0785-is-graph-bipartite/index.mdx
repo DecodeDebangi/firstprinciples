@@ -8,7 +8,6 @@ summary: "Decide whether a graph's nodes can be split into two sides so every ed
 insight: "Colour any node A; its neighbours must be B, theirs A, and so on. The graph is bipartite exactly when this never puts two neighbours on the same side."
 reads: [graphs, union-find]
 best: { time: "O(V + E)", space: "O(V)" }
-view: focus
 brief: "An undirected graph, maybe in several pieces. Can its nodes be split into two groups so that every edge joins a node in one group to a node in the other?"
 tabs:
   - { id: bfs, name: "Colour by BFS", time: "O(V + E)", space: "O(V)" }

@@ -8,7 +8,6 @@ summary: "Take k cards from the two ends of a row to score the most points. Goes
 insight: "Every pick is l cards from the left plus k - l from the right. Moving between neighbouring splits swaps just one card, so keep a running total."
 reads: [prefix-sums, two-pointers]
 best: { time: "O(k)", space: "O(1)" }
-view: focus
 brief: "Cards lie in a row with points on each. Take exactly k cards, each from the left end or the right end. Return the most points you can collect."
 tabs:
   - { id: brute, name: "Every split", time: "O(k²)", space: "O(1)" }

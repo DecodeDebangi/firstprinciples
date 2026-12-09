@@ -8,7 +8,6 @@ summary: "Split a linked list into groups of size 1, 2, 3, … and reverse every
 insight: "Walk group by group with a pointer before each group. Count the group's real length first; only even lengths get reversed and reconnected."
 reads: [arrays-and-indices]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Nodes form groups of sizes 1, 2, 3, … in order; the last group takes whatever is left. Reverse each group with an even number of nodes and return the head."
 tabs:
   - { id: array, name: "Via an array", time: "O(n)", space: "O(n)" }

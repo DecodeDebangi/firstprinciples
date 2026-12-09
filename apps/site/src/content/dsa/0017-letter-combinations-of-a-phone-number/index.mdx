@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: List every string a digit sequence could spell on a phone keypad, where 2 is abc, 3 is def, and so on. Goes from growing a list of strings one digit at a time to backtracking, where each depth of the recursion picks the letter for one digit.
 insight: "Each digit is one choice from its key's letters, so the answers are every path through a tree whose depth is the number of digits."
 best: { time: "O(n · 4ⁿ)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: expand, name: "Grow the list", time: "O(n · 4ⁿ)", space: "O(n · 4ⁿ)" }
   - { id: backtrack, name: "Backtracking", time: "O(n · 4ⁿ)", space: "O(n) extra" }

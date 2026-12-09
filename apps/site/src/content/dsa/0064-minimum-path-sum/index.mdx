@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the cheapest route from the top-left to the bottom-right of a grid of costs, moving only right or down. Goes from plain recursion that re-solves the same cells, to a table where each cell is its own cost plus the cheaper of the cells above and to the left, to a single row.
 insight: "The cheapest route to a cell ends with a step from above or from the left, so its cost is the cell's own cost plus the cheaper of those two. Fill the grid row by row."
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: recursion, name: "Plain recursion", time: "O(2^(m+n))", space: "O(m + n)" }
   - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }

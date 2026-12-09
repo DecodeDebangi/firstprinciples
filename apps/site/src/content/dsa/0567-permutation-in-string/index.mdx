@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Decide whether some rearrangement of a short string appears as a stretch of a longer one. Goes from counting the letters of every window from scratch, to sliding one window of letter counts with two updates per step.
 insight: "A stretch is a rearrangement of s1 exactly when its letter counts equal s1's. All such stretches have s1's length, so slide a fixed window across s2, adding one letter and removing one each step."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: recount, name: "Recount each window", time: "O(n · m)", space: "O(1)" }
   - { id: slide, name: "Slide the counts", time: "O(n)", space: "O(1)" }

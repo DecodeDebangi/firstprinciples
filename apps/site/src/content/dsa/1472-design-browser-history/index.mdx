@@ -8,7 +8,6 @@ summary: "Model a browser tab's history with visit, back and forward. Goes from 
 insight: "Keep pages in an array with cur (where you are) and last (how far forward you can go). Visiting writes at cur + 1 and sets last there, cutting off the old forward pages."
 reads: [arrays-and-indices, stack-patterns]
 best: { time: "O(1) per call", space: "O(n)" }
-view: focus
 brief: "Start on a homepage. visit(url) opens a page and clears forward history; back(steps) and forward(steps) move at most that far and return the page you land on."
 tabs:
   - { id: list, name: "Linked list", time: "O(steps) per move", space: "O(n)" }

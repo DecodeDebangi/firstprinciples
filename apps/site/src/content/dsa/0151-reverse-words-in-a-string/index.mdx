@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Reverse the order of the words in a string, with exactly one space between them and none at the ends, however messy the spacing was. Goes from splitting into a list of words, reversing it and joining, to doing it inside the character list itself - reverse everything, then reverse each word back.
 insight: "Reversing the whole string puts the words in the right order but spells each one backwards. Reversing each word again fixes the spelling, and copying with a write pointer squeezes out the extra spaces."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: splitJoin, name: "Split and join", time: "O(n)", space: "O(n)" }
   - { id: inPlace, name: "In place", time: "O(n)", space: "O(1)" }

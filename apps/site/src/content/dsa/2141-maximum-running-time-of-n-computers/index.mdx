@@ -8,7 +8,6 @@ summary: "Keep n computers running at once for as long as possible with batterie
 insight: "For a target T, a battery can help for at most T minutes (it can't run two computers at once). T works exactly when the capped minutes add up to at least n × T."
 reads: [binary-search-on-answers]
 best: { time: "O(m log(sum))", space: "O(1)" }
-view: focus
 brief: "n computers must all run at the same time. Each battery lasts the given minutes and can be swapped between computers at any moment. Return the most minutes all n can run together."
 tabs:
   - { id: linear, name: "Try each time", time: "O(m · sum / n)", space: "O(1)" }

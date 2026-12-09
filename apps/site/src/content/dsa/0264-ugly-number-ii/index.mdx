@@ -8,8 +8,6 @@ summary: "Find the n-th number whose only prime factors are 2, 3 and 5. Goes fro
 insight: "Every such number after 1 is 2, 3 or 5 times a smaller one. So the sequence is the merge of three lists: itself times 2, times 3 and times 5. Three pointers into the sequence produce the next number each step, skipping repeats."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: heap, name: "Min-heap", time: "O(n log n)", space: "O(n)" }
   - { id: pointers, name: "Three pointers", time: "O(n)", space: "O(n)" }

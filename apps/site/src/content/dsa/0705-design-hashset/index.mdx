@@ -8,7 +8,6 @@ summary: "Build a set of whole numbers without a built-in hash table. Goes from 
 insight: "key mod B decides which of B buckets a key lives in, so add, remove and contains only search one short bucket."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(1) average per call", space: "O(n + B)" }
-view: focus
 brief: "Implement add(key), remove(key) and contains(key) for a set of whole numbers without using a built-in hash set."
 tabs:
   - { id: list, name: "One list", time: "O(n) per call", space: "O(n)" }

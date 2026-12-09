@@ -8,7 +8,6 @@ summary: "Pick as many binary strings as possible without using more than m zero
 insight: "It's a 0/1 knapsack where every item has two sizes (its zeros and its ones). Keep dp[a][b] = the most strings that fit in a zeros and b ones, and add each string by going down in both a and b."
 reads: [knapsack, dp-on-a-grid]
 best: { time: "O(k · m · n)", space: "O(m · n)" }
-view: focus
 brief: "You may spend at most m zeros and n ones. Each string of 0s and 1s costs its own digits. What's the most strings you can pick?"
 tabs:
   - { id: recurse, name: "Take or skip", time: "O(2ᵏ)", space: "O(k)" }

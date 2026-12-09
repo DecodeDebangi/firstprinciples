@@ -8,7 +8,6 @@ summary: "Numbers arrive one at a time; at any moment, report the numbers seen a
 insight: "A new number v can only touch the runs ending at v − 1 and starting at v + 1. Keep each run as a union-find group whose root knows the run's lowest and highest number."
 reads: [union-find]
 best: { time: "O(α(n)) per add, O(k log k) per report", space: "O(n)" }
-view: focus
 brief: "Build a class that receives whole numbers one by one (addNum) and, when asked (getIntervals), returns the numbers seen so far as a sorted list of [start, end] runs of consecutive values."
 tabs:
   - { id: sorted, name: "Sorted list, scan", time: "O(n) per call", space: "O(n)" }

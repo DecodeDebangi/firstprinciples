@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: List every correctly matched string of n pairs of brackets. Goes from building all 4ⁿ bracket strings and checking each to backtracking that only ever adds a bracket that can still lead to a valid string.
 insight: "Add \"(\" while you have some left, and \")\" only while there's an unmatched \"(\". Then every string you finish is valid."
 best: { time: "O(4ⁿ / √n)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: all, name: "Build every string", time: "O(n · 4ⁿ)", space: "O(n) extra" }
   - { id: rules, name: "Backtracking", time: "O(4ⁿ / √n)", space: "O(n) extra" }

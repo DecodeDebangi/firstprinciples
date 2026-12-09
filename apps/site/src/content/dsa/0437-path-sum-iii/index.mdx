@@ -8,8 +8,6 @@ summary: "Count the downward paths, starting and ending at any nodes, whose valu
 insight: "A downward path ending at a node adds up to the target exactly when an earlier node on the same root path had a running sum of (this sum − target). Count running sums in a map, and remove each one on the way back up."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: every, name: "Walk from each node", time: "O(n · h)", space: "O(h)" }
   - { id: prefix, name: "Prefix sums + map", time: "O(n)", space: "O(h)" }

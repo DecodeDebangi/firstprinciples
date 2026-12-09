@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count how many bits of a number are 1. Goes from checking the last bit and shifting, once per bit, to removing the lowest 1 with n & (n − 1), once per 1.
 insight: "n & (n − 1) is n with its lowest 1 bit removed. Repeat until n is 0, and the number of steps is the number of 1s, however many 0s there are."
 best: { time: "O(k)", space: "O(1)" }
-view: focus
 tabs:
   - { id: shift, name: "Shift", time: "O(b)", space: "O(1)" }
   - { id: drop, name: "Drop lowest 1", time: "O(k)", space: "O(1)" }

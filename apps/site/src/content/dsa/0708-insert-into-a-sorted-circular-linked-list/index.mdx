@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Insert a value into a circular linked list that's sorted going round, keeping it sorted, when you're handed an arbitrary node rather than the smallest. Goes from first finding the largest node and then walking to the gap, to a single walk that recognises the three places a value can go.
 insight: "Walk round once looking at each pair prev → curr. The value goes where prev ≤ x ≤ curr, or at the drop from largest to smallest if it's a new largest or smallest value, or anywhere if you come all the way round."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: largestFirst, name: "Find largest first", time: "O(n)", space: "O(1)" }
   - { id: onePass, name: "One pass", time: "O(n)", space: "O(1)" }

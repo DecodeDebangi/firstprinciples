@@ -8,7 +8,6 @@ summary: "Find the fewest single-letter deletions, from either word, that make t
 insight: "If the last letters match, keep them; otherwise one of them must be deleted. So dp[i][j] = dp[i − 1][j − 1] on a match, else 1 + the smaller of dp[i − 1][j] and dp[i][j − 1]. Equivalently, the answer is m + n − 2 × LCS."
 reads: [dp-on-two-strings, dp-on-a-grid]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "Delete letters from either word, one at a time, until both read the same. What's the fewest deletions needed?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

@@ -8,7 +8,6 @@ summary: "Count the ways to put n queens on an n × n board so none attack each 
 insight: "Place one queen per row. Keep the taken columns and both diagonals (r − c and r + c) in sets, skip attacked squares, and add up the ways from each safe square."
 reads: [recursion, backtracking-with-rules]
 best: { time: "O(n!)", space: "O(n)" }
-view: focus
 brief: "On an n × n chessboard, how many ways can you place n queens so that no two share a row, a column or a diagonal?"
 tabs:
   - { id: perms, name: "Every column order", time: "O(n² · n!)", space: "O(n)" }

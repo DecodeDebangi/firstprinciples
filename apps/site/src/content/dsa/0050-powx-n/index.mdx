@@ -8,7 +8,6 @@ summary: "Compute x to the power n, where n can be negative and huge. Goes from 
 insight: "x^n = (x^(n/2))², times one extra x when n is odd. Each step halves the power, so there are only about log₂ n of them."
 reads: [recursion]
 best: { time: "O(log n)", space: "O(log n)" }
-view: focus
 brief: "Compute x raised to the power n. n is a whole number that can be negative (meaning one over the positive power) and as large as about two billion."
 tabs:
   - { id: loop, name: "Multiply n times", time: "O(n)", space: "O(1)" }

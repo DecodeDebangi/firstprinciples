@@ -8,7 +8,6 @@ summary: "Spend k +1s on an array to make the product of its numbers as big as p
 insight: "Each +1 should go to the current smallest number, since that grows the product the most. A min-heap keeps the smallest on top."
 reads: [heap-greedy, heaps]
 best: { time: "O(n + k log n)", space: "O(n)" }
-view: focus
 brief: "Up to k times, add 1 to any number in nums. Return the largest possible product of all the numbers, mod 10⁹ + 7."
 tabs:
   - { id: scan, name: "Scan each time", time: "O(k·n)", space: "O(1)" }

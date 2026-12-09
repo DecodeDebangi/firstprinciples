@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Given points on a grid, return the k closest to (0, 0). Goes from sorting every point by distance to keeping a max-heap of the k closest so far, so the farthest of them is always ready to drop.
 insight: "Compare x² + y² instead of the true distance (same order, no square roots), and keep the k closest in a max-heap: its top is the one to throw out."
 best: { time: "O(n log k)", space: "O(k)" }
-view: focus
 tabs:
   - { id: sort, name: "Sort by distance", time: "O(n log n)", space: "O(1) to O(n)" }
   - { id: heap, name: "Max-heap of k", time: "O(n log k)", space: "O(k)" }

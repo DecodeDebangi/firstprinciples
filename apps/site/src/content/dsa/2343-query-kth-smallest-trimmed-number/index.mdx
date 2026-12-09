@@ -8,7 +8,6 @@ summary: "For each query (k, trim), cut every number to its last trim digits and
 insight: "Radix sort by the last digit, then the last two, and so on: after pass d the order is exactly the sort by the last d digits (ties by index), so save each pass and every query becomes a lookup."
 reads: [heaps, sorting-as-a-tool]
 best: { time: "O(n · L + q)", space: "O(n · L)" }
-view: focus
 brief: "nums are digit strings of equal length. Each query (k, trim) keeps only the last trim digits of every number and asks for the index of the kth smallest (smaller index first on ties)."
 tabs:
   - { id: sort, name: "Sort per query", time: "O(q · n log n · L)", space: "O(n)" }

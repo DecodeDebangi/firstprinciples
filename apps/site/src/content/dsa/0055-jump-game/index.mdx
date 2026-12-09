@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Each value in a list is the longest jump you may make from that position. Starting at the first position, decide whether you can reach the last. Goes from marking every reachable position, to walking once while tracking the farthest position reachable so far.
 insight: "Every position up to the farthest reach is reachable, so walk forward extending that reach. You're stuck exactly when you stand beyond it; you've won as soon as it covers the last position."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: mark, name: "Mark reachable", time: "O(n²)", space: "O(n)" }
   - { id: reach, name: "Farthest reach", time: "O(n)", space: "O(1)" }

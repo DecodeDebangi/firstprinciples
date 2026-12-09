@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Read a whole number out of the start of a piece of text, following exact rules - skip leading spaces, take one optional sign, read digits until something else, and clamp the answer to the 32-bit range. Goes from reading everything and clamping at the end, to checking for overflow before every digit.
 insight: "Build the number digit by digit with result · 10 + d. Before each step, check whether that would pass 2³¹ − 1; if so, stop and return the limit, so the number never overflows."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: clampEnd, name: "Clamp at end", time: "O(n)", space: "O(1)" }
   - { id: checkEach, name: "Check each digit", time: "O(n)", space: "O(1)" }

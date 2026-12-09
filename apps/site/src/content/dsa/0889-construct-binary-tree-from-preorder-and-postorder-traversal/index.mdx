@@ -8,8 +8,6 @@ summary: "Rebuild a binary tree from its pre-order and post-order lists, where a
 insight: "In pre-order the value after a root is its left child; in post-order a subtree ends with its own root. So that child's position in post-order says where the left subtree ends."
 reads: [trees-from-scratch, trees-from-traversals, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan for each root", time: "O(n²)", space: "O(n)" }
   - { id: map, name: "Position map", time: "O(n)", space: "O(n)" }

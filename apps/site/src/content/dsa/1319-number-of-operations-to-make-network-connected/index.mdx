@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Computers are joined by cables, and you may unplug any cable and use it elsewhere. Find the fewest moves to connect every computer, or -1 if there aren't enough cables. The answer is the number of separate groups minus one, counted either with a search or with union-find.
 insight: "n computers need at least n − 1 cables. If there are that many, spare cables always exist, and each move joins two groups, so the answer is the number of groups minus one."
 best: { time: "O(n + m)", space: "O(n)" }
-view: focus
 tabs:
   - { id: dfs, name: "Depth-first", time: "O(n + m)", space: "O(n + m)" }
   - { id: unionFind, name: "Union-find", time: "O(n + m)", space: "O(n)" }

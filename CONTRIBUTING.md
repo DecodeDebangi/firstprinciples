@@ -10,8 +10,9 @@ comes first; system design and other subjects come later.
   (`apps/dashboard/`) will import this package so both apps look the same.
 
 ## Adding a problem: the checklist
-Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with three files, copying the structure of
-`0001-two-sum/`:
+Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with `steps.ts`, `index.mdx` and (optionally)
+`quiz.ts`, copying the structure of `0001-two-sum/`. Every problem page is the one-screen lesson described under
+"The lesson screen" below.
 
 1. **`steps.ts`**: `example` input, `fields`, `prepare` (validate/normalise user input), one `Approach` per
    solution, and `growth` (from `measureGrowth` on a worst-case input generator).
@@ -45,28 +46,28 @@ Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with three files,
      helps), set `ask: { q, options, answer }`. It's asked *before* that step is shown, so the question must
      use values from before the step changes anything. Capture them first, e.g.
      `const [f0, s0] = [first, second]`. The step's `message` then explains the answer.
-2. **`Viz.tsx`**: copy it unchanged. It exports the single-approach player (default) and `Compare`, the
-   side-by-side race.
-3. **`index.mdx`**, with sections in this order:
+   - Give every `t.step` a short `title` ("Take 0", "Round 2: take 4"); it labels the strip and the step card.
+2. **`index.mdx`**: its body is the write-up, folded into "Notes" under the lesson screen, so it carries no
+   `<Viz>`, `<Compare>` or `<Quiz>` (the screen draws those from `steps.ts` and `quiz.ts`). Sections in this order:
    - `## The problem`, **in our own words**. Never paste LeetCode's statement, examples or images. Use our own example.
    - `## The key question`: the one question every approach answers faster.
-   - `## Approach N: …`, brute force first, then each improvement. Each gets `<Viz client:visible approach="…" />`
-     and a `<Complexity time space>` box that **derives** both bounds and ends with a paragraph starting
+   - `## Approach N: …`, brute force first, then each improvement. Each gets a `<Complexity time space>` box that **derives** both bounds and ends with a paragraph starting
      `**What it wastes:**` (which motivates the next one). The derivation folds under "Show the working"; the badges
      and the "What it wastes" paragraph stay visible.
-   - `## Comparing the approaches`: one line introducing the race, `<Compare client:visible />`, a summary
-     table, and `<GrowthChart client:visible series={growth} />`.
+   - `## Comparing the approaches`: a summary table and `<GrowthChart client:visible series={growth} />`.
    - `## Common mistakes`, then `## Related problems`.
 
    Each problem's link preview image (`/og/<slug>.png`) is generated automatically from the frontmatter.
 
    Frontmatter:
-   - `summary:` starts with one sentence saying what the problem asks; the "In one minute" box at the top shows it.
-   - `insight:` is the key idea in one plain sentence (the "trick" in that box), for someone who has never seen the
-     problem. It's a spoiler, so try-it-first mode hides it.
-   - `added:` is the date the page goes up. It orders the RSS feed and the "newest" sort on `/problems/`.
+   - `summary:` starts with one sentence saying what the problem asks; the lesson's brief shows it (or set a
+     shorter `brief:`).
+   - `insight:` is the key idea in one plain sentence, for someone who has never seen the problem.
+   - `added:` is the date the page goes up. It orders the RSS feed and "Recently added" on the map.
    - `leetcode:` is required: `{ number, url: "https://leetcode.com/problems/<slug>/" }`. It drives the
-     "Solve on LeetCode" button at the top and the "Your turn" box at the end.
+     LeetCode button and the "your turn" panel at the end.
+   - `tabs:` lists the approaches in order: `tabs: [{ id: kahn, name: "Kahn's queue", time: "O(V + E)",
+     space: "O(V + E)" }]` (ids as in `steps.ts`).
    - `reel:` (optional) is the problem's Instagram reel, as the clean URL `https://www.instagram.com/reel/<id>/`.
      Strip share-tracking queries like `?srtk=` or `?igsh=`; the schema rejects them.
 
@@ -80,9 +81,10 @@ first specific tag (generic tags like "Array", "String" and "Math" count only wh
 other topics it practises show it as "Also used in". Put the main technique first in `topics`. If you use a new
 tag, add it to a topic there.
 
-Each roadmap topic gets its own page at `/topics/<slug>/` once a problem practises it. The page's idea, "when to
-reach for it" signals and pseudocode template live in `apps/site/src/data/topicGuides.ts`; keep the template short
-enough to fit a phone (lines under about 36 characters, 4-space indents).
+Each roadmap topic gets a card on the map (`/topics/`) once a problem practises it; `/topics/<slug>/` redirects to
+that card. The topic's idea, "when to reach for it" signals and pseudocode template live in
+`apps/site/src/data/topicGuides.ts` and show as a part of the topic's first read; keep the template short enough to
+fit a phone (lines under about 36 characters, 4-space indents).
 
 Trees: use the `"tree"` input kind (LeetCode's level order with `null`), build with `treeFromLevelOrder`, and
 draw with `trees: [{ root, nodes, tones, notes, pointers }]` on a step. For a recursion's call tree, set
@@ -105,31 +107,22 @@ Values that are compared by size (temperatures, heights, prices) can be drawn as
 `scene: { bars, unit, names, tags, say, answers, pile }`. Bars are as tall as their value, `answers` is a row of cells
 under them, and `pile` is a stack drawn as blocks as wide as their value (bar indexes, bottom first). A block keeps its
 identity, so it slides from its bar into the pile and down into its answer. Keep `array` (and its tones) on the same
-step: the race lanes still draw cells. Mark key moments with `key: true`; study mode shows them on the slider.
+step: the race lanes still draw cells. Mark key moments with `key: true`.
 
 **Read first:** `reads: [trees-from-scratch, balanced-trees]` in a problem's frontmatter lists the reads (concept ids)
 shown under "New to this?", most useful first; keep it to two to four. Without it the page shows up to three reads
 from the problem's topics, its main topic first.
 
-**Study mode (pilot, Daily Temperatures):** `study: true` in a problem's frontmatter adds the lesson path beside the
-article (sections that tick themselves off), and `<ArrayPlayer study … />` in its `Viz.tsx` starts with predict mode on
-and a "What happens next?" main button. A section ticks when its animation is played to the end (`fp:finished`), its
-race is run, its quiz is answered (`fp:quizdone`), or, for "Your turn", when the problem is marked. A problem page can
-have a `## Check yourself` section with `<Quiz client:visible … />` and a `quiz.ts` beside it.
+A problem's `quiz.ts` (same format as a read's, below) is asked one question at a time after the last step.
 
 A new data structure needs a new renderer in `packages/ui` alongside `ArrayPlayer`, with its own step type in
 `trace.ts`.
 
-**Focus view (pilot, Course Schedule II):** `view: focus` in a problem's frontmatter switches it to the one-screen
-lesson (`components/FocusPage.astro` + `FocusLesson.tsx`, and `ArrayPlayer`'s `lesson` layout): the roadmap tree on the
-left; the title, a short `brief:` (defaults to the summary's first sentence), an approach switcher plus a race, and the
-stage with a strip of named steps in the middle; the step's words, Back / Next, the code and the state panels on the
-right. After the last step the right column becomes the quiz (`quiz.ts`, one question at a time), "your turn" and the
-next problem. Speed, sound, step links and your own input sit in the step card's ⋯ menu. The MDX body is folded into
-"Notes" below the screen, so it carries no `<Viz>`, `<Compare>` or `<Quiz>`. Give every `t.step` a short `title`
-("Take 0", "Round 2: take 4"); it labels the strip and the step card. List the tabs in the frontmatter, in order:
-`tabs: [{ id: kahn, name: "Kahn's queue", time: "O(V + E)", space: "O(V + E)" }]` (ids as in `steps.ts`).
-(The key is `view`, not `layout`: MDX reserves `layout`.)
+**The lesson screen** (`components/FocusPage.astro` + `FocusLesson.tsx`, and `ArrayPlayer`'s `lesson` layout): the
+topic bar and "In this topic" list (`TopicNav.astro`) on the left; the title, the brief, an approach switcher plus a
+race, and the stage with a strip of named steps in the middle; the step's words, Back / Next, the code and the state
+panels on the right. After the last step the right column becomes the quiz, "your turn" and the next problem. Speed,
+sound, step links and your own input sit in the step card's ⋯ menu.
 
 ## Adding a concept (theory)
 Create `apps/site/src/content/concepts/<order>-<slug>/index.mdx`. Frontmatter: `title`, `topic` (must be a roadmap
@@ -146,8 +139,7 @@ problem, e.g. the six sorts), and ends with `<QA q="…">answer</QA>` interview 
 the same questions feed the question bank on `/practice/`. Options are shown in a fixed shuffled order, so `answer`
 can point anywhere. **A quiz may only use words the page explains** (or that are in the glossary): quizzes aren't
 glossary-marked, so a term like "LRU cache" must be explained on the page or in the question itself, and wrong
-options shouldn't introduce unexplained terms either. It appears automatically under "Read first" on its
-topic page, on its map card ("1 read"), in each lesson's "In this topic" list, and as background reading on every problem that
+options shouldn't introduce unexplained terms either. It appears automatically on its map card ("1 read"), in each lesson's "In this topic" list, and as background reading on every problem that
 practises its topic. Test any algorithm it animates against a reference, and check every quiz answer.
 
 ## The front door
@@ -165,14 +157,6 @@ paragraph of `## The problem` and the blockquote under `## The key question`. Ke
 Question ids are stable (`p:<slug>`, `t:<slug>`, `c:<concept>:<question text>`), so renaming a slug or rewording a
 quiz question resets readers' history for it.
 
-## Try it first
-Problem pages render MDX `h2`s through `components/ProblemH2.astro`, which places the "try it first" box
-(`TryFirst.astro`) before the first section after `## The problem` and `## The key question`. Readers can switch
-it on to hide every solution behind three hints: the pattern (home topic), the best complexity (`best`) and the
-`## Approach N:` titles. So keep those two sections first and free of spoilers, and title approaches
-`## Approach N: <name>`. The setting is one localStorage key (`firstprinciples:tryfirst`); deep links, and
-problems the reader marked solved, open with the solutions shown.
-
 ## Glossary
 Beginner terms live in `apps/site/src/data/glossary.mjs` (term, the words to match, a one- or two-sentence
 definition, and the read that explains it). When the site builds, a Markdown plugin (`src/lib/rehype-glossary.mjs`,
@@ -183,7 +167,7 @@ When a page uses a word a beginner wouldn't know, add it to the glossary rather 
 words with an everyday meaning ("edge", "leaves"), and check a new term's matches in context before committing.
 
 ## Search
-The header search (`components/Search.astro`, also opened with `/` or Ctrl/⌘+K) searches `/search.json`, built from
+The search button on the rail (`components/Search.astro`, also opened with `/` or Ctrl/⌘+K) searches `/search.json`, built from
 every problem, read, topic, glossary term and main page (`pages/search.json.ts`); the ranking lives in
 `lib/search.ts`. New content is indexed automatically. If a topic has a common short form people type ("dp", "bfs"),
 add it to `ALIASES` in `search.json.ts`.
@@ -202,7 +186,7 @@ Two themes, same token names. **Light**: warm cream paper, brown ink, terracotta
 **Dark ("Midnight")**: navy, cool ink, indigo accent, Inter headings, so it reads like a dev tool. Inter body and
 JetBrains Mono code in both. All colours are tokens in `packages/ui/src/tokens.css`; never hard-code a colour in a
 component (use `--on-accent` for text on accent buttons, `color-mix()` on a tone token for glows). The head script in
-`Base.astro` sets `html[data-theme]` from the reader's choice (header toggle, saved as `firstprinciples:theme`) or the
+`Base.astro` sets `html[data-theme]` from the reader's choice (the rail's theme button, saved as `firstprinciples:theme`) or the
 device setting. Dark is screen-only: printing, the studio and the link preview images stay light. Each theme's chart
 series (light: terracotta, teal, plum; dark: indigo, teal, orange) was validated as a colour-blind-safe set on its
 own surface; re-validate if you change one.

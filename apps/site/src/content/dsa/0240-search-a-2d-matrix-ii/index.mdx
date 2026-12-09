@@ -8,7 +8,6 @@ summary: "Search a grid whose rows and columns are each sorted. Goes from checki
 insight: "From the top-right corner, moving left only gets smaller and moving down only gets bigger, so each comparison rules out a whole row or column."
 reads: [searching-grids, binary-search-invariants]
 best: { time: "O(m + n)", space: "O(1)" }
-view: focus
 brief: "Every row of grid increases from left to right and every column from top to bottom. Return true if target is in the grid."
 tabs:
   - { id: scan, name: "Every cell", time: "O(m·n)", space: "O(1)" }

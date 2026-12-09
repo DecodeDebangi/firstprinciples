@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Store words, then search for them with patterns where a dot matches any one letter. Goes from comparing the pattern with every stored word, to walking a trie - following one child for a letter, and trying every child for a dot, backing up when a branch fails.
 insight: "In a trie, a real letter leads to at most one child, so it costs one step. A dot could be any letter, so try each child in turn and give up on a branch as soon as a letter doesn't fit."
 best: { time: "O(L) without dots", space: "O(N · L)" }
-view: focus
 tabs:
   - { id: list, name: "Check every word", time: "O(N · L)", space: "O(N · L)" }
   - { id: trie, name: "Trie with dots", time: "O(L) without dots", space: "O(N · L)" }

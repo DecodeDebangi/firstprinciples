@@ -8,7 +8,6 @@ summary: "Some pairs of positions in a string may swap their letters, any number
 insight: "Pairs chain together: positions joined through any path of pairs can arrange their letters in any order. Group them with union-find, then sort each group's letters into its positions."
 reads: [union-find, graphs]
 best: { time: "O(n log n + P)", space: "O(n)" }
-view: focus
 brief: "A string, and pairs of positions whose letters you may swap as often as you like. What's the smallest string in dictionary order you can make?"
 tabs:
   - { id: explore, name: "Every reachable string", time: "O(n! · P · n)", space: "O(n! · n)" }

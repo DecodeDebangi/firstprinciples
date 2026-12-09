@@ -8,7 +8,6 @@ summary: "Sort a linked list in O(n log n). Goes from copying the values into an
 insight: "Split the list at its middle, sort both halves, and merge them by relinking nodes. Merging is cheap on a list: no shifting, no extra array."
 reads: [sorting-as-a-tool, recursion, fast-and-slow-pointers]
 best: { time: "O(n log n)", space: "O(log n)" }
-view: focus
 brief: "Sort the linked list in increasing order and return its head."
 tabs:
   - { id: array, name: "Via an array", time: "O(n log n)", space: "O(n)" }

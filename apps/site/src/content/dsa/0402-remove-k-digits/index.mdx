@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Remove exactly k digits from a number written as a string so that what's left is as small as possible. Goes from removing one digit per round, rescanning each time, to one pass with a stack of kept digits that rise toward the top.
 insight: "Earlier digits matter most, so a smaller digit should push out bigger digits just before it. Keep the digits on a stack and pop while the top is bigger and removals are left."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: rounds, name: "k rounds", time: "O(n · k)", space: "O(n)" }
   - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }

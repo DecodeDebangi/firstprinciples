@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Wherever a grid has a 0, set that cell's whole row and whole column to 0, in place. Goes from searching a copy, to remembering which rows and columns to clear, to storing those marks in the grid's own first row and first column.
 insight: "Only which rows and which columns contain a 0 matters. Note them in the first row and first column of the grid itself (they'd be cleared anyway), plus two true/false values for whether that row and column had a 0 of their own."
 best: { time: "O(m · n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: copy, name: "Copy", time: "O(m · n · (m + n))", space: "O(m · n)" }
   - { id: lists, name: "Row/column lists", time: "O(m · n)", space: "O(m + n)" }

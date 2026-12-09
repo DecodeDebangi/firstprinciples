@@ -8,7 +8,6 @@ summary: "Decide whether a string can be made by weaving two others together, ke
 insight: "Once i letters of a and j of b are used, they've made exactly the first i + j letters of s. So dp[i][j] is true when s's letter i + j − 1 is a's letter i − 1 with dp[i − 1][j] true, or b's letter j − 1 with dp[i][j − 1] true."
 reads: [dp-on-two-strings, dp-on-a-grid]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "Shuffle two words together like two halves of a deck of cards, keeping each word's letters in order. Can you get the third word?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

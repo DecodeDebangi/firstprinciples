@@ -7,7 +7,6 @@ added: 2026-11-25
 summary: Decide whether a list has three values, in order, shaped low, high, middle. Goes from fixing the high value and scanning right for a middle one, to a single walk from the right with a monotonic stack and the best "middle" value so far.
 insight: "Walk from the right. Whenever a value pops smaller values off the stack, it's a \"3\" for them, and the biggest popped value is the best \"2\". Any later value below it is the \"1\"."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: scan, name: "Scan", time: "O(n²)", space: "O(1)" }
   - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(n)" }

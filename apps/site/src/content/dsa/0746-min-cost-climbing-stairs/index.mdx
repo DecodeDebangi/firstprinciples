@@ -8,7 +8,6 @@ summary: "Each step has a cost you pay when you leave it, climbing 1 or 2 steps 
 insight: "The cheapest way to stand on step i comes from step i - 1 or step i - 2, plus that step's cost. Work it out from the bottom, keeping only the last two answers."
 reads: [one-dimensional-dp, memoisation-vs-tabulation]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "cost[i] is paid when you step off step i, climbing 1 or 2 steps. You may start on step 0 or step 1. Return the cheapest cost to reach the top, just past the last step."
 tabs:
   - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }

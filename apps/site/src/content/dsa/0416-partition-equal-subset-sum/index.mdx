@@ -8,7 +8,6 @@ summary: "Decide whether a list of positive numbers can be split into two groups
 insight: "Two equal groups each add up to half the total, so ask whether some numbers add up to exactly half. Track every reachable sum up to half, adding one number at a time."
 reads: [one-dimensional-dp, recursion]
 best: { time: "O(n · total)", space: "O(total)" }
-view: focus
 brief: "Given positive whole numbers, return true if they can be split into two groups whose sums are equal, and false otherwise. Every number goes in exactly one group."
 tabs:
   - { id: recursion, name: "Take or skip", time: "O(2ⁿ)", space: "O(n)" }

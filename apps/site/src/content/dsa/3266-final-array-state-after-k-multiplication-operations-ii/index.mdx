@@ -8,7 +8,6 @@ summary: "k times, multiply the smallest number (leftmost on ties) by a multipli
 insight: "Once the smallest value times the multiplier passes the largest value, each multiplied number jumps above all the others, so the turns go round in a fixed order. Split the leftover k evenly and use fast powers."
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n · log M + n log k)", space: "O(n)" }
-view: focus
 brief: "Do k operations: each time, multiply the smallest value by multiplier (the first one if several tie). k can be a billion, so return each final value mod 10⁹ + 7."
 tabs:
   - { id: sim, name: "Replay every operation", time: "O(k log n)", space: "O(n)" }

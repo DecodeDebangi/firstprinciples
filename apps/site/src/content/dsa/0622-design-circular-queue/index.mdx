@@ -8,7 +8,6 @@ summary: "Build a fixed-size queue whose space is reused as items leave. Goes fr
 insight: "Treat a fixed array as a ring: the next free slot is (head + count) mod k. Removing from the front just moves head, so nothing ever shifts."
 reads: [stacks-queues-monotonic, arrays-and-indices]
 best: { time: "O(1) per call", space: "O(k)" }
-view: focus
 brief: "Implement a queue of capacity k: enQueue, deQueue, Front, Rear, isEmpty and isFull, each O(1)."
 tabs:
   - { id: shift, name: "Shifting array", time: "O(k) per dequeue", space: "O(k)" }

@@ -8,7 +8,6 @@ summary: "Build a set of numbers with insert, remove and getRandom, each in O(1)
 insight: "A list gives random picks and a map gives lookups; to delete from the middle of the list in O(1), move the last number into the hole and pop the end."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(1)", space: "O(n)" }
-view: focus
 brief: "Design a set with insert(x), remove(x) and getRandom(), where each takes O(1) time on average and getRandom returns every stored number with equal chance."
 tabs:
   - { id: list, name: "Plain list", time: "O(n)", space: "O(n)" }

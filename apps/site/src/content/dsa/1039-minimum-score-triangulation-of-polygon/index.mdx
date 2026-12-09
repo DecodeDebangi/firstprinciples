@@ -8,7 +8,6 @@ summary: "Cut a convex polygon into triangles so that the total of each triangle
 insight: "The edge from corner i to corner j sits in exactly one triangle; try each third corner k, which splits the piece into i..k and k..j. So best(i, j) = min over k of best(i, k) + v[i]·v[k]·v[j] + best(k, j)."
 reads: [interval-dp, recursion]
 best: { time: "O(n³)", space: "O(n²)" }
-view: focus
 brief: "Each corner of a convex polygon has a value. Cut it into triangles using straight lines between corners; a triangle scores the product of its three values. Return the lowest possible total."
 tabs:
   - { id: recursion, name: "Try every triangle", time: "exponential", space: "O(n)" }

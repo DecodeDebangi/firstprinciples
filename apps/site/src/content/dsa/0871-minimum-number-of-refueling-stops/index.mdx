@@ -8,8 +8,6 @@ summary: "Find the fewest fuel stops needed to reach a target. Goes from a table
 insight: "Drive as far as the fuel allows, pushing every station passed into a max-heap. When the fuel runs out, count a stop at the biggest station passed: it extends the reach the most. Repeat until the target is reached or no station is left."
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: dp, name: "Reach table", time: "O(n²)", space: "O(n)" }
   - { id: heap, name: "Refuel in hindsight", time: "O(n log n)", space: "O(n)" }

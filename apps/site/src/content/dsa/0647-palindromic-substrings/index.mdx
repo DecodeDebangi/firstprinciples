@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Count how many substrings of a string are palindromes, counting the same text again if it appears at different positions. Goes from checking every substring, to expanding from each of the 2n − 1 centres and counting one palindrome per successful step outwards.
 insight: "Each palindrome has exactly one centre. Expanding from every centre visits every palindrome exactly once, one matching pair of ends at a time, so counting the successful steps counts them all."
 best: { time: "O(n²)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everySub, name: "Every substring", time: "O(n³)", space: "O(1)" }
   - { id: centres, name: "Expand centres", time: "O(n²)", space: "O(1)" }

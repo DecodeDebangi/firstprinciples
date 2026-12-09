@@ -8,7 +8,6 @@ summary: "Count the words of n vowels where each letter must be allowed to follo
 insight: "What may come next depends only on the last letter, so count words by their last letter: five numbers. Each new count is the sum of the counts for the letters that may come before it."
 reads: [state-machine-dp, one-dimensional-dp]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Count the words of n letters, all vowels, where each letter is allowed after the one before it: after a only e; after e, a or i; after i anything but i; after o, i or u; after u only a."
 tabs:
   - { id: build, name: "Build every word", time: "O(2ⁿ) or so", space: "O(n)" }

@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Delete every node of a linked list whose value appears in an array, and return the list. Goes from reading through the whole array for every node, to putting the array in a hash set first so each check is one lookup.
 insight: "Turn the array into a hash set, so 'should this node go?' is O(1). Then do the usual unlinking walk with a dummy node in front, in case the head goes too."
 best: { time: "O(n + m)", space: "O(m)" }
-view: focus
 tabs:
   - { id: scan, name: "Scan nums each time", time: "O(n · m)", space: "O(1)" }
   - { id: withSet, name: "Set of nums", time: "O(n + m)", space: "O(m)" }

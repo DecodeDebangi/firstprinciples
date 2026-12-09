@@ -7,7 +7,6 @@ added: 2026-11-12
 summary: For each position, multiply every other number, without using division. Goes from recomputing each product, to prefix and suffix tables, to a single output array and a running product.
 insight: "Each answer is the product of everything to its left times the product of everything to its right. Build both with running products."
 best: { time: "O(n)", space: "O(1) extra" }
-view: focus
 tabs:
   - { id: brute, name: "Every product", time: "O(n²)", space: "O(1) extra" }
   - { id: arrays, name: "Prefix + suffix", time: "O(n)", space: "O(n)" }

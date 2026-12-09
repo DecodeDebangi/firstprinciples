@@ -8,7 +8,6 @@ summary: "Pick the most numbers from a list such that, of any two picked, one di
 insight: "In a sorted set where every pair divides, each number divides the next, and a chain like that is enough, since dividing carries along the chain. So sort, find the longest chain ending at each number (looking at the smaller numbers that divide it), and follow the links back."
 reads: [lis-patterns, one-dimensional-dp]
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 brief: "From a list of distinct positive numbers, pick as many as you can so that for any two you picked, the bigger is a multiple of the smaller."
 tabs:
   - { id: bySize, name: "Subsets, biggest first", time: "O(2ⁿ · n²)", space: "O(n)" }

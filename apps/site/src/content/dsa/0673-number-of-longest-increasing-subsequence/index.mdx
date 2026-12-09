@@ -8,7 +8,6 @@ summary: "Count how many increasing subsequences have the greatest possible leng
 insight: "Besides the longest length ending at each index, keep how many runs reach it. A longer run replaces the count; an equally long one adds to it."
 reads: [one-dimensional-dp]
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 brief: "Given an array of numbers, return how many strictly increasing subsequences have the longest possible length. Different positions count as different subsequences."
 tabs:
   - { id: every, name: "Every subsequence", time: "O(2ⁿ · n)", space: "O(n)" }

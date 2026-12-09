@@ -8,8 +8,6 @@ summary: "Make k moves, each removing half of one pile, to leave as few stones a
 insight: "Halving the largest pile removes the most stones, and that's the best move whatever comes after. A max-heap keeps the largest pile on top: pop it, halve it, push it back."
 reads: [heaps, heap-greedy]
 best: { time: "O(n + k log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan each move", time: "O(k · n)", space: "O(1)" }
   - { id: heap, name: "A max-heap of piles", time: "O(n + k log n)", space: "O(n)" }

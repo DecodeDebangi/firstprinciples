@@ -8,7 +8,6 @@ summary: "Count the ways a string of digits can be read back as letters, where A
 insight: "The last letter used either the last digit or the last two. So the count for the first i digits is the count for i − 1 (if that digit isn't 0) plus the count for i − 2 (if those two digits make 10 to 26)."
 reads: [one-dimensional-dp, memoisation-vs-tabulation, recursion]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Letters were written as numbers (A = 1 … Z = 26) and the spaces were lost. In how many ways can the digits be read back?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }

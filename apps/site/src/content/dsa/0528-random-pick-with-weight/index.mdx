@@ -8,7 +8,6 @@ summary: "Pick an index at random, with each index's chance in proportion to its
 insight: "Lay the weights end to end: index i owns a stretch as long as w[i]. Draw a number in the total length and find whose stretch it falls in, by binary searching the running totals."
 reads: [prefix-sums, binary-search-invariants]
 best: { time: "O(log n) per pick", space: "O(n)" }
-view: focus
 brief: "Build a picker from the weights w. Each call to pickIndex returns index i with chance w[i] divided by the sum of all weights. The animation takes its random draws from the input."
 tabs:
   - { id: scan, name: "Walk the totals", time: "O(n) per pick", space: "O(n)" }

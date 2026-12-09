@@ -8,8 +8,6 @@ summary: "As a word is typed letter by letter, suggest the three alphabetically 
 insight: "Sorted, the products that start with a prefix sit in one block, beginning where the prefix would be inserted. Binary search finds that spot, and the answer is the next three items if they match."
 reads: [tries, trie-counts, binary-search-invariants]
 best: { time: "O(n log n + L · log n · L)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan products", time: "O(n log n + L · n · L)", space: "O(n)" }
   - { id: binary, name: "Binary search", time: "O(n log n + L · log n · L)", space: "O(n)" }

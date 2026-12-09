@@ -8,7 +8,6 @@ summary: "Find how much money guarantees a win at a guessing game where every wr
 insight: "Plan for the worst: a first guess k in the range l..r costs k + the dearer of the two sides it leaves. So cost(l, r) = min over k of k + max(cost(l, k − 1), cost(k + 1, r)), filled from short ranges up."
 reads: [interval-dp, recursion]
 best: { time: "O(n³)", space: "O(n²)" }
-view: focus
 brief: "A number from 1 to n is hidden. Each wrong guess k costs k coins, and you're told higher or lower. How much money guarantees a win, however unlucky you are?"
 tabs:
   - { id: recursion, name: "Try every first guess", time: "exponential", space: "O(n)" }

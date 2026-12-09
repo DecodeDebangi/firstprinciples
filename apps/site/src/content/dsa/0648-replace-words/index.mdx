@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Given a list of short roots, replace every word in a sentence that starts with a root by the shortest such root. Goes from testing every root against every word, to walking each word down a trie of the roots and stopping at the first end mark.
 insight: "Put the roots in a trie. Walking a word down it from the root, the first node marked as the end of a root is the shortest root the word starts with; if the path breaks first, no root fits."
 best: { time: "O(T)", space: "O(R · L)" }
-view: focus
 tabs:
   - { id: checkRoots, name: "Every root", time: "O(W · R · L)", space: "O(1)" }
   - { id: trie, name: "Trie of roots", time: "O(T)", space: "O(R · L)" }

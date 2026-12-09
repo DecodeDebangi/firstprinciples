@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find where a word first appears inside a text, or -1 if it doesn't. Goes from lining the word up under every start and comparing letter by letter, to a rolling hash that compares one number per window and updates it in O(1) as the window slides.
 insight: "Turn each window of the text into a number (a hash) that can be updated in O(1) when the window slides one place. Only windows whose number equals the word's need their letters checked."
 best: { time: "O(n + m)", space: "O(1)" }
-view: focus
 tabs:
   - { id: naive, name: "Every start", time: "O(n · m)", space: "O(1)" }
   - { id: rolling, name: "Rolling hash", time: "O(n + m)", space: "O(1)" }

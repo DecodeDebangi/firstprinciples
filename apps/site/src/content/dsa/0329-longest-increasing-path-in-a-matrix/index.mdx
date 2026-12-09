@@ -8,7 +8,6 @@ summary: "Find the length of the longest path in a grid that moves up, down, lef
 insight: "The longest increasing path starting at a cell depends only on that cell, and the bigger neighbours never lead back (numbers only rise), so there are no loops. Work each cell's answer out once, from its bigger neighbours' answers, and remember it."
 reads: [topological-sort, searching-grids]
 best: { time: "O(m × n)", space: "O(m × n)" }
-view: focus
 brief: "From any cell, step up, down, left or right to a strictly bigger number. Return the length of the longest such path."
 tabs:
   - { id: plain, name: "Plain DFS", time: "exponential", space: "O(m × n)" }

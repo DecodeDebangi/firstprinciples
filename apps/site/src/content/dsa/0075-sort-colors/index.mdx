@@ -7,7 +7,6 @@ added: 2026-11-13
 summary: Sort a list of 0s, 1s and 2s in place without a library sort. Goes from counting and rewriting in two passes to the one-pass Dutch national flag algorithm with three pointers.
 insight: "Three pointers split the list into 0s, unknowns and 2s. Each step takes one unknown and swaps it into its region."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: count, name: "Count, overwrite", time: "O(n)", space: "O(1)" }
   - { id: flag, name: "Three-way pass", time: "O(n)", space: "O(1)" }

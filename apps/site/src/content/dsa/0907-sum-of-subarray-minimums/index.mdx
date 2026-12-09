@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Add up the minimum of every subarray of a list. Goes from visiting every subarray with a running minimum to counting, for each value, how many subarrays it is the minimum of, using two monotonic stack passes.
 insight: "Count each value's share instead: it's the minimum of every subarray that starts after its nearest smaller value on the left and ends before its nearest smaller value on the right."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: pairs, name: "Every subarray", time: "O(n²)", space: "O(1)" }
   - { id: share, name: "Each value's share", time: "O(n)", space: "O(n)" }

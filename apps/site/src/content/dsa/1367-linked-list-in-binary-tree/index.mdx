@@ -8,8 +8,6 @@ summary: Decide whether a linked list's values appear, in order, along some down
 insight: "Treat every tree node as a possible start. From a start, walk down the tree and along the list together, trying both children at each step, and stop as soon as a value differs."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n · m)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: paths, name: "Every path", time: "O(n · h · m)", space: "O(n · h)" }
   - { id: tryEach, name: "Match from each node", time: "O(n · m)", space: "O(h)" }

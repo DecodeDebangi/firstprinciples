@@ -8,8 +8,6 @@ summary: Find the lowest node in a binary search tree that has two given nodes b
 insight: "While both values are smaller than a node, go left; while both are bigger, go right. The first node between them is the answer."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: onePass, name: "General search", time: "O(n)", space: "O(h)" }
   - { id: splitRec, name: "Split, recursive", time: "O(h)", space: "O(h)" }

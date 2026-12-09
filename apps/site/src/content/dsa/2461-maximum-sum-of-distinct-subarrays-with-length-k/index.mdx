@@ -8,7 +8,6 @@ summary: "Find the biggest sum of k consecutive numbers that are all different. 
 insight: "Slide a window of k with a running sum and a count per value. The window is all different exactly when the map has k keys."
 reads: [hashing-patterns, prefix-sums]
 best: { time: "O(n)", space: "O(k)" }
-view: focus
 brief: "Among all runs of k consecutive numbers with no repeats, return the biggest sum, or 0 if there are none."
 tabs:
   - { id: brute, name: "Every window", time: "O(n·k)", space: "O(k)" }

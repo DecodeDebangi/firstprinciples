@@ -8,7 +8,6 @@ summary: "Turn every group of O's that is completely surrounded by X's into X's.
 insight: "Only O's connected to an O on the border survive. Mark those from the border, flip every other O to X, then unmark."
 reads: [graphs, searching-grids]
 best: { time: "O(rows × cols)", space: "O(rows × cols)" }
-view: focus
 brief: "A board of X's and O's. Any group of O's (joined up, down, left or right) that doesn't touch the edge of the board is captured: change it to X's in place."
 tabs:
   - { id: each, name: "Search from every O", time: "O((rows × cols)²)", space: "O(rows × cols)" }

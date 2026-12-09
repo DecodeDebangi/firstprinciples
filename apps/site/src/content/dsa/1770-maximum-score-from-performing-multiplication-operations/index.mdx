@@ -8,7 +8,6 @@ summary: "Use each multiplier in turn on a number taken from either end of an ar
 insight: "After i turns, if left of them took from the left, the remaining ends are fixed. So (i, left) is the whole state: an m × m table."
 reads: [one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(m²)", space: "O(m²)" }
-view: focus
 brief: "For each multiplier in order, remove a number from the start or the end of nums and add number × multiplier to your score. Return the largest possible score."
 tabs:
   - { id: recursion, name: "Try both ends", time: "O(2^m)", space: "O(m)" }

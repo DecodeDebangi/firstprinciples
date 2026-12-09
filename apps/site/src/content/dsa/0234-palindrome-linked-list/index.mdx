@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Decide whether the values in a linked list read the same forwards and backwards. Goes from walking to each node's mirror from the head, to copying the values into an array, to finding the middle and reversing the second half so it can be read backwards.
 insight: "Find the middle with a slow and a fast pointer, reverse the second half in place, then walk the first half and the reversed second half together, comparing values."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: mirror, name: "Walk to mirrors", time: "O(n²)", space: "O(1)" }
   - { id: array, name: "Array + pointers", time: "O(n)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "Find the longest substring in which each of a, e, i, o and u appears a
 insight: "Track which vowels have appeared an odd number of times as five bits. Two positions with the same mask enclose a stretch where every vowel is even, so remember where each mask first appears."
 reads: [prefix-sums, bit-tricks, how-hash-maps-work]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Return the length of the longest substring of s in which each vowel (a, e, i, o, u) appears an even number of times (zero counts as even)."
 tabs:
   - { id: allSubstrings, name: "Every substring", time: "O(n²)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Find the most envelopes that can be nested one inside the next, where 
 insight: "Sort by width, and on equal widths put the taller first. Then widths take care of themselves, and the answer is the longest strictly increasing subsequence of the heights."
 reads: [lis-patterns, binary-search-invariants]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "Each envelope has a width and a height. One fits inside another only if it's narrower and shorter. How many can you nest, one inside the next?"
 tabs:
   - { id: table, name: "Sort + chain table", time: "O(n²)", space: "O(n)" }

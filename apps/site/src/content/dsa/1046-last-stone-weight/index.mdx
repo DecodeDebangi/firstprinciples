@@ -7,7 +7,6 @@ added: 2026-11-13
 summary: Keep smashing the two heaviest stones together and report what's left. Goes from re-sorting the pile every round to a max-heap that always knows the heaviest stone.
 insight: "A max-heap always hands you the heaviest stone, so each round's two heaviest come out in O(log n) instead of a full re-sort."
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: sort, name: "Re-sort every round", time: "O(n² log n)", space: "O(1) extra" }
   - { id: heap, name: "Max-heap", time: "O(n log n)", space: "O(n)" }

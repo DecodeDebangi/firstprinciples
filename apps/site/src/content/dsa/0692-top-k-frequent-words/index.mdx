@@ -8,8 +8,6 @@ summary: "Return the k most frequent words, ties broken alphabetically. Goes fro
 insight: "Keep a min-heap of at most k words, ordered so the weakest kept word is on top. Each new word goes in, and if that makes k + 1, the weakest leaves. The heap never grows past k + 1, so each step is O(log k)."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n + m log k)", space: "O(m)" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "Sort every word", time: "O(n + m log m)", space: "O(m)" }
   - { id: heap, name: "Heap of k", time: "O(n + m log k)", space: "O(m)" }

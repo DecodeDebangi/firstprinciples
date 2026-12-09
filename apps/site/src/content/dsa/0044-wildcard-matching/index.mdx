@@ -8,7 +8,6 @@ summary: "Decide whether a pattern with ? (any one letter) and * (any run of let
 insight: "A * either takes nothing (move on in the pattern) or takes one more letter (move on in the string, stay on the *). A table over (position in s, position in the pattern) answers each case once."
 reads: [dp-on-a-grid, recursion]
 best: { time: "O(n · m)", space: "O(n · m)" }
-view: focus
 brief: "In the pattern, ? matches any single letter and * matches any sequence of letters, including none. Return true if the pattern matches all of s."
 tabs:
   - { id: recursion, name: "Recursion", time: "O(2^(n+m))", space: "O(n + m)" }

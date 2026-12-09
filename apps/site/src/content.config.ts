@@ -28,22 +28,18 @@ const dsa = defineCollection({
     best: z.object({ time: z.string(), space: z.string() }),
     /** Reads to show under "New to this?", most useful first (concept ids, e.g. balanced-trees). Without it, the page picks a few from the problem's topics. */
     reads: z.array(z.string()).optional(),
-    /** Clean Instagram reel URL for this problem (no ?share-tracking query). */
-    /** Study mode (pilot): lesson path beside the article, and predict-first players. */
-    study: z.boolean().optional(),
-    /** Animation-first layout (pilot, `view: focus`): roadmap rail, approach tabs, quiz, and the write-up folded into "Notes". */
-    view: z.literal("focus").optional(),
-    /** Focus layout: the problem in one or two short sentences. Defaults to the summary's first sentence. */
+    /** The problem in one or two short sentences. Defaults to the summary's first sentence. */
     brief: z.string().optional(),
     /** Focus layout: one tab per approach, in order (id as in steps.ts). */
     tabs: z.array(z.object({ id: z.string(), name: z.string(), time: z.string(), space: z.string() })).optional(),
+    /** Clean Instagram reel URL for this problem (no ?share-tracking query). */
     reel: z.url().regex(/^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/, "Use the clean form https://www.instagram.com/reel/<id>/ with no query string").optional(),
   }),
 });
 
 /**
  * Concept articles (theory): src/content/concepts/<order>-<slug>/index.mdx → /concepts/<slug>
- * Each one belongs to a roadmap topic and is listed on that topic's page under "Read first".
+ * Each one belongs to a roadmap topic and is shown as a lesson in that topic (see ReadLesson.astro).
  */
 const topicNames = allTopics.map((t) => t.name) as [string, ...string[]];
 const concepts = defineCollection({

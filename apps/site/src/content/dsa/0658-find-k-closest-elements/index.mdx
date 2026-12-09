@@ -8,7 +8,6 @@ summary: "Return the k numbers in a sorted array closest to x, in order. Goes fr
 insight: "The answer is k neighbours in the sorted array. Binary search the window's start: compare the gap at its left end with the gap just past its right end."
 reads: [binary-search-invariants, heaps]
 best: { time: "O(log(n - k) + k)", space: "O(1)" }
-view: focus
 brief: "arr is sorted. Return the k numbers closest to x, in increasing order. Ties in distance go to the smaller number."
 tabs:
   - { id: heap, name: "Heap of k", time: "O(n log k)", space: "O(k)" }

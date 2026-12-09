@@ -8,7 +8,6 @@ summary: "Count pairs where an earlier number is more than double a later one. G
 insight: "Split the array in half. Pairs inside each half are counted by recursion; for pairs across, sort both halves first and one pointer walks the right half once."
 reads: [sorting-as-a-tool, recursion]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "Count the pairs i < j where nums[i] is more than twice nums[j]."
 tabs:
   - { id: brute, name: "Every pair", time: "O(n²)", space: "O(1)" }

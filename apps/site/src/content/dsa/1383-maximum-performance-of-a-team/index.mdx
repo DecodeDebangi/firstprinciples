@@ -8,7 +8,6 @@ summary: "Pick at most k engineers to maximise total speed times the team's lowe
 insight: "Fix who has the lowest efficiency by going through engineers from most to least efficient; then you just want the fastest k so far, which a min-heap of speeds keeps."
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "Each engineer has a speed and an efficiency. A team of at most k scores (sum of speeds) × (lowest efficiency in the team). Return the best score, mod 10⁹ + 7."
 tabs:
   - { id: resort, name: "Re-sort each time", time: "O(n² log n)", space: "O(n)" }

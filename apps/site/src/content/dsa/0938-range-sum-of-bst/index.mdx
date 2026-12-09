@@ -8,8 +8,6 @@ summary: "Add up every value in a binary search tree that falls between two boun
 insight: "A node below the range has only smaller values on its left, so skip that side; a node above it can skip its right. Only paths that touch the range are walked."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h + m)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: all, name: "Visit every node", time: "O(n)", space: "O(h)" }
   - { id: prune, name: "Skip subtrees", time: "O(h + m)", space: "O(h)" }

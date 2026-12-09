@@ -8,7 +8,6 @@ summary: "Find the fewest turns a printer needs to print a word, when each turn 
 insight: "The first letter's stroke either covers only it, or reaches on to a later copy of the same letter, which then comes free. So turns(i, j) = min of 1 + turns(i + 1, j) and, for each k with s[k] = s[i], turns(i + 1, k − 1) + turns(k, j)."
 reads: [interval-dp, recursion]
 best: { time: "O(n³)", space: "O(n²)" }
-view: focus
 brief: "Each turn, a printer prints one letter over any stretch of the paper, covering what was there. What's the fewest turns to print the word s?"
 tabs:
   - { id: recursion, name: "Recursion", time: "exponential", space: "O(n)" }

@@ -8,8 +8,6 @@ summary: "Count pairs of words where the earlier one is both the start and the e
 insight: "Pair each word's k-th letter from the start with its k-th from the end. A word u both starts and ends w exactly when u's letter pairs are the first pairs of w's, so a trie of these pairs, counting words that end at each node, finds every match in one walk."
 reads: [tries, trie-counts]
 best: { time: "O(total letters)", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Every earlier word", time: "O(n² · L)", space: "O(1) extra" }
   - { id: trie, name: "Trie of pairs", time: "O(total letters)", space: "O(total letters)" }

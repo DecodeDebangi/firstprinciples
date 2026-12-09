@@ -7,7 +7,6 @@ added: 2026-11-25
 summary: Keep exactly one copy of each letter in a string, in order, so the result comes first in alphabetical order. Goes from picking the smallest safe letter one at a time to a monotonic stack that pops a bigger letter only when it appears again later.
 insight: "Read left to right with a stack of kept letters. A smaller letter pops a bigger one before it, but only if that bigger letter comes again later; otherwise it has to stay."
 best: { time: "O(n)", space: "O(k)" }
-view: focus
 tabs:
   - { id: pick, name: "Pick safe letters", time: "O(k² · n)", space: "O(n)" }
   - { id: stack, name: "Monotonic stack", time: "O(n)", space: "O(k)" }

@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the fewest single-letter edits - insert, delete or replace - that turn one word into another. Goes from plain recursion that tries all three edits at every mismatch, to a table where each cell is the answer for the first few letters of each word.
 insight: "Look at the last letters of the two beginnings. If they match, no edit is needed for them. If not, the last edit was a replace, a delete or an insert, each leading to a smaller cell: take the cheapest and add one."
 best: { time: "O(m · n)", space: "O(min(m, n))" }
-view: focus
 tabs:
   - { id: recursion, name: "Plain recursion", time: "O(3^(m+n))", space: "O(m + n)" }
   - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }

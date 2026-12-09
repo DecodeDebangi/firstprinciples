@@ -8,7 +8,6 @@ summary: "k times, multiply the smallest number (leftmost on ties) by a multipli
 insight: "A min-heap keeps the next number to multiply on top. Store each value with its index, so the result can be written back and ties go to the smaller index."
 reads: [heaps, heap-greedy]
 best: { time: "O(n + k log n)", space: "O(n)" }
-view: focus
 brief: "Do k operations: each time, multiply the smallest value in nums by multiplier (the first one if several tie). Return the final array."
 tabs:
   - { id: scan, name: "Scan each time", time: "O(k·n)", space: "O(1)" }

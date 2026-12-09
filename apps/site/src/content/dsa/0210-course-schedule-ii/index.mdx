@@ -8,7 +8,6 @@ summary: "Given courses and their prerequisites, return an order to take them al
 insight: "Keep taking a course that has nothing left to wait for. Counting each course's unfinished prerequisites, and lowering the counts as courses are taken, finds the next ready course without rescanning."
 reads: [topological-sort, graphs]
 best: { time: "O(V + E)", space: "O(V + E)" }
-view: focus
 brief: "There are n courses, and each pair (a, b) says course b must come before course a. Return an order that takes every course, or an empty list if the prerequisites go round in a loop."
 tabs:
   - { id: scan, name: "Rescan", time: "O(V × (V + E))", space: "O(V + E)" }

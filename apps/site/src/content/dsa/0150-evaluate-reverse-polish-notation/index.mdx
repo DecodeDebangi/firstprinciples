@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Work out the value of an arithmetic expression written in postfix, where each operator comes after its two numbers. Goes from repeatedly finding and collapsing the first operator, to one pass with a stack - push numbers, and let each operator combine the top two.
 insight: "In postfix, an operator always applies to the two most recent values not yet used, which is exactly the top of a stack. Push numbers; on an operator, pop two, combine, push the result."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: collapse, name: "Collapse, repeat", time: "O(n²)", space: "O(1)" }
   - { id: stack, name: "Stack", time: "O(n)", space: "O(n)" }

@@ -8,7 +8,6 @@ summary: "Make two words equal by deleting letters, where each deletion costs th
 insight: "The same table as counting deletions, but each deletion costs the letter's code: dp[i][j] = dp[i − 1][j − 1] on a match, else the smaller of dp[i − 1][j] + code(a's letter) and dp[i][j − 1] + code(b's letter)."
 reads: [dp-on-two-strings, dp-on-a-grid]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "Delete letters from either word until both read the same. Each deletion costs the letter's ASCII code (a = 97 … z = 122). What's the cheapest total?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

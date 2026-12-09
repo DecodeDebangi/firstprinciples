@@ -8,7 +8,6 @@ summary: "n + 1 numbers from 1 to n, one value repeated: find it without changin
 insight: "Treat each value as a link to that position. The repeated value has two links pointing at it, so it's where the path from 0 enters a cycle."
 reads: [binary-search-on-answers, fast-and-slow-pointers]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "nums holds n + 1 numbers, each from 1 to n, and exactly one value repeats (maybe several times). Return it without changing nums, using O(1) extra space."
 tabs:
   - { id: set, name: "Seen set", time: "O(n)", space: "O(n)" }

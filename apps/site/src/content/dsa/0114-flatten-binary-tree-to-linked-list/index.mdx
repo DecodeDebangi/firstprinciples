@@ -8,8 +8,6 @@ summary: "Rearrange a binary tree in place into a chain that follows pre-order, 
 insight: "A node's left subtree comes before its right subtree in pre-order, and the left subtree ends at its rightmost node. Hang the right subtree there, move the left subtree to the right, and continue down."
 reads: [trees-from-scratch, tree-recursion, tree-traversals]
 best: { time: "O(n)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: list, name: "Pre-order, relink", time: "O(n)", space: "O(n)" }
   - { id: inPlace, name: "Splice in place", time: "O(n)", space: "O(1)" }

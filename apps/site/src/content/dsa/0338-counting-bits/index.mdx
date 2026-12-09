@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: For every number from 0 to n, count how many 1 bits it has. Goes from counting each number's bits on its own, to building each answer from a smaller number's - i has the same bits as i >> 1, plus its last bit.
 insight: "Dropping the last bit of i gives i >> 1, a smaller number whose count is already known. So ans[i] = ans[i >> 1] + (i & 1): one step per number."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: eachAlone, name: "Each alone", time: "O(n log n)", space: "O(1)" }
   - { id: fromHalf, name: "Reuse i >> 1", time: "O(n)", space: "O(1)" }

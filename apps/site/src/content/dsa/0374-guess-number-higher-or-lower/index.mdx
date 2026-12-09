@@ -8,7 +8,6 @@ summary: "Find a hidden number from 1 to n using a guess function that says high
 insight: "Every answer of 'higher' or 'lower' rules out one side. Guess the middle, and each answer halves what's left."
 reads: [binary-search-invariants]
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 brief: "A number from 1 to n is hidden. guess(g) returns −1 if g is too high, 1 if too low and 0 if right. Return the hidden number."
 tabs:
   - { id: linear, name: "One by one", time: "O(n)", space: "O(1)" }

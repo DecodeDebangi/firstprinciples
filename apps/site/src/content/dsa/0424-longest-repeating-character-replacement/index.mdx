@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Change at most k letters of a string to make the longest possible run of one repeated letter, and return its length. Goes from extending from every start, to one window whose cost - its length minus the count of its most common letter - must stay within k.
 insight: "The cheapest way to make a window one letter is to keep its most common letter and change the others, so it needs length − (most common count) changes. Grow the window, and shrink it whenever that goes over k."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: everyStart, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: window, name: "One window", time: "O(n)", space: "O(1)" }

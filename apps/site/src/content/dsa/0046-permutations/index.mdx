@@ -7,7 +7,6 @@ added: 2026-11-13
 summary: List every ordering of a set of distinct numbers. Goes from inserting each new number into every gap to backtracking, filling one position at a time and undoing each choice.
 insight: "Fill the positions one at a time: try each unused number, go deeper, then take it back and try the next one."
 best: { time: "O(n · n!)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: insert, name: "Insert into gaps", time: "O(n · n!)", space: "O(n · n!)" }
   - { id: backtrack, name: "Used list", time: "O(n · n!)", space: "O(n) extra" }

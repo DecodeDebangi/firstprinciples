@@ -8,7 +8,6 @@ summary: "Use every plane ticket exactly once, starting from JFK, and of all the
 insight: "Fly smallest-first without undoing anything, and write an airport down only when it has no tickets left. That writes the route backwards; reversed, it uses every ticket and is the smallest."
 reads: [graphs]
 best: { time: "O(E log E)", space: "O(E)" }
-view: focus
 brief: "A pile of one-way tickets between airports. Starting at JFK, use every ticket exactly once. If several routes work, return the one that comes first alphabetically."
 tabs:
   - { id: backtrack, name: "Backtracking", time: "exponential", space: "O(E)" }

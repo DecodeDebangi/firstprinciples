@@ -8,7 +8,6 @@ summary: "A car drives one way and picks up trips of people between stops: can i
 insight: "Only pick-ups and drop-offs change the load. Sort by pick-up and keep the riders in a min-heap by drop-off, or just write +people and −people at the two ends and add them up."
 reads: [heaps, heaps-in-practice, prefix-sums]
 best: { time: "O(n + L)", space: "O(L)" }
-view: focus
 brief: "A car drives in one direction. Each trip is (people, from, to): they get on at km from and off at km to. With this many seats, can it take every trip?"
 tabs:
   - { id: count, name: "Count every km", time: "O(n · L)", space: "O(L)" }

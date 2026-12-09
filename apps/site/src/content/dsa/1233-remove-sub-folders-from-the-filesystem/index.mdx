@@ -8,8 +8,6 @@ summary: "Keep only the folders that aren't inside another listed folder. Goes f
 insight: "Build a trie where each node is a whole folder name. A walk from the root that stops at the first listed folder on every path keeps exactly the top-level folders, and never looks inside them."
 reads: [tries]
 best: { time: "O(total length)", space: "O(total length)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n² · L)", space: "O(1) extra" }
   - { id: trie, name: "Trie of folders", time: "O(total length)", space: "O(total length)" }

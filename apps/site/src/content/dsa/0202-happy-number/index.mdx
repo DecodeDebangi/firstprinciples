@@ -8,7 +8,6 @@ summary: "Keep replacing a number with the sum of the squares of its digits; it'
 insight: "The numbers form a chain that either reaches 1 or loops. Spotting the loop is cycle detection: a set of seen numbers, or a fast pointer catching a slow one."
 reads: [fast-and-slow-pointers, how-hash-maps-work]
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 brief: "Replace n with the sum of the squares of its digits, again and again. Return true if this reaches 1, and false if it loops forever without reaching 1."
 tabs:
   - { id: set, name: "Seen set", time: "O(log n)", space: "O(log n)" }

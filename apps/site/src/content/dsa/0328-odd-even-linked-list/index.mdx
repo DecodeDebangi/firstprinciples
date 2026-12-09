@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Rearrange a linked list so the nodes at odd positions come first, followed by the nodes at even positions, each group in its original order. Goes from collecting the values into two lists and writing them back, to building an odd chain and an even chain in place and joining them.
 insight: "Walk the list once, keeping two chains: every other node joins the odd chain, the rest join the even chain. At the end, point the last odd node at the first even one."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: arrays, name: "Collect values", time: "O(n)", space: "O(n)" }
   - { id: chains, name: "Two chains", time: "O(n)", space: "O(1)" }

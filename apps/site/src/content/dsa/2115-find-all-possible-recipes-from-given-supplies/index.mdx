@@ -8,7 +8,6 @@ summary: "Given recipes, the ingredients each needs and the supplies you start w
 insight: "Treat it like course prerequisites: each recipe waits for its ingredients. Count what each recipe still lacks, and use up items from a queue that starts with the supplies; a recipe whose count reaches zero is made and joins the queue as an ingredient."
 reads: [topological-sort, graphs]
 best: { time: "O(R + I + S)", space: "O(R + I + S)" }
-view: focus
 brief: "A recipe can be made once you have all its ingredients, and made recipes can go into others. Return every recipe you can make."
 tabs:
   - { id: rounds, name: "Pass until stuck", time: "O(R × (R + I))", space: "O(R + I + S)" }

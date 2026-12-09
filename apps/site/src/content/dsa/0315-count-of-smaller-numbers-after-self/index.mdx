@@ -8,8 +8,6 @@ summary: "For each number, count how many later numbers are smaller. Goes from c
 insight: "Walking from the right, 'smaller numbers after me' becomes 'smaller numbers already seen'. Number the values by size, and keep how many of each have been seen in a Fenwick tree, so that count is a prefix total in O(log n)."
 reads: [range-query-trees]
 best: { time: "O(n log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: brute, name: "Every later number", time: "O(n²)", space: "O(1)" }
   - { id: fenwick, name: "Fenwick tree", time: "O(n log n)", space: "O(n)" }

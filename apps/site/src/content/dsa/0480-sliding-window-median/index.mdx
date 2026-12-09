@@ -8,8 +8,6 @@ summary: "Report the median of every window of k consecutive numbers. Goes from 
 insight: "Split the window into a low half in a max-heap and a high half in a min-heap; the median sits on their tops. A leaving value may be deep inside a heap, so count it as gone and pop it only when it reaches a top, balancing the halves by live values."
 reads: [heaps-in-practice, lazy-deletion]
 best: { time: "O(n log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "Sort every window", time: "O(n · k log k)", space: "O(k)" }
   - { id: heaps, name: "Two lazy heaps", time: "O(n log n)", space: "O(n)" }

@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: List every distinct way to pick numbers that add up to a target, using each number at most once, when the list may repeat values. Goes from searching every pick and dropping repeated answers to sorting and skipping equal numbers at the same depth, so no answer is ever built twice.
 insight: "Sort, then in each call's loop try only the first of a run of equal numbers: a second equal number would start exactly the same branches."
 best: { time: "O(n · 2ⁿ)", space: "O(n) extra" }
-view: focus
 tabs:
   - { id: dedupe, name: "Drop repeats", time: "O(n · 2ⁿ)", space: "O(n · 2ⁿ)" }
   - { id: skip, name: "Skip equal at depth", time: "O(n · 2ⁿ)", space: "O(n) extra" }

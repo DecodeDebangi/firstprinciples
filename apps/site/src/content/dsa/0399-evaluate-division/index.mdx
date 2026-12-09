@@ -8,7 +8,6 @@ summary: "Given equations like x / y = 2, answer questions like x / z. Goes from
 insight: "Treat each equation as an arrow worth ×k one way and ×1/k the other. A question is the product along a path; storing every variable's ratio to one shared root answers it in two lookups."
 reads: [graphs, union-find]
 best: { time: "O((E + Q) · α(V))", space: "O(V)" }
-view: focus
 brief: "Equations like x / y = 2 and y / z = 4. Using only them, what is x / z, z / x, and so on? Answer -1 when it can't be worked out."
 tabs:
   - { id: search, name: "Search per query", time: "O(Q · (V + E))", space: "O(V + E)" }

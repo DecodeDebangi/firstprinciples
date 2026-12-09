@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Decide whether one string can be turned into another by consistently swapping characters - every copy of a character must become the same character, and no two different characters may become the same one. Goes from comparing every pair of positions, to one pass with a map in each direction.
 insight: "Pair the strings up position by position. Each character of s must always meet the same character of t, and each character of t the same character of s. A map for each direction catches a broken pairing the moment it happens."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
   - { id: twoMaps, name: "Two maps", time: "O(n)", space: "O(1)" }

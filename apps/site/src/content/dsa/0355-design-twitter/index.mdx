@@ -8,8 +8,6 @@ summary: "Design a tiny social network: post, follow, unfollow, and show the 10 
 insight: "Each user's tweets are already in time order, so a feed is a merge of a few sorted lists, newest first. A max-heap of each followed user's newest tweet gives the next one in the feed, and popping it brings in that user's next newest. Stop after 10."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(F + 10 log F) per feed", space: "O(users + tweets)" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "Gather and sort", time: "O(T log T) per feed", space: "O(T)" }
   - { id: heap, name: "Heap merge", time: "O(F + 10 log F) per feed", space: "O(F)" }

@@ -8,8 +8,6 @@ summary: "List every path from the root down to a leaf, written like 5->3->1. Go
 insight: "Keep one list for the current path: push a node on the way down, write the path out at a leaf, and pop the node on the way back up."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n · h)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: copy, name: "New string down", time: "O(n · h)", space: "O(n · h)" }
   - { id: shared, name: "Shared path", time: "O(n + L · h)", space: "O(h)" }

@@ -8,8 +8,6 @@ summary: Decide whether some path from the root down to a leaf has values that a
 insight: "Pass down how much is still needed. Each node subtracts its own value; a leaf left needing exactly 0 ends a matching path."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: allPaths, name: "List every path", time: "O(n · h)", space: "O(n · h)" }
   - { id: carry, name: "Pass remainder down", time: "O(n)", space: "O(h)" }

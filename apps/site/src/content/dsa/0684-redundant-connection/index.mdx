@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: A tree had one extra edge added, which created a loop. Given the edges in order, find the one to remove - the last edge that joins two nodes already connected. Goes from searching the graph before adding each edge, to union-find, where a failed union is the answer.
 insight: "Add the edges in order. The edge that closes the loop is the first one whose two ends are already connected, and union-find spots that in almost O(1): both ends have the same root."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: search, name: "Search each edge", time: "O(n²)", space: "O(n)" }
   - { id: unionFind, name: "Union-find", time: "O(n)", space: "O(n)" }

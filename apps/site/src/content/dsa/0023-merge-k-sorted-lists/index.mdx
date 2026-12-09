@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Merge k sorted linked lists into one sorted list. Goes from merging them in one at a time, which rescans the growing result over and over, to a min-heap holding only the k current heads.
 insight: "The next node of the output is always the smallest of the k heads. A min-heap of heads gives it in O(log k)."
 best: { time: "O(n log k)", space: "O(k)" }
-view: focus
 tabs:
   - { id: oneByOne, name: "Merge one at a time", time: "O(k · n)", space: "O(1) extra" }
   - { id: heap, name: "Min-heap of heads", time: "O(n log k)", space: "O(k)" }

@@ -8,7 +8,6 @@ summary: "A lock has wheels of digits 0 to 9 and starts at all zeros. Each move 
 insight: "Each combination is a node and each single turn is an edge, so the fewest moves is a shortest path: breadth-first search, skipping the dead ends. Searching from the target too, and growing the smaller side, meets in the middle after visiting far fewer combinations."
 reads: [bfs-over-states, graphs]
 best: { time: "O(10ʷ × w)", space: "O(10ʷ)" }
-view: focus
 brief: "Turn one wheel one step at a time, never landing on a dead end, to get from 0000 to the target. Return the fewest turns, or -1."
 tabs:
   - { id: bfs, name: "BFS from the start", time: "O(10ʷ × w)", space: "O(10ʷ)" }

@@ -7,7 +7,6 @@ added: 2026-11-19
 summary: Remove every copy of a value from an array in place, and report how many values are left. Goes from copying the keepers to a second list, to a read pointer and a write pointer, to covering each unwanted value with the last one.
 insight: "Read every value with one index and write the keepers with a second one, which never passes the first. Or, since the order doesn't matter, cover each unwanted value with the last value and shrink the array."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: copyBack, name: "Copy out and back", time: "O(n)", space: "O(n)" }
   - { id: readWrite, name: "Read and write", time: "O(n)", space: "O(1)" }

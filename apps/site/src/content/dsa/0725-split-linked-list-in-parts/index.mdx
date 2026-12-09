@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Cut a linked list into k consecutive parts whose lengths differ by at most one, longer parts first, some possibly empty. Goes from copying node references into an array and cutting at the boundaries, to counting the list and cutting it in place as you walk.
 insight: "Count the list first. Then every part gets floor(n / k) nodes and the first n % k parts get one extra, so walk the list cutting after each part's last node."
 best: { time: "O(n + k)", space: "O(1)" }
-view: focus
 tabs:
   - { id: withArray, name: "Collect, then cut", time: "O(n + k)", space: "O(n)" }
   - { id: countAndCut, name: "Cut while walking", time: "O(n + k)", space: "O(1)" }

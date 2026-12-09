@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Rain falls on a grid of heights, with the Pacific on the top and left edges and the Atlantic on the bottom and right. Water flows to neighbours that are no higher. Find every cell whose water can reach both oceans. Goes from following the water from every cell, to two searches that walk uphill from each ocean.
 insight: "Many cells share the same few destinations. Search backwards from each ocean - uphill, onto neighbours at least as high - and you find every cell that drains into it in one pass. Keep the cells both searches reach."
 best: { time: "O(m · n)", space: "O(m · n)" }
-view: focus
 brief: "Water flows to a neighbour that is no higher. Return every cell whose water can reach both the Pacific (top and left edges) and the Atlantic (bottom and right)."
 tabs:
   - { id: everyCell, name: "From every cell", time: "O((m · n)²)", space: "O(m · n)" }

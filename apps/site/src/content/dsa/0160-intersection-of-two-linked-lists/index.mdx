@@ -7,7 +7,6 @@ added: 2026-11-14
 summary: Find the node where two linked lists join and share the rest of their nodes. Goes from comparing every pair of nodes, to remembering A's nodes in a set, to two pointers that swap lists so they arrive together.
 insight: "Let each pointer walk its own list and then the other one. Both travel the same total distance, so they reach the shared node at the same moment."
 best: { time: "O(m + n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: brute, name: "Every pair", time: "O(m · n)", space: "O(1)" }
   - { id: hashSet, name: "Hash set", time: "O(m + n)", space: "O(m)" }

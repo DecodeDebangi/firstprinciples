@@ -8,7 +8,6 @@ summary: "Find the length of the longest palindrome you can get from a string by
 insight: "Look at the two ends: if they match, they wrap the best palindrome inside; if not, one end is left out. Fill the answers for short ranges first."
 reads: [interval-dp, one-dimensional-dp]
 best: { time: "O(n²)", space: "O(n²)" }
-view: focus
 brief: "Delete any letters you like from s, keeping the rest in order. Return the length of the longest result that reads the same forwards and backwards."
 tabs:
   - { id: recursion, name: "Recursion", time: "O(2ⁿ)", space: "O(n)" }

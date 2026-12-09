@@ -8,7 +8,6 @@ summary: "Find where a target's run of copies starts and ends in a sorted list. 
 insight: "On a match, don't stop: remember it and keep halving toward the edge you want. One search leans left, the other right."
 reads: [binary-search-invariants]
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 brief: "nums is sorted, smallest first. Return the first and last positions of target, or [-1, -1] if it's not there."
 tabs:
   - { id: scan, name: "Scan", time: "O(n)", space: "O(1)" }

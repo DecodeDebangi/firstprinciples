@@ -8,8 +8,6 @@ summary: "List the numbers 1 to n in dictionary order, as if they were words. Go
 insight: "Dictionary order is a pre-order walk of a trie of digits, where x's children are 10x to 10x + 9. The walk needs no tree: multiply by 10 to go down, add 1 to go to the next sibling, divide by 10 to back up."
 reads: [tries, tree-traversals]
 best: { time: "O(n)", space: "O(1) extra" }
-study: true
-view: focus
 tabs:
   - { id: sort, name: "Sort as text", time: "O(n log n · D)", space: "O(n · D)" }
   - { id: walk, name: "Walk the digit trie", time: "O(n)", space: "O(1) extra" }

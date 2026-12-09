@@ -8,8 +8,6 @@ summary: "Count how many differently shaped binary search trees hold the values 
 insight: "With root r, the r − 1 smaller values form the left subtree and the n − r bigger ones the right, independently, so their counts multiply. The count only depends on how many values there are, so compute it for each size once, smallest first."
 reads: [trees-from-scratch, binary-search-trees, memoisation-vs-tabulation]
 best: { time: "O(n²)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: recursive, name: "Every root, recursive", time: "O(3ⁿ) about", space: "O(n)" }
   - { id: table, name: "Table by size", time: "O(n²)", space: "O(n)" }

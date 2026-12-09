@@ -8,7 +8,6 @@ summary: "Design a fixed-size cache that evicts the least frequently used key, b
 insight: "Group keys into one doubly linked list per use count, most recent first, and track the smallest count. The key to evict is always the back of that list."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(1) per call", space: "O(capacity)" }
-view: focus
 brief: "Build get(key) and put(key, value). When full, evict the key used the fewest times; among ties, the one used longest ago."
 tabs:
   - { id: scan, name: "Scan for least used", time: "O(capacity) per put", space: "O(capacity)" }

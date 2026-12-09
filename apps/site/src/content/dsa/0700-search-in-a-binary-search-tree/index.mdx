@@ -8,8 +8,6 @@ summary: Find the node holding a value in a binary search tree, or return none. 
 insight: "Smaller values are always on the left and bigger ones on the right, so one comparison per level picks the only side the value can be on."
 reads: [trees-from-scratch, binary-search-trees]
 best: { time: "O(h)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: every, name: "Check every node", time: "O(n)", space: "O(h)" }
   - { id: follow, name: "Follow the order", time: "O(h)", space: "O(1)" }

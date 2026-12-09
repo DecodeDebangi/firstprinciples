@@ -7,7 +7,6 @@ added: 2026-11-19
 summary: An array of n values, each between 1 and n, has some values repeated and so some missing. List the missing ones. Goes from scanning the array for each value, to a set of the values seen, to marking positions in the array itself with a minus sign.
 insight: "Each value v names a position, v − 1. Walk the array and make the number at each named position negative. Afterwards, any position still positive was never named, so its value is missing."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: search, name: "Search each", time: "O(n²)", space: "O(1)" }
   - { id: withSet, name: "Set", time: "O(n)", space: "O(n)" }

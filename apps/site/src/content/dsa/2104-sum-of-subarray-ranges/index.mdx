@@ -8,7 +8,6 @@ summary: "Add up max − min over every subarray. Goes from growing each subarra
 insight: "The sum of ranges is the sum of subarray maximums minus the sum of subarray minimums. Each number is the maximum of (j − k) × (i − j) subarrays, where k and i are its nearest bigger neighbours."
 reads: [monotonic-stack-patterns, stacks-queues-monotonic]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "A subarray's range is its largest number minus its smallest. Return the sum of the ranges of all subarrays of nums."
 tabs:
   - { id: extend, name: "Grow each subarray", time: "O(n²)", space: "O(1)" }

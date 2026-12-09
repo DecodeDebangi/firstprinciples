@@ -8,7 +8,6 @@ summary: "Find where two sorted lists of intervals overlap. Goes from comparing 
 insight: "Two intervals overlap on [max of starts, min of ends] when that's not empty. After comparing, the one that ends first can't touch anything later, so move past it."
 reads: [two-pointers, greedy-intervals]
 best: { time: "O(m + n)", space: "O(1)" }
-view: focus
 brief: "Two lists of intervals, each sorted with no overlaps inside the list. Return every stretch covered by both lists, in order."
 tabs:
   - { id: pairs, name: "Every pair", time: "O(m·n)", space: "O(1)" }

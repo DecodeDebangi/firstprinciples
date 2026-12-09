@@ -8,7 +8,6 @@ summary: "Count every square block of a 0/1 grid that is all 1s, of every size. 
 insight: "If the biggest all-1 square ending at a cell has size k, exactly k squares end there. That size is 1 + the smallest of the sizes above, to the left and up-left."
 reads: [dp-on-a-grid]
 best: { time: "O(m · n)", space: "O(1)" }
-view: focus
 brief: "Given a grid of 0s and 1s, return how many square blocks of any size contain only 1s."
 tabs:
   - { id: grow, name: "Grow each square", time: "O(m · n · k²)", space: "O(1)" }

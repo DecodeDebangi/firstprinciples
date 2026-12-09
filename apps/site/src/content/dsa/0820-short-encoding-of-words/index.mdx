@@ -8,8 +8,6 @@ summary: "Write a list of words into the shortest single string, each followed b
 insight: "A word that is the ending of another word needs no space: it can be read from inside that word's entry. In a trie of the words written backwards, those words lie on longer words' paths, so only the leaf words count."
 reads: [tries, reversed-tries]
 best: { time: "O(total letters)", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: set, name: "Remove endings", time: "O(Σ L²)", space: "O(Σ L)" }
   - { id: trie, name: "Reversed trie", time: "O(total letters)", space: "O(total letters)" }

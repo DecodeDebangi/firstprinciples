@@ -8,7 +8,6 @@ summary: "Build a list of positive numbers whose neighbours differ by at most 1 
 insight: "For a peak v, the cheapest list slopes down by 1 on each side and stops at 1. Bigger peaks cost more, so binary search for the largest one that fits."
 reads: [binary-search-on-answers]
 best: { time: "O(log maxSum)", space: "O(1)" }
-view: focus
 brief: "Make a list of n positive whole numbers where neighbours differ by at most 1 and the total is at most maxSum. Return the largest value possible at position index."
 tabs:
   - { id: linear, name: "Raise one at a time", time: "O(maxSum)", space: "O(1)" }

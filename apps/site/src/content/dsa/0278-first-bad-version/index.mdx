@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Versions 1 to n were released in order, and from some point on every version is bad. Using a function that says whether a version is bad, find the first bad one with as few calls as possible. Goes from testing versions in order to binary searching for the first bad.
 insight: "The answers run good, good, …, bad, bad. Test the middle: if it's bad, the first bad is there or earlier; if it's good, it's later. Each call halves the range."
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: linear, name: "Check every version", time: "O(n)", space: "O(1)" }
   - { id: binary, name: "Binary search", time: "O(log n)", space: "O(1)" }

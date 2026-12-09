@@ -8,8 +8,6 @@ summary: "Decide whether a word can be traced through a letter grid, moving betw
 insight: "Grow the path one letter at a time and give up the moment a letter doesn't match. Mark a cell while it's on the path so it isn't reused, and unmark it when the path backs out."
 reads: [backtracking, searching-grids]
 best: { time: "O(cells · 3^L)", space: "O(L)" }
-study: true
-view: focus
 tabs:
   - { id: paths, name: "Every path", time: "O(cells · 4 · 3^(L−1))", space: "O(L)" }
   - { id: backtrack, name: "Backtracking", time: "O(cells · 3^L)", space: "O(L)" }

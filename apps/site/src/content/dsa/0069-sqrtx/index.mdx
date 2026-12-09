@@ -8,7 +8,6 @@ summary: "Find the square root of x, rounded down, without a built-in square roo
 insight: "Candidates r with r² ≤ x all come before those with r² > x. Binary search for the last one that works."
 reads: [binary-search-on-answers, binary-search-invariants]
 best: { time: "O(log x)", space: "O(1)" }
-view: focus
 brief: "Return the square root of x rounded down to a whole number, without using a built-in power or square root."
 tabs:
   - { id: linear, name: "Count up", time: "O(√x)", space: "O(1)" }

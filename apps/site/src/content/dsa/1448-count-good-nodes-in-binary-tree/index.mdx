@@ -8,8 +8,6 @@ summary: "Count the nodes that no value above them on the path from the root is 
 insight: "A node only needs one fact about its path: the largest value above it. Pass that number down; a node is good when it's at least that big."
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: paths, name: "Check root paths", time: "O(n · h)", space: "O(h)" }
   - { id: down, name: "Pass the max down", time: "O(n)", space: "O(h)" }

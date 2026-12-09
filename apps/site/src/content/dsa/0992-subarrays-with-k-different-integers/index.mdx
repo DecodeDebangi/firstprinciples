@@ -8,7 +8,6 @@ summary: "Count the runs of an array that contain exactly k different values. Go
 insight: "Exactly k is hard to slide, but at most k is easy: shrink while there are too many values and every start up to the right edge counts. Exactly k = at most k minus at most k - 1."
 reads: [hashing-patterns, two-pointers]
 best: { time: "O(n)", space: "O(k)" }
-view: focus
 brief: "Count the runs of consecutive numbers in nums that contain exactly k different values."
 tabs:
   - { id: brute, name: "Every start", time: "O(n²)", space: "O(k)" }

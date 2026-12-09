@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the longest word in a list that can be built one letter at a time, where every shorter beginning of it is also in the list. Goes from checking every word's beginnings in a set, to walking a trie only through nodes that end a word.
 insight: "In a trie of the words, a word can be built letter by letter exactly when every node on its path is marked as the end of a word. So explore only through marked nodes, and the deepest one reached is the answer."
 best: { time: "O(N · L)", space: "O(N · L)" }
-view: focus
 tabs:
   - { id: prefixSet, name: "Set of prefixes", time: "O(N · L²)", space: "O(N · L)" }
   - { id: trie, name: "Walk end marks", time: "O(N · L)", space: "O(N · L)" }

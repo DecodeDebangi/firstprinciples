@@ -8,7 +8,6 @@ summary: "Design a fixed-size cache that evicts the least recently used key. Goe
 insight: "A doubly linked list keeps keys in order of use, and a hash map points straight at each key's node, so finding, moving and evicting are all a few pointer changes."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(1) per call", space: "O(capacity)" }
-view: focus
 brief: "Build a cache with get(key) and put(key, value), both O(1). When a put goes over capacity, throw out the key used longest ago."
 tabs:
   - { id: list, name: "Searched list", time: "O(capacity) per call", space: "O(capacity)" }

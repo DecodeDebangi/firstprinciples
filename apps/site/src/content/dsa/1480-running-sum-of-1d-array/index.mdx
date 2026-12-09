@@ -7,7 +7,6 @@ added: 2026-11-18
 summary: Replace each position of an array with the sum of everything up to and including it. Goes from re-adding the start of the array for every position, to carrying one running total along.
 insight: "Each running sum is the previous one plus one more value, so carry a single total through the array and write it down at every step."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: fromScratch, name: "Re-add each time", time: "O(n²)", space: "O(1)" }
   - { id: running, name: "Running total", time: "O(n)", space: "O(1)" }

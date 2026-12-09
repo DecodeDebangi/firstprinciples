@@ -8,7 +8,6 @@ summary: "Turn one word into another by changing one letter at a time, where eve
 insight: "Words are nodes and one-letter changes are edges, so the shortest sequence is a shortest path: breadth-first search. Finding a word's neighbours by trying every letter in every position, and checking a set, beats comparing it with every word in the list."
 reads: [bfs-over-states, graphs]
 best: { time: "O(N × L × 26)", space: "O(N × L)" }
-view: focus
 brief: "Change one letter at a time, using only words from the list, to turn the start word into the end word. Return how many words the shortest chain has, or 0 if there is none."
 tabs:
   - { id: compare, name: "Compare every word", time: "O(N² × L)", space: "O(N × L)" }

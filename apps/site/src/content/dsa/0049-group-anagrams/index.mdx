@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Put words made of the same letters into the same group. Goes from comparing each word with every group so far, to giving each word a key built from its letters (sorted, or counted) and collecting the words in a map.
 insight: "Two words are anagrams exactly when their letters sorted are the same text, or their letter counts are the same. Use that as a key in a map, and every group collects itself in one pass."
 best: { time: "O(n · k)", space: "O(n · k)" }
-view: focus
 tabs:
   - { id: compare, name: "Compare groups", time: "O(n² · k)", space: "O(n · k)" }
   - { id: sorted, name: "Sorted key", time: "O(n · k log k)", space: "O(n · k)" }

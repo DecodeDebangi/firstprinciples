@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Make a completely separate copy of a linked list whose nodes also have a random pointer to any node, or to none. Goes from finding each random target by position, to a map from each original node to its copy, to weaving the copies into the original list so the list itself acts as the map.
 insight: "The hard part is knowing which copy stands for which original. Put each copy right after its original, and the copy of any node x is just x.next, so each copy's random is x.random.next."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: byPosition, name: "Copy by position", time: "O(n²)", space: "O(1)" }
   - { id: withMap, name: "Node map", time: "O(n)", space: "O(n)" }

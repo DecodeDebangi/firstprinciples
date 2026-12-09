@@ -8,8 +8,6 @@ summary: "Return a binary tree's levels, reading the first left to right, the ne
 insight: "Read every level left to right with a queue. On odd levels, put the k-th node at slot size − 1 − k, so the level comes out reversed without a second pass."
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(w)" }
-study: true
-view: focus
 tabs:
   - { id: reverse, name: "Reverse odd levels", time: "O(n)", space: "O(w)" }
   - { id: place, name: "Place at right end", time: "O(n)", space: "O(w)" }

@@ -8,8 +8,6 @@ summary: "Simulate a CPU that, whenever it's free, runs the shortest task that h
 insight: "Sort the tasks by arrival and move a pointer along them as time passes, pushing arrived tasks into a min-heap ordered by length, then index. Whenever the CPU is free, the next task is the heap's top; if the heap is empty, jump the clock to the next arrival."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n log n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan each time", time: "O(n²)", space: "O(n)" }
   - { id: heap, name: "Sort + heap", time: "O(n log n)", space: "O(n)" }

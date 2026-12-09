@@ -8,7 +8,6 @@ summary: "Count the different ways to pay an amount with coins of given values, 
 insight: "Bring in one coin value at a time. The ways to pay a are the ways without the new coin plus the ways to pay a minus the coin; going up the row lets the coin be reused."
 reads: [one-dimensional-dp, recursion]
 best: { time: "O(n · amount)", space: "O(amount)" }
-view: focus
 brief: "Given distinct coin values, each usable any number of times, return how many different collections of coins add up to amount. 1 + 3 and 3 + 1 count once."
 tabs:
   - { id: recursion, name: "Skip or use", time: "O(2^amount)", space: "O(n + amount)" }

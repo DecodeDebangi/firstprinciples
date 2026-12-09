@@ -8,7 +8,6 @@ summary: "Build a key → value map without a built-in hash table. Goes from one
 insight: "Use key mod B to pick one of B buckets and keep each bucket's pairs in a short list. An operation only searches one bucket."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(1) average per call", space: "O(n + B)" }
-view: focus
 brief: "Implement put(key, value), get(key) (or -1) and remove(key) without using a built-in hash map."
 tabs:
   - { id: pairs, name: "One list", time: "O(n) per call", space: "O(n)" }

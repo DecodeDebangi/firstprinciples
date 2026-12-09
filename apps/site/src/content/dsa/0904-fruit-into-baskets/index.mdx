@@ -8,7 +8,6 @@ summary: "Find the longest run of trees containing at most two fruit types. Goes
 insight: "Keep a window with at most two types and a count per type. When a third type enters, move the left edge until one type's count drops to zero."
 reads: [hashing-patterns, two-pointers]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Trees stand in a row; fruits[i] is the type of tree i. With two baskets that each hold one type, pick from a run of consecutive trees, one fruit each. What's the most fruit you can pick?"
 tabs:
   - { id: brute, name: "From every tree", time: "O(n²)", space: "O(1)" }

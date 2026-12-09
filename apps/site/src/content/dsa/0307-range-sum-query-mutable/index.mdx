@@ -8,8 +8,6 @@ summary: "Answer range sums on a list that keeps changing. Goes from prefix sums
 insight: "Store the totals of halves, quarters, eighths and so on in a tree. Any range is made of at most about two stored totals per level, and a change touches one total per level."
 reads: [range-query-trees]
 best: { time: "O(log n) per operation", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: prefix, name: "Rebuild prefix", time: "O(n) per set", space: "O(n)" }
   - { id: segment, name: "Segment tree", time: "O(log n) per operation", space: "O(n)" }

@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the fewest coins that add up to an amount, with unlimited coins of each value, or -1 if it can't be done. Goes from a recursion that tries every coin as the last one, repeating the same amounts exponentially often, to a table filled for every amount from 0 up.
 insight: "Let dp[a] be the fewest coins for amount a. The last coin is some c, so dp[a] = 1 + the smallest dp[a − c]. Fill it from 0 upwards."
 best: { time: "O(amount · k)", space: "O(amount)" }
-view: focus
 tabs:
   - { id: recurse, name: "Plain recursion", time: "O(k^amount)", space: "O(amount)" }
   - { id: table, name: "Table of amounts", time: "O(amount · k)", space: "O(amount)" }

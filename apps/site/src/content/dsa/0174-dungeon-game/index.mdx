@@ -8,7 +8,6 @@ summary: "Find the least starting health that gets a knight from the top-left ro
 insight: "Work backwards. The health needed on entering a room is what the cheaper next room needs, minus what this room gives (or plus what it takes), and never less than 1: dp[r][c] = max(1, min(down, right) − room)."
 reads: [dp-on-a-grid, memoisation-vs-tabulation]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "A knight crosses a grid of rooms, right or down only. Some rooms take health, some give it, and it must stay at 1 or more throughout. What's the least it can start with?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

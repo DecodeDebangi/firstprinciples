@@ -8,7 +8,6 @@ summary: "Join every point on a grid with links that cost their x distance plus 
 insight: "The cheapest set of links that connects everything is a minimum spanning tree. Grow one tree and always add the cheapest link out of it (Prim's), or take links cheapest first and skip any that would close a loop (Kruskal's)."
 reads: [minimum-spanning-trees, union-find]
 best: { time: "O(n²)", space: "O(n)" }
-view: focus
 brief: "Points on a grid. Linking two of them costs |x1 − x2| + |y1 − y2|. What's the cheapest total cost to connect every point, directly or through others?"
 tabs:
   - { id: scan, name: "Scan every link", time: "O(n³)", space: "O(n)" }

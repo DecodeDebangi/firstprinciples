@@ -8,8 +8,6 @@ summary: "Hire k workers one session at a time, each time picking the cheapest a
 insight: "The candidates are a block at each end. Keep each block in its own min-heap, compare the two tops, hire the cheaper (the front one on a tie), and refill that side from the middle with a pointer."
 reads: [heaps, heaps-in-practice]
 best: { time: "O((k + c) log c)", space: "O(c)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Scan both ends", time: "O(k · c)", space: "O(n)" }
   - { id: heaps, name: "Two heaps", time: "O((k + c) log c)", space: "O(c)" }

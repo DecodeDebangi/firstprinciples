@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Arrange a list of non-negative whole numbers so that, written one after another, they form the largest possible number. Goes from trying every order to sorting with a rule that compares two numbers by gluing them both ways.
 insight: "Put a before b when a then b, as text, is bigger than b then a. Sorting by that pairwise rule gives the largest number."
 best: { time: "O(d · n log n)", space: "O(n · d)" }
-view: focus
 tabs:
   - { id: orders, name: "Every order", time: "O(n · d · n!)", space: "O(n · d)" }
   - { id: rule, name: "Pairwise rule", time: "O(d · n log n)", space: "O(n · d)" }

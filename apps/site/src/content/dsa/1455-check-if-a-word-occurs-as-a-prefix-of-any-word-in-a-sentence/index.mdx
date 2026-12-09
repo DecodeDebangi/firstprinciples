@@ -8,8 +8,6 @@ summary: "Find the first word in a sentence that starts with a given search word
 insight: "Read the letters once, counting words at each space and tracking how many letters of the search word the current word has matched. A mismatch makes the rest of that word irrelevant."
 reads: [tries]
 best: { time: "O(length of sentence)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: split, name: "Split", time: "O(length of sentence)", space: "O(length of sentence)" }
   - { id: scan, name: "One pass", time: "O(length of sentence)", space: "O(1)" }

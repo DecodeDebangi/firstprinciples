@@ -8,7 +8,6 @@ summary: "Repaint the region of same-coloured pixels around a starting pixel, li
 insight: "Search outwards from the start through neighbours that still have the old colour, painting each one; painted pixels stop matching, so nothing is visited twice."
 reads: [graphs, searching-grids]
 best: { time: "O(rows × cols)", space: "O(rows × cols)" }
-view: focus
 brief: "An image is a grid of colour numbers. Starting at one pixel, repaint it and every pixel of the same colour connected to it (up, down, left, right) with a new colour."
 tabs:
   - { id: dfs, name: "Depth-first", time: "O(rows × cols)", space: "O(rows × cols)" }

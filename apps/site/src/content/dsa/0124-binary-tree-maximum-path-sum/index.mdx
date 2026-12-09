@@ -8,8 +8,6 @@ summary: "Find the largest sum along any path in a binary tree, where a path can
 insight: "Each node returns the best path going down from it, which can only use one side. While it's there, it also checks the path that bends at it, using both sides, against the best so far."
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: every, name: "Every node as top", time: "O(n²)", space: "O(h)" }
   - { id: once, name: "One-sided gains", time: "O(n)", space: "O(h)" }

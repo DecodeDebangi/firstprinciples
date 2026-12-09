@@ -8,7 +8,6 @@ summary: "Asteroids fly left or right; when two meet, the smaller explodes. Retu
 insight: "Only a left-flyer arriving after right-flyers can collide, and it hits the nearest one first: the top of a stack of survivors."
 reads: [stack-patterns]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "Each number is an asteroid: its size, flying right if positive and left if negative. When two meet, the smaller explodes (both if equal). Return the asteroids left at the end."
 tabs:
   - { id: repeat, name: "Crash and rescan", time: "O(n²)", space: "O(n)" }

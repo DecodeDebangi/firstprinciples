@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Add two numbers whose digits are stored backwards in linked lists, one digit per node, and return the sum as a list in the same form. Goes from turning the lists into ordinary numbers, which breaks for long ones, to adding column by column with a carry, as on paper.
 insight: "The lists already start with the ones digit, which is where adding by hand starts. Walk both lists together, add each column plus the carry, write down the last digit, and carry the rest."
 best: { time: "O(max(m, n))", space: "O(max(m, n))" }
-view: focus
 tabs:
   - { id: viaNumbers, name: "Via numbers", time: "O(max(m, n))", space: "O(max(m, n))" }
   - { id: carry, name: "Digit by digit", time: "O(max(m, n))", space: "O(max(m, n))" }

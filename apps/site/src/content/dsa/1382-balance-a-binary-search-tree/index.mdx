@@ -8,8 +8,6 @@ summary: "Turn any binary search tree into a height-balanced one with the same v
 insight: "An in-order walk lists a BST's values already sorted. Make the middle value the root and build each half the same way: every node's two sides then differ by at most one value, so the tree is as short as possible."
 reads: [trees-from-scratch, balanced-trees, avl-trees]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: avl, name: "Re-insert (AVL)", time: "O(n log n)", space: "O(n)" }
   - { id: middle, name: "Rebuild from middle", time: "O(n)", space: "O(n)" }

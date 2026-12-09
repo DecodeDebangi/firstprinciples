@@ -8,7 +8,6 @@ summary: "For each visitor, count the flowers in bloom on their day. Goes from c
 insight: "In bloom on day t = started by t minus ended before t. Sort starts and ends separately, and each count is a binary search."
 reads: [binary-search-invariants, sorting-as-a-tool]
 best: { time: "O((n + m) log n)", space: "O(n)" }
-view: focus
 brief: "Each flower blooms from its start day to its end day, both included. For each person's arrival day, return how many flowers are in bloom."
 tabs:
   - { id: scan, name: "Check every flower", time: "O(n·m)", space: "O(1)" }

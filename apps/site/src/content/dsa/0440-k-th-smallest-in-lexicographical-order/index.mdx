@@ -8,8 +8,6 @@ summary: "Find the k-th number among 1 to n in dictionary order, for n up to a b
 insight: "The numbers starting with prefix p form a subtree of the digit trie, and their count can be computed level by level. If the k-th number lies past all of them, skip the subtree in one step; otherwise step inside it."
 reads: [tries, tree-traversals]
 best: { time: "O(D²)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: walk, name: "One at a time", time: "O(k)", space: "O(1)" }
   - { id: skip, name: "Skip subtrees", time: "O(D²)", space: "O(1)" }

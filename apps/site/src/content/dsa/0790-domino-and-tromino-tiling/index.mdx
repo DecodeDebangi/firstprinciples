@@ -8,7 +8,6 @@ summary: "Count the ways to cover a 2 × n board with dominoes and L-shaped trom
 insight: "Filling from the left, the edge of the covered part is either flat or has one cell sticking out. Count both: full[i] = full[i − 1] + full[i − 2] + 2 · jag[i − 2], and jag[i] = full[i − 1] + jag[i − 1]."
 reads: [state-machine-dp, one-dimensional-dp]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Cover a board 2 cells tall and n wide with dominoes (2 cells) and L-shaped trominoes (3 cells), turned any way. How many different tilings are there?"
 tabs:
   - { id: place, name: "Place pieces", time: "O(2ⁿ) or so", space: "O(n)" }

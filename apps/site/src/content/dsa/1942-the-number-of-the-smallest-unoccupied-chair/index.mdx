@@ -8,7 +8,6 @@ summary: "Friends arrive at a party and each takes the lowest-numbered free chai
 insight: "Keep the free chairs in a min-heap so the lowest is on top, and the taken chairs in a min-heap by leave time so you know exactly which ones to give back before each arrival."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "Each friend arrives at a different time and sits on the lowest-numbered chair that is free; when they leave, their chair frees at once. Which chair does the target friend sit on?"
 tabs:
   - { id: scan, name: "Scan the chairs", time: "O(n²)", space: "O(n)" }

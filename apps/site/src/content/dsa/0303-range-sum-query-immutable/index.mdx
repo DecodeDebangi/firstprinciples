@@ -7,7 +7,6 @@ added: 2026-11-18
 summary: Build a small class that's given an array once and then answers many questions of the form "what do positions l to r add up to?". Goes from adding up the range on every call, to building prefix sums once so every call is a single subtraction.
 insight: "The array never changes, so do all the adding once in the constructor: prefix[k] is the sum of the first k values. Then any range l..r is prefix[r + 1] − prefix[l]."
 best: { time: "O(1) per query", space: "O(n)" }
-view: focus
 tabs:
   - { id: loop, name: "Add every call", time: "O(n) per query", space: "O(1)" }
   - { id: prefix, name: "Prefix sums", time: "O(1) per query", space: "O(n)" }

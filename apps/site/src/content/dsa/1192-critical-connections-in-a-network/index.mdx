@@ -8,7 +8,6 @@ summary: "Find every connection whose loss would cut some servers off from the o
 insight: "Number the servers in the order a depth-first search reaches them. A connection u–v is critical exactly when nothing at or below v can reach back to u or anything visited before it by another route."
 reads: [graphs]
 best: { time: "O(V + E)", space: "O(V + E)" }
-view: focus
 brief: "Servers joined by two-way connections, all reachable from each other. Which connections, if cut, would split the network into pieces?"
 tabs:
   - { id: removeEach, name: "Remove each", time: "O(E · (V + E))", space: "O(V + E)" }

@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Find the largest average of any k neighbouring values in a list. Goes from adding up every window of k values from scratch, to sliding one running sum along the list, adding the value that enters and subtracting the one that leaves.
 insight: "Neighbouring windows share all but two values. Keep one running sum: each step adds the value entering on the right and subtracts the one leaving on the left, so every window costs O(1)."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: recompute, name: "Re-add each window", time: "O(n · k)", space: "O(1)" }
   - { id: slide, name: "Running sum", time: "O(n)", space: "O(1)" }

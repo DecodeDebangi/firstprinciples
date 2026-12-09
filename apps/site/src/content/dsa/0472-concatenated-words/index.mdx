@@ -8,8 +8,6 @@ summary: "Find every word in a list that can be made by joining two or more shor
 insight: "Go through the words shortest first, keeping the ones seen in a trie. For each word, mark the positions a cut can land on: from each one, a single trie walk finds every word starting there. If the end is reachable, the word is made of shorter words."
 reads: [tries, memoisation-vs-tabulation]
 best: { time: "O(Σ L²)", space: "O(total letters)" }
-study: true
-view: focus
 tabs:
   - { id: recursive, name: "Every split", time: "exponential", space: "O(L)" }
   - { id: trie, name: "Trie + reach", time: "O(Σ L²)", space: "O(total letters)" }

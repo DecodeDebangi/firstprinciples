@@ -8,7 +8,6 @@ summary: "Rearrange a list into the next larger ordering in dictionary order, or
 insight: "Walk left past the falling tail to the pivot. Swap it with the smallest bigger number in the tail, then reverse the tail so it's as small as possible."
 reads: [two-pointers, arrays-and-indices]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "Change nums in place into the next larger ordering of its numbers, comparing orderings like dictionary words. If it's already the largest, change it to the smallest."
 tabs:
   - { id: all, name: "List every ordering", time: "O(n!·n)", space: "O(n!·n)" }

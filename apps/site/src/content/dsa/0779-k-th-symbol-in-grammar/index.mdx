@@ -8,7 +8,6 @@ summary: "Rows of 0s and 1s grow by replacing each 0 with 01 and each 1 with 10.
 insight: "Positions 2j - 1 and 2j of a row both come from position j of the row above: the first copies it, the second flips it. Follow k upwards, one row per call."
 reads: [recursion, bit-tricks]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "Row 1 is \"0\". Each next row replaces every 0 with \"01\" and every 1 with \"10\". Return the k-th symbol (counting from 1) of row n."
 tabs:
   - { id: build, name: "Build rows", time: "O(2^n)", space: "O(2^n)" }

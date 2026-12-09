@@ -8,8 +8,6 @@ summary: "Replace each value in a binary search tree with itself plus every bigg
 insight: "Visit the nodes from largest to smallest (right, node, left). A running total then always holds the sum of everything bigger, so each node adds itself and takes the total."
 reads: [trees-from-scratch, binary-search-trees, tree-traversals]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: each, name: "Sum bigger for each", time: "O(n²)", space: "O(n)" }
   - { id: reverse, name: "Reverse in-order", time: "O(n)", space: "O(h)" }

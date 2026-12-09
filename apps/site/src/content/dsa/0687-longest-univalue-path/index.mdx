@@ -8,8 +8,6 @@ summary: "Find the longest path in a binary tree, counted in edges, where every 
 insight: "Each node returns its longest same-value arm going down, which only continues into a child with the same value. The best path bends at some node, using both arms."
 reads: [trees-from-scratch, tree-recursion, dp-on-trees]
 best: { time: "O(n)", space: "O(h)" }
-study: true
-view: focus
 tabs:
   - { id: every, name: "Both arms everywhere", time: "O(n²)", space: "O(h)" }
   - { id: once, name: "Return one arm", time: "O(n)", space: "O(h)" }

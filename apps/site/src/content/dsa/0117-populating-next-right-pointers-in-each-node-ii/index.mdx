@@ -8,8 +8,6 @@ summary: "In any binary tree, point each node's next pointer at the node to its 
 insight: "Walk each linked level by its next pointers, appending its children to the level below with a tail pointer. A placeholder head means the first child needs no special case; its next is where the level below starts."
 reads: [trees-from-scratch, tree-traversals]
 best: { time: "O(n)", space: "O(1)" }
-study: true
-view: focus
 tabs:
   - { id: queue, name: "Queue by level", time: "O(n)", space: "O(w)" }
   - { id: links, name: "Next links", time: "O(n)", space: "O(1)" }

@@ -8,7 +8,6 @@ summary: "Cut a string into pieces that are all palindromes, using as few cuts a
 insight: "The first piece is some palindrome starting at 0; the rest is the same problem. Fill the fewest pieces for every suffix from the right, with a table that says in O(1) whether s[i..j] is a palindrome."
 reads: [one-dimensional-dp, dp-on-a-grid]
 best: { time: "O(n²)", space: "O(n²)" }
-view: focus
 brief: "Cut s into pieces so that every piece reads the same forwards and backwards. Return the fewest cuts needed."
 tabs:
   - { id: recursion, name: "Every first piece", time: "O(2ⁿ · n)", space: "O(n)" }

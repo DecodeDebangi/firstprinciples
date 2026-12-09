@@ -7,7 +7,6 @@ added: 2026-11-19
 summary: Rotate an array to the right by k places, so the last k values move to the front, in place. Goes from shifting everything one place k times, to copying each value straight to its new position, to three reversals with no extra array.
 insight: "Reversing the whole array puts the last k values at the front, just backwards, and the rest after them, also backwards. Reverse each part again and everything is in order."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: stepByStep, name: "One step, k times", time: "O(n · k)", space: "O(1)" }
   - { id: extraArray, name: "Extra array", time: "O(n)", space: "O(n)" }

@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Build your own list with five operations, get, add at the head, add at the tail, add at an index and delete at an index. Goes from secretly using an array, which shifts values on every insert, to a real linked list with a dummy head and a size count.
 insight: "Keep a dummy node in front and a size count. Every insert or delete is then the same move: walk to the node just before the index, and rewire one or two pointers."
 best: { time: "O(index) per operation", space: "O(n)" }
-view: focus
 tabs:
   - { id: arrayBacked, name: "Backed by an array", time: "O(n) per add or delete", space: "O(n)" }
   - { id: linked, name: "Dummy head", time: "O(index) per operation", space: "O(n)" }

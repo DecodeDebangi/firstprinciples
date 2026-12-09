@@ -8,7 +8,6 @@ summary: "Accept a booking only if it overlaps no earlier one. Goes from compari
 insight: "Accepted bookings never overlap, so sorted by start they're also sorted by end. A new booking can only clash with the booking just before it or just after it."
 reads: [binary-search-invariants, greedy-intervals]
 best: { time: "O(log n) per call", space: "O(n)" }
-view: focus
 brief: "Design a calendar. book(start, end) reserves start up to but not including end, and returns true only if it overlaps no booking already accepted."
 tabs:
   - { id: list, name: "Check all", time: "O(n) per call", space: "O(n)" }

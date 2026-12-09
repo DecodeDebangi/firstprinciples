@@ -8,7 +8,6 @@ summary: "Count the ways to climb n stairs taking 1 or 2 steps at a time. Goes f
 insight: "Every way up starts with a 1-step or a 2-step, so ways(n) = ways(n - 1) + ways(n - 2): the Fibonacci numbers again. Work them out from the bottom."
 reads: [one-dimensional-dp, memoisation-vs-tabulation, recursion]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "You climb a staircase of n steps, taking 1 or 2 steps at a time. In how many different orders can you reach the top?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(1.6ⁿ)", space: "O(n)" }

@@ -8,8 +8,6 @@ summary: "Report the largest value in every window of k consecutive numbers. Goe
 insight: "A value with a bigger one after it in the window can never be the maximum again. Drop it, and what's left (kept in a deque) decreases from front to back, so the front is the window's maximum."
 reads: [heaps, lazy-deletion, monotonic-stack-patterns]
 best: { time: "O(n)", space: "O(k)" }
-study: true
-view: focus
 tabs:
   - { id: heap, name: "Max-heap", time: "O(n log n)", space: "O(n)" }
   - { id: deque, name: "Decreasing deque", time: "O(n)", space: "O(k)" }

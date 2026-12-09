@@ -7,7 +7,6 @@ added: 2026-11-13
 summary: Find the longest run of consecutive integers hidden in an unsorted list, in O(n). Goes from sorting and scanning to a hash set that only counts from the start of each run.
 insight: "Put every number in a hash set, and only start counting from a number with no left neighbour, so each run is counted once."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: sort, name: "Sort", time: "O(n log n)", space: "O(n)" }
   - { id: set, name: "Hash set", time: "O(n)", space: "O(n)" }

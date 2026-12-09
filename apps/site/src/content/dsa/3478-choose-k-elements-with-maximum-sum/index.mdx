@@ -8,7 +8,6 @@ summary: "For every index i, add up the k largest nums2 values among indexes who
 insight: "Visit indexes in increasing nums1. Everything already visited is smaller, so a min-heap of the k largest nums2 seen, with its running total, is the answer; handle equal nums1 values as a group before adding them."
 reads: [heaps, heap-greedy]
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 brief: "For each index i, look at every j with nums1[j] < nums1[i], and add up the k largest nums2[j] among them (fewer if there aren't k). Return all n sums."
 tabs:
   - { id: brute, name: "Collect and sort", time: "O(n² log n)", space: "O(n)" }

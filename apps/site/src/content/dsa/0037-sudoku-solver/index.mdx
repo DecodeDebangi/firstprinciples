@@ -8,7 +8,6 @@ summary: "Fill the blanks of a Sudoku so every row, column and 3 × 3 box has th
 insight: "Try a digit that fits, recurse, and undo when some blank runs out of options. Filling the most constrained blank first means most moves are forced, so there's far less undoing."
 reads: [recursion, backtracking-with-rules]
 best: { time: "O(9^b)", space: "O(b)" }
-view: focus
 brief: "Fill every blank of a 9 × 9 Sudoku so each row, each column and each of the nine 3 × 3 boxes contains the digits 1 to 9 exactly once."
 tabs:
   - { id: scan, name: "Row by row", time: "O(9^b · 27)", space: "O(b)" }

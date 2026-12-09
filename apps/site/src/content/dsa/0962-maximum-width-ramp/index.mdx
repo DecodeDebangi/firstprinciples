@@ -7,7 +7,6 @@ added: 2026-11-25
 summary: Find the widest pair of positions i < j where the value at i is no bigger than the value at j. Goes from scanning in from the end for every start to a stack of the only starts worth trying, swept from the right.
 insight: "Only a value smaller than everything before it can be the best start. Stack those, then sweep ends from the right, popping every start that fits: no end further left could do better for it."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: pairs, name: "Every start", time: "O(n²)", space: "O(1)" }
   - { id: stack, name: "Stack of starts", time: "O(n)", space: "O(n)" }

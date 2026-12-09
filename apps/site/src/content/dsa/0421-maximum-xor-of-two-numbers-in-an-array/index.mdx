@@ -8,8 +8,6 @@ summary: "Find the largest XOR of any two numbers in a list. Goes from trying ev
 insight: "Store every number's bits, highest first, in a binary trie. For each number, walk down choosing the bit opposite to its own whenever the trie has it: a higher bit outweighs all lower bits, so that greedy choice finds its best partner."
 reads: [binary-and-bits, tries, binary-tries]
 best: { time: "O(n · B)", space: "O(n · B)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Try every pair", time: "O(n²)", space: "O(1)" }
   - { id: trie, name: "Binary trie", time: "O(n · B)", space: "O(n · B)" }

@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the position of the first character in a string that appears nowhere else in it, or -1 if every character repeats. Goes from checking each character against all the others, to counting every character first and then reading the string once more.
 insight: "You can't tell whether a character repeats until you've seen the whole string. So count every character in one pass, then walk the string again and stop at the first character whose count is 1."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: scan, name: "Check each", time: "O(n²)", space: "O(1)" }
   - { id: count, name: "Count first", time: "O(n)", space: "O(1)" }

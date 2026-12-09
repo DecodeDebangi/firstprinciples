@@ -8,7 +8,6 @@ summary: "Count the substrings of an a/b/c string that contain all three letters
 insight: "If a substring has all three letters, so does every longer one around it. For each end, find the latest start that still works; all earlier starts work too."
 reads: [two-pointers, strings-and-characters]
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 brief: "s uses only the letters a, b and c. Count the substrings that contain each of the three at least once."
 tabs:
   - { id: brute, name: "From every start", time: "O(n²)", space: "O(1)" }

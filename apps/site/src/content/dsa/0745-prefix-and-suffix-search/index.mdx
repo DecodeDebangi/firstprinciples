@@ -8,8 +8,6 @@ summary: "Answer queries for the largest index of a word with a given beginning 
 insight: "For every word, store keys made of one of its endings, a #, then the whole word, keeping the largest index on each node. A query with prefix p and suffix s is then one walk of s#p."
 reads: [tries, reversed-tries]
 best: { time: "O(L) per query", space: "O(n · L²)" }
-study: true
-view: focus
 tabs:
   - { id: scan, name: "Check every word", time: "O(n · L) per query", space: "O(1) extra" }
   - { id: trie, name: "Suffix#word trie", time: "O(L) per query", space: "O(n · L²)" }

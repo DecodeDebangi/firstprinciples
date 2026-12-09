@@ -8,8 +8,6 @@ summary: "Find every ordered pair of words that joins into a palindrome. Goes fr
 insight: "If x + w is a palindrome and x is the shorter word, then x is the reverse of w's ending, and the rest of w reads the same both ways. So cut each word everywhere: when the part that would sit in the middle is a palindrome, look up the other part reversed."
 reads: [tries, reversed-tries]
 best: { time: "O(n · L²)", space: "O(n · L)" }
-study: true
-view: focus
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n² · L)", space: "O(L)" }
   - { id: split, name: "Split + lookup", time: "O(n · L²)", space: "O(n · L)" }

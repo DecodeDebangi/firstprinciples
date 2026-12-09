@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Find the node where a linked list starts to loop, or return none if it ends. Goes from rewalking the list at every node, to remembering every node in a set, to fast and slow pointers followed by a second walk from the head.
 insight: "Let a fast and a slow pointer meet inside the loop. Then the head and the meeting point are the same distance from the loop's first node, so walking one pointer from each, one node at a time, brings them together exactly there."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: brute, name: "Rewalk from head", time: "O(n²)", space: "O(1)" }
   - { id: hashSet, name: "A set of seen nodes", time: "O(n)", space: "O(n)" }

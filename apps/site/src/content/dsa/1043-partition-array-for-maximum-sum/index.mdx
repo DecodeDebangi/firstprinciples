@@ -8,7 +8,6 @@ summary: "Cut an array into pieces of at most k numbers, turn every number in a 
 insight: "The last piece of the first i numbers has some length from 1 to k. Its value is its largest number times its length, plus the best for what comes before it."
 reads: [one-dimensional-dp, recursion]
 best: { time: "O(n · k)", space: "O(n)" }
-view: focus
 brief: "Cut arr into consecutive pieces of length at most k. Every number in a piece becomes the piece's largest number. Return the biggest possible sum of the result."
 tabs:
   - { id: recursion, name: "Recursion", time: "O(kⁿ)", space: "O(n)" }

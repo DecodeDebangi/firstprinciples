@@ -8,8 +8,6 @@ summary: Write a binary search tree out as compactly as possible and read it bac
 insight: "In a BST the order rule says where each value goes, so write just the values in pre-order. Reading back, a value outside the current subtree's range means that subtree is empty."
 reads: [trees-from-scratch, serializing-trees, binary-search-trees]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: preorder, name: "With markers", time: "O(n)", space: "O(n)" }
   - { id: compact, name: "No markers", time: "O(n)", space: "O(n)" }

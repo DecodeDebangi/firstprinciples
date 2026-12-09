@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Given how many times each of a researcher's papers was cited, find their h-index, the largest h such that h papers have at least h citations each. Goes from trying every h, to sorting and scanning, to counting papers per citation level in O(n).
 insight: "The answer is at most n, so any citation count above n can be treated as n. Count papers per level from 0 to n, then add up from the top until the total reaches the level."
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: tryEach, name: "Try each h", time: "O(n²)", space: "O(1)" }
   - { id: sort, name: "Sort, then scan", time: "O(n log n)", space: "O(1) to O(n)" }

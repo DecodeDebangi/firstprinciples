@@ -8,8 +8,6 @@ summary: "List every node exactly k edges away from a target node, in any direct
 insight: "Record each node's parent with one walk. Then the tree is a graph: search outward from the target over left, right and parent links, and return the nodes in ring k."
 reads: [trees-from-scratch, trees-as-graphs, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
-study: true
-view: focus
 tabs:
   - { id: paths, name: "Shared ancestor", time: "O(n · h)", space: "O(h)" }
   - { id: bfs, name: "Parent links + BFS", time: "O(n)", space: "O(n)" }

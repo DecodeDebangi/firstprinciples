@@ -8,7 +8,6 @@ summary: "Pick one number from each sorted row; find the kth smallest possible t
 insight: "A sum that isn't among the k smallest after some rows can never become one of the k smallest later, since every later row adds at least its smallest number. So keep only k sums per row and merge the next row in with a heap."
 reads: [heaps, heaps-in-practice]
 best: { time: "O(m · k log k)", space: "O(k)" }
-view: focus
 brief: "mat has m rows, each sorted. Choose exactly one number from every row and add them up. Return the kth smallest of all such sums."
 tabs:
   - { id: all, name: "Every combination", time: "O(nᵐ log nᵐ)", space: "O(nᵐ)" }

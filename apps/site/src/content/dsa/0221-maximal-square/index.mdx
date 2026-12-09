@@ -8,7 +8,6 @@ summary: "Find the area of the biggest square made only of 1s in a grid of 0s an
 insight: "A square of side k can end at a cell only if squares of side k − 1 end just above it, just left of it and diagonally up-left. So dp[r][c] = 1 + the smallest of those three."
 reads: [dp-on-a-grid, grids]
 best: { time: "O(m · n)", space: "O(n)" }
-view: focus
 brief: "A grid of 0s and 1s. What's the area of the biggest square that contains only 1s?"
 tabs:
   - { id: grow, name: "Grow from every corner", time: "O(m · n · s²)", space: "O(1)" }

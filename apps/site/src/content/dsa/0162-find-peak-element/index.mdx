@@ -8,7 +8,6 @@ summary: "Find any number bigger than both neighbours, in O(log n). Goes from wa
 insight: "With the edges counting as −∞, walking uphill must reach a peak. Compare mid with its right neighbour and keep the uphill half."
 reads: [binary-search-invariants]
 best: { time: "O(log n)", space: "O(1)" }
-view: focus
 brief: "Neighbours in nums are always different. Return the position of any peak: a number bigger than its neighbours, where past either end counts as −∞."
 tabs:
   - { id: scan, name: "Walk", time: "O(n)", space: "O(1)" }

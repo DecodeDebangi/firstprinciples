@@ -7,7 +7,6 @@ added: 2026-11-21
 summary: Find the length of the longest string whose letters appear, in order, in both of two words (skipping letters is allowed). Goes from trying every subsequence of one word, to a table where each cell answers the question for the first few letters of each word.
 insight: "Compare the last letters of the two beginnings. If they match, they extend the best answer for the shorter beginnings by one; if not, one of them must be left out, so take the better of the two options."
 best: { time: "O(m · n)", space: "O(min(m, n))" }
-view: focus
 tabs:
   - { id: everySub, name: "Every subsequence", time: "O(2^m · n)", space: "O(m)" }
   - { id: table, name: "Fill a table", time: "O(m · n)", space: "O(m · n)" }

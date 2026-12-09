@@ -7,7 +7,6 @@ added: 2026-11-16
 summary: Decide whether a linked list loops back on itself instead of ending. Goes from rewalking the list at every node, to remembering every node in a set, to a slow and a fast pointer that must meet if the list loops.
 insight: "Send one pointer one node at a time and another two at a time. If the list ends, the fast one finds the end; if it loops, the fast one laps around and lands on the slow one."
 best: { time: "O(n)", space: "O(1)" }
-view: focus
 tabs:
   - { id: brute, name: "Rewalk from head", time: "O(n²)", space: "O(1)" }
   - { id: hashSet, name: "A set of seen nodes", time: "O(n)", space: "O(n)" }

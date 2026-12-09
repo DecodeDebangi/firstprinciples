@@ -8,7 +8,6 @@ summary: "Find the words two lists share with the smallest sum of their position
 insight: "Map each word of the first list to its index; then one pass over the second list gives every common word's index sum in O(1)."
 reads: [how-hash-maps-work, hashing-patterns]
 best: { time: "O(n + m)", space: "O(n)" }
-view: focus
 brief: "Two lists of different words share at least one word. Return every common word whose index in list1 plus its index in list2 is the smallest."
 tabs:
   - { id: pairs, name: "Every pair", time: "O(n · m)", space: "O(1)" }

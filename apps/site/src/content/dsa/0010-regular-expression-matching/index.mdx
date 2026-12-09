@@ -8,7 +8,6 @@ summary: "Decide whether a pattern with '.' (any letter) and '*' (zero or more o
 insight: "A starred letter either matches nothing (skip the pair: dp[i][j − 2]) or takes one more matching letter and stays (dp[i − 1][j]). A plain letter or '.' must match the text's last letter and pass the rest to dp[i − 1][j − 1]."
 reads: [dp-on-two-strings, recursion]
 best: { time: "O(m · n)", space: "O(m · n)" }
-view: focus
 brief: "In a pattern, '.' stands for any one letter and 'x*' for any number of x's (even none). Does the pattern match the whole text?"
 tabs:
   - { id: recurse, name: "Recursion", time: "O(2^(m+n))", space: "O(m + n)" }

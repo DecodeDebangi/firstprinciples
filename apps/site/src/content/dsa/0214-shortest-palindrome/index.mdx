@@ -8,7 +8,6 @@ summary: "Add the fewest letters in front of a string to make it a palindrome. G
 insight: "The answer only depends on the longest palindrome s starts with. That start also ends reverse(s), so the KMP prefix table of s + # + reverse(s) gives its length in one pass."
 reads: [palindromes, finding-a-word]
 best: { time: "O(n)", space: "O(n)" }
-view: focus
 brief: "You may only add letters at the front of s. Return the shortest palindrome you can make."
 tabs:
   - { id: prefixes, name: "Check each prefix", time: "O(n²)", space: "O(n)" }

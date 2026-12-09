@@ -7,7 +7,6 @@ added: 2026-11-22
 summary: Combine every group of overlapping intervals into one, and return the intervals that remain. Goes from repeatedly finding and merging any overlapping pair, to sorting by start and sweeping once, extending the last merged interval or starting a new one.
 insight: "Once intervals are sorted by start, an interval can only overlap the most recent merged one. So each either extends it or starts a new one: one pass after the sort."
 best: { time: "O(n log n)", space: "O(n)" }
-view: focus
 tabs:
   - { id: repeat, name: "Merge and repeat", time: "O(n³)", space: "O(1)" }
   - { id: sort, name: "Sort, then sweep", time: "O(n log n)", space: "O(n)" }

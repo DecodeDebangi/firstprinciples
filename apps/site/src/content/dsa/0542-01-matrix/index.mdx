@@ -8,7 +8,6 @@ summary: "For every cell of a 0/1 grid, find how many steps it is to the nearest
 insight: "A cell's distance is 1 + the smallest distance among its neighbours. One sweep from the top-left handles neighbours above and to the left; a second from the bottom-right handles below and to the right."
 reads: [dp-on-a-grid]
 best: { time: "O(m · n)", space: "O(m · n)" }
-view: focus
 brief: "Given a grid of 0s and 1s, return a grid where each cell holds the number of up, down, left or right steps to its nearest 0."
 tabs:
   - { id: each, name: "Every 0, every cell", time: "O((m · n)²)", space: "O(m · n)" }
