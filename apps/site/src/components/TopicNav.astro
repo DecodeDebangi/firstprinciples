@@ -23,8 +23,13 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
       {segs.map((x, k) => <li data-seg={x.key} title={`${k + 1}. ${x.name}`} class:list={[{ "is-here": k + 1 === here }]}></li>)}
     </ol>
     <span class="tbar__n"><span data-topic-done>0</span> / {total} done</span>
+    <button type="button" class="tbar__list" aria-controls="topic-list" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>
+      {here} of {total}
+    </button>
   </div>
-  <details class="tree" open>
+  <div class="tree-scrim" hidden></div>
+  <details class="tree" id="topic-list" open>
     <summary class="tree__sum">
       <span class="tree__title">In this topic</span>
       <span class="tree__here">{home.name} · {here} of {total}</span>
@@ -93,10 +98,30 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
   // Reads need the width for their animations, so there the list folds below 1600px.
   const foldAt = document.querySelector(".fs--read") ? 1599 : 1100;
   if (matchMedia(`(max-width: ${foldAt}px)`).matches) document.querySelector(".tree")?.removeAttribute("open");
+  // Phones: the list is a sheet that slides up from the bottom, opened from the topic bar.
+  const tree = document.querySelector<HTMLDetailsElement>(".tree");
+  const listBtn = document.querySelector<HTMLButtonElement>(".tbar__list");
+  const scrim = document.querySelector<HTMLElement>(".tree-scrim");
+  const phone = matchMedia("(max-width: 700px)");
+  const sheet = (open: boolean) => {
+    if (!tree) return;
+    tree.open = open;
+    listBtn?.setAttribute("aria-expanded", String(open));
+    if (scrim) scrim.hidden = !open;
+    document.documentElement.classList.toggle("sheet-open", open && phone.matches);
+    if (open) centre();
+  };
+  listBtn?.addEventListener("click", () => sheet(!tree?.open));
+  scrim?.addEventListener("click", () => sheet(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && phone.matches && tree?.open) { sheet(false); listBtn?.focus(); } });
+  tree?.addEventListener("toggle", () => { if (!tree.open && phone.matches) sheet(false); });
   // Keep the current problem in view inside the list (scrolling only the list, not the page).
-  const here = document.querySelector<HTMLElement>(".tree__list .is-here");
-  const body = document.querySelector<HTMLElement>(".tree__body");
-  if (here && body) body.scrollTop = here.offsetTop + here.offsetHeight / 2 - body.clientHeight / 2;
+  function centre() {
+    const here = document.querySelector<HTMLElement>(".tree__list .is-here");
+    const body = document.querySelector<HTMLElement>(".tree__body");
+    if (here && body) body.scrollTop = here.offsetTop + here.offsetHeight / 2 - body.clientHeight / 2;
+  }
+  centre();
 </script>
 
 <style>
@@ -109,22 +134,23 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
   .tbar__segs li.is-shaky { background: var(--tone-compare-border); box-shadow: none; }
   .tbar__segs li.is-here { background: var(--accent); box-shadow: none; }
   .tbar__n { font: 500 13px var(--font-mono); color: var(--muted); white-space: nowrap; }
+  .tbar__list { display: none; }
   @media (max-width: 560px) { .tbar { gap: 10px; padding: 10px 12px; } .tbar__n { font-size: 12px; } }
 
   /* overflow: hidden keeps a long list inside the box. Browsers that wrap a details element's content in
      ::details-content need that wrapper to be the flex column, or the list never gets a height to scroll in. */
   .tree { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 12px 8px; }
-  .tree[open]::details-content { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .tree[open]::details-content { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
   .tree__sum { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 8px 6px; cursor: pointer; }
   .tree__sum::-webkit-details-marker { display: none; }
   @media (min-width: 1101px) { .tree__sum { pointer-events: none; cursor: default; } .tree__here { display: none; } }
   .tree__title { font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   @media (max-width: 1100px) { .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); } }
   .tree__here { font-size: 13px; color: var(--muted); }
-  .tree__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
+  .tree__body { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
   @media (max-width: 1100px) { .tree__body { max-height: 60vh; } }
   .tree__head { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .tree__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .tree__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .tree__list a { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 9px; text-decoration: none; font-size: 13px; color: var(--text-2); }
   .tree__list a:hover { background: var(--surface-2); color: var(--text); }
   .tree__list a.is-here { background: var(--accent-soft); color: var(--text); font-weight: 600; }
@@ -134,4 +160,19 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
   .is-here .tree__dot { background: var(--accent); border-color: var(--accent); }
   .is-done .tree__dot { background: var(--tone-found-border); border-color: var(--tone-found-border); }
   .is-shaky .tree__dot { border-color: var(--tone-compare-border); }
+
+  /* Phones: "In this topic" becomes a sheet over the page, opened by the List button in the topic bar. */
+  @media (max-width: 700px) {
+    .tbar__n { display: none; }
+    .tbar__list { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 36px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; }
+    .tbar__list[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+    .tree:not([open]) { display: none; }
+    .tree[open] { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; max-height: 72vh;
+      border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding: 14px 10px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgb(0 0 0 / .35); }
+    .tree__sum { pointer-events: none; }
+    .tree__body { max-height: none; }
+    .tree-scrim { position: fixed; inset: 0; z-index: 29; background: rgb(0 0 0 / .45); }
+    .tree-scrim[hidden] { display: none; }
+  }
 </style>

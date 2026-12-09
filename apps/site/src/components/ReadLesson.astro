@@ -232,6 +232,11 @@ const indent = (l: string) => Math.floor((l.length - l.trimStart().length) / 4);
 </style>
 
 <style is:global>
+  /* A read's stage is narrower than a problem's: let the code panel take the width its lines need (up to 52
+     characters), and the drawing the rest, so code lines aren't cut off. */
+  @media (min-width: 1101px) {
+    .rl__stage .fp-player__top { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); }
+  }
   /* Reads: between 1101 and 1599px, "In this topic" folds into a row above the read (as it does on every lesson
      below 1101px), so the stage is wide enough for an animation with its code beside it. */
   @media (min-width: 1101px) and (max-width: 1599px) {
