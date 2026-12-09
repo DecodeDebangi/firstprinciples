@@ -1,0 +1,90 @@
+---
+title: Maximum Profit in Job Scheduling
+leetcode: { number: 1235, url: "https://leetcode.com/problems/maximum-profit-in-job-scheduling/" }
+difficulty: Hard
+topics: [Dynamic programming, Binary search, Intervals, Sorting]
+added: 2026-12-09
+summary: "Choose jobs that don't overlap in time so their total profit is as large as possible. Goes from a take-or-skip recursion to a table over jobs sorted by end time, with a binary search for the last job that fits."
+insight: "Sort the jobs by end time. The best from the first i jobs either leaves job i out (dp[i − 1]) or uses it, plus the best from the jobs that end by its start, which a binary search finds: dp[i] = max(dp[i − 1], profit + dp[j])."
+reads: [one-dimensional-dp, binary-search-invariants]
+best: { time: "O(n log n)", space: "O(n)" }
+brief: "Each job has a start time, an end time and a profit. Pick jobs that don't overlap (one may start just as another ends) to earn as much as possible."
+tabs:
+  - { id: recurse, name: "Take or skip", time: "O(2ⁿ)", space: "O(n)" }
+  - { id: table, name: "Sort by end + binary search", time: "O(n log n)", space: "O(n)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+You get a list of jobs, each with a start time, an end time and a profit. Choose some of them so that no two overlap
+in time and the total profit is as large as possible. A job that ends at time 4 doesn't clash with one that starts at
+4.
+
+For the jobs `1–5 $90`, `3–4 $80`, `4–6 $20`, `4–8 $60` and `7–9 $70` the best is **170**: `3–4`, `4–6` and `7–9`.
+The most profitable job, `1–5` for $90, isn't part of it: it blocks both `3–4` and `4–6`.
+
+## The key question
+
+> **If you use a job, what is left to decide?**
+
+Only the jobs that are finished by the time it starts. With the jobs sorted by end time those are a block at the
+front of the list, so "the best profit from the first i jobs" is a sensible table entry, and a binary search finds
+where that block ends.
+
+## Approach 1: Take or skip each job
+
+Sort the jobs by start time. `best(i)` is the most profit from job `i` onward: either skip job `i` (`best(i + 1)`)
+or take it and continue from the first later job that starts once it ends.
+
+<Complexity time="O(2ⁿ)" space="O(n)">
+**Time.** Each call makes two more. When the jobs barely overlap, both lead one job further on, so the calls double
+with every job: **O(2ⁿ)**.
+
+**Space.** The call chain is at most n + 1 deep: **O(n)**.
+
+**What it wastes:** `best(i)` depends only on `i`, yet it's worked out again every time a different set of choices
+reaches job `i`. Storing it (memoisation) already makes this O(n²), or O(n log n) with a binary search for the next job.
+</Complexity>
+
+## Approach 2: Sort by end, binary search
+
+Sort the jobs by end time. `dp[i]` is the best profit using only the first `i` of them, with `dp[0] = 0`. Job `i`
+(the `i`-th by end) is either left out, giving `dp[i − 1]`, or used. If it's used, the other jobs must end by its start;
+those are exactly the first `j` jobs for some `j`, and since the end times are sorted, a binary search finds `j`. So
+`dp[i] = max(dp[i − 1], profit + dp[j])`.
+
+<Complexity time="O(n log n)" space="O(n)">
+**Time.** Sorting is O(n log n), and each of the n jobs does one binary search, O(log n): **O(n log n)**.
+
+**Space.** The table and the sorted list: **O(n)**.
+
+**What it wastes:** nothing for this problem; the sort alone already costs O(n log n).
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Take or skip | O(2ⁿ) | O(n) | Recurse on every choice |
+| Sort by end + binary search | **O(n log n)** | O(n) | Best of the first i jobs, one binary search each |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Greedy by profit or by end time.** Taking the biggest profit first gets only 90 + 70 = 160 here, and the
+  earliest-ending rule from [Non-overlapping Intervals](/dsa/non-overlapping-intervals/) counts jobs, not profit.
+- **Treating touching jobs as a clash.** A job ending at 4 and one starting at 4 fit together: search for ends `≤`
+  the start, not `<`.
+- **Searching the wrong list.** The binary search runs over end times sorted in the same order as the table, so the
+  count it returns indexes straight into `dp`.
+
+## Related problems
+
+- [Non-overlapping Intervals](/dsa/non-overlapping-intervals/). Every job is worth the same, so a greedy rule works.
+- [Longest Increasing Subsequence](/dsa/longest-increasing-subsequence/). Another DP where each item extends the best
+  of the ones before it.
+- [House Robber](/dsa/house-robber/). Take or skip with a fixed "next allowed" item.

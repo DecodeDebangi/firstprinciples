@@ -1,0 +1,97 @@
+---
+title: Cherry Pickup
+leetcode: { number: 741, url: "https://leetcode.com/problems/cherry-pickup/" }
+difficulty: Hard
+topics: [Dynamic programming, Matrix]
+added: 2026-12-09
+summary: "Walk from the top-left of a square grid to the bottom-right and back, avoiding thorns, and collect as many cherries as possible. Goes from trying every pair of paths to two walkers moving at the same time, with a table over their two rows."
+insight: "The way back, reversed, is just a second path down. Walk both paths together, one move at a time: after t moves a walker in row r is in column t − r, so dp over (row 1, row 2) says where both are, and a shared cell is easy to count once."
+reads: [dp-on-a-grid]
+best: { time: "O(n³)", space: "O(n²)" }
+brief: "Go from the top-left to the bottom-right moving right or down, then come back moving left or up, never stepping on a thorn. Each cherry can be picked once. What's the most you can collect?"
+tabs:
+  - { id: pairs, name: "Every pair of paths", time: "O(16ⁿ · n)", space: "O(4ⁿ · n)" }
+  - { id: walkers, name: "Two walkers at once", time: "O(n³)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+A square grid has a cherry (`1`), nothing (`0`) or a thorn (`-1`) in each cell. Start at the top-left, walk to the
+bottom-right moving only right or down, then walk back to the top-left moving only left or up. You can't step on a
+thorn. Every cherry you pass is picked, but a cell picked on the way there is empty on the way back. Return the most
+cherries you can collect, or 0 if there's no way to the bottom-right.
+
+In the grid below, with a thorn in the top-right corner, all **7** cherries can be collected:
+
+```text
+1 1 ✕
+1 1 1
+1 0 1
+```
+
+## The key question
+
+> **Why not just take the best path there, then the best path back?**
+
+Because the first path's greed can spoil the second. Here the best single path picks 5 cherries, and the best path on
+what's left picks just 1 more: 6. Two paths chosen together get all 7. So both trips must be decided at once, and the
+trick is to walk them at the same time.
+
+## Approach 1: Every pair of paths
+
+The way back, walked in reverse, is just another right/down path from the top-left. So the trip is a pair of
+right/down paths that avoid the thorns. List every such path, try every pair, count the cherries on the two paths
+(a cell on both counts once), and keep the best.
+
+<Complexity time="O(16ⁿ · n)" space="O(4ⁿ · n)">
+**Time.** An n × n grid has up to C(2n − 2, n − 1) right/down paths, which grows like 4ⁿ. Pairs grow like 16ⁿ, and
+each takes O(n) to count: **O(16ⁿ · n)**.
+
+**Space.** Storing every path: **O(4ⁿ · n)**.
+
+**What it wastes:** pairs that agree on how they start are counted from scratch each time. What matters for the rest of
+the trip is only where the two walkers are now.
+</Complexity>
+
+## Approach 2: Two walkers at once
+
+Send two walkers from the top-left together, one move each per turn, both right or down. After `t` moves a walker in
+row `r` is in column `t − r`, so the pair of rows `(r1, r2)` says where both are. Two walkers can only share a cell at
+the same moment, so counting a shared cherry once is easy: add `grid[r1][c1]`, plus `grid[r2][c2]` if it's a different
+cell. Each walker arrived from above or from the left, so each state has 4 earlier states to choose the best from.
+Swapping the walkers gives the same trip, so only `r1 ≤ r2` is kept.
+
+<Complexity time="O(n³)" space="O(n²)">
+**Time.** 2n − 1 moves, up to n² pairs of rows per move, 4 earlier states each: **O(n³)**.
+
+**Space.** Only the previous move's table is needed: **O(n²)**.
+
+**What it wastes:** nothing at LeetCode's limit of n = 50, about 250,000 states.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Every pair of paths | O(16ⁿ · n) | O(4ⁿ · n) | Try every there-and-back pair |
+| Two walkers at once | **O(n³)** | O(n²) | dp over both walkers' rows, move by move |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Best path, then best path again.** Greedy fails, as the example shows (6 instead of 7).
+- **Counting a shared cell twice.** When `r1 = r2` the walkers stand on the same cell; add its cherry once.
+- **Returning −∞ or a negative number.** If thorns block every path, the answer is 0.
+- **Walking the walkers at different speeds.** Only when both have made `t` moves does `(r1, r2)` pin down both
+  cells, and only then can a shared cell be spotted.
+
+## Related problems
+
+- [Cherry Pickup II](/dsa/cherry-pickup-ii/). Two robots from the two top corners, one row at a time: the same
+  two-walker table.
+- [Minimum Path Sum](/dsa/minimum-path-sum/). One walker, right/down, on a grid.
+- [Unique Paths II](/dsa/unique-paths-ii/). Counting right/down paths around obstacles.

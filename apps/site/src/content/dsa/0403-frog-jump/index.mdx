@@ -1,0 +1,87 @@
+---
+title: Frog Jump
+leetcode: { number: 403, url: "https://leetcode.com/problems/frog-jump/" }
+difficulty: Hard
+topics: [Dynamic programming, Hash map]
+added: 2026-12-09
+summary: "Decide whether a frog can cross a river on stones when each jump may only be one shorter, the same as, or one longer than the jump before. Goes from trying every sequence of jumps to keeping, for each stone, the set of jump lengths that can land on it."
+insight: "The position alone doesn't say what the frog can do next; the last jump does too. Keep a set of arriving jump lengths per stone, and fill the sets left to right: each one adds k − 1, k and k + 1 to the stones they land on."
+reads: [memoisation-vs-tabulation, one-dimensional-dp]
+best: { time: "O(n²)", space: "O(n²)" }
+brief: "Stones sit at these positions. The first jump is 1; after a jump of k the next must be k − 1, k or k + 1, forwards, onto a stone. Can the frog reach the last stone?"
+tabs:
+  - { id: recurse, name: "Try every jump", time: "O(3ⁿ)", space: "O(n)" }
+  - { id: sets, name: "Jump sizes per stone", time: "O(n²)", space: "O(n²)" }
+---
+import { growth } from "./steps";
+import { GrowthChart } from "@firstprinciples/ui";
+import Complexity from "../../../components/Complexity.astro";
+
+## The problem
+
+Stones lie in a river at the given positions, in increasing order, starting at 0. A frog stands on the first stone.
+Its first jump is exactly 1 unit. After a jump of `k` units, the next jump must be `k − 1`, `k` or `k + 1` units, always
+forwards, and it must land on a stone. Can the frog reach the last stone?
+
+With stones at `0, 1, 2, 3, 5, 6, 9` it can: `0 → 1 → 3 → 6 → 9`, with jumps of 1, 2, 3 and 3. Move the last stone to
+11 and it can't: the longest jump that reaches 6 is 3, so the frog gets no further than 10.
+
+## The key question
+
+> **What do you need to know, besides which stone the frog is on, to say where it can go next?**
+
+The length of the jump that got it there. So a state is a pair (stone, last jump), and the same stone may be worth
+several states. Different routes often arrive at the same pair, which is where a table saves work.
+
+## Approach 1: Try every jump
+
+`jump(i, k)`: the frog is on stone `i` after a jump of `k`. Try `k − 1`, `k` and `k + 1` in turn; for each one that
+lands on a stone, recurse from there. Return true as soon as one reaches the last stone.
+
+<Complexity time="O(3ⁿ)" space="O(n)">
+**Time.** Up to three choices per jump, over up to n jumps: **O(3ⁿ)** in the worst case. (Many choices land in the
+water, so real counts are smaller, but still exponential.)
+
+**Space.** The call chain is at most one call per stone: **O(n)**.
+
+**What it wastes:** the same (stone, last jump) pair is reached by different routes and explored again each time.
+Remembering the result per pair (memoisation) caps the work at about n² pairs.
+</Complexity>
+
+## Approach 2: Jump sizes that reach each stone
+
+Keep, for every stone, the set of jump lengths that can land on it. Stone 0 starts with `{0}` (the next jump is then
+`0 + 1 = 1`). Go through the stones from left to right; for each length `k` in a stone's set, add `k − 1`, `k` or `k + 1`
+to the set of every stone it lands on. A stone only receives jumps from stones to its left, so its set is complete by
+the time it's processed. The answer is whether the last stone's set is non-empty.
+
+<Complexity time="O(n²)" space="O(n²)">
+**Time.** Every jump that lands on stone `i` starts from an earlier stone, so a stone's set holds at most n lengths.
+Each length tries 3 next jumps with O(1) hash lookups: **O(n²)**.
+
+**Space.** All the sets together hold at most O(n²) lengths, plus a map from position to stone.
+
+**What it wastes:** it fills sets for stones and lengths that never lead to the end; that doesn't change the bound.
+</Complexity>
+
+## Comparing the approaches
+
+| Approach | Time | Space | Idea |
+|---|---|---|---|
+| Try every jump | O(3ⁿ) | O(n) | Recurse on each next jump |
+| Jump sizes per stone | **O(n²)** | O(n²) | One set of arriving jumps per stone |
+
+<GrowthChart client:visible series={growth} />
+
+## Common mistakes
+
+- **Keeping one number per stone.** Stone 6 in the example is reached by jumps of 1 and of 3; only the 3 continues
+  to 9. Every arriving length must be kept.
+- **Allowing a jump of 0.** After a jump of 1, `k − 1 = 0` isn't a move; skip lengths that aren't positive.
+- **Forgetting the first jump is 1.** If the second stone isn't at 1, the answer is false immediately.
+
+## Related problems
+
+- [Jump Game](/dsa/jump-game/). Each stone says how far you may go, and one number per position is enough.
+- [Climbing Stairs](/dsa/climbing-stairs/). Counting ways with fixed step sizes.
+- [Open the Lock](/dsa/open-the-lock/). Another search where the state is more than a position.
