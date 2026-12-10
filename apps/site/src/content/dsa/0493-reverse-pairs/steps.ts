@@ -49,7 +49,10 @@ const brute: Approach<Input> = {
 const merge: Approach<Input> = {
   id: "merge",
   name: "Count while merge sorting",
-  code: `function sortCount(a, lo, hi)
+  code: `function reversePairs(nums)
+    return sortCount(nums, 0, n - 1)
+
+function sortCount(a, lo, hi)
     if lo ≥ hi
         return 0
     mid ← floor((lo + hi) / 2)
@@ -67,16 +70,16 @@ const merge: Approach<Input> = {
     const a = [...nums], n = a.length, stack: string[] = [];
     let total = 0, asked = 0;
     const lab = (lo: number, hi: number) => `sortCount(${lo}, ${hi})`;
-    t.step({ title: "Start", line: 1, array: [...a], vars: { total }, message: "Split the array in half, count pairs inside each half, then count pairs with one number in each half. Sorting each half first makes that last count a quick two-pointer walk." });
+    t.step({ title: "Start", line: 2, array: [...a], vars: { total }, message: "Split the array in half, count pairs inside each half, then count pairs with one number in each half. Sorting each half first makes that last count a quick two-pointer walk." });
     const go = (lo: number, hi: number): number => {
       stack.push(lab(lo, hi));
       if (lo >= hi) {
-        t.step({ title: `[${lo}] alone`, line: 3, array: [...a], range: [lo, hi], tones: { [lo]: "settled" }, stack: [...stack], vars: { lo, hi }, message: `One number, ${a[lo]}, has no pairs: return 0.` });
+        t.step({ title: `[${lo}] alone`, line: 6, array: [...a], range: [lo, hi], tones: { [lo]: "settled" }, stack: [...stack], vars: { lo, hi }, message: `One number, ${a[lo]}, has no pairs: return 0.` });
         stack.pop();
         return 0;
       }
       const mid = Math.floor((lo + hi) / 2);
-      t.step({ title: `Split ${lo}..${hi}`, line: 4, array: [...a], range: [lo, hi], stack: [...stack], vars: { lo, mid, hi }, message: `Split ${lo}..${hi} at ${mid}: count the left half ${lo}..${mid} first, then the right ${mid + 1}..${hi}.` });
+      t.step({ title: `Split ${lo}..${hi}`, line: 7, array: [...a], range: [lo, hi], stack: [...stack], vars: { lo, mid, hi }, message: `Split ${lo}..${hi} at ${mid}: count the left half ${lo}..${mid} first, then the right ${mid + 1}..${hi}.` });
       let count = go(lo, mid) + go(mid + 1, hi);
       let j = mid + 1;
       const per: string[] = [];
@@ -91,19 +94,19 @@ const merge: Approach<Input> = {
       const ask = asked < 3 ? (asked++, numAsk(`Left [${a.slice(lo, mid + 1).join(", ")}], right [${a.slice(mid + 1, hi + 1).join(", ")}]. Pairs across?`, cross, asked)) : {};
       count += cross;
       total += cross;
-      t.step({ ...ask, title: `Count across ${lo}..${hi}`, line: 11, array: [...a], range: [lo, hi], tones, stack: [...stack], key: true, vars: { lo, mid, hi, across: cross, total },
+      t.step({ ...ask, title: `Count across ${lo}..${hi}`, line: 14, array: [...a], range: [lo, hi], tones, stack: [...stack], key: true, vars: { lo, mid, hi, across: cross, total },
         message: `Both halves are sorted, so j only moves right. Later numbers below half of each left number: ${per.join(", ")}. ${cross} pair${cross === 1 ? "" : "s"} across.` });
       const merged = a.slice(lo, hi + 1).sort((x, y) => x - y);
       t.op(hi - lo + 1);
       merged.forEach((v, k) => (a[lo + k] = v));
       const st: Record<number, Tone> = {};
       for (let x = lo; x <= hi; x++) st[x] = "settled";
-      t.step({ title: `Merge ${lo}..${hi}`, line: 13, array: [...a], range: [lo, hi], tones: st, stack: [...stack], vars: { lo, hi, count, total }, message: `Merge into sorted order [${merged.join(", ")}] and return ${count} for this part.` });
+      t.step({ title: `Merge ${lo}..${hi}`, line: 16, array: [...a], range: [lo, hi], tones: st, stack: [...stack], vars: { lo, hi, count, total }, message: `Merge into sorted order [${merged.join(", ")}] and return ${count} for this part.` });
       stack.pop();
       return count;
     };
     const res = go(0, n - 1);
-    t.step({ title: "Answer", line: 13, array: [...a], vars: { answer: res }, done: "found", message: `${res} reverse pairs. log n levels of splitting, O(n) work per level: O(n log n).` });
+    t.step({ title: "Answer", line: 2, array: [...a], vars: { answer: res }, done: "found", message: `${res} reverse pairs. log n levels of splitting, O(n) work per level: O(n log n).` });
   },
 };
 
