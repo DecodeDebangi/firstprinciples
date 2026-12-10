@@ -21,7 +21,9 @@ const quizzes = import.meta.glob<{ questions: QuizQuestion[] }>("../content/dsa/
 
 const home = homeTopic(p.data.topics)!;
 const problems = await getCollection("dsa");
-const { path } = topicPath(home, problems, await getCollection("concepts"));
+const { path, groups } = topicPath(home, problems, await getCollection("concepts"));
+// "On your own" means no video, so its lessons hide the ▶ Video link.
+const solo = groups.some((g) => !g.showVideo && g.list.some((q) => q.id === p.id));
 const next = path[path.findIndex((q) => q.id === p.id) + 1];
 const mapHref = `/topics/#${topicSlug(home.name)}`;
 const tabs = p.data.tabs ?? [];
@@ -34,7 +36,7 @@ const info: LessonInfo = {
   difficulty: p.data.difficulty,
   brief: p.data.brief ?? p.data.summary.split(/(?<=[.?!])\s/)[0],
   leetcode: p.data.leetcode,
-  video: videoOf(p) && videoUrl(videoOf(p)!),
+  video: solo ? undefined : videoOf(p) && videoUrl(videoOf(p)!),
   tabs,
   best: p.data.best.time,
   bestSpace: p.data.best.space,
