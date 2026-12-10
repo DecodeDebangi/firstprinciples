@@ -2,7 +2,7 @@ import { measureGrowth, type Approach, type InputField, type Prepared, type Tone
 import { opsFields, parseQOps, queueCode, queuePrepare, queueSteps, type OpsInput } from "../../concepts/46-stack-patterns/steps";
 
 export type Input = OpsInput;
-export const example: Input = { ops: "push 1, push 2, push 3, peek, pop, push 4, pop, pop" };
+export const example: Input = { ops: "push 1, push 2, push 3, peek, pop, push 4, pop, pop, empty, pop, empty" };
 export const fields: InputField[] = opsFields;
 export const prepare: (raw: Input) => Prepared<Input> = queuePrepare;
 
@@ -20,6 +20,8 @@ function pop()
     return main.pop()
 function peek()
     return main.top()
+function empty()
+    return main is empty
 `,
   run({ ops }, t) {
     const main: number[] = [], res: string[] = [];
@@ -37,6 +39,13 @@ function peek()
           message: moved ? `Move all ${moved} value${moved === 1 ? "" : "s"} to temp, push ${o.v}, and move them back on top: ${2 * moved + 1} steps. ${o.v} is now at the bottom, the newest end.` : `Empty, so just push ${o.v}.` });
         continue;
       }
+      if (o.kind === "empty") {
+        t.op();
+        res.push(`empty → ${!main.length}`);
+        t.step({ title: `empty: ${!main.length}`, line: 13, array: [], hideStage: true, ...grid(), vars: { op: "empty", result: String(!main.length) },
+          message: main.length ? `main holds ${main.length} value${main.length === 1 ? "" : "s"}, so the queue isn't empty: false. O(1).` : `main is empty, so the queue is empty: true. O(1).` });
+        continue;
+      }
       t.op();
       const v = main[main.length - 1];
       if (o.kind === "pop") main.pop();
@@ -45,11 +54,11 @@ function peek()
         message: `${o.kind}: the top of main is the oldest value, ${v}. O(1).` });
     }
     t.step({ line: 9, array: [], hideStage: true, ...grid(), vars: { results: res.join(", ") || "none" }, done: "found",
-      message: `pop and peek were O(1), but every push moved the whole queue twice: O(n) per push, O(n²) for n pushes.` });
+      message: `pop, peek and empty were O(1), but every push moved the whole queue twice: O(n) per push, O(n²) for n pushes.` });
   },
 };
 
-const lazy: Approach<Input> = { id: "twoStacks", name: "Pour only when out is empty", code: queueCode, run({ ops }, t) { queueSteps(ops, t, { push: 3, move: 7, pop: 10, peek: 13 }); } };
+const lazy: Approach<Input> = { id: "twoStacks", name: "Pour only when out is empty", code: queueCode, run({ ops }, t) { queueSteps(ops, t, { push: 3, move: 7, pop: 10, peek: 13, empty: 15 }); } };
 
 export const approaches = { eager, twoStacks: lazy };
 

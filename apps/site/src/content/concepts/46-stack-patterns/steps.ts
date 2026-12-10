@@ -128,31 +128,42 @@ function getMin()
 
 /* ---------- A queue from two stacks ---------- */
 export const queueExample: OpsInput = { ops: "push 1, push 2, push 3, pop, push 4, pop, pop" };
-type QOp = { kind: "push" | "pop" | "peek"; v?: number };
+type QOp = { kind: "push" | "pop" | "peek" | "empty"; v?: number };
 export const parseQOps = (s: string): QOp[] => s.split(",").map((x) => x.trim().split(/\s+/)).filter((p) => p[0]).map(([k, v]) => ({ kind: k as QOp["kind"], v: v === undefined ? undefined : Number(v) }));
 export function queuePrepare(raw: OpsInput): Prepared<OpsInput> {
   const ops = parseQOps(raw.ops);
   let size = 0;
   for (const o of ops) {
-    if (!["push", "pop", "peek"].includes(o.kind) || (o.kind === "push" && !Number.isInteger(o.v))) return { error: 'Use operations like "push 1, pop, peek", separated by commas.' };
+    if (!["push", "pop", "peek", "empty"].includes(o.kind) || (o.kind === "push" && !Number.isInteger(o.v))) return { error: 'Use operations like "push 1, pop, peek, empty", separated by commas.' };
+    if (o.kind === "empty") continue;
     if (o.kind === "push") size++; else if (size === 0) return { error: "pop and peek need a non-empty queue." }; else if (o.kind === "pop") size--;
     if (size > 6) return { error: "Keep at most 6 values in the queue so it fits." };
   }
-  if (!ops.length || ops.length > 9) return { error: "Use 1 to 9 operations." };
+  if (!ops.length || ops.length > 12) return { error: "Use 1 to 12 operations." };
   return { input: { ops: ops.map((o) => (o.kind === "push" ? `push ${o.v}` : o.kind)).join(", ") } };
 }
 
 /** Queue with an "in" stack and an "out" stack, refilled only when out is empty. Shared with LC 232. */
-export function queueSteps(ops: string, t: T, lines: { push: number; move: number; pop: number; peek: number }) {
+export function queueSteps(ops: string, t: T, lines: { push: number; move: number; pop: number; peek: number; empty: number }) {
   const inn: number[] = [], out: number[] = [], res: string[] = [];
   const grid = (tones: Record<string, Tone> = {}) => ({ grid: { title: "stacks (bottom → top)", rows: [inn.length ? [...inn] : [""], out.length ? [...out] : [""]], rowLabels: ["in", "out"], dense: true, tones } });
   t.step({ line: 1, array: [], hideStage: true, ...grid(), vars: {},
     message: `A queue gives back the oldest value first; a stack gives back the newest. Push into "in". To take one out, use "out"; when it's empty, pour all of "in" into it, which reverses them so the oldest is on top.` });
-  let asked = false;
+  let asked = false, askedEmpty = false;
   for (const o of parseQOps(ops)) {
     if (o.kind === "push") {
       t.op(); inn.push(o.v!);
       t.step({ line: lines.push, array: [], hideStage: true, ...grid({ [`0,${inn.length - 1}`]: "found" }), vars: { op: `push ${o.v}` }, message: `Push ${o.v} onto "in". O(1).` });
+      continue;
+    }
+    if (o.kind === "empty") {
+      t.op(2);
+      const none = !inn.length && !out.length;
+      // The classic slip: "out" is empty, but values still wait in "in".
+      const ask = !askedEmpty && !out.length && inn.length ? (askedEmpty = true, { ask: { q: `"out" is empty and "in" holds ${inn.join(", ")}. Is the queue empty?`, options: ["No", "Yes"], answer: 0 } }) : {};
+      res.push(`empty → ${none}`);
+      t.step({ ...ask, title: `empty: ${none}`, line: lines.empty, array: [], hideStage: true, ...grid(), vars: { op: "empty", in: inn.length, out: out.length, result: String(none) },
+        message: none ? `Both stacks are empty, so the queue is empty: true.` : `"in" holds ${inn.length} and "out" holds ${out.length}. The queue is empty only when both are, so: false.` });
       continue;
     }
     if (!out.length) {
@@ -188,11 +199,13 @@ function pop()
 function peek()
     refill()
     return out.top()
+function empty()
+    return inn is empty and out is empty
 `;
 
 const rpn: Approach<RpnInput> = { id: "rpn", name: "Evaluate with a stack", code: rpnCode, run({ tokens }, t) { rpnSteps(tokens, t, { push: 5, pop: 8, done: 9 }); } };
 const minStack: Approach<OpsInput> = { id: "minStack", name: "A stack of minimums", code: minCode, run({ ops }, t) { minStackSteps(ops, t, { push: 4, pop: 7, top: 9, min: 11 }); } };
-const twoStacks: Approach<OpsInput> = { id: "twoStacks", name: "Two stacks", code: queueCode, run({ ops }, t) { queueSteps(ops, t, { push: 3, move: 7, pop: 10, peek: 13 }); } };
+const twoStacks: Approach<OpsInput> = { id: "twoStacks", name: "Two stacks", code: queueCode, run({ ops }, t) { queueSteps(ops, t, { push: 3, move: 7, pop: 10, peek: 13, empty: 15 }); } };
 export const rpnApproaches = { rpn };
 export const minApproaches = { minStack };
 export const queueApproaches = { twoStacks };

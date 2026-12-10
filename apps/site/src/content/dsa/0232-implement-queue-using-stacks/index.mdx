@@ -22,7 +22,7 @@ and check whether it's empty. The queue needs `push(x)` to add at the back, `pop
 to look at the front, and `empty()`.
 
 For example, after pushing 1, 2 and 3, `peek` returns 1 and `pop` returns 1; after pushing 4, the next two pops return
-2 and 3.
+2 and 3. `empty` is then false, because 4 is still waiting; once 4 is popped, it's true.
 
 ## The key question
 
@@ -36,7 +36,7 @@ Keep one stack in queue order, oldest on top. To push, move everything to a seco
 everything back on top of it.
 
 <Complexity time="O(n) per push" space="O(n)">
-**Time.** pop and peek are O(1), but each push moves all `n` values out and back: **O(n)** per push.
+**Time.** pop, peek and empty (is `main` empty?) are O(1), but each push moves all `n` values out and back: **O(n)** per push.
 
 **Space.** The two stacks: **O(n)**.
 
@@ -51,7 +51,7 @@ reverses the order and puts the oldest value on top.
 
 <Complexity time="O(1) amortised" space="O(n)">
 **Time.** A single pour can move many values, but each value is pushed once, poured once and popped once. `n`
-operations cost O(n) in total, **O(1) amortised** per operation.
+operations cost O(n) in total, **O(1) amortised** per operation. `empty` checks both stacks, which is always O(1).
 
 **Space.** The two stacks together hold each value once: **O(n)**.
 </Complexity>
