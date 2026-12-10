@@ -53,7 +53,7 @@ const trie: Approach<Input> = {
     const w = parseWords(raw.words), tr = new Trie(), ends = new Map<string, number>();
     let total = 0, asked = 0;
     const view = (tones: Record<string, Tone> = {}) => tr.view(tones, {}, Object.fromEntries([...ends].map(([id, c]) => [id, `×${c}`])));
-    if (t.record) t.step({ line: 2, array: w, trees: view(), vars: { total }, message: `Pair the k-th letter from the start with the k-th from the end: "abcab" becomes ab, ba, cc, ba, ab. A word u starts and ends w exactly when u's pairs are the first pairs of w's. So a trie of these pairs, with a count of how many words end at each node, answers the question in one walk per word.` });
+    if (t.record) t.step({ line: 2, array: w, trees: view(), vars: { total }, message: `Pair the k-th letter from the start with the k-th from the end: "abcab" becomes ab, ba, cc, ab, ba. A word u starts and ends w exactly when u's pairs are the first pairs of w's. So a trie of these pairs, with a count of how many words end at each node, answers the question in one walk per word.` });
     w.forEach((b, j) => {
       let n = tr.root; const path: string[] = []; let add = 0;
       for (let k = 0; k < b.length; k++) { t.op(); const key = b[k] + b[b.length - 1 - k]; n = tr.child(n, key) ?? tr.make(key, n); path.push(n); add += ends.get(n) ?? 0; }

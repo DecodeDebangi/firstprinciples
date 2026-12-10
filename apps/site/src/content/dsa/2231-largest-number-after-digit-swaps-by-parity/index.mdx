@@ -22,15 +22,15 @@ import Complexity from "../../../components/Complexity.astro";
 Given a positive number `num`, you may swap any two of its digits that are both odd or both even, any number of times.
 Return the largest number you can make.
 
-`385274` becomes `785432`: the odd digits 3, 5, 7 go into the odd positions as 7, 5, 3, and the even digits 8, 2, 4 go
-into the even positions as 8, 4, 2.
+`385274` becomes `785432`: the odd digits 3, 5, 7 go back into the places odd digits held, as 7, 5, 3, and
+the even digits 8, 2, 4 go into the places even digits held, as 8, 4, 2.
 
 ## The key question
 
 > **What can each position end up holding?**
 
-Any digit of the same parity as the digit it starts with, and nothing else. So the odd positions share the odd digits
-and the even positions share the even digits, each set arranged largest first.
+Any digit of the same parity as the digit it starts with, and nothing else. So the places holding odd digits share the odd
+digits and the places holding even digits share the even digits, each set arranged largest first.
 
 ## Approach 1: Swap in the best digit, position by position
 
