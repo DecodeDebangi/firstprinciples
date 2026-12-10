@@ -483,4 +483,20 @@ export const videos: Record<number, string> = {
   3478: "avEJlYWvPGQ",
 };
 
-export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+/** For a video that covers several problems: the second where this problem's part starts. */
+export const videoStarts: Record<number, number> = {
+  143: 1908,
+  154: 3103,
+  313: 186,
+  480: 890,
+  528: 1330,
+  643: 1496,
+  767: 2360,
+  1249: 1842,
+  1439: 648,
+  2696: 3109,
+  3169: 1962,
+};
+
+export const videoUrl = (id: string, start?: number) =>
+  `https://www.youtube.com/watch?v=${id}` + (start ? `&t=${start}s` : "");

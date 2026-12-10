@@ -10,7 +10,7 @@ import type { QuizQuestion } from "@firstprinciples/ui";
 import { homeTopic, topicSlug } from "../data/roadmap";
 import { topicPath } from "../lib/topicPath";
 import { videoOf } from "../lib/plan";
-import { videoUrl } from "../data/videos";
+import { videoStarts, videoUrl } from "../data/videos";
 import FocusLesson, { type LessonInfo } from "./FocusLesson.tsx";
 import TopicNav from "./TopicNav.astro";
 
@@ -36,7 +36,7 @@ const info: LessonInfo = {
   difficulty: p.data.difficulty,
   brief: p.data.brief ?? p.data.summary.split(/(?<=[.?!])\s/)[0],
   leetcode: p.data.leetcode,
-  video: solo ? undefined : videoOf(p) && videoUrl(videoOf(p)!),
+  video: solo ? undefined : videoOf(p) && videoUrl(videoOf(p)!, videoStarts[p.data.leetcode.number]),
   tabs,
   best: p.data.best.time,
   bestSpace: p.data.best.space,
