@@ -37,10 +37,11 @@ choice and undoing it.
 
 ## Approach 1: Check every stored word
 
-Compare the pattern with each word of the same length, letter by letter, treating `.` as a match for anything.
+Keep the words in a list. Compare the pattern with each word of the same length, letter by letter, treating `.` as a match for anything.
 
 <Complexity time="O(N · L)" space="O(N · L)">
-**Time.** Every search may compare against all `N` words, up to `L` letters each: **O(N · L)**.
+**Time.** `addWord` just appends: **O(1)**. Every search may compare against all `N` words, up to `L` letters each:
+**O(N · L)**.
 
 **Space.** The stored words: **O(N · L)**.
 
@@ -50,12 +51,14 @@ once, since they live in a branch the search never enters.
 
 ## Approach 2: A trie, trying every child at a dot
 
-Store the words in a trie. To search, walk it with a recursive function `dfs(node, i)`: for a real letter, follow that
+Store the words in a trie: `addWord` follows the word's letters from the root, making any that are missing, and
+marks the last node as a word's end. To search, walk it with a recursive function `dfs(node, i)`: for a real letter, follow that
 child if it exists; for a `.`, try every child, and return true as soon as one branch succeeds. At the end of the
 pattern, the node must be marked as the end of a word.
 
 <Complexity time="O(L) without dots" space="O(N · L)">
-**Time.** With no dots, one step per letter: **O(L)**. Each dot can multiply the branches tried by up to 26, so a
+**Time.** `addWord` walks the word, making any missing nodes: **O(L)**. A search with no dots takes one step per
+letter: **O(L)**. Each dot can multiply the branches tried by up to 26, so a
 pattern full of dots can visit the whole trie, O(N · L), no worse than approach 1. Branches stop as soon as a letter
 doesn't fit, so real searches stay far below that.
 
@@ -64,10 +67,10 @@ doesn't fit, so real searches stay far below that.
 
 ## Comparing the approaches
 
-| Approach | search without dots | search with dots | Space |
-|---|---|---|---|
-| Check every word | O(N · L) | O(N · L) | O(N · L) |
-| Trie with backtracking | O(L) | up to O(N · L) | O(N · L) |
+| Approach | addWord | search without dots | search with dots | Space |
+|---|---|---|---|---|
+| Check every word | O(1) | O(N · L) | O(N · L) | O(N · L) |
+| Trie with backtracking | O(L) | O(L) | up to O(N · L) | O(N · L) |
 
 <GrowthChart client:visible series={growth} caption="Steps for one search with no dots that matches none of n stored five-letter words." />
 

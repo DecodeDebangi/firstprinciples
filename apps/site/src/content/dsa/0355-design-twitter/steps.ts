@@ -35,36 +35,50 @@ const apply = (s: State, o: Op, t: { op: () => void }) => {
 const opText = (o: Op) => (o.kind === "post" ? `post ${o.u} ${o.id}` : o.kind === "feed" ? `feed ${o.u}` : `${o.kind} ${o.u} ${o.v}`);
 const panel = (s: State) => ({ title: "tweets (oldest first)", entries: [...s.tweets].map(([u, ts]) => [`user ${u}${s.follows.get(u)?.size ? ` → follows ${[...s.follows.get(u)!].join(", ")}` : ""}`, ts.map(([, id]) => id).join(", ")] as [string, string]) });
 const who = (s: State, u: number) => [u, ...(s.follows.get(u) ?? [])];
+/** The three recording operations, written out the same way in both approaches (lines 1 to 12). */
+const record = `class Twitter
+    time ← 0
+    tweets ← map: user → list of (time, id)
+    follows ← map: user → set of users
+    function postTweet(u, id)
+        time += 1
+        tweets[u].push((time, id))
+    function follow(a, b)
+        if a ≠ b then follows[a].add(b)
+    function unfollow(a, b)
+        follows[a].remove(b)
+    function getNewsFeed(u)
+`;
+const opLine = (o: Op) => (o.kind === "post" ? 7 : o.kind === "follow" ? 9 : 11);
+/** What a recording operation just did (call after apply). */
+const opMsg = (s: State, o: Op) =>
+  o.kind === "post" ? `postTweet(${o.u}, ${o.id}): tweet ${o.id} gets time ${s.time} and goes on the end of user ${o.u}'s list. O(1).`
+  : o.kind === "follow" ? (o.u === o.v ? `follow(${o.u}, ${o.v}): a user can't follow themselves, so nothing changes.` : `follow(${o.u}, ${o.v}): add ${o.v} to user ${o.u}'s set. O(1).`)
+  : o.kind === "unfollow" ? `unfollow(${o.u}, ${o.v}): remove ${o.v} from user ${o.u}'s set, if it's there. O(1).` : "";
 
 const sortAll: Approach<Input> = {
   id: "sort", name: "Gather every tweet, sort by time",
-  code: `class Twitter
-    // post, follow, unfollow: just record them
-    function getNewsFeed(u)
-        all ← every tweet by u or anyone u follows
+  code: record + `        all ← every tweet by u or anyone u follows
         sort all by time, newest first
         return the first 10 of all
 `,
   run(raw, t) {
     const s = fresh(), feeds: string[] = [];
-    if (t.record) t.step({ line: 2, array: [], map: panel(s), vars: {}, message: `A feed is the ${FEED} newest tweets by the user and everyone they follow. The direct way gathers all of those tweets and sorts them.` });
+    if (t.record) t.step({ title: "Start", line: 2, array: [], map: panel(s), vars: {}, message: `A feed is the ${FEED} newest tweets by the user and everyone they follow. The direct way gathers all of those tweets and sorts them.` });
     for (const o of parseOps(raw.ops) as Op[]) {
-      if (o.kind !== "feed") { apply(s, o, t); if (t.record) t.step({ line: 2, array: [], map: panel(s), vars: { op: opText(o) }, message: `${opText(o)}: recorded.` }); continue; }
+      if (o.kind !== "feed") { apply(s, o, t); if (t.record) t.step({ title: opText(o), line: opLine(o), array: [], map: panel(s), vars: { op: opText(o) }, message: opMsg(s, o) }); continue; }
       const all = who(s, o.u).flatMap((v) => s.tweets.get(v) ?? []); t.op(all.length);
       all.sort((a, b) => { t.op(); return b[0] - a[0]; });
       const f = all.slice(0, FEED).map(([, id]) => id); feeds.push(f.join(" "));
-      if (t.record) t.step({ line: 6, array: f, map: panel(s), vars: { op: opText(o), gathered: all.length }, message: `feed ${o.u}: gather all ${all.length} tweets by users ${who(s, o.u).join(", ")}, sort them, keep the newest ${FEED}: ${f.join(", ") || "none"}.` });
+      if (t.record) t.step({ title: `feed ${o.u}`, line: 15, array: f, map: panel(s), vars: { op: opText(o), gathered: all.length }, message: `feed ${o.u}: gather all ${all.length} tweets by users ${who(s, o.u).join(", ")}, sort them, keep the newest ${FEED}: ${f.join(", ") || "none"}.` });
     }
-    if (t.record) t.step({ line: 6, array: [], map: panel(s), vars: { feeds: feeds.join(" | ") }, done: "found", message: `Feeds: ${feeds.map((f) => `[${f.split(" ").join(", ")}]`).join(", ")}. Each feed sorts every gathered tweet: O(T log T) for T tweets, though only ${FEED} are shown.` });
+    if (t.record) t.step({ title: "Answer", line: 15, array: [], map: panel(s), vars: { feeds: feeds.join(" | ") }, done: "found", message: `Feeds: ${feeds.map((f) => `[${f.split(" ").join(", ")}]`).join(", ")}. Each feed sorts every gathered tweet: O(T log T) for T tweets, though only ${FEED} are shown.` });
   },
 };
 
 const merge: Approach<Input> = {
   id: "heap", name: "Merge the newest tweets with a heap",
-  code: `class Twitter
-    // post, follow, unfollow: just record them
-    function getNewsFeed(u)
-        heap ← max-heap of each user's newest tweet
+  code: record + `        heap ← max-heap of each user's newest tweet
         out ← []
         while heap not empty and length(out) < 10
             (time, id, v, i) ← pop heap
@@ -77,24 +91,24 @@ const merge: Approach<Input> = {
     const s = fresh(), feeds: string[] = [];
     type I = { id: string; val: string; time: number; tid: number; v: number; i: number };
     let asked = 0;
-    if (t.record) t.step({ line: 2, array: [], map: panel(s), vars: {}, message: `Each user's tweets are already in time order, so a feed is a merge of a few sorted lists, newest first. Start a max-heap with each followed user's newest tweet; popping one brings in that user's next newest. Stop after ${FEED}.` });
+    if (t.record) t.step({ title: "Start", line: 2, array: [], map: panel(s), vars: {}, message: `Each user's tweets are already in time order, so a feed is a merge of a few sorted lists, newest first. Start a max-heap with each followed user's newest tweet; popping one brings in that user's next newest. Stop after ${FEED}.` });
     for (const o of parseOps(raw.ops) as Op[]) {
-      if (o.kind !== "feed") { apply(s, o, t); if (t.record) t.step({ line: 2, array: [], map: panel(s), vars: { op: opText(o) }, message: `${opText(o)}: recorded.` }); continue; }
+      if (o.kind !== "feed") { apply(s, o, t); if (t.record) t.step({ title: opText(o), line: opLine(o), array: [], map: panel(s), vars: { op: opText(o) }, message: opMsg(s, o) }); continue; }
       const H = new Heap<I>((a, b) => a.time > b.time, () => t.op());
       for (const v of who(s, o.u)) { const ts = s.tweets.get(v); if (ts?.length) { const i = ts.length - 1; H.push({ id: `t${ts[i][0]}`, val: `${ts[i][1]}`, time: ts[i][0], tid: ts[i][1], v, i }); } }
       const view = (): TreeData[] => [{ ...heapTree(H.items) }];
       const f: number[] = [];
-      if (t.record) t.step({ line: 4, array: [], map: panel(s), trees: view(), vars: { op: opText(o) }, message: `feed ${o.u}: the heap starts with the newest tweet of each of users ${who(s, o.u).join(", ")}.` });
+      if (t.record) t.step({ title: `feed ${o.u}`, line: 13, array: [], map: panel(s), trees: view(), vars: { op: opText(o) }, message: `feed ${o.u}: the heap starts with the newest tweet of each of users ${who(s, o.u).join(", ")}.` });
       while (H.size && f.length < FEED) {
         const top = H.peek()!;
         const ask = t.record && asked < 1 && H.size > 1 ? (asked++, { ask: { q: `The heap holds tweets ${H.items.map((x) => x.tid).join(", ")}. Which is next in the feed?`, options: [...new Set([String(top.tid), ...H.items.map((x) => String(x.tid))])].slice(0, 3), answer: 0 } }) : {};
         const x = H.pop()!; f.push(x.tid);
         if (x.i > 0) { const ts = s.tweets.get(x.v)!; H.push({ id: `t${ts[x.i - 1][0]}`, val: `${ts[x.i - 1][1]}`, time: ts[x.i - 1][0], tid: ts[x.i - 1][1], v: x.v, i: x.i - 1 }); }
-        if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), line: 10, array: [...f], map: panel(s), trees: view(), vars: { op: opText(o) }, message: `Pop tweet ${x.tid}, the newest left${x.i > 0 ? `; user ${x.v}'s next newest joins` : `; user ${x.v} has no older tweets`}.` });
+        if (t.record) t.step({ ...(ask.ask && ask.ask.options.length > 1 ? ask : {}), title: `take ${x.tid}`, line: 19, array: [...f], map: panel(s), trees: view(), vars: { op: opText(o) }, message: `Pop tweet ${x.tid}, the newest left${x.i > 0 ? `; user ${x.v}'s next newest joins` : `; user ${x.v} has no older tweets`}.` });
       }
       feeds.push(f.join(" "));
     }
-    if (t.record) t.step({ line: 11, array: [], map: panel(s), vars: { feeds: feeds.join(" | ") }, done: "found", message: `Feeds: ${feeds.map((f) => `[${f.split(" ").join(", ")}]`).join(", ")}. A feed costs O(F + ${FEED} log F) for F users followed, however many tweets they've posted.` });
+    if (t.record) t.step({ title: "Answer", line: 20, array: [], map: panel(s), vars: { feeds: feeds.join(" | ") }, done: "found", message: `Feeds: ${feeds.map((f) => `[${f.split(" ").join(", ")}]`).join(", ")}. A feed costs O(F + ${FEED} log F) for F users followed, however many tweets they've posted.` });
   },
 };
 

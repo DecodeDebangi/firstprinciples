@@ -1,7 +1,7 @@
 import { measureGrowth, type Approach, type InputField, type Prepared, type Tone } from "@firstprinciples/ui";
 
 export type Input = { k: number; ops: string };
-export const example: Input = { k: 3, ops: "enqueue 4, enqueue 8, enqueue 2, enqueue 6, dequeue, enqueue 6, front, rear, dequeue, isfull" };
+export const example: Input = { k: 3, ops: "isempty, enqueue 4, enqueue 8, enqueue 2, isfull, enqueue 6, dequeue, enqueue 6, front, rear, dequeue, isfull" };
 export const fields: InputField[] = [
   { key: "k", label: "capacity k", kind: "number" },
   { key: "ops", label: "operations", kind: "raw", hint: "enqueue x, dequeue, front, rear, isempty, isfull" },
@@ -45,10 +45,16 @@ const shifting: Approach<Input> = {
         if items is empty then return false
         remove items[0], shifting the rest left
         return true
-    function Front()  // -1 if empty
+    function Front()
+        if items is empty then return -1
         return items[0]
-    function Rear()  // -1 if empty
+    function Rear()
+        if items is empty then return -1
         return items[last]
+    function isEmpty()
+        return items is empty
+    function isFull()
+        return length(items) = cap
 `,
   run({ k, ops: text }, t) {
     const ops = parse(text) as Op[], items: number[] = [], out: R[] = [];
@@ -58,10 +64,10 @@ const shifting: Approach<Input> = {
       let r: R, msg: string, line: number, tones: Record<number, Tone> = {};
       if (op.kind === "enqueue") { r = items.length < k; if (r) { items.push(op.x); tones = { [items.length - 1]: "found" }; } msg = r ? `Room left: add ${op.x} at the back.` : `Full (${k} items): return false.`; line = r ? 5 : 4; }
       else if (op.kind === "dequeue") { r = items.length > 0; if (r) { t.op(items.length - 1); const x = items.shift(); msg = `Remove ${x} from the front and shift ${items.length} item${items.length === 1 ? "" : "s"} left.`; } else msg = "Empty: return false."; line = r ? 9 : 7; }
-      else if (op.kind === "front") { r = items.length ? items[0] : -1; tones = { 0: "found" }; msg = `Front is ${r}.`; line = 11; }
-      else if (op.kind === "rear") { r = items.length ? items[items.length - 1] : -1; tones = { [items.length - 1]: "found" }; msg = `Rear is ${r}.`; line = 13; }
-      else if (op.kind === "isempty") { r = items.length === 0; msg = `${items.length} item${items.length === 1 ? "" : "s"}: ${r}.`; line = 1; }
-      else { r = items.length === k; msg = `${items.length} of ${k}: ${r}.`; line = 1; }
+      else if (op.kind === "front") { r = items.length ? items[0] : -1; tones = { 0: "found" }; msg = items.length ? `Front is ${r}.` : "Empty: return -1."; line = items.length ? 12 : 11; }
+      else if (op.kind === "rear") { r = items.length ? items[items.length - 1] : -1; tones = { [items.length - 1]: "found" }; msg = items.length ? `Rear is ${r}.` : "Empty: return -1."; line = items.length ? 15 : 14; }
+      else if (op.kind === "isempty") { r = items.length === 0; msg = `${items.length} item${items.length === 1 ? "" : "s"}, so isEmpty is ${r}.`; line = 17; }
+      else { r = items.length === k; msg = `${items.length} of ${k} slots used, so isFull is ${r}.`; line = 19; }
       out.push(r);
       t.step({ title: opText(op), line, array: items.map(String), tones, vars: { size: items.length, returned: String(r) }, message: msg });
     }
@@ -82,10 +88,16 @@ const ring: Approach<Input> = {
         if count = 0 then return false
         head ← (head + 1) mod k, count -= 1
         return true
-    function Front()  // -1 if empty
+    function Front()
+        if count = 0 then return -1
         return buf[head]
-    function Rear()  // -1 if empty
+    function Rear()
+        if count = 0 then return -1
         return buf[(head + count - 1) mod k]
+    function isEmpty()
+        return count = 0
+    function isFull()
+        return count = k
 `,
   run({ k, ops: text }, t) {
     const ops = parse(text) as Op[], buf: (number | null)[] = Array(k).fill(null), out: R[] = [];
@@ -114,10 +126,10 @@ const ring: Approach<Input> = {
         continue;
       }
       if (op.kind === "dequeue") { r = count > 0; if (r) { const old = head; head = (head + 1) % k; count--; tones = { ...live(), [old]: "discard" }; msg = `Move head from ${old} to ${head}. The old value stays in slot ${old} but is no longer part of the queue.`; } else msg = "count is 0: return false."; line = r ? 10 : 8; }
-      else if (op.kind === "front") { r = count ? (buf[head] as number) : -1; if (count) tones[head] = "found"; msg = `Front is slot ${head}: ${r}.`; line = 12; }
-      else if (op.kind === "rear") { const s = (head + count - 1 + k) % k; r = count ? (buf[s] as number) : -1; if (count) tones[s] = "found"; msg = `Rear is slot (${head} + ${count} - 1) mod ${k} = ${s}: ${r}.`; line = 14; }
-      else if (op.kind === "isempty") { r = count === 0; msg = `count ${count}: ${r}.`; line = 1; }
-      else { r = count === k; msg = `count ${count} of ${k}: ${r}.`; line = 1; }
+      else if (op.kind === "front") { r = count ? (buf[head] as number) : -1; if (count) tones[head] = "found"; msg = count ? `Front is slot ${head}: ${r}.` : "count is 0: return -1."; line = count ? 13 : 12; }
+      else if (op.kind === "rear") { const s = (head + count - 1 + k) % k; r = count ? (buf[s] as number) : -1; if (count) tones[s] = "found"; msg = count ? `Rear is slot (${head} + ${count} - 1) mod ${k} = ${s}: ${r}.` : "count is 0: return -1."; line = count ? 16 : 15; }
+      else if (op.kind === "isempty") { r = count === 0; msg = `count is ${count}, so isEmpty is ${r}. No need to look at the slots.`; line = 18; }
+      else { r = count === k; msg = `count is ${count} of ${k}, so isFull is ${r}.`; line = 20; }
       out.push(r);
       t.step({ title: opText(op), line, array: cells(), tones, pointers: { head }, vars: { head, count, returned: String(r) }, message: msg });
     }
