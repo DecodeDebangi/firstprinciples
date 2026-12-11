@@ -141,8 +141,8 @@
 .fp-panel__title { font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
 .fp-vars { margin: 0; display: grid; gap: 2px; }
 .fp-vars div { display: flex; justify-content: space-between; gap: 12px; font: 14px var(--font-mono); }
-.fp-vars dt { color: var(--text-2); }
-.fp-vars dd { margin: 0; font-weight: 600; padding: 0 4px; border-radius: 4px; }
+.fp-vars dt { color: var(--text-2); flex: none; }
+.fp-vars dd { margin: 0; font-weight: 600; padding: 0 4px; border-radius: 4px; min-width: 0; text-align: right; overflow-wrap: anywhere; }
 .fp-vars .is-changed dd { animation: fp-flash 1.4s ease-out; }
 .fp-vars .is-changed dt { color: var(--accent); }
 .fp-old { color: var(--muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }

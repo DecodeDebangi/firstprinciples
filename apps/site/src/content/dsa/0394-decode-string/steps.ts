@@ -71,33 +71,70 @@ const twoStacks: Approach<Input> = {
     return cur
 `,
   run({ s }, t) {
-    const counts: number[] = [], texts: string[] = [];
-    let cur = "", k = 0, asked = 0;
-    const st = () => counts.map((c, i) => `${c} × after "${texts[i]}"`);
-    t.step({ title: "Start", line: 3, array: [...s], stack: [], stackTitle: "Open groups", vars: { cur: '""', k }, message: "cur is the text of the group we're inside. On [, save the count and the text so far, and start fresh. On ], repeat cur and glue it after the saved text." });
+    const counts: number[] = [], texts: string[] = [], starts: number[] = [];
+    let cur = "", k = 0, asked = 0, numStart = -1;
+    const title = "Saved on [";
+    const q = (x: string) => `"${x}"`;
+    // Each saved entry, in words: the text that comes before the group, and how many times the group repeats.
+    const st = () => counts.map((c, j) => `before ${texts[j] ? q(texts[j]) : "nothing"}, ×${c}`);
+    // The whole picture: the saved notes wrapped around cur, as tokens, e.g. 2×( "x" + 3×( "y" ) ).
+    // cur's token is lit, so you can see where new letters land.
+    const picture = (inner = cur) => {
+      const left: string[] = [], right: string[] = [];
+      counts.forEach((c, j) => { if (texts[j]) left.push(q(texts[j]), "+"); left.push(`${c}×(`); right.unshift(")"); });
+      const rows = [[...left, q(inner), ...right]];
+      return { title: "Whole picture: the saved notes around cur", rows, tones: { [`0,${left.length}`]: "active" as const }, dense: true };
+    };
+    // Cells already read sink to "visited"; the current one lifts.
+    const seen = (i: number, now: "active" | "found" | "settled" = "active") => {
+      const tones: Record<number, "visited" | "active" | "found" | "settled"> = {};
+      for (let j = 0; j < i; j++) tones[j] = "visited";
+      tones[i] = now;
+      return tones;
+    };
+    // On ], the whole group being closed (its count through the ]) lifts.
+    const group = (from: number, i: number) => {
+      const tones: Record<number, "visited" | "compare" | "found"> = {};
+      for (let j = 0; j < from; j++) tones[j] = "visited";
+      for (let j = from; j < i; j++) tones[j] = "compare";
+      tones[i] = "found";
+      return tones;
+    };
+    t.step({ title: "Start", line: 3, array: [...s], stack: [], stackTitle: title, vars: { cur: q(cur), k }, grid: picture(),
+      message: "Read s left to right. cur holds the text of the group we're inside right now. On [ we pause the outer text: save it with the repeat count on the stack, and start cur fresh. On ] we take them back and finish the group. The \"whole picture\" row puts the saved notes and cur together, so you can see what the stack means." });
     [...s].forEach((ch, i) => {
       t.op();
       if (/\d/.test(ch)) {
+        if (numStart < 0) numStart = i;
         k = k * 10 + Number(ch);
-        t.step({ title: `Count ${ch}`, line: 6, array: [...s], pointers: { i }, tones: { [i]: "active" }, stack: st(), stackTitle: "Open groups", vars: { cur: `"${cur}"`, k }, message: `A digit: the next group repeats ${k} times.` });
+        t.step({ title: `Count ${ch}`, line: 6, array: [...s], pointers: { i }, tones: seen(i), stack: st(), stackTitle: title, vars: { cur: q(cur), k }, grid: picture(),
+          message: `${ch} is a digit, so k = ${k}: the group that opens next will be written ${k} times. cur stays ${q(cur)}.` });
       } else if (ch === "[") {
-        counts.push(k); texts.push(cur);
-        t.step({ title: "Open", line: 8, array: [...s], pointers: { i }, tones: { [i]: "active" }, stack: st(), stackTitle: "Open groups", vars: { cur: '""', k: 0 }, message: `[ opens a group: save ${k} and "${cur}" on the stacks, then start an empty cur.` });
-        cur = ""; k = 0;
+        const [k0, c0] = [k, cur];
+        counts.push(k); texts.push(cur); starts.push(numStart);
+        cur = ""; k = 0; numStart = -1;
+        t.step({ title: `Open ${k0}[`, line: 8, array: [...s], pointers: { i }, tones: seen(i), stack: st(), stackTitle: title, vars: { cur: q(cur), k }, grid: picture(), key: true,
+          message: `[ opens a group that repeats ${k0} times. We can't finish the text around it yet, so we push a note on the stack: "before this group comes ${c0 ? q(c0) : "nothing"}, and it repeats ×${k0}". Then cur starts empty to collect the group's own text.` });
       } else if (ch === "]") {
-        const n = counts.pop()!, before = texts.pop()!;
-        const next = before + cur.repeat(n);
+        const n = counts[counts.length - 1], before = texts[texts.length - 1], from = starts[starts.length - 1];
+        const rep = cur.repeat(n), next = before + rep;
+        t.step({ title: "Close: pop", line: 11, array: [...s], pointers: { i }, tones: group(from, i), stack: st(), stackTitle: title, vars: { cur: q(cur), n }, grid: picture(),
+          message: `] ends the group ${s.slice(from, i + 1)}. Its text is complete: cur = ${q(cur)}. Take the top note off the stack: it says the group repeats ×${n} and ${before ? `comes after ${q(before)}` : "nothing came before it"}.` });
+        counts.pop(); texts.pop(); starts.pop();
         let ask: { ask?: { q: string; options: string[]; answer: number } } = {};
-        const opts = [next, before + cur, cur.repeat(n) + before, before + cur.repeat(n + 1)].filter((o, j, a) => a.indexOf(o) === j).slice(0, 3);
-        if (asked < 2) { asked++; const ord = asked % 2 ? opts : [...opts].reverse(); ask = { ask: { q: `] closes the group: cur = "${cur}", saved ${n} and "${before}". What's the new cur?`, options: ord.map((o) => `"${o}"`), answer: ord.indexOf(next) } }; }
-        t.step({ ...ask, title: "Close", line: 12, array: [...s], pointers: { i }, tones: { [i]: "found" }, stack: st(), stackTitle: "Open groups", vars: { cur: `"${next}"`, k }, message: `] closes the group: "${cur}" × ${n} = "${cur.repeat(n)}", after the saved "${before}": cur = "${next}".` });
+        const opts = [next, before + cur, rep + before, before + cur.repeat(n + 1)].filter((o, j, a) => a.indexOf(o) === j).slice(0, 3);
+        if (asked < 2) { asked++; const ord = asked % 2 ? opts : [...opts].reverse(); ask = { ask: { q: `cur = ${q(cur)}, and the note says: before ${before ? q(before) : "nothing"}, repeat ×${n}. What's the new cur?`, options: ord.map(q), answer: ord.indexOf(next) } }; }
+        t.step({ ...ask, title: "Close: glue", line: 12, array: [...s], pointers: { i }, tones: group(from, i), stack: st(), stackTitle: title, vars: { cur: q(next), k }, grid: picture(next), key: true,
+          message: `${q(cur)} × ${n} = ${q(rep)}. ${before ? `Glue it after the saved ${q(before)}: cur = ${q(before)} + ${q(rep)} = ${q(next)}.` : `Nothing was saved before it, so cur = ${q(next)}.`} The group is gone; we're back in the ${counts.length ? "enclosing group" : "outer text"}.` });
         cur = next;
       } else {
         cur += ch;
-        t.step({ title: `Add ${ch}`, line: 14, array: [...s], pointers: { i }, tones: { [i]: "settled" }, stack: st(), stackTitle: "Open groups", vars: { cur: `"${cur}"`, k }, message: `A letter: append it to cur.` });
+        t.step({ title: `Add ${ch}`, line: 14, array: [...s], pointers: { i }, tones: seen(i, "settled"), stack: st(), stackTitle: title, vars: { cur: q(cur), k }, grid: picture(),
+          message: `${ch} is a letter: it belongs to ${counts.length ? "the group we're inside" : "the outer text (no group is open)"}, so append it to cur: ${q(cur)}.` });
       }
     });
-    t.step({ title: "Answer", line: 15, array: [...s], stack: [], stackTitle: "Open groups", vars: { answer: cur }, done: "found", message: `"${cur}". One pass over s; the work is the length of the output.` });
+    t.step({ title: "Answer", line: 15, array: [...s], tones: Object.fromEntries([...s].map((_, j) => [j, "visited" as const])), stack: [], stackTitle: title, vars: { answer: q(cur) }, done: "found",
+      message: `The stack is empty, so no group is left open: cur is the answer, ${q(cur)}. One pass over s; the work is the length of the output.` });
   },
 };
 
