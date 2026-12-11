@@ -38,6 +38,10 @@ const indexStack: Approach<Input> = {
     t.step({ title: "Start", line: 2, array: [...s], stack: [], stackTitle: "Open ( positions", vars: { dropped: 0 }, message: "Match each ) with the latest unmatched ( before it, using a stack of positions. A ) with nothing to match must go; so must any ( still unmatched at the end." });
     [...s].forEach((ch, i) => {
       t.op();
+      if (ch !== "(" && ch !== ")") {
+        t.step({ title: `Letter ${i}`, line: 3, array: [...s], pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: open.map(String), stackTitle: "Open ( positions", vars: { dropped: drop.size }, message: `"${ch}" at ${i} is a letter: letters always stay, so move on.` });
+        return;
+      }
       if (ch === "(") {
         open.push(i);
         t.step({ title: `Open ${i}`, line: 5, array: [...s], pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: open.map(String), stackTitle: "Open ( positions", vars: { dropped: drop.size }, message: `( at ${i}: push its position; a later ) may close it.` });
@@ -81,36 +85,46 @@ const twoPasses: Approach<Input> = {
   run({ s }, t) {
     const keep: string[] = [];
     let open = 0;
-    t.step({ title: "Start", line: 2, array: [...s], vars: { open }, message: "Left to right, count the ( that are still open. A ) when the count is 0 has nothing to close: skip it. Then right to left, do the same for extra (." });
     const tone1: Record<number, Tone> = {};
+    const kept = () => keep.join("") || "—";
+    t.step({ title: "Start", line: 2, array: [...s], vars: { open, keep: kept() }, message: "Pass 1 goes left to right, counting the ( that are still open. A ) when the count is 0 has nothing to close: skip it. Pass 2 then goes right to left and does the same for extra (." });
     [...s].forEach((ch, i) => {
       t.op();
       if (ch === ")" && open === 0) {
-        tone1[i] = "miss";
-        t.step({ title: `Skip ) ${i}`, line: 6, array: [...s], pointers: { i }, tones: { ...tone1 }, vars: { open }, message: `) at ${i} while open = 0: nothing to close, skip it.` });
+        t.step({ title: `Skip ) ${i}`, line: 6, array: [...s], pointers: { i }, tones: { ...tone1, [i]: "miss" }, vars: { open, keep: kept() }, message: `) at ${i}, and open is 0: there's no ( before it waiting to be closed. Skip it.` });
+        tone1[i] = "discard";
         return;
       }
       if (ch === "(") open++;
       if (ch === ")") open--;
       keep.push(ch);
-      if (ch !== "(" && ch !== ")") return;
-      t.step({ title: `${ch} at ${i}`, line: ch === "(" ? 4 : 7, array: [...s], pointers: { i }, tones: { ...tone1, [i]: "active" }, vars: { open }, message: ch === "(" ? `( opens: open = ${open}.` : `) closes one: open = ${open}.` });
+      const msg = ch === "(" ? `( at ${i} opens one: open = ${open}. Keep it for now.`
+        : ch === ")" ? `) at ${i} closes one of the open (: open = ${open}. Keep it.`
+        : `"${ch}" at ${i} is a letter: keep it.`;
+      t.step({ title: ch === "(" || ch === ")" ? `${ch} at ${i}` : `Letter ${i}`, line: ch === "(" ? 4 : ch === ")" ? 7 : 8, array: [...s], pointers: { i }, tones: { ...tone1, [i]: "active" }, vars: { open, keep: kept() }, message: msg });
+      tone1[i] = "visited";
     });
     const out: string[] = [];
     let close = 0;
     const tone2: Record<number, Tone> = {};
-    t.step({ title: "Pass 2", line: 9, array: [...keep], vars: { close }, message: `After pass 1: "${keep.join("")}". ${open} ( still open. Now right to left, counting ) that can close a ( further left.` });
+    const built = () => out.join("") || "—";
+    t.step({ title: "Pass 2", line: 9, array: [...keep], vars: { close, out: built() }, message: `Pass 1 kept "${keep.join("")}" (these are its characters, numbered again from 0). ${open} ( ${open === 1 ? "is" : "are"} still open. Now walk it right to left, counting the ) that can close a ( further left.` });
     for (let i = keep.length - 1; i >= 0; i--) {
       t.op();
       const ch = keep[i];
       if (ch === "(" && close === 0) {
-        tone2[i] = "miss";
-        t.step({ title: `Skip ( ${i}`, line: 13, array: [...keep], pointers: { i }, tones: { ...tone2 }, vars: { close }, message: `( at ${i} with no ) to its right left over: skip it.` });
+        t.step({ title: `Skip ( ${i}`, line: 13, array: [...keep], pointers: { i }, tones: { ...tone2, [i]: "miss" }, vars: { close, out: built() }, message: `( at ${i}, and close is 0: every ) to its right is already used. Nothing can close this (, so skip it.` });
+        tone2[i] = "discard";
         continue;
       }
       if (ch === ")") close++;
       if (ch === "(") close--;
       out.unshift(ch);
+      const msg = ch === ")" ? `) at ${i}: one more ) waiting for a ( on its left, close = ${close}. Put it in front of out.`
+        : ch === "(" ? `( at ${i} is closed by a ) on its right: close = ${close}. Put it in front of out.`
+        : `"${ch}" at ${i} is a letter: put it in front of out.`;
+      t.step({ title: ch === "(" || ch === ")" ? `${ch} at ${i}` : `Letter ${i}`, line: ch === ")" ? 11 : ch === "(" ? 14 : 15, array: [...keep], pointers: { i }, tones: { ...tone2, [i]: "active" }, vars: { close, out: built() }, message: msg });
+      tone2[i] = "visited";
     }
     const res = out.join("");
     t.step({ title: "Answer", line: 16, array: [...res], vars: { answer: res }, done: "found", message: `"${res}". Two passes, O(n) time; the kept characters take O(n) space.` });
