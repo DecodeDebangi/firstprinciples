@@ -18,7 +18,7 @@ export interface SubPattern {
   how: string;
   /** What the template below solves, so readers know what to swap. */
   solves: string;
-  /** Anything the code assumes, e.g. the shape of a list node. */
+  /** Anything to know about the code: what it assumes (e.g. the shape of a list node) or a variation. */
   note?: string;
   cost: string;
   code: Record<Lang, string>;
@@ -29,8 +29,8 @@ export interface SubPattern {
 export interface PatternSheet {
   /** Roadmap topic name; its guide in topicGuides.ts supplies the idea and the clues. */
   topic: string;
-  /** One easy, one medium and one hard problem to start with (folder ids). */
-  start: { easy: string; medium: string; hard: string };
+  /** One easy, one medium and one hard problem to start with (folder ids); leave out a level the site has none of. */
+  start: { easy?: string; medium?: string; hard?: string };
   terms: { term: string; meaning: string }[];
   patterns: SubPattern[];
   /** When the pattern fails and what to use instead. */

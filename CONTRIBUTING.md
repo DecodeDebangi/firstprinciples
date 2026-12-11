@@ -63,7 +63,7 @@ Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with `steps.ts`, 
    - `summary:` starts with one sentence saying what the problem asks; the lesson's brief shows it (or set a
      shorter `brief:`).
    - `insight:` is the key idea in one plain sentence, for someone who has never seen the problem.
-   - `added:` is the date the page goes up. It orders the RSS feed and "Recently added" on the map.
+   - `added:` is the date the page goes up. It orders "Recently added" on the map.
    - `leetcode:` is required: `{ number, url: "https://leetcode.com/problems/<slug>/" }`. It drives the
      LeetCode button and the "your turn" panel at the end.
    - `tabs:` lists the approaches in order: `tabs: [{ id: kahn, name: "Kahn's queue", time: "O(V + E)",
@@ -159,7 +159,7 @@ quiz question resets readers' history for it.
 
 ## Cheat sheets
 `/cheatsheet/` is one printable page built from `data/topicGuides.ts`. A topic can also get its own sheet at
-`/cheatsheet/<topic slug>/` (`pages/cheatsheet/[topic].astro`) by adding an entry to `data/cheatsheets.ts`: key terms,
+`/cheatsheet/<topic slug>/` (`pages/cheatsheet/[topic].astro`) by adding a file to `data/cheatsheets/` and registering it in `data/cheatsheets.ts`: key terms,
 a start-here easy/medium/hard trio, each variant of the pattern with a template in pseudocode, Python, Java, C++ and
 JavaScript (all solving the same small problem), problems to practise it, when it doesn't work, and common mistakes.
 Problems are content folder ids; the build fails on a missing one. Run every template against a brute force on random
@@ -179,11 +179,6 @@ The search button on the rail (`components/Search.astro`, also opened with `/` o
 every problem, read, topic, glossary term and main page (`pages/search.json.ts`); the ranking lives in
 `lib/search.ts`. New content is indexed automatically. If a topic has a common short form people type ("dp", "bfs"),
 add it to `ALIASES` in `search.json.ts`.
-
-## RSS feed
-`/rss.xml` lists every problem and read, newest first, dated by `added` (`apps/site/src/lib/feed.ts`, shared with the
-`/feed/` page that explains how to subscribe). Nothing to do per page: new content appears on the next build. Both
-pages still build for existing subscribers, but nothing on the site links to them.
 
 ## Studio (reel recording)
 `/studio/<slug>/` shows one problem's animation in a 9:16 frame (432 × 768 CSS px) with large text, for screen
