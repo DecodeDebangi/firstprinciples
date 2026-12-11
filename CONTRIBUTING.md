@@ -157,6 +157,14 @@ paragraph of `## The problem` and the blockquote under `## The key question`. Ke
 Question ids are stable (`p:<slug>`, `t:<slug>`, `c:<concept>:<question text>`), so renaming a slug or rewording a
 quiz question resets readers' history for it.
 
+## Cheat sheets
+`/cheatsheet/` is one printable page built from `data/topicGuides.ts`. A topic can also get its own sheet at
+`/cheatsheet/<topic slug>/` (`pages/cheatsheet/[topic].astro`) by adding an entry to `data/cheatsheets.ts`: key terms,
+a start-here easy/medium/hard trio, each variant of the pattern with a template in pseudocode, Python, Java, C++ and
+JavaScript (all solving the same small problem), problems to practise it, when it doesn't work, and common mistakes.
+Problems are content folder ids; the build fails on a missing one. Run every template against a brute force on random
+inputs before committing, and keep pseudocode lines within 52 characters. The main sheet links to it automatically.
+
 ## Glossary
 Beginner terms live in `apps/site/src/data/glossary.mjs` (term, the words to match, a one- or two-sentence
 definition, and the read that explains it). When the site builds, a Markdown plugin (`src/lib/rehype-glossary.mjs`,

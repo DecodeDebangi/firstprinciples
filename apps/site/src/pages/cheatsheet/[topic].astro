@@ -1,0 +1,227 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { roadmap, homeTopic, topicSlug } from "../../data/roadmap";
+import { topicGuides } from "../../data/topicGuides";
+import { sheets, LANGS, type PatternSheet } from "../../data/cheatsheets";
+
+export function getStaticPaths() {
+  return Object.keys(sheets).map((topic) => ({ params: { topic } }));
+}
+
+const slug = Astro.params.topic as string;
+const sheet: PatternSheet = sheets[slug];
+const topic = roadmap.flatMap((s) => s.topics).find((t) => t.name === sheet.topic);
+const guide = topicGuides[sheet.topic];
+if (!topic || !guide) throw new Error(`Cheat sheet ${slug}: no roadmap topic or guide named "${sheet.topic}"`);
+
+const problems = await getCollection("dsa");
+const byId = new Map(problems.map((p) => [p.id, p]));
+const get = (id: string): CollectionEntry<"dsa"> => {
+  const p = byId.get(id) ?? byId.get(id.replace(/^\d+-/, ""));
+  if (!p) throw new Error(`Cheat sheet ${slug}: no problem folder "${id}"`);
+  return p;
+};
+const rank = { Easy: 0, Medium: 1, Hard: 2 } as const;
+const all = problems.filter((p) => homeTopic(p.data.topics) === topic)
+  .sort((a, b) => rank[a.data.difficulty] - rank[b.data.difficulty] || a.data.leetcode.number - b.data.leetcode.number);
+const concepts = (await getCollection("concepts")).filter((c) => c.data.topic === sheet.topic).sort((a, b) => a.data.order - b.data.order);
+const start = [get(sheet.start.easy), get(sheet.start.medium), get(sheet.start.hard)];
+
+/** Faint guide lines for each indent level (JavaScript indents by 2, the rest by 4). */
+const guides = (code: string, unit: number) => code.split("\n").map((l, i, lines) => {
+  const lv = Math.floor((l.length - l.trimStart().length) / unit);
+  return { lv, rest: l.slice(lv * unit), last: i === lines.length - 1, pad: " ".repeat(unit) };
+});
+const title = `${sheet.topic} cheat sheet`;
+---
+<Base title={title} description={`${sheet.topic}: key terms, when to use it, templates in pseudocode, Python, Java, C++ and JavaScript, easy to hard problems, and common mistakes.`}>
+  <article class="ps" id="sheet" data-lang="pseudo">
+    <a class="back" href={`/cheatsheet/#${topicSlug(sheet.topic)}`}>← All patterns</a>
+    <div class="ps-top">
+      <h1>{title}</h1>
+      <button type="button" class="ps-print" id="print">Print or save as PDF</button>
+    </div>
+    <p class="lead">{guide.idea}</p>
+
+    <nav class="ps-jump" aria-label="Jump to">
+      <a href="#start">Start here</a>
+      <a href="#terms">Key terms</a>
+      <a href="#when">When to use it</a>
+      {sheet.patterns.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}
+      <a href="#mistakes">Mistakes</a>
+      <a href="#all">All problems</a>
+    </nav>
+
+    <section class="ps-card" id="start">
+      <h2>Start here</h2>
+      <p class="ps-sub">One of each difficulty, in this order. Every one has a step-by-step animation.</p>
+      <ol class="ps-start">
+        {start.map((p) => (
+          <li>
+            <span class={`pill pill--${p.data.difficulty}`}>{p.data.difficulty}</span>
+            <a href={`/dsa/${p.id}/`}>{p.data.title}</a>
+            <span class="ps-num">LeetCode {p.data.leetcode.number}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="ps-card" id="terms">
+      <h2>Key terms</h2>
+      <dl class="ps-terms">
+        {sheet.terms.map((t) => <div><dt>{t.term}</dt><dd>{t.meaning}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="ps-card" id="when">
+      <h2>When to use it</h2>
+      <div class="ps-cols">
+        <div>
+          <h3>Reach for it when</h3>
+          <ul>{guide.signals.map((s) => <li>{s}</li>)}</ul>
+          <p class="ps-payoff"><strong>Why it wins:</strong> {guide.payoff}</p>
+        </div>
+        <div>
+          <h3>It doesn't work for</h3>
+          <ul>{sheet.notFor.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="ps-langbar">
+      <h2 class="ps-langbar__h">Templates</h2>
+      <div class="ps-langs" role="group" aria-label="Template language">
+        {LANGS.map((l) => <button type="button" data-lang={l.id} aria-pressed={l.id === "pseudo" ? "true" : "false"}>{l.name}</button>)}
+      </div>
+    </div>
+
+    {sheet.patterns.map((p, n) => (
+      <section class="ps-card" id={p.id}>
+        <h2><span class="ps-n">{n + 1}</span>{p.name}</h2>
+        <p class="ps-clues"><strong>Clues:</strong> {p.clues}</p>
+        <p>{p.how}</p>
+        <p class="ps-solves">The template solves: {p.solves}</p>
+        {LANGS.map((l) => (
+          <pre class={`ps-code code--${l.id}`} aria-label={`${p.name} in ${l.name}`}><code>{guides(p.code[l.id], l.id === "js" ? 2 : 4).map((g) => <>{Array.from({ length: g.lv }, () => <span class="ind">{g.pad}</span>)}{g.rest}{g.last ? "" : "\n"}</>)}</code></pre>
+        ))}
+        <p class="ps-cost">{p.cost}</p>
+        <h3>Practise it</h3>
+        <ul class="ps-probs">
+          {p.problems.map(get).map((q) => (
+            <li>
+              <span class={`pill pill--${q.data.difficulty}`}>{q.data.difficulty}</span>
+              <a href={`/dsa/${q.id}/`}>{q.data.title}</a>
+              <span class="ps-num">#{q.data.leetcode.number}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="ps-card" id="mistakes">
+      <h2>Common mistakes</h2>
+      <ul class="ps-mistakes">{sheet.mistakes.map((m) => <li>{m}</li>)}</ul>
+    </section>
+
+    <section class="ps-card" id="all">
+      <h2>All {sheet.topic.toLowerCase()} problems on the site ({all.length})</h2>
+      <ul class="ps-probs ps-probs--all">
+        {all.map((q) => (
+          <li>
+            <span class={`pill pill--${q.data.difficulty}`}>{q.data.difficulty}</span>
+            <a href={`/dsa/${q.id}/`}>{q.data.title}</a>
+            <span class="ps-num">#{q.data.leetcode.number}</span>
+          </li>
+        ))}
+      </ul>
+      {concepts.length > 0 && <p class="ps-more">{concepts.map((r, k) => <>{k > 0 && " · "}<a href={`/concepts/${r.id}/`}>Read: {r.data.title}</a></>)}</p>}
+    </section>
+    <p class="ps-foot">From firstprinciples.debangi.com: every problem here has step-by-step animations of each approach.</p>
+  </article>
+</Base>
+
+<script>
+  document.getElementById("print")?.addEventListener("click", () => window.print());
+
+  // Template language, shared with the main cheat sheet's toolbox and remembered in this browser.
+  // Without JS the pseudocode shows.
+  const KEY = "firstprinciples:lang";
+  const sheet = document.getElementById("sheet");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".ps-langs button")];
+  const pick = (lang: string) => {
+    if (!sheet || !buttons.some((b) => b.dataset.lang === lang)) return;
+    sheet.dataset.lang = lang;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  };
+  try { const saved = localStorage.getItem(KEY); if (saved) pick(saved); } catch { /* storage blocked: keep pseudocode */ }
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    pick(b.dataset.lang!);
+    try { localStorage.setItem(KEY, b.dataset.lang!); } catch { /* storage blocked: still switches */ }
+  }));
+</script>
+
+<style>
+  .back { font-size: 15px; text-decoration: none; display: inline-block; margin-bottom: 12px; }
+  .ps-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .ps-top h1 { margin: 0; }
+  .ps-print { font: 600 14px var(--font-sans); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
+  .ps-print:hover { background: var(--accent-soft); }
+  .lead { color: var(--text-2); max-width: 68ch; margin: 12px 0 18px; }
+  .ps-jump { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 24px; }
+  .ps-jump a { font-size: 13.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--text-2); }
+  .ps-jump a:hover { border-color: var(--accent); color: var(--accent); }
+  .ps-card { margin: 0 0 18px; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); scroll-margin-top: 90px; }
+  .ps-card h2 { margin: 0 0 8px; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+  .ps-card h3 { margin: 14px 0 6px; font: 600 13px var(--font-sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .ps-card p { margin: 0 0 8px; }
+  .ps-card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .ps-sub, .ps-solves, .ps-cost { color: var(--text-2); font-size: 15px; }
+  .ps-cost { margin-top: 8px !important; font-size: 14px; }
+  .ps-n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 15px var(--font-sans); flex: none; }
+  .ps-start { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ps-start li { display: grid; gap: 6px; justify-items: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+  .ps-start a { font-weight: 600; }
+  .ps-num { color: var(--muted); font: 500 13px var(--font-mono); }
+  .ps-terms { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+  .ps-terms dt { font-weight: 700; }
+  .ps-terms dd { margin: 2px 0 0; color: var(--text-2); font-size: 15px; }
+  .ps-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; }
+  .ps-cols h3 { margin-top: 0; }
+  .ps-payoff { margin-top: 10px !important; font-size: 15px; color: var(--text-2); }
+  .ps-langbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 26px 0 12px; padding: 10px 0; background: var(--bg); }
+  .ps-langbar__h { margin: 0; font-size: 26px; }
+  .ps-langs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ps-langs button { font: 600 13.5px var(--font-sans); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer; }
+  .ps-langs button:hover { border-color: var(--accent); color: var(--accent); }
+  .ps-langs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .ps-clues { font-size: 15px; }
+  .ps-code { display: none; margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; line-height: 1.55; overflow-x: auto; white-space: pre; }
+  .ps-code .ind { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--muted) 30%, transparent); }
+  .ps[data-lang="pseudo"] .code--pseudo, .ps[data-lang="py"] .code--py, .ps[data-lang="java"] .code--java,
+  .ps[data-lang="cpp"] .code--cpp, .ps[data-lang="js"] .code--js { display: block; }
+  .ps-probs { list-style: none; padding: 0 !important; }
+  .ps-probs li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .ps-probs .pill { min-width: 5.2em; text-align: center; }
+  .ps-probs--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px !important; }
+  .ps-mistakes li { font-size: 15.5px; }
+  .ps-more { margin: 14px 0 0 !important; font-size: 14.5px; }
+  .ps-foot { color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    .ps-start, .ps-terms, .ps-cols, .ps-probs--all { grid-template-columns: minmax(0, 1fr); }
+    .ps-card { padding: 16px; }
+    .ps-langbar__h { font-size: 22px; }
+    .ps-code { font-size: 12px; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    :global(.rail), :global(.site-footer), .back, .ps-print, .ps-jump, .ps-langs, :global(.pmark) { display: none !important; }
+    :global(body) { background: #fff; font-size: 9.5pt; padding-left: 0 !important; }
+    .ps-langbar { position: static; margin: 8px 0 4px; padding: 0; background: none; }
+    .ps-card { border: 0; border-top: 1.5px solid #bbb; border-radius: 0; background: #fff; padding: 8px 0 4px; margin: 0 0 6px; }
+    .ps-card h2 { font-size: 13pt; break-after: avoid; }
+    .ps-code { background: #f5f5f5; border-color: #ddd; font-size: 7.5pt; line-height: 1.45; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+    .ps-start li { background: #fff; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>

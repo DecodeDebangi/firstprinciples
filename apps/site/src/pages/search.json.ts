@@ -74,6 +74,7 @@ export const GET: APIRoute = async () => {
   const pages: [string, string, string][] = [
     ["Practice", "/practice/", "Ten questions at a time, spaced repetition, progress backup"],
     ["Cheat sheet", "/cheatsheet/", "Every pattern on one printable page, plus the toolbox in your language"],
+    ["Sliding window cheat sheet", "/cheatsheet/sliding-window/", "Key terms, five window variants with templates in pseudocode, Python, Java, C++ and JavaScript, easy to hard problems"],
     ["Glossary", "/glossary/", "Every term in plain English"],
     ["RSS feed", "/feed/", "Get new problems in a feed reader"],
   ];

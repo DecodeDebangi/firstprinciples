@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import { roadmap, homeTopic, topicSlug } from "../data/roadmap";
 import { topicGuides } from "../data/topicGuides";
+import { sheets } from "../data/cheatsheets";
 
 const problems = await getCollection("dsa");
 const concepts = await getCollection("concepts");
@@ -95,6 +96,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
       <section class="cs-card" id={topicSlug(topic.name)}>
         <h2><a href={`/topics/#${topicSlug(topic.name)}`}>{topic.name}</a></h2>
         <p class="cs-idea">{guide.idea}</p>
+        {sheets[topicSlug(topic.name)] && <p class="cs-full"><a href={`/cheatsheet/${topicSlug(topic.name)}/`}>Full {topic.name.toLowerCase()} sheet: key terms, every variant with templates in 5 languages, easy to hard problems →</a></p>}
         <div class="cs-cols">
           <div>
             <h3>Reach for it when</h3>
@@ -198,6 +200,8 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   .cs-table--problems .cs-cx { width: 17em; color: var(--muted); font-size: 13px; }
   .cs-diff { color: var(--muted); font-size: 13px; }
   .cs-more { margin: 12px 0 0; font-size: 14.5px; }
+  .cs-full { margin: 8px 0 0; font-weight: 600; font-size: 15px; }
+  @media print { .cs-full { display: none; } }
   .cs-tool-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 6px; }
   .cs-tool-head h2 { margin: 0 !important; }
   .cs-langs { display: flex; flex-wrap: wrap; gap: 6px; }
