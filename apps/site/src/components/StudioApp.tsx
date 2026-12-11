@@ -118,7 +118,7 @@ export default function StudioApp({ folder, title, number }: { folder: string; t
             <div className="st-bar" aria-hidden="true"><span style={{ width: `${steps.length > 1 ? (i / last) * 100 : 100}%` }} /></div>
           </>
         ) : <p className="st-msg">Loading…</p>}
-        <footer className="st-foot"><span>firstprinciples.debangi.com</span><span>@stacknaut</span></footer>
+        <footer className="st-foot"><span>firstprinciples.debangi.com</span><span>@decodedebangi</span></footer>
       </div>
 
       {chrome && mod && (

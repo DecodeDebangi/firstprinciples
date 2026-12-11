@@ -20,6 +20,8 @@ const cards = roadmap.flatMap((step) => step.topics)
     reads: concepts.filter((c) => c.data.topic === t.name).sort((a, b) => a.data.order - b.data.order),
   }));
 
+const patternCount = cards.reduce((n, c) => n + (sheets[topicSlug(c.topic.name)]?.patterns.length ?? 1), 0);
+
 /** Rough sizes that run in about a second at ~10⁸ simple steps per second. */
 const bigO = [
   { o: "O(1)", name: "constant", example: "read a[i], a dict lookup", n: "any" },
@@ -79,10 +81,34 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
       practise it with their best complexity. Open a topic to see its details; printing shows them all.</p>
 
     <nav class="cs-jump" aria-label="Jump to a topic">
+      <a href="#patterns">Every pattern</a>
       <a href="#big-o">Big-O</a>
       {cards.map((c) => <a href={`#${topicSlug(c.topic.name)}`}>{c.topic.name}</a>)}
       <a href="#toolbox">Toolbox in your language</a>
     </nav>
+
+    <details class="cs-card cs-topic" id="patterns" open>
+      <summary>
+        <span class="cs-sum">
+          <h2>Every pattern</h2>
+          <span class="cs-count">{patternCount} patterns</span>
+          <svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="cs-idea">Each topic and the patterns inside it. A pattern opens its section of the topic's full sheet, with templates in five languages.</p>
+      </summary>
+      <dl class="cs-index">
+        {cards.map(({ topic }) => {
+          const slug = topicSlug(topic.name);
+          const sheet = sheets[slug];
+          return (
+            <div>
+              <dt><a href={sheet ? `/cheatsheet/${slug}/` : `#${slug}`}>{topic.name}</a></dt>
+              <dd>{sheet ? sheet.patterns.map((p, k) => <>{k > 0 && " · "}<a href={`/cheatsheet/${slug}/#${p.id}`}>{p.name}</a></>) : <a href={`#${slug}`}>One template: see its card</a>}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </details>
 
     <details class="cs-card cs-topic" id="big-o">
       <summary>
@@ -223,6 +249,13 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   .cs-sum { display: flex; align-items: center; gap: 12px; }
   .cs-sum h2 { margin: 0 !important; flex: 1; }
   .cs-count { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+  .cs-index { margin: 8px 0 0; display: grid; gap: 8px; }
+  .cs-index > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 2px 16px; padding: 6px 0; border-top: 1px solid var(--border); }
+  .cs-index dt { font-weight: 700; }
+  .cs-index dt a { color: var(--text); text-decoration: none; }
+  .cs-index dt a:hover { color: var(--accent); }
+  .cs-index dd { margin: 0; font-size: 15px; color: var(--muted); }
+  @media (max-width: 720px) { .cs-index > div { grid-template-columns: minmax(0, 1fr); } }
   .cs-chev { color: var(--muted); flex: none; transition: transform .2s; }
   .cs-topic[open] .cs-chev { transform: rotate(180deg); }
   .cs-topic > summary .cs-idea { margin-top: 4px; }

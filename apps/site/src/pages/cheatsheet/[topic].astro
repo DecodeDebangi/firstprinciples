@@ -102,13 +102,14 @@ const title = `${sheet.topic} cheat sheet`;
         <p class="ps-clues"><strong>Clues:</strong> {p.clues}</p>
         <p>{p.how}</p>
         <p class="ps-solves">The template solves: {p.solves}</p>
+        {p.note && <p class="ps-solves"><strong>Assumes:</strong> {p.note}</p>}
         {LANGS.map((l) => (
           <pre class={`ps-code code--${l.id}`} aria-label={`${p.name} in ${l.name}`}><code>{guides(p.code[l.id], l.id === "js" ? 2 : 4).map((g) => <>{Array.from({ length: g.lv }, () => <span class="ind">{g.pad}</span>)}{g.rest}{g.last ? "" : "\n"}</>)}</code></pre>
         ))}
         <p class="ps-cost">{p.cost}</p>
         <h3>Practise it</h3>
         <ul class="ps-probs">
-          {p.problems.map(get).map((q) => (
+          {p.problems.map(get).sort((x, y) => rank[x.data.difficulty] - rank[y.data.difficulty]).map((q) => (
             <li>
               <span class={`pill pill--${q.data.difficulty}`}>{q.data.difficulty}</span>
               <a href={`/dsa/${q.id}/`}>{q.data.title}</a>

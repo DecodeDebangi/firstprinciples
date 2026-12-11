@@ -78,7 +78,7 @@ const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
 
   <section class="recent" aria-labelledby="recent-h">
     <h2 id="recent-h">Recently added</h2>
-    <p class="recent__sub">The notebook grows every day. <a href="/feed/">Follow it by RSS</a>.</p>
+    <p class="recent__sub">The notebook grows every day.</p>
     <ul>
       {recent.map((r) => (
         <li><a href={r.href}>{r.name}</a> <span class="recent__meta">{r.kind} · Added {day(r.added)}</span></li>

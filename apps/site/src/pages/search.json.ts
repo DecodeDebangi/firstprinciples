@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { allTopics, homeTopic, practisedTopics, topicSlug } from "../data/roadmap";
 import { topicGuides } from "../data/topicGuides";
 import { glossary } from "../data/glossary.mjs";
+import { sheets } from "../data/cheatsheets";
 
 /**
  * /search.json: everything the header search can find, built with the site. The search box downloads it the
@@ -74,11 +75,14 @@ export const GET: APIRoute = async () => {
   const pages: [string, string, string][] = [
     ["Practice", "/practice/", "Ten questions at a time, spaced repetition, progress backup"],
     ["Cheat sheet", "/cheatsheet/", "Every pattern on one printable page, plus the toolbox in your language"],
-    ["Sliding window cheat sheet", "/cheatsheet/sliding-window/", "Key terms, five window variants with templates in pseudocode, Python, Java, C++ and JavaScript, easy to hard problems"],
     ["Glossary", "/glossary/", "Every term in plain English"],
-    ["RSS feed", "/feed/", "Get new problems in a feed reader"],
   ];
   for (const [t, u, s] of pages) items.push({ k: "page", t, u, s, w: "", b: s });
+  for (const [slug, sheet] of Object.entries(sheets)) {
+    const names = sheet.patterns.map((p) => p.name).join(", ");
+    items.push({ k: "page", t: `${sheet.topic} cheat sheet`, u: `/cheatsheet/${slug}/`, s: `Templates in 5 languages: ${names}`,
+      w: `cheat sheet template ${sheet.terms.map((x) => x.term).join(" ")}`, b: names });
+  }
   items.push({ k: "page", t: "Map", u: "/topics/", s: "Every topic in order, with your progress",
     w: "roadmap topics all problems concepts reads", b: "Every topic in the order they build on each other, and your next lesson in each." });
 

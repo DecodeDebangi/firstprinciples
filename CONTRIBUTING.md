@@ -182,7 +182,8 @@ add it to `ALIASES` in `search.json.ts`.
 
 ## RSS feed
 `/rss.xml` lists every problem and read, newest first, dated by `added` (`apps/site/src/lib/feed.ts`, shared with the
-`/feed/` page that explains how to subscribe). Nothing to do per page: new content appears on the next build.
+`/feed/` page that explains how to subscribe). Nothing to do per page: new content appears on the next build. Both
+pages still build for existing subscribers, but nothing on the site links to them.
 
 ## Studio (reel recording)
 `/studio/<slug>/` shows one problem's animation in a 9:16 frame (432 × 768 CSS px) with large text, for screen
