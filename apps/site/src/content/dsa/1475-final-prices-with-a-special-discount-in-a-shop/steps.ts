@@ -1,7 +1,7 @@
 import { measureGrowth, type Approach, type InputField, type Prepared, type Tone } from "@firstprinciples/ui";
 
 export type Input = { prices: number[] };
-export const example: Input = { prices: [9, 4, 6, 2, 7, 7, 3] };
+export const example: Input = { prices: [9, 4, 6, 4, 2, 3] };
 export const fields: InputField[] = [{ key: "prices", label: "prices", kind: "numbers" }];
 export function prepare(raw: Input): Prepared<Input> {
   if (raw.prices.length < 1 || raw.prices.length > 9) return { error: "Use 1 to 9 prices so everything fits." };
@@ -73,8 +73,13 @@ const stack: Approach<Input> = {
         grid: grid(ans, Object.fromEntries(got.map((j) => [`0,${j}`, "found" as Tone]))), stack: frames(), stackTitle: "waiting (top first)", vars: { i, x },
         message: got.length ? `${x} is no higher than ${got.map((j) => a[j]).join(" and ")}: ${got.map((j) => `item ${j} pays ${a[j]} − ${x} = ${ans[j]}`).join(", ")}. Push item ${i} to wait.` : top0 === null ? `Nothing is waiting. Push item ${i} (${x}).` : `${x} is higher than ${a[top0]} on top, so it settles nothing. Push item ${i} to wait.` });
     });
-    t.step({ line: 10, array: a, tones: waiting(), grid: grid(ans), stack: frames(), stackTitle: "waiting (top first)", vars: { answer: ans.join(" ") }, done: "found",
-      message: `Pay [${ans.join(", ")}]. ${st.length ? `Items still waiting (${st.map((k) => a[k]).join(", ")}) never found a lower or equal price, so they pay in full. ` : ""}Each item is pushed and popped at most once: O(n).` });
+    if (st.length) {
+      const left = Object.fromEntries(st.map((k) => [k, "miss" as Tone]));
+      t.step({ line: 2, title: "Leftovers pay in full", array: a, tones: left, grid: grid(ans, Object.fromEntries(st.map((k) => [`0,${k}`, "miss" as Tone]))), stack: frames(), stackTitle: "waiting (top first)", vars: { "still waiting": st.length },
+        message: `The walk is over and ${st.map((k) => `item ${k} (${a[k]})`).join(", ").replace(/, ([^,]*)$/, " and $1")} ${st.length === 1 ? "is" : "are"} still waiting: no lower or equal price ever came after ${st.length === 1 ? "it" : "them"}. Nothing pops them, so they keep the full price that answer ← copy(prices) gave them at the start.` });
+    }
+    t.step({ line: 10, array: a, grid: grid(ans), stack: frames(), stackTitle: "waiting (top first)", vars: { answer: ans.join(" ") }, done: "found",
+      message: `Pay [${ans.join(", ")}]. Each item is pushed and popped at most once: O(n).` });
   },
 };
 

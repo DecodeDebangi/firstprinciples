@@ -21,9 +21,9 @@ You get a list `prices`, one per item in a shop, in order. Each item gets a disc
 **first item after it** whose price is **no higher** than its own. If there's no such item, it gets no discount.
 Return what you actually pay for each item.
 
-For `prices = [9, 4, 6, 2, 7, 7, 3]` you pay `[5, 2, 4, 2, 0, 4, 3]`. The 9 is discounted by the 4 right after it.
-The first 7 is discounted by the equal 7 after it, so it's free. The 2 and the last 3 have nothing cheaper after
-them, so they pay in full.
+For `prices = [9, 4, 6, 4, 2, 3]` you pay `[5, 0, 2, 2, 2, 3]`. The 9 is discounted by the 4 right after it.
+The first 4 is discounted by the equal 4 later on, so it's free. The 2 and the 3 at the end have nothing lower or
+equal after them, so they pay in full.
 
 ## The key question
 
