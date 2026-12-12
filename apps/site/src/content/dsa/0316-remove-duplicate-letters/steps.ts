@@ -25,24 +25,31 @@ const pick: Approach<Input> = {
 `,
   run({ s: s0 }, t) {
     let s = s0, res = "";
+    const list = (xs: string[], w = "and") => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ${w} ${xs.at(-1)}` : xs[0]);
     t.step({ line: 2, array: s0.split(""), vars: { result: "—" },
-      message: `Keep exactly one copy of each letter, in order, so the result reads as early in the alphabet as possible. Build it one letter at a time: take the smallest letter whose first copy still has every other needed letter after it.` });
+      message: `Keep exactly one copy of each letter, in order, so the result reads as early in the alphabet as possible. Build it one letter at a time: try the letters smallest first, and take the first one whose first copy still has every other needed letter after it.` });
     while (s.length) {
-      const letters = [...new Set(s)].sort();
-      let c = "", i = 0;
-      const tried: string[] = [];
-      for (const x of letters) {
-        const at = s.indexOf(x), need = new Set(s);
-        const rest = new Set(s.slice(at));
-        t.op(s.length - at);
-        tried.push(x);
-        if ([...need].every((y) => rest.has(y))) { c = x; i = at; break; }
+      const letters = [...new Set(s)].sort(), n = s.length, arr = s.split("");
+      for (const [tries, x] of letters.entries()) {
+        const at = s.indexOf(x), after = s.slice(at), rest = new Set(after);
+        t.op(n - at);
+        const missing = letters.filter((y) => !rest.has(y));
+        if (missing.length) {
+          const tones: Record<number, Tone> = { [at]: "active" };
+          arr.forEach((y, k) => { if (missing.includes(y)) tones[k] = "miss"; });
+          t.step({ line: 6, title: `Try ${x}`, array: arr, pointers: { i: at }, range: [at, n - 1], tones, vars: { trying: x, result: res || "—" },
+            message: `Try ${x}: its first copy is at ${at}, and after it comes "${after}". There's no ${list(missing, "or")} in that part: every ${list(missing)} is before position ${at}. Taking ${x} now would lose ${missing.length === 1 ? "it" : "them"}, so ${x} isn't safe yet.` });
+          continue;
+        }
+        res += x;
+        t.step({ line: 8, title: `Take ${x}`, array: arr, pointers: { i: at }, range: [at, n - 1], tones: { ...Object.fromEntries(Array.from({ length: at }, (_, k) => [k, "discard" as Tone])), [at]: "found" }, vars: { trying: x, result: res },
+          message: `Try ${x}: its first copy is at ${at}, and "${after}" still holds every letter needed (${list(letters)}). ${tries ? `Every smaller letter failed, so ${x} is the smallest safe letter` : `${x} is the smallest letter left, and it's safe`}: take it. The result is now "${res}".` });
+        const next = s.slice(at + 1).split(x).join("");
+        if (next.length) t.step({ line: 9, title: "Cut the string", array: next.split(""), vars: { result: res },
+          message: `Drop ${list([...(at ? [`"${s.slice(0, at)}" before the ${x}`] : []), `the ${x} itself`, ...(s.slice(at + 1).includes(x) ? [`every later ${x}`] : [])])}. That leaves "${next}", still needing ${list([...new Set(next)].sort())}.` });
+        s = next;
+        break;
       }
-      res += c;
-      const skipped = tried.slice(0, -1);
-      t.step({ line: 8, array: s.split(""), pointers: { i }, tones: { ...Object.fromEntries(Array.from({ length: i }, (_, k) => [k, "discard" as Tone])), [i]: "found" }, vars: { took: c, result: res },
-        message: `${skipped.length ? `${skipped.length > 1 ? `${skipped.slice(0, -1).join(", ")} and ${skipped.at(-1)}` : skipped[0]} ${skipped.length === 1 ? "is" : "are"} smaller, but taking ${skipped.length === 1 ? "it" : "any of them"} first would skip past the last copy of another letter. ` : ""}Take ${c}: from its first copy, every remaining letter still appears. Drop everything before it, and every other ${c}.` });
-      s = s.slice(i + 1).split(c).join("");
     }
     t.step({ line: 10, array: s0.split(""), vars: { result: res }, done: "found",
       message: `The result is "${res}". Each pick tries up to k letters (k different letters), checking the rest of the string each time, and there are k picks: O(k² · n).` });
