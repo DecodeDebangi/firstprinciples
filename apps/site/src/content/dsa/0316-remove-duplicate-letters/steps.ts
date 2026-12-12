@@ -70,19 +70,28 @@ const stack: Approach<Input> = {
 `,
   run({ s }, t) {
     const ch = s.split(""), last: Record<string, number> = {};
-    ch.forEach((c, i) => { t.op(); last[c] = i; });
+    const map = (highlight?: string) => ({ title: "last: letter → last position", entries: Object.entries(last).sort().map(([c, i]) => [c, String(i)] as [string, string]), highlight });
+    t.step({ line: 2, array: ch, map: map(), vars: {},
+      message: `A smaller letter may only pop a bigger one if the bigger letter comes again later. To answer "does it come again?" instantly, first record where each letter appears for the last time. One pass fills a map: a later copy overwrites an earlier one.` });
+    ch.forEach((c, i) => {
+      t.op();
+      const was = last[c];
+      last[c] = i;
+      t.step({ line: 4, array: ch, pointers: { i }, tones: { [i]: "active" }, map: map(c), vars: { i, c },
+        message: was === undefined ? `${c} at ${i}: first time we see ${c}, so last[${c}] ← ${i} for now.` : `${c} at ${i}: ${c} appears again, so overwrite last[${c}]: ${was} → ${i}.` });
+    });
     const st: { c: string; i: number }[] = [], dropped = new Set<number>();
     const tones = (): Record<number, Tone> => ({ ...Object.fromEntries([...dropped].map((i) => [i, "discard" as Tone])), ...Object.fromEntries(st.map(({ i }) => [i, "settled" as Tone])) });
     const frames = () => [...st].reverse().map(({ c, i }) => `${c} (last at ${last[c]})`);
     const word = () => st.map(({ c }) => c).join("");
     let asked = 0;
-    t.step({ line: 5, array: ch, stack: [], stackTitle: "kept letters (top first)", vars: { last: Object.entries(last).sort().map(([c, i]) => `${c}:${i}`).join(" ") },
-      message: `First note where each letter appears for the last time. Then read left to right, keeping letters on a stack. A smaller letter may pop a bigger one before it, but only if the bigger letter comes again later; otherwise it would be lost for good.` });
+    t.step({ line: 5, array: ch, stack: [], stackTitle: "kept letters (top first)", map: map(), vars: {},
+      message: `The map is done: ${Object.entries(last).sort().map(([c, i]) => `${c}'s last copy is at ${i}`).join(", ")}. Now read left to right, keeping letters on a stack. When a smaller letter arrives at position i, a bigger letter on top may be popped only if last[top] > i: it comes again later, so we can take it then.` });
     ch.forEach((c, i) => {
       t.op();
       if (st.some((x) => x.c === c)) {
         dropped.add(i);
-        t.step({ line: 9, array: ch, pointers: { i }, tones: { ...tones(), [i]: "miss" }, stack: frames(), stackTitle: "kept letters (top first)", vars: { i, c, kept: word() },
+        t.step({ line: 9, array: ch, pointers: { i }, tones: { ...tones(), [i]: "miss" }, stack: frames(), stackTitle: "kept letters (top first)", map: map(), vars: { i, c, kept: word() },
           message: `${c} is already kept, in a place that's at least as good: skip this copy.` });
         return;
       }
@@ -92,12 +101,13 @@ const stack: Approach<Input> = {
       if (st.length) t.op();
       const top1 = st.length ? st[st.length - 1] : null;
       const blocked = top1 && top1.c > c ? top1 : null;
-      const q = asked < 2 && top0 && top0.c > c ? (asked++, { ask: { q: `${c} arrives at position ${i}; ${top0.c} is on top, and its last copy is at position ${last[top0.c]}. Can ${c} pop it?`, options: [`Yes: ${top0.c} comes again later`, `No: this is ${top0.c}'s last chance`], answer: last[top0.c] > i ? 0 : 1 } }) : {};
+      const q = asked < 2 && top0 && top0.c > c ? (asked++, { ask: { q: `${c} arrives at position ${i}; ${top0.c} is on top, and last[${top0.c}] = ${last[top0.c]}. Can ${c} pop it?`, options: [`Yes: ${top0.c} comes again later`, `No: this is ${top0.c}'s last chance`], answer: last[top0.c] > i ? 0 : 1 } }) : {};
       st.push({ c, i });
-      t.step({ ...q, line: popped.length ? 12 : 13, array: ch, pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: frames(), stackTitle: "kept letters (top first)", vars: { i, c, kept: word() },
-        message: `${popped.length ? `${c} is smaller than ${popped.join(" and ")}, and ${popped.length === 1 ? "it comes" : "they come"} again later: pop ${popped.length === 1 ? "it" : "them"}. ` : ""}${blocked ? `${blocked.c} is bigger, but position ${last[blocked.c]} was its last copy, so it must stay. ` : !popped.length ? (top1 ? `${top1.c} on top is smaller, so it stays. ` : "Nothing is kept yet. ") : ""}Push ${c}.` });
+      const pops = popped.map((x) => `${c} < ${x} and last[${x}] = ${last[x]} > ${i}, so ${x} comes again later: pop it. `).join("");
+      t.step({ ...q, line: popped.length ? 12 : 13, array: ch, pointers: { i }, tones: { ...tones(), [i]: "active" }, stack: frames(), stackTitle: "kept letters (top first)", map: map(blocked?.c ?? popped.at(-1) ?? top1?.c), vars: { i, c, kept: word() },
+        message: `${pops}${blocked ? `${blocked.c} is bigger, but last[${blocked.c}] = ${last[blocked.c]}, before ${i}: no ${blocked.c} comes later, so it must stay. ` : top1 ? `${popped.length ? "Now " : ""}${top1.c} on top is smaller, so it stays. ` : !popped.length ? "Nothing is kept yet. " : ""}Push ${c}.` });
     });
-    t.step({ line: 15, array: ch, tones: tones(), stack: frames(), stackTitle: "kept letters (top first)", vars: { result: word() }, done: "found",
+    t.step({ line: 15, array: ch, tones: tones(), stack: frames(), stackTitle: "kept letters (top first)", map: map(), vars: { result: word() }, done: "found",
       message: `Read the stack bottom to top: "${word()}". Each letter is pushed and popped at most once: O(n), with O(k) space for k different letters.` });
   },
 };
