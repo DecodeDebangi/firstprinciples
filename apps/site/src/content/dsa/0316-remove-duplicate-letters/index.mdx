@@ -21,8 +21,8 @@ You get a string `s` of lowercase letters. Remove letters so that every letter a
 survivors in their original order. Of all the ways to do that, return the one that comes **first alphabetically**
 (the one a dictionary would list first).
 
-For `s = "bdcadbc"` the answer is `"adbc"`. You'd like the `a` first, and it's possible: every other letter still
-appears after it. After that, `b` and `c` would be nicer than `d`, but the `d` at position 4 is the last `d`, so it has
+For `s = "bdcaddbc"` the answer is `"adbc"`. You'd like the `a` first, and it's possible: every other letter still
+appears after it. After that, `b` and `c` would be nicer than `d`, but the `d` at position 5 is the last `d`, so it has
 to come before them.
 
 ## The key question
@@ -82,7 +82,7 @@ Digits](/dsa/remove-k-digits/) uses the same pop, with a budget of removals inst
 - **Pushing a letter that's already kept.** Skip it. Popping its kept copy to make room could only make the result
   worse, because the letters after that copy were already chosen to suit it.
 - **Sorting the distinct letters.** `"abcd"` would come first alphabetically, but the letters must keep their order. In
-  `"bdcadbc"` the last `d` comes before the last `b` and `c`, so `d` has to come before them: `"adbc"`.
+  `"bdcaddbc"` the last `d` comes before the last `b` and `c`, so `d` has to come before them: `"adbc"`.
 
 ## Related problems
 
