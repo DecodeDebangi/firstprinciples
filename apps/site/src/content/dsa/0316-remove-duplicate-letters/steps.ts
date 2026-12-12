@@ -92,8 +92,9 @@ const stack: Approach<Input> = {
       t.op();
       if (st.some((x) => x.c === c)) {
         dropped.add(i);
+        const above = st[st.findIndex((x) => x.c === c) + 1];
         t.step({ line: 9, array: ch, pointers: { i }, tones: { ...tones(), [i]: "miss" }, stack: frames(), stackTitle: "kept letters (top first)", map: map(), vars: { i, c, kept: word(), inStack: inSet() },
-          message: `${c} is in inStack ${inSet()}: it's already kept, in a place that's at least as good. Skip this copy.` });
+          message: `${c} is in inStack ${inSet()}: it's already kept. Pushing it again would keep two copies of ${c} (the stack would read ${[...word(), c].join(" ")}), and each letter may appear only once. ${above ? `Moving ${c} here wouldn't help either: ${above.c}, right after the kept ${c}, is bigger (a smaller letter would have popped ${c}, since this later ${c} exists), so the kept ${c} is in the better place. ` : `The kept ${c} is on top, so nothing would change anyway. `}Skip this copy.` });
         return;
       }
       const top0 = st.length ? st[st.length - 1] : null;

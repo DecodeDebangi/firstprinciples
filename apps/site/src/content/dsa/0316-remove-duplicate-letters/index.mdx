@@ -31,7 +31,7 @@ to come before them.
 
 Only when it **appears again later**. Then a smaller letter can go in front of it, and the bigger letter is picked up
 from its later copy. If this is its last copy, it must stay, however big it is. A stack of kept letters, plus each
-letter's last position, answers that in O(1).
+letter's last position, answers that in O(1), and a set of the kept letters stops any letter being kept twice.
 
 ## Approach 1: Pick the smallest safe letter, one at a time
 
@@ -52,7 +52,11 @@ rest of the string: **O(k² · n)**. Since `k ≤ 26`, that's O(n) with a big co
 
 First record each letter's last position. Then read the string once, keeping chosen letters on a stack:
 
-1. If the letter is already on the stack, skip it. Its kept copy is already in the best place it can be.
+1. If the letter is already kept, skip it. A set, `inStack`, holds the letters on the stack, so "already kept?" is one
+   lookup instead of a scan of the stack. Without this check the letter would be pushed a second time and appear twice
+   in the answer. Skipping is also the best choice: the letter just above the kept copy is bigger (a smaller one would
+   have popped the kept copy, since this later copy exists), so moving the letter here would put that bigger letter
+   first.
 2. Otherwise, while the top is **bigger** and **appears again later**, pop it: the new letter goes in front, and the
    bigger letter comes back from a later copy.
 3. Push the letter.
@@ -79,8 +83,8 @@ Digits](/dsa/remove-k-digits/) uses the same pop, with a budget of removals inst
 ## Common mistakes
 
 - **Popping a letter that won't come again.** Check its last position first; if it's behind you, it must stay.
-- **Pushing a letter that's already kept.** Skip it. Popping its kept copy to make room could only make the result
-  worse, because the letters after that copy were already chosen to suit it.
+- **Forgetting the `inStack` check.** A letter that's already kept gets pushed again and appears twice. Skip it
+  instead: the letter right after its kept copy is bigger, so the kept copy is already in the better place.
 - **Sorting the distinct letters.** `"abcd"` would come first alphabetically, but the letters must keep their order. In
   `"bdcaddbc"` the last `d` comes before the last `b` and `c`, so `d` has to come before them: `"adbc"`.
 
