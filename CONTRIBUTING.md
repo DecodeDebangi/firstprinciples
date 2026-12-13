@@ -145,7 +145,7 @@ practises its topic. Test any algorithm it animates against a reference, and che
 ## The front door
 There is no landing page: `/` (`pages/index.astro`) goes straight into a lesson. Every problem page saves its slug as
 `firstprinciples:last`, so returning readers land where they left off; new readers start at the first problem of the
-roadmap. The map of every topic lives at `/topics/` (the Map button on the icon rail); its card pictures are set in
+roadmap. The map of every topic lives at `/topics/` (the fp logo and the Map button on the icon rail); its card pictures are set in
 `apps/site/src/data/mapArt.ts`.
 
 ## Progress and practice
