@@ -240,7 +240,9 @@
 .fp-ltrack { position: relative; overflow-x: auto; overflow-y: hidden; padding: 16px 4px 0; }
 .fp-ltrack.has-skips { padding-top: 42px; }
 /* next links that jump past neighbours: an arc over the row. */
-.fp-lskips { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+/* Safari paints lifted (transformed) nodes on their own layers, above a plain SVG whatever its z-index, which
+   hid the middle of a skip arc behind the node it skips. Giving the arcs their own layer keeps them on top. */
+.fp-lskips { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; transform: translateZ(0); will-change: transform; }
 .fp-lskips path:not(marker path) { fill: none; stroke: var(--text-2); stroke-width: 1.8; stroke-linecap: round; }
 .fp-lskips path.is-miss { stroke: var(--tone-miss-border); stroke-dasharray: 4 4; }
 .fp-lskips path.is-aux { stroke: var(--accent); stroke-dasharray: 3 3; }
