@@ -26,6 +26,9 @@ function Row({ row, labelled }: { row: ListRow; labelled: boolean }) {
   const [pos, setPos] = useState<Record<string, { x: number; w: number; top: number; h: number }>>({});
   const markId = useId();
   const ids = row.nodes.map((n) => n.id).join("|");
+  // Steps with skip arcs add room above the nodes (more top padding), which moves every node down without
+  // resizing the track's content box: measure again when that changes, or the arcs are drawn too high and clipped.
+  const hasSkips = !!row.skips?.length;
 
   useIsoLayoutEffect(() => {
     const el = trackRef.current;
@@ -37,9 +40,9 @@ function Row({ row, labelled }: { row: ListRow; labelled: boolean }) {
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(el);
+    ro.observe(el, { box: "border-box" });
     return () => ro.disconnect();
-  }, [ids]);
+  }, [ids, hasSkips, row.compact]);
 
   // Each label takes the first rail row where it doesn't overlap a label already placed, so two pointers on the
   // same node, or long names on neighbouring nodes ("evenHead", "even"), stack instead of running together.
