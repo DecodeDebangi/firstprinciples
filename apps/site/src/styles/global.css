@@ -130,6 +130,7 @@ main:focus { outline: none; }
 }
 .rail a.rail__btn:hover, .rail a.search-btn:hover, .rail button.theme-toggle:hover { background: var(--surface-2); color: var(--text); }
 .rail a.rail__btn[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.rail a.rail__coffee:hover { color: var(--accent); }
 .rail .rail__label, .rail a.search-btn .search-btn__label, .rail a.search-btn .search-btn__kbd { display: none; }
 .rail__gap { flex: 1; }
 /* Room for the rail: every page's content centres in what's left of the window. */

@@ -85,6 +85,7 @@ function EndPanel({ info, again }: { info: LessonInfo; again: () => void }) {
         </a>
       )}
       <button type="button" className="fl-again" onClick={again}>Watch it again</button>
+      <p className="fl-coffee">Found this useful? <a href="https://buymeacoffee.com/decodedebangi" target="_blank" rel="noopener">☕ Buy me a coffee ↗</a></p>
     </>
   );
 }
