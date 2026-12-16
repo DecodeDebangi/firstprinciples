@@ -33,7 +33,9 @@ Each one is a smaller one times 2, 3 or 5. Taking the smallest not yet used and 
 Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2, 3 and 5 that haven't been seen.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** n pops and up to 3n pushes: **O(n log n)**.
+**Time.** The loop runs `n` times. Each round pops one number and pushes at most three, so the heap never holds
+more than about `2n` numbers. A push or a pop moves along one path of the heap, about `log₂ n` steps. That's at
+most `4n` heap operations × `log₂ n`: **O(n log n)**.
 
 **Space.** The heap and the seen set: **O(n)**.
 
@@ -45,7 +47,9 @@ Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2,
 Keep the list so far and three pointers. The candidates are list[i2] × 2, list[i3] × 3 and list[i5] × 5; append the smallest and advance every pointer whose candidate equals it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One step per number: **O(n)**.
+**Time.** The loop adds one number per round, so it runs `n − 1` times. Each round does three multiplications,
+finds the smallest of three and moves at most three pointers. Three is a fixed number, so a round is O(1). That's
+`n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** The list: **O(n)**.
 </Complexity>

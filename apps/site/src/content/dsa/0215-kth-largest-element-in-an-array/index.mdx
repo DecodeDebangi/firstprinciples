@@ -35,7 +35,9 @@ No. Sorting orders all n numbers. A heap can track just the k that matter.
 Sort the list from smallest to largest; the kth largest is k places from the end, at index `n − k`.
 
 <Complexity time="O(n log n)" space="O(1) to O(n)">
-**Time.** Sorting n numbers takes **O(n log n)**, and the lookup is O(1).
+**Time.** Sorting `n` numbers takes about `n log₂ n` steps: there are about `log₂ n` rounds of halving, and each
+one handles all `n` numbers. Reading position `n − k` afterwards is one more step. The sort is the bigger part:
+**O(n log n)**.
 
 **Space.** It depends on the sort: an in-place sort like heapsort needs **O(1)** extra, and many built-in sorts use
 up to **O(n)**.

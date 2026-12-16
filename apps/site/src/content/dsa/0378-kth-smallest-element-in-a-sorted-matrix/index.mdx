@@ -33,7 +33,8 @@ Only the smallest untaken value of each row, since every row is sorted. That's n
 Copy all n² values into one list, sort it, and take position k.
 
 <Complexity time="O(n² log n)" space="O(n²)">
-**Time.** Sorting n² values: **O(n² log n)**.
+**Time.** The matrix has `n` rows of `n` values, so `n²` in all. Sorting `n²` items takes about `n² × log₂(n²)`
+steps. Since `log₂(n²)` is just `2 log₂ n`, that's `2 · n² log₂ n`, and dropping the 2 gives **O(n² log n)**.
 
 **Space.** The copy: **O(n²)**.
 

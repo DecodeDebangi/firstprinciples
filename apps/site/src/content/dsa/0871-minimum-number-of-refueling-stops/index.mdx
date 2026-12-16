@@ -33,7 +33,8 @@ No. Any station you've driven past could have been a stop, and what matters is o
 far[t] is the furthest you can get with exactly t stops. For each station in order, every plan that reaches it may stop there: far[t + 1] = max(far[t + 1], far[t] + fuel), going t downwards. The answer is the smallest t whose reach is the target.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each station updates up to n stop counts: **O(n²)**.
+**Time.** The first station updates 1 stop count, the second updates 2, and so on up to `n`: `1 + 2 + … + n = n(n +
+1)/2` updates, each O(1). Dropping the half and the smaller part leaves **O(n²)**.
 
 **Space.** The table: **O(n)**.
 
@@ -45,7 +46,9 @@ far[t] is the furthest you can get with exactly t stops. For each station in ord
 Keep a reach (how far the fuel gets you) and a max-heap of passed stations. Push every station within reach. If the reach is short of the target, pop the biggest and add its fuel, counting one stop. If the heap is empty first, return −1.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Each station is pushed and popped at most once: **O(n log n)**.
+**Time.** Don't multiply the two loops; count what happens to each station. It's pushed once, when it comes within
+reach, and popped at most once, when its fuel is used. That's at most `2n` heap operations, each about `log₂ n`
+steps: **O(n log n)**.
 
 **Space.** The heap: **O(n)**.
 </Complexity>

@@ -36,7 +36,8 @@ number. So repeat "raise the minimum", a job for a min-heap.
 Each +1 scans for the smallest value and raises it.
 
 <Complexity time="O(k·n)" space="O(1)">
-**Time.** A scan per increment: **O(k·n)**.
+**Time.** Each of the `k` increments looks through all `n` numbers to find the smallest. That's `k × n`
+comparisons. Multiplying the `n` numbers at the end takes `n` more steps, which is smaller: **O(k·n)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -47,7 +48,9 @@ Heapify, then k times pop the minimum and push it back plus one. Finally multipl
 each multiplication.
 
 <Complexity time="O(n + k log n)" space="O(n)">
-**Time.** O(n) to heapify and multiply, O(log n) per increment: **O(n + k log n)**.
+**Time.** Turning the list into a heap takes O(n). Each of the `k` increments is one pop and one push, and each of
+those moves along one path of the heap: about `2 log₂ n` steps. Multiplying the numbers at the end takes `n` more.
+Added up, that's **O(n + k log n)**.
 
 **Space.** The heap: **O(n)**.
 </Complexity>

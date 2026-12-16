@@ -37,7 +37,8 @@ digits and the places holding even digits share the even digits, each set arrang
 For each position from the left, scan the rest for the largest digit of the same parity and swap it in.
 
 <Complexity time="O(d²)" space="O(d)">
-**Time.** Each of d positions scans the rest: **O(d²)**.
+**Time.** With `d` digits, the first position looks at the `d − 1` digits after it, the next at `d − 2`, and so on:
+`(d − 1) + (d − 2) + … + 1 = d(d − 1)/2` looks, each O(1). Dropping the half and the smaller part leaves **O(d²)**.
 
 **Space.** The digits: **O(d)**.
 </Complexity>

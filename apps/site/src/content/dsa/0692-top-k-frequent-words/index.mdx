@@ -33,7 +33,9 @@ Only the top k. A heap that holds just k words, with the weakest of them on top,
 Count each word, then sort all the different words: most frequent first, alphabetical on ties. Take the first k.
 
 <Complexity time="O(n + m log m)" space="O(m)">
-**Time.** Counting is O(n); sorting the m different words is **O(m log m)**.
+**Time.** Counting takes one step for each of the `n` words. Sorting the `m` different words takes about `m log₂ m`
+comparisons, and words are short, so each one counts as O(1). One part runs after the other, so they add up: **O(n
++ m log m)**.
 
 **Space.** The counts: **O(m)**.
 

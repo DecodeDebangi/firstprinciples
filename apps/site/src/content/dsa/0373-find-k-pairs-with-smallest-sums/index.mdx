@@ -33,7 +33,9 @@ Every row and column of the table increases, so a cell can only be next once the
 Build all m · n pairs, sort them by sum, and take the first k.
 
 <Complexity time="O(m · n · log(m · n))" space="O(m · n)">
-**Time.** Sorting all m · n pairs: **O(m · n · log(m · n))**.
+**Time.** Pairing each of the `m` numbers with each of the `n` numbers makes `m · n` pairs. Sorting a list of `N`
+items takes about `N log₂ N` steps, and here `N` is `m · n`. That's more than making the pairs or copying the first
+`k`: **O(m · n · log(m · n))**.
 
 **Space.** Every pair: **O(m · n)**.
 

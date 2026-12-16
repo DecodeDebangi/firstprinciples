@@ -45,7 +45,9 @@ Keep a max-heap of remaining counts and a queue of tasks cooling down. Each time
 Find the largest count, top, and how many tasks share it, ties. The answer is max((top − 1) × (n + 1) + ties, number of tasks).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass to count: **O(n)**.
+**Time.** Here `n` counts the tasks, not the cooldown. Counting takes one step per task. There are at most 26
+different letters, so finding the largest count and how many share it takes at most about 52 steps. The formula is
+O(1). Only the counting grows: **O(n)**.
 
 **Space.** 26 counters: **O(1)**.
 </Complexity>

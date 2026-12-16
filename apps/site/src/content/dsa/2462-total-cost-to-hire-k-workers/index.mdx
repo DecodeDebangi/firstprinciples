@@ -33,7 +33,8 @@ Only one worker leaves, from one end's block, and the next worker in from the mi
 In every session, gather the candidates from both ends of those still available and scan them for the cheapest.
 
 <Complexity time="O(k · c)" space="O(n)">
-**Time.** Each of the k sessions scans up to 2c candidates: **O(k · c)**.
+**Time.** Each of the `k` hiring rounds looks through the candidates at both ends. With `c` candidates per end,
+that's at most `2c` workers. So there are at most `k × 2c` comparisons, and dropping the 2 gives **O(k · c)**.
 
 **Space.** The list of available workers: **O(n)**.
 

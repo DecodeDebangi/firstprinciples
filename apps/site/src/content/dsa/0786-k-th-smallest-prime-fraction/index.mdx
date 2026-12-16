@@ -37,7 +37,9 @@ already sorted. The next smallest overall is the smallest of the groups' front f
 Build all n(n − 1)/2 fractions, sort them (compare a/b with c/d as a·d with c·b, avoiding decimals), and take the kth.
 
 <Complexity time="O(n² log n)" space="O(n²)">
-**Time.** About n²/2 fractions, sorted: **O(n² log n)**.
+**Time.** Each number is paired with every one after it, which makes `n(n − 1)/2` fractions, or about `n²/2`.
+Sorting that many takes about `n²/2 × log₂(n²)` steps, and `log₂(n²)` is just `2 log₂ n`. That comes to about `n²
+log₂ n`: **O(n² log n)**.
 
 **Space.** Every fraction: **O(n²)**.
 

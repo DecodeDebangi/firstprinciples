@@ -39,7 +39,8 @@ Sort the engineers by efficiency, highest first. For each engineer `p` as the lo
 before it; sort their speeds and take the fastest k − 1, plus `p`.
 
 <Complexity time="O(n² log n)" space="O(n)">
-**Time.** For each of the n engineers, sort up to n speeds: **O(n² log n)**.
+**Time.** For each of the `n` engineers, the code sorts the speeds of everyone before them. That's up to `n`
+speeds, so one sort takes up to about `n log₂ n` steps. Doing it `n` times gives `n × n log₂ n`: **O(n² log n)**.
 
 **Space.** The sorted copies: **O(n)**.
 

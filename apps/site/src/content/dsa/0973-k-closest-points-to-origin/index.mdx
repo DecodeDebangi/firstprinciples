@@ -36,7 +36,8 @@ root. It's exact with whole numbers, and faster.
 Sort the points by x² + y² and return the first `k`.
 
 <Complexity time="O(n log n)" space="O(1) to O(n)">
-**Time.** Sorting n points: **O(n log n)**.
+**Time.** Working out the distance of `n` points takes `n` steps. Sorting them takes about `n log₂ n` comparisons,
+and copying the first `k` takes at most `n` more steps. The sort is the biggest part: **O(n log n)**.
 
 **Space.** Depends on the sort: **O(1)** in place, up to **O(n)** for many built-in sorts.
 

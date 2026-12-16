@@ -37,7 +37,9 @@ Push each number into a max-heap keyed by distance (larger number on ties); pop 
 what's left.
 
 <Complexity time="O(n log k)" space="O(k)">
-**Time.** O(log k) per number: **O(n log k)**.
+**Time.** Each of the `n` numbers is pushed once and causes at most one pop. The heap never holds more than `k + 1`
+numbers, so each push or pop takes about `log₂ k` steps. That's at most `2n × log₂ k`. Sorting the `k` answers at
+the end adds no more than that: **O(n log k)**.
 
 **Space.** **O(k)**. It doesn't use the sorted order at all.
 </Complexity>
@@ -49,7 +51,9 @@ its right end, `arr[mid + k]`. If `x - arr[mid] > arr[mid + k] - x`, the left en
 starts after `mid`; otherwise it starts at `mid` or earlier.
 
 <Complexity time="O(log(n - k) + k)" space="O(1)">
-**Time.** The search is **O(log(n - k))**; copying the answer is O(k).
+**Time.** There are `n − k + 1` places the window could start. Each round makes one comparison and rules out half
+of them, so about `log₂(n − k)` rounds are enough. Copying the `k` answers takes `k` more steps. Together that's
+**O(log(n − k) + k)**.
 
 **Space.** **O(1)** beyond the answer.
 </Complexity>

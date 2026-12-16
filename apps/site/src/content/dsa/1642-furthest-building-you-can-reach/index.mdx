@@ -33,7 +33,9 @@ The biggest ones, since a ladder saves as many bricks as the climb is tall. You 
 Guess a building; it's reachable if, after putting the ladders on the biggest climbs before it, the remaining climbs fit in the bricks. Binary search for the furthest reachable guess.
 
 <Complexity time="O(n log² n)" space="O(n)">
-**Time.** log n guesses, each sorting up to n climbs: **O(n log² n)**.
+**Time.** Each guess rules out half of the buildings that are left, so there are about `log₂ n` guesses. Checking a
+guess sorts up to `n` climbs, which takes about `n log₂ n` steps. Multiplied, that's `log₂ n × n log₂ n`: **O(n
+log² n)**.
 
 **Space.** The sorted climbs: **O(n)**.
 

@@ -33,7 +33,9 @@ Only those that have arrived and not yet run. Sorted by arrival, they join in on
 Whenever the CPU is free, look through every task for the shortest that has arrived and not run. If none has arrived, move the time to the next arrival.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each of the n choices scans all n tasks: **O(n²)**.
+**Time.** Choosing a task looks through all `n` tasks. Every round either finishes one task or jumps to the next
+arrival, and after a jump there's always a task to run. So there are at most `2n` rounds of `n` steps: `2n²`.
+Dropping the 2 gives **O(n²)**.
 
 **Space.** The done marks: **O(n)**.
 
@@ -45,7 +47,9 @@ Whenever the CPU is free, look through every task for the shortest that has arri
 Sort the task indices by arrival. Keep a time and a pointer: push every task that has arrived by now into a min-heap keyed by (length, index). Pop the top, run it, and advance the time. If the heap is empty, jump the time to the next arrival first.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting, then each task is pushed and popped once: **O(n log n)**.
+**Time.** Sorting the `n` tasks by arrival takes about `n log₂ n` steps. Then each task is pushed once and popped
+once, so there are `2n` heap operations of about `log₂ n` steps each. That's about `3 · n log₂ n` in all: **O(n log
+n)**.
 
 **Space.** The heap and the order: **O(n)**.
 </Complexity>

@@ -33,7 +33,8 @@ No. A bigger profit leaves you with more capital, which can only make more proje
 For each of the k rounds, look through every unused project for the largest profit among those you can afford, and add it.
 
 <Complexity time="O(k · n)" space="O(n)">
-**Time.** Each round scans all n projects: **O(k · n)**.
+**Time.** Each round goes through all `n` projects to find the best one it can afford, with a comparison or two per
+project. There are at most `k` rounds, one for each project chosen. That's `k × n` checks: **O(k · n)**.
 
 **Space.** The used marks: **O(n)**.
 

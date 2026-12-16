@@ -36,7 +36,8 @@ later. That makes it a repeated "give me the max" problem.
 Each operation scans the array for its largest value.
 
 <Complexity time="O(k·n)" space="O(1)">
-**Time.** A full scan per operation: **O(k·n)**.
+**Time.** Each of the `k` operations looks through all `n` numbers to find the largest, then changes it in O(1).
+That's `k × n` comparisons: **O(k·n)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -46,7 +47,8 @@ Each operation scans the array for its largest value.
 Heapify `nums` as a max-heap. Each operation pops the top, adds it to the score, and pushes `ceil(top / 3)`.
 
 <Complexity time="O(n + k log n)" space="O(n)">
-**Time.** O(n) to heapify plus O(log n) per operation: **O(n + k log n)**.
+**Time.** Turning the list into a heap takes O(n). Each of the `k` operations is one pop and one push, and each of
+those moves along one path of the heap: about `2 log₂ n` steps. Added up, that's **O(n + k log n)**.
 
 **Space.** The heap: **O(n)**.
 </Complexity>

@@ -35,7 +35,9 @@ The k largest, wherever they are. The order only matters when writing the answer
 Sort all indexes by value, largest first; take the first k and sort those indexes back into increasing order.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort: **O(n log n)**.
+**Time.** Sorting the `n` indexes by value takes about `n log₂ n` steps. Sorting the `k` kept ones back into their
+original order takes about `k log₂ k`, which is never more, because `k` is at most `n`. So the first sort decides
+it: **O(n log n)**.
 
 **Space.** The index list: **O(n)**.
 </Complexity>

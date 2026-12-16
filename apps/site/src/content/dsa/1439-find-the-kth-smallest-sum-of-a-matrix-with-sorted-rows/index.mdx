@@ -39,7 +39,9 @@ Start from the sum 0 and, row by row, add each of the row's numbers to each sum 
 them and take the kth.
 
 <Complexity time="O(nᵐ log nᵐ)" space="O(nᵐ)">
-**Time.** There are nᵐ totals, and they're sorted: **O(nᵐ log nᵐ)**.
+**Time.** Each row multiplies the number of totals by `n`, because every total so far is joined with each of the
+`n` numbers. After `m` rows there are `n × n × … × n = nᵐ` totals. Sorting a list of that size costs its length
+times its log: **O(nᵐ log nᵐ)**.
 
 **Space.** Every total: **O(nᵐ)**.
 

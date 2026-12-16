@@ -33,7 +33,8 @@ The largest: halving it removes the most stones, and since every move can only r
 For each of the k moves, look through every pile for the largest and halve it.
 
 <Complexity time="O(k · n)" space="O(1)">
-**Time.** Each move scans all n piles: **O(k · n)**.
+**Time.** Each move looks through all `n` piles to find the largest, then changes it in O(1). There are `k` moves,
+so that's `k × n` checks. Adding up the piles at the end takes `n` more steps, which is smaller: **O(k · n)**.
 
 **Space.** In place: **O(1)**.
 

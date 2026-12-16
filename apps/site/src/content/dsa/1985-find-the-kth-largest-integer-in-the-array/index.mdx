@@ -35,7 +35,9 @@ As strings, but not alphabetically: a longer number is bigger, and only equal le
 Sort with that comparison, largest first, and take position k.
 
 <Complexity time="O(n log n · L)" space="O(n)">
-**Time.** O(n log n) comparisons of up to L digits each.
+**Time.** Sorting `n` numbers takes about `n log₂ n` comparisons. These numbers are strings, so a comparison isn't
+O(1): when two have the same length, it may read all `L` digits. That's `n log₂ n` comparisons × up to `L` steps =
+**O(n log n · L)**.
 
 **Space.** The sorted copy: **O(n)**.
 </Complexity>
@@ -45,7 +47,9 @@ Sort with that comparison, largest first, and take position k.
 Push each number into a min-heap using the same comparison; pop when it holds more than k. The top is the answer.
 
 <Complexity time="O(n log k · L)" space="O(k)">
-**Time.** O(log k) comparisons per number: **O(n log k · L)**.
+**Time.** Each of the `n` numbers is pushed once and causes at most one pop. The heap never holds more than `k + 1`
+numbers, so each push or pop makes about `log₂ k` comparisons. A comparison may read up to `L` digits. Multiplied
+together, that's **O(n log k · L)**.
 
 **Space.** **O(k)**.
 </Complexity>

@@ -40,7 +40,9 @@ Handle friends in arrival order. Remember when each chair frees up, and for each
 one already free, adding a new chair if none is.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Up to n chairs scanned per arrival: **O(n²)**.
+**Time.** A new chair is added only when all the others are taken, so there are never more chairs than friends.
+Each arrival checks the chairs one by one, which is at most `n` checks, and there are `n` arrivals: `n × n = n²`.
+Sorting the arrivals first adds only `n log n`, which is smaller: **O(n²)**.
 
 **Space.** One time per chair: **O(n)**.
 

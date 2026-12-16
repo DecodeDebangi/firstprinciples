@@ -33,7 +33,9 @@ The smallest. Replacing the largest with a later value only makes the range wide
 Merge all the numbers into one sorted list, each tagged with its list. Slide a window over it: grow on the right, and whenever it holds every list, record it and shrink from the left.
 
 <Complexity time="O(N log N)" space="O(N)">
-**Time.** Sorting all N numbers dominates: **O(N log N)**; the window itself is O(N).
+**Time.** With `N` numbers across all the lists, sorting takes about `N log₂ N` steps. In the window, `hi` moves
+forward `N` times and `lo` at most `N` times, because neither goes back, so that part is at most `2N` steps. The
+sort is the bigger part: **O(N log N)**.
 
 **Space.** The merged list: **O(N)**.
 

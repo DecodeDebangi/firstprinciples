@@ -37,7 +37,9 @@ replaces a full sort.
 Count each row's 1s cell by cell, sort `(count, index)` pairs, and take the first k indexes.
 
 <Complexity time="O(m·n + m log m)" space="O(m)">
-**Time.** O(m·n) to count, O(m log m) to sort.
+**Time.** Counting the 1s looks at every cell: `m` rows of `n` cells, so `m · n` steps. Sorting the `m` rows by
+their counts takes about `m log₂ m` comparisons. Either part can be the bigger one, so both stay: **O(m·n + m log
+m)**.
 
 **Space.** The pairs: **O(m)**.
 </Complexity>

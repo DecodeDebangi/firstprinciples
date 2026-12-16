@@ -36,7 +36,8 @@ A min-heap. It hands over the smallest in O(log n), and the changed value just g
 Each operation scans the whole array for the leftmost minimum.
 
 <Complexity time="O(k·n)" space="O(1)">
-**Time.** A full scan per operation: **O(k·n)**.
+**Time.** Each of the `k` operations looks through all `n` numbers to find the first smallest one, then multiplies
+it in O(1). That's `k × n` comparisons: **O(k·n)**.
 
 **Space.** **O(1)**.
 </Complexity>
