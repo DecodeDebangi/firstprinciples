@@ -34,7 +34,8 @@ Only one unbroken run of them. See [Greedy in practice](/concepts/greedy-in-prac
 Append the new interval, sort by start, and run [Merge Intervals](/dsa/merge-intervals/).
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort is **O(n log n)**.
+**Time.** Adding the new interval is one step, and sorting the `n + 1` intervals takes about `n log₂ n`. Merging
+them is one more pass, about `n` steps. The sort is the bigger part: **O(n log n)**.
 
 **Space.** The result: **O(n)**.
 
@@ -47,7 +48,8 @@ Copy every interval that ends before the new one starts. Then, while the next in
 ends, merge it in (take the smaller start and the larger end). Add the merged interval, then copy the rest.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each interval is looked at once: **O(n)**.
+**Time.** All three loops share the same `i`, and it only moves forward. So each of the `n` intervals is handled by
+exactly one of the loops, with O(1) work. That's `n` rounds in all, plus one push for the new interval: **O(n)**.
 
 **Space.** The result: **O(n)**.
 </Complexity>

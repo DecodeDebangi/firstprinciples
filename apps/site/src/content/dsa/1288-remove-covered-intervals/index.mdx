@@ -37,7 +37,8 @@ Keeping the furthest end seen so far answers that in O(1).
 For each interval, look for another that contains it.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Every interval against every other: **O(n²)**.
+**Time.** Each of the `n` intervals is compared with the other `n − 1` to see whether one covers it. That's `n(n −
+1)` comparisons, each O(1). Dropping the smaller part leaves **O(n²)**.
 
 **Space.** A counter: **O(1)**.
 
@@ -50,7 +51,9 @@ Sort by start, breaking ties by end from longest to shortest. Walk the intervals
 far. An interval that ends beyond `maxEnd` is kept and extends it; anything else is covered.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The sort is **O(n log n)**; the sweep is O(n).
+**Time.** Sorting the `n` intervals takes about `n log₂ n` steps. After that, the loop visits each interval once
+and compares its end with one number, `maxEnd`, so it adds `n` steps of O(1) work. The sort is the bigger part:
+**O(n log n)**.
 
 **Space.** Sorting in place: **O(1)** extra.
 </Complexity>

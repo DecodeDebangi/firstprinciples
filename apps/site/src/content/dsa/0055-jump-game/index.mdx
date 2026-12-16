@@ -35,7 +35,9 @@ Mark position 0. From each marked position, mark every position its jump can lan
 position gets marked.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each position can mark up to `n` others: **O(n²)**.
+**Time.** Each reachable position marks every later position it can jump to. In the worst case that's all of them:
+`n − 1` from the first, `n − 2` from the second, and so on, which adds up to `n(n − 1)/2` marks. Dropping the half
+and the smaller part leaves **O(n²)**.
 
 **Space.** The marks: **O(n)**.
 
@@ -49,7 +51,9 @@ Walk forward with `far`, the farthest reachable position. At each position `i �
 `far = max(far, i + nums[i])`. If `i` ever passes `far`, you're stuck; if `far` reaches the last position, you're done.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each of the `n` positions at most once. Each visit does one addition and a few
+comparisons, because `far` already sums up everything reachable so far. That's at most `n` rounds × O(1) =
+**O(n)**.
 
 **Space.** One number: **O(1)**.
 </Complexity>

@@ -54,7 +54,8 @@ At the end, `j` letters of `t` have been found in order, and `length(t) - j` mus
 Taking each match as early as possible is safe: it leaves the most of `s` for the letters still to find.
 
 <Complexity time="O(n + m)" space="O(1)">
-**Time.** One pass over `s`: **O(n)**, or O(n + m) counting reading `t`.
+**Time.** The loop reads each of the `n` letters of `s` once, with one comparison each. `j` only moves forward, so
+it passes each of the `m` letters of `t` at most once. Reading both strings once each gives **O(n + m)**.
 
 **Space.** Two pointers: **O(1)**.
 

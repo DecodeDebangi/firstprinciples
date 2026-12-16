@@ -36,7 +36,9 @@ looking at.
 Add 1 to a counter for each unit the booking covers, and keep the highest counter seen.
 
 <Complexity time="O(end - start) per call" space="O(range of times)">
-**Time.** One step per unit of the booking: **O(end - start)** per call.
+**Time.** A booking adds 1 to the count of every unit of time it covers, and there are `end − start` of those. Each
+takes one map update and one comparison, which is O(1) on average. So the cost depends on how long the booking is:
+**O(end - start)** per call.
 
 **Space.** A counter for every unit ever used.
 </Complexity>

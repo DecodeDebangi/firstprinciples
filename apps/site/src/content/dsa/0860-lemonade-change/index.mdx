@@ -55,7 +55,9 @@ Why is this safe? Any way of serving everyone that gives three $5s for some $20 
 the $10 and one $5 instead. The till then holds two more $5s and one fewer $10, which can only help later customers.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, constant work per customer: **O(n)**.
+**Time.** The loop serves each of the `n` customers once. Each one takes a few comparisons and changes at most two
+counts, `fives` and `tens`, so it's O(1) however many bills are in the till. That's at most `n` rounds × O(1) =
+**O(n)**.
 
 **Space.** Two counters: **O(1)**.
 

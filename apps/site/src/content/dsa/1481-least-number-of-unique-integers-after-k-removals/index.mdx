@@ -38,7 +38,9 @@ Count each value with a hash map, sort the counts from smallest to largest, and 
 removals last. Stop at the first count bigger than what's left: every later one is at least as big.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Counting is O(n). Sorting up to n counts is **O(n log n)**.
+**Time.** Counting takes one map update for each of the `n` numbers. If they're all different, there are `n` counts
+to sort, which takes about `n log₂ n` steps. The loop then goes over the counts once, at most `n` steps. The sort
+is the biggest part: **O(n log n)**.
 
 **Space.** The map and the list of counts: **O(n)**.
 
@@ -52,7 +54,9 @@ those values as the removals allow, `min(many[c], floor(k / c))`. If not all of 
 either, so stop.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Counting, tallying, and one walk over `c` from 1 to n: **O(n)**.
+**Time.** Counting takes `n` map updates, O(1) each on average. Tallying how many values share each count takes at
+most `n` more. The last loop tries each count from 1 to `n` once, with a division and a few other O(1) steps.
+That's at most `3n` rounds: **O(n)**.
 
 **Space.** The map and the `many` array: **O(n)**.
 

@@ -53,7 +53,9 @@ whenever carrying the old run would hurt.
 Restarting when the running sum turns negative is the running-balance pattern from [Greedy in practice](/concepts/greedy-in-practice/). It's also a 1D DP: `cur` is the best sum ending at each position, the "best ending here" shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, O(1) per number: **O(n)**.
+**Time.** The loop visits each number after the first once, so it runs `n − 1` times. Each visit does one addition
+and two comparisons, because `cur` already holds the best sum ending just before. That's `n − 1` rounds × O(1) =
+**O(n)**.
 
 **Space.** Two numbers, `cur` and `best`: **O(1)**.
 

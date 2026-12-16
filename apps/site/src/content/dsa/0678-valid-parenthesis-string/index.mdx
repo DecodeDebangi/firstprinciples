@@ -51,7 +51,8 @@ Keep only `lo` and `hi`, the ends of the range. `(` raises both, `)` lowers both
 0, since that reading would close a bracket that isn't open. At the end, return whether `lo` is 0.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop reads each of the `n` characters once. Each one changes two numbers, `lo` and `hi`, and makes a
+couple of comparisons, however many `*` came before it. That's at most `n` rounds × O(1) = **O(n)**.
 
 **Space.** Two numbers: **O(1)**.
 

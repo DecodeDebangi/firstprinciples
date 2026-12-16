@@ -52,7 +52,8 @@ Sort the numbers. Pairing neighbours (the two largest, then the next two, and so
 is the one at an even index. Add those up.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** Sorting is **O(n log n)**; the walk is one pass.
+**Time.** Sorting the `n` numbers takes about `n log₂ n` steps. The walk then adds up every second number, which is
+`n / 2` additions. The sort is the bigger part: **O(n log n)**.
 
 **Space.** **O(1)** beyond the sort (an in-place sort).
 

@@ -47,7 +47,9 @@ Sort by start. Go through the intervals: if one starts no later than the last me
 end; otherwise start a new merged interval.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting is O(n log n); the sweep is O(n): **O(n log n)**.
+**Time.** Sorting the `n` intervals takes about `n log₂ n` steps. After that, the loop visits each interval once
+and compares it only with the last merged one, so it adds `n` steps of O(1) work. The sort is the bigger part:
+**O(n log n)**.
 
 **Space.** The result, up to `n` intervals: **O(n)**.
 </Complexity>

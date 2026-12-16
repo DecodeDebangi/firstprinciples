@@ -37,7 +37,9 @@ intervals ending with interval `i`: one more than the best `keep[j]` among earli
 [dynamic programming](/concepts/memoisation-vs-tabulation/).
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each interval looks back at all earlier ones: **O(n²)**.
+**Time.** Interval `i` looks back at all `i` intervals before it. Over the whole list that's `1 + 2 + … + (n − 1) =
+n(n − 1)/2` looks, each O(1). Sorting first adds only about `n log₂ n`, which is smaller. Dropping the half and the
+smaller parts leaves **O(n²)**.
 
 **Space.** The `keep` table: **O(n)**.
 
@@ -51,7 +53,9 @@ Sort by end. Keep an interval if it starts no earlier than the last kept one end
 number removed.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** Sorting is O(n log n), then one pass: **O(n log n)**.
+**Time.** Sorting the `n` intervals by end takes about `n log₂ n` steps. After that, the loop visits each interval
+once and compares its start with one number, `free`, so it adds `n` steps of O(1) work. The sort is the bigger
+part: **O(n log n)**.
 
 **Space.** Two numbers besides the sort: **O(1)**.
 </Complexity>

@@ -37,7 +37,9 @@ you jumped from, only where each group ends.
 `best[i] + 1` to every spot within its jump.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each spot can update up to n spots after it: **O(n²)**.
+**Time.** Each spot updates every later spot it can reach. In the worst case that's all of them: `n − 1` from the
+first spot, `n − 2` from the second, and so on, which adds up to `n(n − 1)/2` updates. Dropping the half and the
+smaller part leaves **O(n²)**.
 
 **Space.** The `best` array: **O(n)**.
 
@@ -51,7 +53,9 @@ left to right updating `far`. When you reach `end`, you must jump: count it and 
 spot, since you don't jump from it.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each spot except the last once, so it runs `n − 1` times. Each visit updates `far` and
+checks whether the current jump has run out, which is O(1). There's no inner loop over the spots a jump can reach.
+That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** Three numbers: **O(1)**.
 

@@ -34,7 +34,8 @@ See [Greedy in practice](/concepts/greedy-in-practice/): the running balance.
 For each start, drive around, adding `gas − cost` at each station, and stop the lap as soon as the tank goes below 0.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Up to `n` starts, each driving up to `n` stations: **O(n²)**.
+**Time.** There are `n` stations to start from. From each one, the car may drive past up to `n` stations before it
+runs out or gets back to the start. That's at most `n × n = n²` steps, each O(1): **O(n²)**.
 
 **Space.** **O(1)**.
 
@@ -49,7 +50,9 @@ total of `gas − cost` over the whole loop: if it's negative, no lap is possibl
 answer.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each of the `n` stations once, with a few additions and one comparison each. When the
+tank runs dry, the start jumps forward past everything already tried, so no station is driven twice. That's `n`
+rounds × O(1) = **O(n)**.
 
 **Space.** Three numbers: **O(1)**.
 </Complexity>

@@ -54,7 +54,9 @@ rule. Right to left: if a kid beats their right neighbour, raise them to at leas
 using `max` so the left rule they already meet still holds.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes: **O(n)**.
+**Time.** The first pass compares each child with the one on the left, which is `n − 1` comparisons. The second
+compares each child with the one on the right, another `n − 1`. Adding up the candies takes `n` more steps. That's
+about `3n` in all: **O(n)**.
 
 **Space.** The candy counts: **O(n)**. (A one-pass O(1) space version counts the lengths of rising and falling runs
 instead.)
