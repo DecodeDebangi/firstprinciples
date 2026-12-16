@@ -31,7 +31,9 @@ No. Reading the sentence letter by letter, a space ends a word, and a running co
 Split the sentence at the spaces, then check each word's start against the search word, returning the first match's position.
 
 <Complexity time="O(length of sentence)" space="O(length of sentence)">
-**Time.** Splitting and checking read each letter a fixed number of times: **O(length)**.
+**Time.** Splitting reads every letter of the sentence once. Checking whether a word starts with `searchWord` reads
+at most that word's own letters, so all the checks together read each letter at most once more. That's at most 2
+reads per letter: **O(length of sentence)**.
 
 **Space.** The list of words: **O(length)**.
 
@@ -43,7 +45,9 @@ Split the sentence at the spaces, then check each word's start against the searc
 Walk the letters with a word counter and a count of letters matched. A space starts the next word; a matching letter extends the match; a mismatch marks the word as hopeless until the next space.
 
 <Complexity time="O(length of sentence)" space="O(1)">
-**Time.** One pass over the sentence: **O(length)**.
+**Time.** The loop visits each letter of the sentence at most once and never goes back. Each visit compares it with
+a space and with one letter of `w`, which is O(1) work. So the total grows in step with the sentence: **O(length of
+sentence)**.
 
 **Space.** Two counters: **O(1)**.
 </Complexity>

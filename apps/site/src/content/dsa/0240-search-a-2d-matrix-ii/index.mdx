@@ -35,7 +35,8 @@ column is out; too small means the whole row is out.
 ## Approach 1: Check every cell
 
 <Complexity time="O(m·n)" space="O(1)">
-**Time.** Every cell: **O(m·n)**.
+**Time.** The grid has `m` rows of `n` cells. If the target is missing, the two loops compare it with every cell
+before giving up. That's `m × n` comparisons: **O(m·n)**.
 
 **Space.** Two indices: **O(1)**.
 </Complexity>
@@ -46,7 +47,8 @@ Start at row 0, last column. If the value is the target, done. If it's bigger, m
 when you leave the grid.
 
 <Complexity time="O(m + n)" space="O(1)">
-**Time.** Each step removes a row or a column: at most **O(m + n)** steps.
+**Time.** Each round makes one comparison and then moves one row down or one column left, never back. There are `m`
+rows to go down and `n` columns to go left, so the walk leaves the grid after at most `m + n` rounds: **O(m + n)**.
 
 **Space.** Two indices: **O(1)**.
 </Complexity>

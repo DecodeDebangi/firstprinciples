@@ -35,7 +35,9 @@ answers the question in one step.
 Compare every number with every number after it.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n(n − 1)/2` pairs when there's no duplicate: **O(n²)**.
+**Time.** With no duplicate, nothing stops the loops early. The first value is compared with `n − 1` others, the
+next with `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` comparisons. Dropping the half and the
+smaller part leaves **O(n²)**.
 
 **Space.** Two indices: **O(1)**.
 
@@ -59,7 +61,8 @@ After sorting, any duplicates sit side by side, so one pass comparing each numbe
 Walk the list once, keeping a set of every value seen. A value that's already in the set is a duplicate.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass; each set lookup and insert is O(1) on average: **O(n)**.
+**Time.** The loop visits each of the `n` values at most once. Each visit does one set lookup and at most one
+insert, both O(1) on average. That's at most `2n` set operations: **O(n)**.
 
 **Space.** With no duplicates the set ends up holding all `n` values: **O(n)**. That's the trade: memory for speed.
 </Complexity>

@@ -34,7 +34,8 @@ target and everything from `lo` on is bigger. So `lo` is the answer, with no ext
 Walk from the left and stop at the first number that's at least `target`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** If the target is bigger than everything, all `n` numbers are checked: **O(n)**.
+**Time.** The loop checks one number per round and stops at the first one that's at least the target. If the target
+is bigger than everything, it checks all `n` numbers with one comparison each: **O(n)**.
 
 **Space.** One index: **O(1)**.
 
@@ -48,7 +49,9 @@ Run an ordinary binary search. If it finds the target, return `mid`. If the wind
 When the target is missing, the final `lo` is the first index where `nums[i] ≥ target`, which is exactly where the target belongs. Finding that first "yes" directly is the template in [Binary search beyond sorted arrays](/concepts/binary-search-on-answers/).
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** Each comparison halves the window: at most `⌊log₂ n⌋ + 1` comparisons, **O(log n)**.
+**Time.** Each round compares the middle number and throws away half of the range. After `k` rounds about `n / 2ᵏ`
+numbers are left, and only one is left when `2ᵏ = n`, so `k = log₂ n`. One last round checks that number, which
+makes about `log₂ n + 1` rounds of O(1) work: **O(log n)**.
 
 **Space.** Three indices: **O(1)**.
 </Complexity>

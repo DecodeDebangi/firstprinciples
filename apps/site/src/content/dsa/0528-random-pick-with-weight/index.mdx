@@ -39,7 +39,8 @@ line lands in each stretch in proportion to its length. The running totals mark 
 Store the running totals once. For each pick, draw `r` and walk until a total reaches it.
 
 <Complexity time="O(n) per pick" space="O(n)">
-**Time.** O(n) setup, then up to n steps per pick: **O(n) per pick**.
+**Time.** Building the running totals takes `n` additions, once. After that, each pick walks the totals until one
+reaches `r`. If `r` falls in the last part, the walk reads all `n` of them: **O(n) per pick**.
 
 **Space.** The running totals: **O(n)**.
 </Complexity>
@@ -49,7 +50,9 @@ Store the running totals once. For each pick, draw `r` and walk until a total re
 The totals only grow, so find the first one that is at least `r` by binary search.
 
 <Complexity time="O(log n) per pick" space="O(n)">
-**Time.** O(n) setup, then **O(log n) per pick**.
+**Time.** Building the running totals takes `n` additions, once. After that, each pick does a binary search on
+them: every step halves what's left, so one of the `n` positions remains after about `log₂ n` steps. That's **O(log
+n) per pick**.
 
 **Space.** The running totals: **O(n)**.
 </Complexity>

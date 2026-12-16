@@ -35,7 +35,8 @@ That turns "count everything" into "keep a running tally".
 For each value, count how often it appears in the whole list.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Up to `n` full counts of `n` reads each: **O(n²)**.
+**Time.** The inner loop reads all `n` values to count one candidate. The outer loop may try up to `n` candidates
+before it meets the majority value. That's `n` counts × `n` reads = `n²` steps: **O(n²)**.
 
 **Space.** One counter: **O(1)**.
 
@@ -47,7 +48,8 @@ For each value, count how often it appears in the whole list.
 One pass, keeping a count per value, stopping as soon as one passes `n / 2`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass with O(1) map updates: **O(n)**.
+**Time.** The loop visits each of the `n` values at most once. Each visit updates one map entry and compares one
+count, both O(1) on average. So it's `n` visits × O(1) = **O(n)**.
 
 **Space.** Up to about `n / 2` distinct values in the map: **O(n)**.
 
@@ -60,7 +62,8 @@ Keep one `candidate` and a `count`. Each value equal to the candidate adds a vot
 one. When the count drops to zero, the next value becomes the new candidate. The majority always survives.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, O(1) per value: **O(n)**.
+**Time.** The loop visits each of the `n` values once. Each visit compares `x` with the candidate and moves the
+count up or down by 1, which is O(1) work. So it's `n` visits × O(1) = **O(n)**.
 
 **Space.** Two variables: **O(1)**.
 

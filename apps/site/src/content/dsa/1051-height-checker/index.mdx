@@ -36,7 +36,8 @@ the number of possible heights (100).
 Sort a copy of the heights and count the positions that differ.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort: **O(n log n)**. The comparison is O(n).
+**Time.** Copying the list takes `n` steps and sorting the copy costs about `n log₂ n`. Comparing the two lists
+position by position takes `n` more. The total is `n log n + 2n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** The sorted copy: **O(n)**.
 
@@ -49,7 +50,9 @@ Count each height. Then walk the line: `want` is the smallest height whose count
 sorted order holds at this position. Compare, and use up one `want`.
 
 <Complexity time="O(n + k)" space="O(k)">
-**Time.** Counting is O(n); `want` only moves up, at most k times: **O(n + k)**.
+**Time.** Counting takes one step for each of the `n` students. In the second loop, look at `want` separately: it
+only moves up, so over the whole loop it moves at most `k` times, where `k` is the tallest possible height. The
+rest is O(1) per student. That's `2n + k` steps: **O(n + k)**.
 
 **Space.** The k counts: **O(k)**, here 101 numbers.
 </Complexity>

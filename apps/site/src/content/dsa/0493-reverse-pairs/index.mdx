@@ -36,7 +36,9 @@ forward as the left numbers grow.
 Two nested loops test every `i < j`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n - 1)/2 pairs: **O(n²)**.
+**Time.** Each number is checked against every number after it. The first has `n − 1` after it, the next `n − 2`,
+and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` checks. Dropping the half and the smaller part leaves
+**O(n²)**.
 
 **Space.** One counter: **O(1)**.
 </Complexity>

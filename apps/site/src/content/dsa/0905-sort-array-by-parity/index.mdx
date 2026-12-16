@@ -34,7 +34,8 @@ one that is wrong on the other side.
 ## Approach 1: Evens list, then odds list
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once, with one even-or-odd check and one append. Joining the two
+lists at the end copies `n` numbers. That's `2n` steps: **O(n)**.
 
 **Space.** Two new lists holding every number: **O(n)**.
 </Complexity>
@@ -45,7 +46,9 @@ one that is wrong on the other side.
 odd, move `r`. Otherwise `nums[l]` is odd and `nums[r]` is even: swap them.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each step moves a pointer or fixes two numbers: **O(n)**.
+**Time.** `l` and `r` start `n − 1` places apart. Each round either moves one of them inwards, or swaps, after
+which the next two rounds must move them. So there are at most `n − 1` moves and `n / 2` swaps, each O(1):
+**O(n)**.
 
 **Space.** Two pointers: **O(1)**.
 </Complexity>

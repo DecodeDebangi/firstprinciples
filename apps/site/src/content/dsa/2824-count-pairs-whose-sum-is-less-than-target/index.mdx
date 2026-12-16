@@ -33,7 +33,8 @@ whole run of pairs.
 ## Approach 1: Check every pair
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n − 1)/2 pairs: **O(n²)**.
+**Time.** Each number is paired with every number after it. The first has `n − 1` after it, the next `n − 2`, and
+so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` sums. Dropping the half and the smaller part leaves **O(n²)**.
 
 **Space.** A counter: **O(1)**.
 </Complexity>
@@ -44,7 +45,9 @@ Sort. With `lo` at the start and `hi` at the end: if the sum is below the target
 otherwise move `hi`.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The sort dominates: **O(n log n)**.
+**Time.** Sorting `n` numbers costs about `n log₂ n` steps. The pointers then start `n − 1` places apart and every
+round moves one of them one place inwards, so that's at most `n − 1` rounds. The sort is the bigger part: **O(n log
+n)**.
 
 **Space.** Sorting in place: **O(1)**.
 </Complexity>

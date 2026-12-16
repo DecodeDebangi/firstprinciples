@@ -48,7 +48,8 @@ For every stone, compare it with each jewel type until one matches.
 Add every jewel type to a set, then count the stones that are in the set.
 
 <Complexity time="O(j + s)" space="O(j)">
-**Time.** j insertions and s lookups, each O(1) on average: **O(j + s)**.
+**Time.** The first loop adds each of the `j` jewels to the set, and the second looks up each of the `s` stones.
+Both are O(1) on average. The loops run one after another, so their costs add instead of multiplying: **O(j + s)**.
 
 **Space.** The set of jewel types: **O(j)**, at most 52 letters.
 </Complexity>

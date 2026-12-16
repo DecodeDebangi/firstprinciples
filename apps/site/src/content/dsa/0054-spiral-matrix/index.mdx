@@ -54,7 +54,9 @@ Two checks in the middle matter. After the top row and the right column, the rec
 read twice, once in each direction.
 
 <Complexity time="O(m · n)" space="O(1)">
-**Time.** Every cell is read exactly once: **O(m · n)**.
+**Time.** Count the cells pushed, not the loops. Each side that's walked is cut off straight away by moving its
+border inwards, so no cell is ever read twice. The grid has `m` rows of `n` cells, so there are `m · n` pushes of
+O(1) work: **O(m · n)**.
 
 **Space.** Four numbers besides the answer: **O(1)** extra space.
 </Complexity>

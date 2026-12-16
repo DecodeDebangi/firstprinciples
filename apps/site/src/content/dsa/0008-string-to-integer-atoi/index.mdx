@@ -39,7 +39,8 @@ The difficulty is the last rule. In most languages an integer has a fixed size, 
 Follow rules 1 to 3, building the whole number, then apply the sign and clamp it into range.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The position only moves forward: past the spaces, past one sign, then along the digits. So each of the
+`n` characters is read at most once, with a few O(1) steps for each. That's at most about `n` steps: **O(n)**.
 
 **Space.** A few variables: **O(1)**.
 
@@ -57,7 +58,9 @@ large is ever computed, that's `result > (MAX − d) / 10`. If so, stop and retu
 `−2³¹` whenever the digits pass `MAX` is right in both cases.)
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, with one extra comparison per digit: **O(n)**.
+**Time.** The position only moves forward, so each of the `n` characters is read at most once. Each digit costs one
+multiplication, one addition and one extra comparison for the limit, which is still O(1). That's at most `n`
+characters × O(1) = **O(n)**.
 
 **Space.** A few variables: **O(1)**, and `result` never goes above `MAX`, so it fits in a 32-bit integer.
 </Complexity>

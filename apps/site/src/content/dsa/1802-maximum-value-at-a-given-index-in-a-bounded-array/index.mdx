@@ -35,7 +35,9 @@ peak with that total as the check.
 ## Approach 1: Raise the peak one at a time
 
 <Complexity time="O(maxSum)" space="O(1)">
-**Time.** Up to maxSum tries, each with an O(1) formula for the total: **O(maxSum)**.
+**Time.** `v` starts at 1 and goes up by 1 until the total is too big. The peak can't be more than `maxSum`, so
+there are at most `maxSum` rounds. Each works out the total with a formula instead of adding up the array, so it's
+O(1): **O(maxSum)**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>
@@ -45,7 +47,9 @@ peak with that total as the check.
 Search peaks from 1 to `maxSum`. If the cheapest list for `mid` fits, the answer is `mid` or higher; otherwise lower.
 
 <Complexity time="O(log maxSum)" space="O(1)">
-**Time.** log(maxSum) checks, each O(1) with the arithmetic-series formula: **O(log maxSum)**.
+**Time.** The peak is somewhere from 1 to `maxSum`, and each check halves that range. After `k` checks about
+`maxSum / 2ᵏ` values are left, so it takes about `log₂(maxSum)` checks. Each uses a formula for the total, which is
+O(1): **O(log maxSum)**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>

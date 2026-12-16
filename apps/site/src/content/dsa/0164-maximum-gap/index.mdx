@@ -36,7 +36,9 @@ numbers closer than that can't form the largest gap, so they don't need to be or
 Sort, then take the largest difference between neighbours.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The sort: **O(n log n)**.
+**Time.** Sorting `n` values by comparing them costs about `n log₂ n` steps. Afterwards the loop does one
+subtraction for each of the `n − 1` neighbouring pairs. The total is `n log n + n`, and the sort is the bigger
+part: **O(n log n)**.
 
 **Space.** Sorting in place: **O(1)** extra.
 

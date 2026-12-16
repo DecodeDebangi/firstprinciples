@@ -38,7 +38,9 @@ See [Stack patterns](/concepts/stack-patterns/), which builds this step by step.
 push, pop and top are a normal stack. getMin looks through every value.
 
 <Complexity time="O(n) per getMin" space="O(1)">
-**Time.** push, pop and top are O(1); getMin is **O(n)** each time.
+**Time.** `push`, `pop` and `top` only touch the top item, so they're O(1). `getMin` has to compare every item,
+because the smallest could be anywhere in the stack. With `n` items stored that's `n` comparisons on every call:
+**O(n)** per `getMin`.
 
 **Space.** Nothing beyond the stack itself: **O(1)** extra.
 
@@ -52,7 +54,8 @@ Keep a second stack. Each push also pushes `min(x, current minimum)`; each pop r
 of the second stack.
 
 <Complexity time="O(1)" space="O(n)">
-**Time.** Every operation is a constant number of stack steps: **O(1)**.
+**Time.** There are no loops. Each call does at most a push, a pop or a look at the top on two stacks, plus one
+comparison. That's the same handful of steps whether the stack holds ten items or a million: **O(1)**.
 
 **Space.** The second stack, one entry per value: **O(n)**. (A variant only pushes to it when the new value is a new
 minimum or equal to it, which saves space when minimums rarely change.)

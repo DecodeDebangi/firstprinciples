@@ -34,7 +34,8 @@ everything in one pass.
 ## Approach 1: Split by sign, then interleave
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to split, one to interleave: **O(n)**.
+**Time.** Splitting reads each of the `n` numbers (twice, if it's done as two passes). The loop then runs `n / 2`
+times and appends two numbers each time: `n` appends. That's at most `3n` steps: **O(n)**.
 
 **Space.** Two lists of n/2 plus the output: **O(n)**.
 </Complexity>
@@ -45,7 +46,8 @@ Start `p` at 0 and `q` at 1. A positive goes to `out[p]` and `p` moves on by 2; 
 moves on by 2.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. `p` and `q` already hold the next free slots, so placing a
+number takes one comparison, one write and one addition. That's `n` × O(1) = **O(n)**.
 
 **Space.** Only the output list: **O(n)**.
 </Complexity>

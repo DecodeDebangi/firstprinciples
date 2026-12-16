@@ -34,7 +34,9 @@ one directly into its zone as you meet it.
 Count the 0s, 1s and 2s in one pass, then write that many of each back in order.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two passes over `n` values: **O(n)**.
+**Time.** The first loop counts the `n` values, one step each. The second writes the colours back. It's a loop
+inside a loop, but the three counts add up to `n`, so it writes exactly `n` values in total. That's `2n` steps:
+**O(n)**.
 
 **Space.** Three counters: **O(1)**.
 

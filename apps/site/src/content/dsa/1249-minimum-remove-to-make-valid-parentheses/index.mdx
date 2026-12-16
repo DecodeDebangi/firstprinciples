@@ -38,7 +38,9 @@ Push the position of each `(`. A `)` pops the latest one, or is dropped if the s
 stack at the end are dropped too.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass, plus building the result: **O(n)**.
+**Time.** The loop visits each of the `n` characters once and does at most one push, one pop or one set insert, all
+O(1). Building the result reads the string once more, with one set lookup per character. That's about `2n` steps:
+**O(n)**.
 
 **Space.** The stack and the set of dropped positions: **O(n)**.
 </Complexity>
@@ -49,7 +51,9 @@ Left to right, count open `(` and skip any `)` when the count is 0. Right to lef
 any `(` when that count is 0.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes: **O(n)**.
+**Time.** The first pass visits each of the `n` characters once, and the second visits at most the `n` it kept.
+Each visit does one or two comparisons, one count and one append. The passes run one after another, so that's at
+most `2n` visits: **O(n)**.
 
 **Space.** The kept characters: **O(n)**.
 </Complexity>

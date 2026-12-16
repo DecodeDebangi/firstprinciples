@@ -33,7 +33,8 @@ Not half the list: the drop could be on either side. But `hi` itself can go, bec
 ## Approach 1: Scan
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Every number: **O(n)**.
+**Time.** The loop compares every number with the smallest so far. It can't stop early, because a smaller one could
+still come. That's `n` comparisons: **O(n)**.
 
 **Space.** One number: **O(1)**.
 </Complexity>

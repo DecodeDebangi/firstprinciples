@@ -36,7 +36,8 @@ clue: every value is a valid position (minus one), so the array has exactly one 
 For each `v` from 1 to `n`, scan the whole array for it.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n` values, each needing a scan of up to `n` positions: **O(n²)**.
+**Time.** The loop tries each value from 1 to `n`. To find out whether `v` is in the list, it scans up to all `n`
+positions. That's `n` values × up to `n` reads = `n²` steps: **O(n²)**.
 
 **Space.** Nothing extra besides the answer: **O(1)**.
 
@@ -48,7 +49,8 @@ For each `v` from 1 to `n`, scan the whole array for it.
 One pass puts every value in a set; then each `v` from 1 to `n` is one lookup.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes with O(1) work per step: **O(n)**.
+**Time.** Building the set adds each of the `n` numbers once. Then each value from 1 to `n` is looked up once. Both
+operations are O(1) on average, so that's `2n` steps: **O(n)**.
 
 **Space.** The set holds up to `n` values: **O(n)**.
 
@@ -64,7 +66,8 @@ This is the "array as its own notebook" move from [Rewriting an array in
 place](/concepts/rewriting-arrays-in-place/).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass to mark, one to collect: **O(n)**.
+**Time.** The first pass reads each of the `n` numbers and marks one position, which it reaches directly by index.
+The second pass checks each of the `n` positions for a mark. That's `2n` steps of O(1) work: **O(n)**.
 
 **Space.** The marks live in the input itself, so nothing extra besides the answer: **O(1)**. (It does change the
 input; you could turn every value positive again afterwards.)

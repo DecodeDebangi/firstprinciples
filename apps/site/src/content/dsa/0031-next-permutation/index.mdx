@@ -35,7 +35,9 @@ so the change happens just before it.
 ## Approach 1: List every ordering
 
 <Complexity time="O(n!·n)" space="O(n!·n)">
-**Time.** n! orderings, each n long: **O(n!·n)**, plus sorting them.
+**Time.** There are `n` choices for the first place, `n − 1` for the second, and so on, which makes `n · (n − 1) ·
+… · 1 = n!` orderings. Writing each one down takes `n` steps, so just listing them costs **O(n!·n)**. Sorting them
+all costs even more on top.
 
 **Space.** All of them stored: **O(n!·n)**.
 </Complexity>
@@ -47,7 +49,9 @@ so the change happens just before it.
 3. Reverse everything after `i`. If there was no pivot, reverse the whole list.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** At most three passes: **O(n)**.
+**Time.** The loops run one after another, not inside each other. `i` walks left at most `n − 1` places, `j` walks
+left at most `n − 1`, and reversing the tail takes at most `n / 2` swaps. Together that's under `3n` steps:
+**O(n)**.
 
 **Space.** In place: **O(1)**.
 </Complexity>

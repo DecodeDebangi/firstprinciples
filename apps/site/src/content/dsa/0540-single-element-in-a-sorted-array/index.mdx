@@ -34,7 +34,8 @@ position whose right neighbour matches is before the single number, and one that
 ## Approach 1: Check pairs left to right
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Up to n/2 pairs checked: **O(n)**.
+**Time.** `i` moves 2 places each round, so the loop checks at most about `n / 2` pairs with one comparison each.
+Half of `n` still doubles when `n` doubles, so it's **O(n)**.
 
 **Space.** One index: **O(1)**.
 </Complexity>
@@ -45,7 +46,8 @@ Take `mid`, moved down to an even position. If `nums[mid] = nums[mid + 1]`, the 
 Otherwise it's at `mid` or left: `hi = mid`.
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** The range halves each step: **O(log n)**.
+**Time.** Each round checks one pair and throws away half of the range. After `k` rounds about `n / 2ᵏ` numbers are
+left, and only one is left when `2ᵏ = n`, so it takes about `log₂ n` rounds of O(1) work: **O(log n)**.
 
 **Space.** Three indices: **O(1)**.
 </Complexity>

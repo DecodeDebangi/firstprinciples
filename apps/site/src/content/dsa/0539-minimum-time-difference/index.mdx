@@ -37,7 +37,9 @@ Turn each time into minutes after midnight. For each pair, the distance is `d` o
 keep the smallest.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** n(n − 1)/2 pairs: **O(n²)**.
+**Time.** Each time is compared with every time after it. The first has `n − 1` after it, the next `n − 2`, and so
+on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each with O(1) work. Dropping the half and the smaller part
+leaves **O(n²)**.
 
 **Space.** The minutes: **O(n)**.
 
@@ -49,7 +51,9 @@ keep the smallest.
 Sort the minutes, compare neighbours, and add the gap across midnight: `first + 1440 − last`.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort: **O(n log n)**.
+**Time.** Turning `n` times into minutes takes `n` steps, and sorting them costs about `n log₂ n`. The loop then
+does one subtraction for each of the `n − 1` neighbouring pairs. The sort is the biggest part of that sum: **O(n
+log n)**.
 
 **Space.** The minutes: **O(n)**.
 

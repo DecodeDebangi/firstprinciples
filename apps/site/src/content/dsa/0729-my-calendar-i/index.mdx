@@ -38,7 +38,9 @@ everything later.
 Two bookings `[a, b)` and `[c, d)` overlap when `a < d` and `c < b`. Check the request against each one.
 
 <Complexity time="O(n) per call" space="O(n)">
-**Time.** Every accepted booking: **O(n) per call**, O(n²) over n calls.
+**Time.** A new booking is compared with every accepted one, because any of them might overlap it. With `n`
+bookings accepted, that's up to `n` checks of O(1) work: **O(n) per call**. Over `n` calls that's `0 + 1 + 2 + … +
+(n − 1)` checks, which is O(n²).
 
 **Space.** The bookings: **O(n)**.
 </Complexity>
@@ -49,7 +51,9 @@ Keep bookings in an ordered map keyed by start (a balanced search tree, like `Tr
 booking with the largest start `≤ start` and the one with the smallest start `> start`, and check just those two.
 
 <Complexity time="O(log n) per call" space="O(n)">
-**Time.** Two lookups and an insert in a balanced tree: **O(log n) per call**.
+**Time.** An ordered map keeps its bookings in a balanced tree, so finding a place means walking down about `log₂
+n` levels. Each call does two lookups and at most one insert, so about `3 log₂ n` steps plus two comparisons.
+Dropping the 3 gives **O(log n) per call**.
 
 **Space.** The bookings: **O(n)**.
 </Complexity>

@@ -38,7 +38,8 @@ Temperatures](/dsa/daily-temperatures/), plus a [hash map](/concepts/hashing-pat
 For each question, find its position in `nums2` and walk right until a bigger value appears.
 
 <Complexity time="O(m · n)" space="O(1)">
-**Time.** Each of the `m` questions can walk almost all of `nums2`: **O(m · n)**.
+**Time.** For each of the `m` numbers in `nums1`, the code finds its place in `nums2` and then walks on from there.
+Together the two walks cover `nums2` at most once, up to `n` steps. Multiplied, that's `m × n` steps: **O(m · n)**.
 
 **Space.** Nothing besides the answer: **O(1)** extra.
 

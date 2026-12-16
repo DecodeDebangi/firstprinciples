@@ -46,7 +46,10 @@ dominated by the first step: **O(log n)**.
 `slow` takes one step at a time and `fast` takes two. Stop when `fast` reaches 1 (happy) or meets `slow` (a loop).
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** Same chain, walked about three times: **O(log n)**.
+**Time.** One `next` reads every digit, and `n` has about `log₁₀ n` digits. The result is tiny, at most 81 for each
+digit, so even a huge number drops to a few hundred in a step or two. From then on there are only a few hundred
+possible values, so the rest of the walk has a fixed limit. Walking the chain with two pointers about triples the
+work, which Big-O drops. The first step is what grows: **O(log n)**.
 
 **Space.** Two numbers: **O(1)**.
 </Complexity>

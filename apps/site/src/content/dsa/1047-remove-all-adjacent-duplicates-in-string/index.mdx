@@ -49,7 +49,9 @@ Read the letters once. If the next letter equals the top of the stack, pop it (t
 stack, read from bottom to top, is the answer.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One push or pop per letter: **O(n)**.
+**Time.** The loop visits each of the `n` letters once. Each visit compares the letter with the top of the stack
+and then does one push or one pop, all O(1). Joining what's left copies at most `n` letters. That's at most `3n`
+steps: **O(n)**.
 
 **Space.** The stack: **O(n)**. A string builder used as the stack works the same way.
 </Complexity>

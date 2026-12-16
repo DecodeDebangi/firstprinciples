@@ -33,7 +33,8 @@ used to compare.
 Make a second array `rev` with `rev[i] = s[n − 1 − i]`, then copy it over `s`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes: **O(n)**.
+**Time.** The first loop copies all `n` characters into a new array, and the second writes all `n` back. The loops
+run one after another, so their costs add: `2n` writes, and dropping the 2 gives **O(n)**.
 
 **Space.** The second array: **O(n)**.
 
@@ -47,7 +48,8 @@ Start `lo` at the first position and `hi` at the last. Swap `s[lo]` and `s[hi]`,
 meet or cross. With an odd length, the middle character is its own mirror and stays put.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** `floor(n / 2)` swaps: **O(n)**.
+**Time.** `lo` and `hi` start `n − 1` apart, and each swap brings them 2 closer. They meet after `floor(n / 2)`
+swaps of O(1) work each. Half of `n` still doubles when `n` doubles, so it's **O(n)**.
 
 **Space.** Two indices: **O(1)**.
 </Complexity>

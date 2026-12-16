@@ -34,7 +34,9 @@ The nearest right-flyer before it, which is the last survivor so far. That's the
 ## Approach 1: Crash the first meeting pair, repeat
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Up to n crashes, each after a scan: **O(n²)**.
+**Time.** Every crash removes at least one asteroid, so there can be at most `n − 1` crashes. Before each one, the
+code scans from the left to find the next pair about to collide, up to `n` steps. Multiplied, that's about `n²`
+steps: **O(n²)**.
 
 **Space.** The shrinking copy: **O(n)**.
 </Complexity>
@@ -45,7 +47,9 @@ For each asteroid `x`: while `x` flies left and the top flies right, crash them.
 going; if equal, pop and `x` is gone; if bigger, `x` is gone. If `x` survives, push it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each asteroid is pushed once and popped at most once: **O(n)**.
+**Time.** Don't count the rounds of the inner loop for each asteroid; count what happens to each one. It's pushed
+at most once and popped at most once. Every other round of the `while` ends it, so that's at most one more per
+asteroid. In all, at most `3n` steps: **O(n)**.
 
 **Space.** The stack: **O(n)**.
 </Complexity>

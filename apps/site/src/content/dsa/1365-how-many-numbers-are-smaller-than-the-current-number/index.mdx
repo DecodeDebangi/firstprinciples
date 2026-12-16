@@ -35,7 +35,8 @@ k below is how many different values are possible: 101 here.
 For each number, scan the whole list and count the smaller values.
 
 <Complexity time="O(n²)" space="O(1) extra">
-**Time.** n numbers, each scanning n values: **O(n²)**.
+**Time.** For each of the `n` numbers, the inner loop reads the whole list of `n` values and compares each one.
+That's `n × n = n²` comparisons, each with O(1) work: **O(n²)**.
 
 **Space.** Only the output: **O(1)** extra.
 

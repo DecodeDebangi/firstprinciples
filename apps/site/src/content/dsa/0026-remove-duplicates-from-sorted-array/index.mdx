@@ -34,7 +34,9 @@ comparison.
 Walk the array, adding each value that differs from the last one in a second list. Then copy that list back.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to collect, one to copy back: **O(n)**.
+**Time.** The first pass reads each of the `n` values once and adds it to the list if it's new. The second writes
+the kept values back, at most `n` of them. The passes run one after another, so that's at most `2n` steps:
+**O(n)**.
 
 **Space.** The second list holds up to `n` values: **O(n)**.
 
@@ -49,7 +51,8 @@ last kept value is `nums[w − 1]`; if `nums[r]` differs from it, it's new, so w
 This is the same move as [Remove Element](/dsa/remove-element/), with a different test for "keep".
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, one comparison per value: **O(n)**.
+**Time.** The read pointer visits each of the `n` values once. Each visit makes one comparison and at most one
+write, which is O(1) work. The write pointer never goes back either, so the total is `n` × O(1) = **O(n)**.
 
 **Space.** Two indices: **O(1)**.
 </Complexity>

@@ -50,7 +50,8 @@ larger of `nums1[i]` and `nums2[j]` into slot `k`, then step those pointers left
 is left of `nums1` is already in place.
 
 <Complexity time="O(m + n)" space="O(1)">
-**Time.** Each step fills one slot: at most `m + n` steps, **O(m + n)**.
+**Time.** Each round fills one slot of `nums1` and moves `k` back by 1. There are `m + n` slots, and no slot is
+filled twice, so there are at most `m + n` rounds with one comparison and one write each: **O(m + n)**.
 
 **Space.** Three indices: **O(1)**. Writing from the back is what makes this safe: `k` never passes `i`, so no
 unread value is ever overwritten.

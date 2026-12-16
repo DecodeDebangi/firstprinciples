@@ -34,7 +34,8 @@ Array](/dsa/find-minimum-in-rotated-sorted-array/) for the two runs.
 Compare each value with the target.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** **O(n)**.
+**Time.** The loop checks one number per round and stops when it finds the target. If the target is last, or
+missing, it checks all `n` numbers with one comparison each: **O(n)**.
 
 **Space.** **O(1)**.
 
@@ -49,7 +50,9 @@ you know its smallest and largest values (its two ends), so you can tell at once
 Search that half if so, and the other half if not.
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** Each step discards half: **O(log n)**.
+**Time.** Each round makes a few comparisons and throws away half of the range: `n → n/2 → n/4 → …`. After `k`
+rounds about `n / 2ᵏ` numbers are left. Only one is left when `2ᵏ = n`, so `k = log₂ n` rounds of O(1) work each:
+**O(log n)**.
 
 **Space.** **O(1)**.
 </Complexity>

@@ -34,7 +34,9 @@ Only by one more fixed number. Fix two with nested loops, and the last two come 
 ## Approach 1: Try every group of four
 
 <Complexity time="O(n⁴)" space="O(1)">
-**Time.** About n⁴/24 groups: **O(n⁴)**.
+**Time.** There are up to `n` choices for each of the four positions, so at most `n⁴` groups. Because the order is
+fixed (`a < b < c < d`), each group of four is tried once instead of 24 times, about `n⁴/24`. Dropping the 24 gives
+**O(n⁴)**.
 
 **Space.** Only the answer set: **O(1)** besides the output.
 </Complexity>
@@ -45,7 +47,9 @@ Sort. For each `i` and each `j > i` (skipping values already tried at that level
 exactly as in 3Sum.
 
 <Complexity time="O(n³)" space="O(1)">
-**Time.** O(n²) pairs, each with an O(n) walk: **O(n³)**.
+**Time.** The two outer loops pick `i` and `j`: about `n²/2` pairs. For each pair, `lo` and `hi` start at most `n`
+apart and every round brings them at least 1 closer, so at most `n` rounds. Multiplied, that's about `n³/2`. The
+sort's `n log n` is much smaller, so the total is **O(n³)**.
 
 **Space.** Sorting in place: **O(1)** besides the output.
 </Complexity>

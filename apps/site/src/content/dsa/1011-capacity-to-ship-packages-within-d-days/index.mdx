@@ -34,7 +34,9 @@ that works, between the heaviest package and the total weight.
 ## Approach 1: Try capacities from the heaviest package up
 
 <Complexity time="O(n·sum)" space="O(1)">
-**Time.** Up to (sum − max) capacities, each checked in O(n): **O(n·sum)**.
+**Time.** `cap` starts at the heaviest package and goes up by 1 until it works, which happens at the total weight
+at the latest. So there can be up to `sum − max` tries. Each try walks all `n` packages to count the days.
+Multiplied, that's at most `n × sum` steps: **O(n·sum)**.
 
 **Space.** A few counters: **O(1)**.
 </Complexity>
@@ -45,7 +47,9 @@ Search between `max(weights)` and `sum(weights)`. For each `mid`, load greedily 
 the lower half including `mid`; otherwise the upper half.
 
 <Complexity time="O(n log(sum))" space="O(1)">
-**Time.** log(sum) checks of O(n) each: **O(n log(sum))**.
+**Time.** The capacity is somewhere from the heaviest package to the total weight, a range of at most `sum` values.
+Each check halves that range, so there are about `log₂(sum)` checks. Each one walks all `n` packages to count the
+days. Multiply the two: **O(n log(sum))**.
 
 **Space.** A few counters: **O(1)**.
 </Complexity>

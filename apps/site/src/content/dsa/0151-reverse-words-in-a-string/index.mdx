@@ -49,7 +49,9 @@ place](/concepts/rewriting-arrays-in-place/)): skip spaces, write one space befo
 the word to `w`, and reverse it back. The answer is the first `w` characters.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Every character is reversed twice and copied at most once: **O(n)**.
+**Time.** Follow one character. It's moved once when the whole list is reversed, copied at most once when the words
+are packed together, and moved once more when its own word is reversed. The inner loops share the same `r`, which
+never goes back. That's at most 3 moves for each of `n` characters: **O(n)**.
 
 **Space.** A few indices: **O(1)** extra, if the characters can be changed in place. In languages whose strings can't
 be changed, you'd first copy into a list, which is O(n).

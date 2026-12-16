@@ -33,7 +33,8 @@ Reading row after row never goes down, so yes. [Grids](/concepts/grids/) shows h
 Compare every cell with the target.
 
 <Complexity time="O(m · n)" space="O(1)">
-**Time.** **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells. If the target is missing, the two loops compare it with every cell
+before giving up. That's `m × n` comparisons: **O(m · n)**.
 
 **Space.** **O(1)**.
 
@@ -46,7 +47,10 @@ Number the cells 0 to `m · n − 1` in reading order. Cell `i` is at row `floor
 [binary search](/dsa/binary-search/) over those numbers, looking each one up in the grid.
 
 <Complexity time="O(log(m · n))" space="O(1)">
-**Time.** **O(log(m · n))**, which is the same as `O(log m + log n)`.
+**Time.** Read row by row, the grid is one sorted list of `m · n` numbers. Each round throws away half of what's
+left, so it takes about `log₂(m · n)` rounds to get down to one number. Finding the cell for `mid` is one division
+and one remainder, so each round is O(1): **O(log(m · n))**. That's the same as `O(log m + log n)`, because the log
+of a product is the sum of the logs.
 
 **Space.** **O(1)**: the list is never built, only its positions are converted.
 </Complexity>

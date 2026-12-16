@@ -35,7 +35,9 @@ few pieces as possible. If it's at most `k`, the limit is achievable.
 ## Approach 1: Try each limit from the biggest number up
 
 <Complexity time="O(n·sum)" space="O(1)">
-**Time.** Up to sum − max limits, each checked in O(n): **O(n·sum)**.
+**Time.** `cap` starts at the biggest number and goes up by 1 until it works, which happens at the total at the
+latest. So there can be up to `sum − max` tries. Each try walks all `n` numbers to count the parts. Multiplied,
+that's at most `n × sum` steps: **O(n·sum)**.
 
 **Space.** A few counters: **O(1)**.
 </Complexity>
@@ -46,7 +48,9 @@ Search limits between `max(nums)` and `sum(nums)`. If the greedy check needs at 
 including `mid`; otherwise the upper half.
 
 <Complexity time="O(n log(sum))" space="O(1)">
-**Time.** log(sum) checks of O(n): **O(n log(sum))**.
+**Time.** The limit is somewhere from the biggest number to the total, a range of at most `sum` values. Each check
+halves that range, so there are about `log₂(sum)` checks. Each one walks all `n` numbers to count the parts.
+Multiply the two: **O(n log(sum))**.
 
 **Space.** A few counters: **O(1)**.
 </Complexity>

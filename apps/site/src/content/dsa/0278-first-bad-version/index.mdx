@@ -35,7 +35,8 @@ search from [Binary search beyond sorted arrays](/concepts/binary-search-on-answ
 Call `isBadVersion(1)`, then 2, and so on, until one is bad.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Up to `n` calls when the bug is late: **O(n)**.
+**Time.** The loop tests the versions in order and stops at the first bad one. If only the last version is bad, it
+makes all `n` calls: **O(n)**.
 
 **Space.** One counter: **O(1)**.
 
@@ -49,7 +50,9 @@ Keep the first bad version inside `[lo, hi)`. Test the middle: if it's bad, set 
 `mid` or earlier; if it's good, set `lo = mid + 1`. When `lo` meets `hi`, that's the answer.
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** Each call halves the range: **O(log n)** calls, about 31 for two billion versions.
+**Time.** Each call rules out half of the versions that are left. After `k` calls about `n / 2ᵏ` are left, and only
+one is left when `2ᵏ = n`, so it takes about `log₂ n` calls: **O(log n)**. For two billion versions that's about 31
+calls.
 
 **Space.** Two indices: **O(1)**.
 </Complexity>

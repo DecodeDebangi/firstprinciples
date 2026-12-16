@@ -35,7 +35,9 @@ in how much copying they do.
 Collect every value that isn't `val` in a separate list, then copy that list back over the front of `nums`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to collect, one to copy back: **O(n)**.
+**Time.** The first pass reads each of the `n` values once and keeps the ones that aren't `val`. The second writes
+the kept values back, at most `n` of them. The passes run one after another, so that's at most `2n` steps:
+**O(n)**.
 
 **Space.** The second list can hold all `n` values: **O(n)**.
 
@@ -49,7 +51,8 @@ front of `nums` while reading.
 `nums[w]` and move `w` on. `w` never passes `r`, so nothing is overwritten before it's been read.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The read pointer visits each of the `n` values once. Each visit makes one comparison with `val` and at
+most one write, which is O(1) work. So it's `n` visits × O(1) = **O(n)**.
 
 **Space.** Two indices: **O(1)**.
 

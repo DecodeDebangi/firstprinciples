@@ -34,7 +34,8 @@ spaces.
 ## Approach 1: Split, reverse each word, join
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Every letter is copied a constant number of times: **O(n)**.
+**Time.** Follow one letter. It's read once when the text is split, moved once when its word is reversed, and
+copied once when the words are joined. That's at most 3 steps for each of `n` characters: **O(n)**.
 
 **Space.** The list of words and the new strings: **O(n)**.
 </Complexity>
@@ -45,7 +46,8 @@ Turn `s` into a list of characters. Scan for word ends. For each word from `star
 `l` and `r` and move both inward until they meet.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each letter is visited by the scan and swapped at most once: **O(n)**.
+**Time.** `end` visits each of the `n` characters once. The inner loop reverses one finished word, and each letter
+belongs to only one word, so each is swapped at most once over the whole run. That's at most `2n` steps: **O(n)**.
 
 **Space.** The character list: **O(n)**, since strings usually can't be changed in place. In a language with mutable
 strings, it's O(1) extra.

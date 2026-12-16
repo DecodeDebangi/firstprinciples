@@ -52,7 +52,9 @@ neighbours, for even-length ones. Number them `c = 0, 1, …, 2n − 2`; centre 
 widest palindrome found.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `2n − 1` centres, each expanding at most about `n / 2` times: **O(n²)**.
+**Time.** There are `2n − 1` centres: `n` letters and `n − 1` gaps between them. From each one, every step moves
+`lo` and `hi` one place outwards, and it must stop at the nearer end of the string, so a centre takes at most about
+`n / 2` steps. Multiplied, that's about `2n × n/2 = n²` comparisons: **O(n²)**.
 
 **Space.** A few indices, and the answer is stored as two positions: **O(1)**.
 </Complexity>

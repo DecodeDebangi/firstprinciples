@@ -38,7 +38,9 @@ For every two positions `i` and `j`, `s` must repeat a character there exactly w
 `t[i] ≠ t[j]`, or the other way round, the shapes differ.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n(n − 1) / 2` pairs: **O(n²)**.
+**Time.** When the strings match, nothing stops the loops early. Position 0 is compared with `n − 1` later ones,
+position 1 with `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs. Dropping the half and the
+smaller part leaves **O(n²)**.
 
 **Space.** Two indices: **O(1)**.
 
@@ -56,7 +58,8 @@ characters must not turn into the same one. In the example, `lever` against `mad
 where `tToS` notices that `m` already belongs to `l`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass with a few O(1) map lookups per position: **O(n)**.
+**Time.** The loop visits each of the `n` positions at most once. Each visit does up to two lookups and two writes
+in the maps, all O(1) on average. That's at most a fixed number of steps for each position: **O(n)**.
 
 **Space.** One entry per different character in each map. The characters come from a fixed set (LeetCode allows any
 of the 128 basic ASCII characters), so the maps can't grow past that: **O(1)**. Without that limit, it's O(n).

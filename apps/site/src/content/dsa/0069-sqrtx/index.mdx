@@ -33,7 +33,9 @@ They all work too. So the candidates split into "works" then "fails", and binary
 ## Approach 1: Count up
 
 <Complexity time="O(√x)" space="O(1)">
-**Time.** About √x tries: **O(√x)**.
+**Time.** `r` goes up by 1 each round and stops when `(r + 1)²` passes `x`. That happens when `r` reaches the
+square root, so there are about `√x` rounds, each with one multiplication and one comparison: **O(√x)**. For `x` =
+1,000,000 that's 1,000 rounds.
 
 **Space.** One counter: **O(1)**.
 </Complexity>
@@ -44,7 +46,9 @@ Search between `lo = 0` and `hi = x`. If `mid²` fits, the answer is `mid` or bi
 smaller: `hi = mid − 1`. Round `mid` up so the range always shrinks.
 
 <Complexity time="O(log x)" space="O(1)">
-**Time.** The range halves each step: **O(log x)**.
+**Time.** The answer is somewhere from 0 to `x`, and each round throws away half of that range. After `k` rounds
+about `x / 2ᵏ` values are left, and only one is left when `2ᵏ = x`, so `k = log₂ x`. Each round is one
+multiplication and one comparison: **O(log x)**. For `x` = 1,000,000 that's about 20 rounds.
 
 **Space.** Three numbers: **O(1)**.
 </Complexity>

@@ -37,7 +37,8 @@ values 1..n matter, and there are exactly n slots to record them in.
 Sort the list, then walk it looking for 1, 2, 3, ... in turn.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** Sorting is **O(n log n)**; the walk is O(n).
+**Time.** Sorting `n` values costs about `n log₂ n` steps. The walk then looks at each value once: `n` more steps.
+Added together that's `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** Sorting in place: **O(1)** extra (some sorts use O(log n)).
 
@@ -49,7 +50,9 @@ Sort the list, then walk it looking for 1, 2, 3, ... in turn.
 Put every number in a set, then try 1, 2, 3, ... until one is missing.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Filling the set is O(n), and the count-up stops by n + 1: **O(n)**.
+**Time.** Adding `n` values to the set is `n` steps of O(1) on average. Then count the rounds of the `while`: each
+one needs a different value in the set, and the set holds at most `n`, so it stops after at most `n` rounds plus
+one failed lookup. That's about `2n` steps: **O(n)**.
 
 **Space.** The set: **O(n)**.
 

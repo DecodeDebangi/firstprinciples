@@ -33,7 +33,8 @@ It's both pieces together. Building the word from pieces handles it without a sp
 An if-chain. Check divisibility by 15 first, because a multiple of 15 would otherwise stop at the Fizz branch.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Up to three checks per number: **O(n)**.
+**Time.** The loop runs once for each number from 1 to `n`. Each round does at most three remainder checks and one
+push, however big `n` is. That's at most `4n` steps: **O(n)**.
 
 **Space.** Nothing beyond the answer list: **O(1)** extra.
 
@@ -46,7 +47,8 @@ Start with an empty word, add `"Fizz"` if 3 divides `k`, add `"Buzz"` if 5 does,
 still empty.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two checks per number: **O(n)**.
+**Time.** The loop runs once for each number from 1 to `n`. Each round does two remainder checks, joins at most two
+short words and pushes once. The work per round never grows, so it's `n` × O(1) = **O(n)**.
 
 **Space.** **O(1)** extra.
 </Complexity>

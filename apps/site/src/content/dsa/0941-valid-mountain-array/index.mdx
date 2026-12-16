@@ -35,7 +35,9 @@ At the only possible peak. Then the rest of the list must fall all the way to th
 Try each inner index as the peak, and check that everything before it climbs and everything after it falls.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Up to n − 2 peaks, and each check walks the whole list: **O(n²)**.
+**Time.** The outer loop tries each position from 1 to `n − 2` as the peak, so up to `n − 2` peaks. For each, the
+two inner loops together compare all `n − 1` neighbouring pairs. Multiplied, that's about `n²` comparisons:
+**O(n²)**.
 
 **Space.** A few variables: **O(1)**.
 
@@ -48,7 +50,8 @@ Move `i` forward while the next number is bigger. If `i` didn't move, or reached
 move `i` forward while the next number is smaller. It's a mountain exactly when `i` ends on the last index.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** `i` only moves forward, at most n − 1 times: **O(n)**.
+**Time.** Both `while` loops move the same `i`, and it never goes back. It starts at 0 and can't pass `n − 1`, so
+the two loops together run at most `n − 1` times, with two comparisons each: **O(n)**.
 
 **Space.** One index: **O(1)**.
 </Complexity>

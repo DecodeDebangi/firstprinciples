@@ -33,7 +33,9 @@ Line the joined string up with its reverse. The shorter word must mirror one end
 For every ordered pair of words, join them and check whether the result reads the same backwards.
 
 <Complexity time="O(n² · L)" space="O(L)">
-**Time.** n(n − 1) ordered pairs, each checked in O(L): **O(n² · L)**.
+**Time.** Each of the `n` words is joined with each of the `n − 1` others, so there are `n(n − 1)` ordered pairs,
+about `n²`. Joining two words of up to `L` letters and checking the result reads up to `2L` letters. Multiply, and
+drop the 2: **O(n² · L)**.
 
 **Space.** One joined string at a time: **O(L)**.
 

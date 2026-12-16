@@ -49,7 +49,8 @@ Read left to right. Push each number. For an operator, pop `b` (the top) and the
 on the stack is the answer.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One O(1) push or pop-and-push per token: **O(n)**.
+**Time.** The loop visits each of the `n` tokens once. A number costs one push. An operator costs two pops, one sum
+and one push. Either way it's at most four O(1) steps per token, so the total is at most `4n`: **O(n)**.
 
 **Space.** The stack can hold about `n / 2` numbers: **O(n)**.
 </Complexity>

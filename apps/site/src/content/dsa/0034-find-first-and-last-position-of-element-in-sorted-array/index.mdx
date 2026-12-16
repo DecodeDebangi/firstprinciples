@@ -34,7 +34,8 @@ one, move `lo` above `mid` instead.
 ## Approach 1: Scan
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Every number is read: **O(n)**.
+**Time.** The loop never stops early, because the last copy of the target could be anywhere. So it reads all `n`
+numbers, with at most two comparisons each: **O(n)**.
 
 **Space.** Two positions: **O(1)**.
 </Complexity>
@@ -45,7 +46,9 @@ Run binary search twice. Both move toward the target as usual, but on a match th
 for the first copy, right for the last.
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** Two searches: **O(log n)**.
+**Time.** In one search, every round halves the range: after `k` rounds about `n / 2ᵏ` numbers are left, and only
+one is left when `k = log₂ n`. A match doesn't stop it, but the range still halves. Two searches make `2 log₂ n`
+rounds, and dropping the 2 gives **O(log n)**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>

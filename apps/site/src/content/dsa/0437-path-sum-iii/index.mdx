@@ -45,7 +45,9 @@ Treat every node as a starting point and walk all paths down from it, counting t
 Walk once, keeping the running sum from the root and a map of how many times each running sum appears on the current root path (starting with 0 → 1, the empty path). At each node, `seen[sum − target]` paths end here. Remove the node's sum from the map on the way back up, so other branches don't see it.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One lookup and one update per node: **O(n)**.
+**Time.** The walk visits each of the `n` nodes once. At each node it does a fixed number of O(1) map operations:
+look up one earlier total, add its own total, and take it out again on the way back up. So it's `n` nodes × O(1) =
+**O(n)**.
 
 **Space.** The map holds at most one root path's sums, and the recursion is as deep: **O(h)**.
 </Complexity>

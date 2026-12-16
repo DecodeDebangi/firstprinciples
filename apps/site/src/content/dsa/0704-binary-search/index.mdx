@@ -78,7 +78,9 @@ read for some people, but it isn't free. Watch the **call stack** panel: every c
 it started returns.
 
 <Complexity time="O(log n)" space="O(log n)">
-**Time.** Exactly the same comparisons as the loop: **O(log n)**.
+**Time.** Each call compares one number and then calls itself on half of the range. After `k` calls about `n / 2ᵏ`
+numbers are left, and only one is left when `2ᵏ = n`, so there are about `log₂ n + 1` calls. Each does O(1) work,
+the same comparisons as the loop: **O(log n)**.
 
 **Space.** Each call adds a frame to the call stack, and none of them can finish until the deepest one returns.
 The depth equals the number of halvings, about `log₂ n`, so the stack takes **O(log n)** memory. The loop

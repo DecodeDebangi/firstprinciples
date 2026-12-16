@@ -43,7 +43,9 @@ Store the numbers in a list. `getRandom` picks a random index, but `insert` must
 `remove` must scan to find the number and then shift the rest left.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** insert and remove scan up to n numbers: **O(n)** each. getRandom is O(1).
+**Time.** To find `x`, insert and remove compare it with the items one by one, up to all `n` of them. Removing also
+shifts every item after it one place left: up to `n − 1` moves. That's at most about `2n` steps: **O(n)** per call.
+getRandom jumps straight to one index, so it's O(1).
 
 **Space.** The list: **O(n)**.
 
@@ -55,7 +57,9 @@ Store the numbers in a list. `getRandom` picks a random index, but `insert` must
 A set makes `insert` and `remove` O(1), but it has no positions, so `getRandom` must walk to its k-th number.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** insert and remove are O(1) on average; getRandom walks up to n numbers: **O(n)**.
+**Time.** insert and remove each do one or two set operations, which are O(1) on average. getRandom is the slow
+one: a set has no positions, so reaching the `k`-th number means stepping past the ones before it. That's `n / 2`
+steps on average and `n` at worst: **O(n)** for that call.
 
 **Space.** The set: **O(n)**.
 

@@ -34,7 +34,8 @@ could be on either side. Then all you can do is drop the two ends and look again
 ## Approach 1: Scan
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Every number: **O(n)**.
+**Time.** The loop checks one number per round. If the target is last, or missing, it checks all `n` numbers with
+one comparison each: **O(n)**.
 
 **Space.** One index: **O(1)**.
 </Complexity>

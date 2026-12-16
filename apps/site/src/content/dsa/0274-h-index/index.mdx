@@ -35,7 +35,8 @@ Try h = n, then n − 1, and so on. For each one, scan every paper and count tho
 h that has enough is the answer.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Up to n + 1 guesses, each scanning n papers: **O(n²)**.
+**Time.** `h` can go from `n` down to 0, so there are up to `n + 1` guesses. Each guess counts the papers by
+reading all `n` of them. That's `(n + 1) × n = n² + n` reads. Keeping the fastest-growing part gives **O(n²)**.
 
 **Space.** One counter: **O(1)**.
 
@@ -49,7 +50,8 @@ Sort the citations from largest to smallest. The paper at index `i` is then the 
 than `i` citations, the top i + 1 papers all have at least i + 1. Walk forward while that holds.
 
 <Complexity time="O(n log n)" space="O(1) to O(n)">
-**Time.** The sort is **O(n log n)**; the scan is O(n).
+**Time.** Sorting `n` papers costs about `n log₂ n` steps. The scan then moves `h` up by 1 each round and can't
+pass `n`, so it's at most `n` more. The total is `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** Depends on the sort: **O(1)** in place, up to **O(n)** for many built-in sorts.
 
@@ -65,7 +67,9 @@ a running total of papers with **at least** h citations. Stop at the first h whe
 counting idea from [Sorting as a tool](/concepts/sorting-as-a-tool/).
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to fill the buckets and at most one pass down them: **O(n)**.
+**Time.** Filling the buckets takes one step for each of the `n` papers. The second loop walks down at most `n + 1`
+buckets with one addition and one comparison each. The loops run one after another, so that's about `2n` steps:
+**O(n)**.
 
 **Space.** n + 1 buckets: **O(n)**.
 

@@ -36,7 +36,9 @@ have the smallest difference.
 Compare every pair, keep the smallest difference and the pairs that have it, then sort the pairs.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n − 1)/2 pairs: **O(n²)**.
+**Time.** Each number is compared with every number after it: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each
+with O(1) work. The numbers are all different, so fewer than `n` pairs can share the smallest gap, and sorting
+those costs at most O(n log n). The pairs are the bigger part: **O(n²)**.
 
 **Space.** **O(1)** beyond the answer.
 
@@ -49,7 +51,9 @@ Sort the list. One pass finds the smallest gap between neighbours; a second pass
 that gap, already in order.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The sort is **O(n log n)**; the two passes are O(n).
+**Time.** Sorting `n` numbers costs about `n log₂ n` steps. Two passes follow, one to find the smallest gap and one
+to collect the pairs, with `n − 1` subtractions each. The total is `n log n + 2n`, and the sort is the bigger part:
+**O(n log n)**.
 
 **Space.** Sorting in place: **O(1)** extra beyond the answer (some sorts use O(log n)).
 </Complexity>

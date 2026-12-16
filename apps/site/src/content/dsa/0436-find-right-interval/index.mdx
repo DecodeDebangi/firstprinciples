@@ -35,7 +35,8 @@ starts.
 ## Approach 1: Check every other interval
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Each interval against all n: **O(n²)**.
+**Time.** For each of the `n` intervals, the inner loop looks at all `n` intervals to find the best start. That's
+`n × n = n²` checks, each with at most three comparisons: **O(n²)**.
 
 **Space.** Nothing beyond the answer: **O(1)**.
 </Complexity>
@@ -46,7 +47,9 @@ Make a list of `(start, index)` pairs sorted by start. For each interval, binary
 end and record that index.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting is O(n log n), then n searches of O(log n): **O(n log n)**.
+**Time.** Sorting the `n` starts costs about `n log₂ n` steps. Then each of the `n` intervals does one binary
+search, which halves the list each step and so takes about `log₂ n` steps: `n log₂ n` more. Together that's `2n
+log₂ n`, and dropping the 2 gives **O(n log n)**.
 
 **Space.** The sorted list: **O(n)**.
 </Complexity>

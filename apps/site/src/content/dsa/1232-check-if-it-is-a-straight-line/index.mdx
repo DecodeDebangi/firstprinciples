@@ -34,7 +34,9 @@ Compute the slope of the first two points, then the slope from point 0 to each o
 line has no slope (dividing by zero), so it needs its own case.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One check per point: **O(n)**.
+**Time.** The slope is worked out once from the first two points. The loop then checks each of the other `n − 2`
+points with two subtractions, one division and a few comparisons, which is O(1) work. So it's `n − 2` checks:
+**O(n)**.
 
 **Space.** A few numbers: **O(1)**.
 
@@ -47,7 +49,8 @@ equal slopes might compare as different.
 Keep `dx` and `dy` from the first two points, and check `dy × (x − x0) = dx × (y − y0)` for every other point.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One multiplication check per point: **O(n)**.
+**Time.** `dx` and `dy` are worked out once. The loop then checks each of the other `n − 2` points with two
+subtractions, two multiplications and one comparison, which is O(1) work. So it's `n − 2` checks: **O(n)**.
 
 **Space.** Two differences: **O(1)**.
 </Complexity>

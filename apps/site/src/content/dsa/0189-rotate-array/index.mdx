@@ -53,7 +53,8 @@ Each value's final position is `(i + k) % n`, so write it there directly, in a s
 array back.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes: **O(n)**.
+**Time.** The first pass writes each of the `n` values into its new place in the extra array, found directly by
+index. The second copies all `n` back. The passes run one after another, so that's `2n` writes: **O(n)**.
 
 **Space.** The second array: **O(n)**.
 

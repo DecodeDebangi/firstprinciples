@@ -39,7 +39,8 @@ For each count k, check whether k cuts straight across (2k slices) or k cuts fro
 make exactly `n`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** For odd n, every count up to n is tried: **O(n)**.
+**Time.** `k` counts up from 0. For an even `n` the loop stops at `n / 2`; for an odd `n` nothing works until `k =
+n`. So it runs at most `n + 1` times, with a few comparisons each time: **O(n)**.
 
 **Space.** A counter: **O(1)**.
 
@@ -52,7 +53,8 @@ make exactly `n`.
 it needs `n` cuts from the centre.
 
 <Complexity time="O(1)" space="O(1)">
-**Time.** Two checks: **O(1)**.
+**Time.** There's no loop. The function checks whether `n` is 1 and whether it's even, then does at most one
+division. That's the same work for any `n`: **O(1)**.
 
 **Space.** **O(1)**.
 </Complexity>

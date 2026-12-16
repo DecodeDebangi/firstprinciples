@@ -37,7 +37,8 @@ Sort from largest to smallest, then walk down counting values that differ from t
 is the answer.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The sort: **O(n log n)**.
+**Time.** Sorting `n` numbers costs about `n log₂ n` steps. The scan then compares each number with the one before
+it, at most `n − 1` times. The total is `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** Sorting in place: **O(1)** extra.
 
@@ -50,7 +51,8 @@ Keep `first`, `second` and `third`, all empty at the start. For each number: ski
 otherwise put it in the first place it beats, shifting the lower places down.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** A few comparisons per number: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. Each visit compares it with at most three saved values and
+moves at most three of them, however long the list is. A fixed amount of work for each number makes **O(n)**.
 
 **Space.** Three variables: **O(1)**.
 </Complexity>

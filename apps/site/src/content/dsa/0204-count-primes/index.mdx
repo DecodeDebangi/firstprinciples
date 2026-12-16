@@ -36,7 +36,9 @@ once.
 For each k from 2 to n − 1, try dividers d = 2, 3, ... while d × d ≤ k. If none divides k, it's prime.
 
 <Complexity time="O(n√n)" space="O(1)">
-**Time.** Testing k takes up to √k divisions, and there are n numbers: **O(n√n)**.
+**Time.** To test one number `k`, the loop tries `d = 2, 3, 4, …` while `d × d ≤ k`, so it stops at `√k`: at most
+`√k` divisions. Every `k` is below `n`, so no test needs more than `√n`. With about `n` numbers to test, that's at
+most `n × √n` divisions: **O(n√n)**.
 
 **Space.** A few counters: **O(1)**.
 

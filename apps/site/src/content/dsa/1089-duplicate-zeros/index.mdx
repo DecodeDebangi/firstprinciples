@@ -34,7 +34,9 @@ list from the back without overwriting anything you still need.
 ## Approach 1: Shift right at every zero
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Each zero shifts up to the whole rest of the list: **O(n²)**.
+**Time.** Each zero shifts everything after it one place right, up to `n − 1` moves. Every zero also uses up two
+positions, so there can be about `n / 2` such shifts. If the list is all zeros, they add up to about `n²/4` moves,
+and dropping the 4 gives **O(n²)**.
 
 **Space.** In place: **O(1)**.
 </Complexity>
@@ -45,7 +47,9 @@ Count the zeros. Set `i` to the last index and `j` to `i + zeros`, where `arr[i]
 Walk backwards: write `arr[i]` at `j` when `j` is inside the list, and if it's a zero, write a second zero at `j − 1`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass to count, one to write: **O(n)**.
+**Time.** Counting the zeros reads each of the `n` numbers once. Then `i` walks from `n − 1` down to 0, one place
+per round, with at most two writes each time. The passes run one after another, so that's at most about `3n` steps:
+**O(n)**.
 
 **Space.** Two pointers: **O(1)**.
 </Complexity>

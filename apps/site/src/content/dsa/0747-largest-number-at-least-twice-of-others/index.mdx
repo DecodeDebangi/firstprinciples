@@ -53,7 +53,9 @@ it meets the maximum.
 Only the largest can win, so find it first (one pass), then check it against everyone else (a second pass).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two passes of `n − 1` comparisons each: about `2n`, **O(n)**.
+**Time.** The first loop compares each number after the first with the best so far: `n − 1` comparisons. The second
+checks every number except the biggest: `n − 1` more. They run one after another, so that's `2n − 2` comparisons:
+**O(n)**.
 
 **Space.** Just the index `best` and the loop variable: **O(1)**.
 

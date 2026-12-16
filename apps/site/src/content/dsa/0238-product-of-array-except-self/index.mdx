@@ -35,7 +35,8 @@ build in one pass each, the multiplication version of prefix sums.
 For each position, multiply all the other numbers from scratch.
 
 <Complexity time="O(n²)" space="O(1) extra">
-**Time.** `n − 1` multiplications for each of `n` positions: **O(n²)**.
+**Time.** For each of the `n` positions, the inner loop walks the whole list and multiplies the `n − 1` other
+values. That's `n × (n − 1) = n² − n` multiplications. Keeping the fastest-growing part gives **O(n²)**.
 
 **Space.** Nothing beyond the answer: **O(1) extra**.
 
@@ -48,7 +49,8 @@ Build `left[i]`, the product of everything before `i`, from left to right, and `
 everything after `i`, from right to left. Then `out[i] = left[i] × right[i]`. The grid shows the three rows filling.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Three passes of `n` steps: **O(n)**.
+**Time.** Filling `left` takes `n − 1` multiplications, filling `right` takes `n − 1` more, and combining them
+takes `n`. The loops run one after another, so their costs add up: about `3n`, which is **O(n)**.
 
 **Space.** The `left` and `right` tables: **O(n)** beyond the answer.
 
@@ -61,7 +63,9 @@ Write the left products directly into `out`. Then sweep from the right with a si
 product of everything after `i`: multiply it into `out[i]`, then fold `nums[i]` into it.
 
 <Complexity time="O(n)" space="O(1) extra">
-**Time.** Two passes: **O(n)**.
+**Time.** The first pass fills `out` with one multiplication per position. The second goes back with two per
+position: one into `out`, one into `right`. The passes run one after another, so that's about `3n` multiplications:
+**O(n)**.
 
 **Space.** The answer array is required output, so it isn't counted; beyond it, one number: **O(1) extra**.
 </Complexity>

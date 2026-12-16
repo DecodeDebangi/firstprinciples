@@ -34,7 +34,8 @@ Writing `(r, c)` straight to `(c, n − 1 − r)` would overwrite a value that h
 then read from the copy and write into the grid.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** One write per cell, `n²` cells, plus `n²` to make the copy: **O(n²)**.
+**Time.** The grid has `n` rows of `n` cells, so `n · n = n²` cells. Copying it writes each cell once, and the two
+loops write each cell once more. That's `2n²` writes, and dropping the 2 gives **O(n²)**.
 
 **Space.** The copy is a second `n × n` grid: **O(n²)**.
 

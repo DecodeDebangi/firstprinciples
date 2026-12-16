@@ -34,7 +34,8 @@ counted once, inside the one run it belongs to.
 Sort the distinct values, then walk once: extend the run while each value is one more than the last, otherwise start over.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting dominates: **O(n log n)**. The scan is O(n).
+**Time.** Sorting `n` values costs about `n log₂ n` steps. The scan then compares each value with the one before
+it: `n − 1` steps. The total is `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** The sorted copy of distinct values: **O(n)**.
 

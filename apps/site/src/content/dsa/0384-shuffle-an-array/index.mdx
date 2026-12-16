@@ -53,7 +53,8 @@ Copy the list. For `i` from the last index down to 1, pick a random `j` from 0 t
 Slots after `i` are final; slots up to `i` are the bag.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One random pick and one swap per slot: **O(n)**.
+**Time.** Copying the original list takes `n` steps. Then `i` goes from `n − 1` down to 1, so the loop runs `n − 1`
+times, with one random pick and one swap each time. That's about `2n` steps of O(1) work: **O(n)**.
 
 **Space.** The copy that `shuffle()` returns: **O(n)**. (Keeping the original for `reset()` is also O(n).)
 </Complexity>

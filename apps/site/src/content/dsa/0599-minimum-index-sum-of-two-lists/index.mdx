@@ -51,7 +51,9 @@ Build the map from `list1`, then walk `list2`. For a shared word, compute the su
 an equal one joins it.
 
 <Complexity time="O(n + m)" space="O(n)">
-**Time.** n insertions and m lookups: **O(n + m)** (times the word length for hashing).
+**Time.** The first loop puts the `n` words of the first list in the map. The second looks up each of the `m` words
+of the second list. Each is O(1) on average if words are short, and the loops run one after another: **O(n + m)**.
+For long words, multiply by the word length, because hashing reads every letter.
 
 **Space.** The map: **O(n)**.
 </Complexity>

@@ -37,7 +37,9 @@ For each `d`, collect its cells from the top row down (going down-left). Odd dia
 ones are reversed so they go up-right.
 
 <Complexity time="O(m · n)" space="O(min(m, n))">
-**Time.** Every cell is collected once and reversed at most once: **O(m · n)**.
+**Time.** Every cell lies on exactly one diagonal, so over the whole run each of the `m · n` cells is pushed once.
+Reversing a diagonal moves each of its cells at most once, and appending it copies each cell once. That's at most 3
+steps per cell: **O(m · n)**.
 
 **Space.** One diagonal at a time, at most min(m, n) cells (not counting the result).
 
@@ -51,7 +53,8 @@ around either way; otherwise move up-right. Going down-left is the mirror image:
 down. Check the right (or bottom) edge first, because at a corner it's the only way that stays inside.
 
 <Complexity time="O(m · n)" space="O(1)">
-**Time.** One step per cell: **O(m · n)**.
+**Time.** The loop runs exactly `m · n` times, once per cell. Each round reads one cell, checks at most two edges
+and takes one step, which is O(1) work. So the total is `m · n` × O(1) = **O(m · n)**.
 
 **Space.** Three variables (not counting the result): **O(1)**.
 </Complexity>

@@ -36,7 +36,9 @@ every other partner is smaller still. That one fact turns a search over pairs in
 Try every pair, exactly as in unsorted Two Sum.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n(n − 1)/2` pairs in the worst case: **O(n²)**.
+**Time.** In the worst case the pair is found last, so every pair is tried. The first number has `n − 1` partners
+after it, the next `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2`. Dropping the half and the smaller
+part leaves **O(n²)**.
 
 **Space.** Two loop indices: **O(1)**.
 
@@ -49,7 +51,9 @@ For each number, its partner must be `target − numbers[i]`, and it can only si
 so binary-search for it.
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** `n` searches, each **O(log n)**: **O(n log n)**.
+**Time.** For each of the `n` numbers, a binary search looks for its partner among the numbers after it. Every look
+halves what's left, so one search takes about `log₂ n` looks. Multiply the two: `n × log₂ n`, which is **O(n log
+n)**.
 
 **Space.** A few indices: **O(1)**.
 

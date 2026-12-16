@@ -34,7 +34,8 @@ can always find the next largest square.
 ## Approach 1: Square everything, then sort
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Squaring is O(n); the sort is **O(n log n)**.
+**Time.** Squaring the `n` numbers takes `n` steps. Squaring breaks the order of the negative ones, so the list is
+sorted again, which costs about `n log₂ n` steps. The sort is the bigger part: **O(n log n)**.
 
 **Space.** The output list: **O(n)**.
 
@@ -47,7 +48,8 @@ Put `l` at the start and `r` at the end. Compare `|nums[l]|` and `|nums[r]|`; th
 last free slot of the output, and that pointer moves inward.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One square placed per step: **O(n)**.
+**Time.** `k` goes from `n − 1` down to 0, so the loop runs `n` times. Each round makes one comparison, writes one
+square and moves one pointer, which is O(1) work. So it's `n` rounds × O(1) = **O(n)**.
 
 **Space.** The output list: **O(n)**.
 </Complexity>

@@ -50,7 +50,9 @@ Take the last digit with `x mod 10`, remove it with `floor(x / 10)`, and append 
 after checking that this stays within the limit (2147483647, or 2147483648 for a negative x).
 
 <Complexity time="O(log x)" space="O(1)">
-**Time.** One loop round per digit: **O(log x)**.
+**Time.** Count the rounds of the loop. Each one removes the last digit, so `x` gets 10 times smaller: after `k`
+rounds it's `x / 10ᵏ`. The loop stops when nothing is left, which takes one round per digit, about `log₁₀ x + 1`.
+Each round is a few sums, so the total is **O(log x)**.
 
 **Space.** A few numbers, all within 32 bits: **O(1)**.
 </Complexity>

@@ -33,7 +33,8 @@ Which side of your guess the pick is on. Guessing the middle makes that rule out
 ## Approach 1: Guess 1, 2, 3, …
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Up to n guesses: **O(n)**.
+**Time.** The loop guesses 1, 2, 3 and so on, and stops at the right number. If the number is `n`, it makes all `n`
+guesses: **O(n)**.
 
 **Space.** One counter: **O(1)**.
 </Complexity>
@@ -43,7 +44,9 @@ Which side of your guess the pick is on. Guessing the middle makes that rule out
 Keep the range `lo..hi` that must contain the pick. Guess its middle; move `hi` below it on `-1`, `lo` above it on `1`.
 
 <Complexity time="O(log n)" space="O(1)">
-**Time.** The range halves each guess: **O(log n)**.
+**Time.** Each answer rules out half of the numbers that are left. After `k` guesses about `n / 2ᵏ` are left, and
+only one is left when `2ᵏ = n`, so it takes about `log₂ n` guesses: **O(log n)**. For `n` = 1,000 that's at most 10
+guesses.
 
 **Space.** Three numbers: **O(1)**.
 </Complexity>

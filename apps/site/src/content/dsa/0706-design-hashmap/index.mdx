@@ -39,7 +39,9 @@ searching.
 Keep all `[key, value]` pairs in one list and search it each time.
 
 <Complexity time="O(n) per call" space="O(n)">
-**Time.** A full search: **O(n)** per call.
+**Time.** The pairs are in no particular order, so the only way to find a key is to compare it with each stored
+pair in turn. With `n` pairs stored, a missing key costs all `n` comparisons. Every call starts with that search:
+**O(n)** per call.
 
 **Space.** One pair per key: **O(n)**.
 </Complexity>

@@ -38,7 +38,9 @@ Agree in advance where each key lives: bucket `key mod B`. Then only that bucket
 Keep all keys in one list; every operation searches it.
 
 <Complexity time="O(n) per call" space="O(n)">
-**Time.** A full search: **O(n)** per call.
+**Time.** The keys are in no particular order, so the only way to find one is to compare it with each stored key in
+turn. With `n` keys stored, a missing key costs all `n` comparisons. Every call starts with that search: **O(n)**
+per call.
 
 **Space.** **O(n)**.
 </Complexity>

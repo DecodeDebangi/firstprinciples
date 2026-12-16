@@ -36,7 +36,8 @@ Join the words of both sentences into one list. For each word, count how often i
 if the count is 1.
 
 <Complexity time="O(w²)" space="O(1)">
-**Time.** Each of the w words is counted with a full pass: **O(w²)** comparisons.
+**Time.** Say the two sentences have `w` words together. The outer loop takes each of them, and the inner loop
+compares it with all `w` words to count its copies. That's `w × w` comparisons: **O(w²)**.
 
 **Space.** **O(1)** beyond the word list and the answer.
 

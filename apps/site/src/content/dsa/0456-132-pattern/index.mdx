@@ -61,7 +61,9 @@ For each value:
 patterns](/concepts/monotonic-stack-patterns/) covers walking in either direction.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each value is pushed once and popped at most once: **O(n)**.
+**Time.** Don't count the rounds of the `while` for each value; count what happens to each value. It's pushed once,
+and popped at most once, because a popped value never comes back. So over the whole walk there are at most `n`
+pushes and `n` pops: `2n` steps, or **O(n)**.
 
 **Space.** If the values only rise, nothing is ever popped going right to left: **O(n)**.
 </Complexity>

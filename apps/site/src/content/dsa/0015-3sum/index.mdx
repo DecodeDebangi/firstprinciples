@@ -34,7 +34,9 @@ that brings the sum closer.
 ## Approach 1: Try every triple
 
 <Complexity time="O(n³)" space="O(1)">
-**Time.** About n³/6 triples: **O(n³)**.
+**Time.** There are `n` choices for `i`, up to `n` for `j` and up to `n` for `k`, so at most `n³` triples. Because
+the order is fixed (`i < j < k`), each group of three is tried once instead of six times, about `n³/6`. Each takes
+O(1) work, and dropping the 6 gives **O(n³)**.
 
 **Space.** Only the answer set: **O(1)** besides the output.
 </Complexity>
@@ -45,7 +47,9 @@ Sort `nums`. For each `i`, skipping values already tried, set `lo = i + 1` and `
 move `lo` right; above 0, move `hi` left; at 0, record the triple and move `lo` past copies of its value.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** The sort is O(n log n); each `i` walks the rest once: **O(n²)**.
+**Time.** For each `i`, the two pointers start at most `n` apart, and every round brings them at least 1 closer: at
+most `n` rounds. With up to `n` values of `i`, that's `n × n = n²`. Sorting first adds `n log n`, which is smaller,
+so the total is **O(n²)**.
 
 **Space.** Sorting in place: **O(1)** besides the output.
 </Complexity>

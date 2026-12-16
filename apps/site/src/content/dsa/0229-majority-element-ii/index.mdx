@@ -35,7 +35,9 @@ counting everything.
 Count each value in a map, then keep the values whose count is above `n / 3`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One map update per number, then one pass over the map: **O(n)**.
+**Time.** The first loop does one O(1) map update for each of the `n` numbers. The second visits each entry of the
+map, and there can't be more entries than numbers, so that's at most `n` again. Together at most `2n` steps:
+**O(n)**.
 
 **Space.** The map can hold up to n different values: **O(n)**.
 
@@ -50,7 +52,9 @@ cancels one vote from each candidate, so three different values knock each other
 copies can't be cancelled completely, so it ends as a candidate. Then count the two candidates to confirm.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass to vote and one to confirm: **O(n)**.
+**Time.** The voting loop does a few comparisons for each of the `n` numbers: `n` steps. Then at most two
+candidates are counted, and each count reads the whole list: at most `2n` more. That's `3n` steps, and dropping the
+3 gives **O(n)**.
 
 **Space.** Four variables: **O(1)**.
 </Complexity>

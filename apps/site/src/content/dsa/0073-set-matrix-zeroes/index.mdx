@@ -53,7 +53,8 @@ Answer exactly those two questions. Pass 1 marks `zeroRow[r]` and `zeroCol[c]` f
 grid. Pass 2 sets a cell to 0 if its row or its column is marked.
 
 <Complexity time="O(m · n)" space="O(m + n)">
-**Time.** Two passes over the grid, constant work per cell: **O(m · n)**.
+**Time.** The grid has `m · n` cells. The first pass reads each one and may set two flags; the second reads two
+flags and may write the cell. Both do O(1) work per cell, so the total is `2 · m · n` steps: **O(m · n)**.
 
 **Space.** One true/false value per row and per column: **O(m + n)**.
 

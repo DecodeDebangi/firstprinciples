@@ -35,7 +35,9 @@ If the lengths differ, they can't be anagrams. Otherwise sort both strings: anag
 compare them position by position.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting two strings of length `n` is **O(n log n)**; the comparison is O(n).
+**Time.** Sorting a string of `n` letters costs about `n log₂ n` steps, and there are two to sort. Comparing them
+afterwards takes at most `n` steps. The total is `2n log n + n`; keep the biggest part and drop the 2: **O(n log
+n)**.
 
 **Space.** The two sorted copies: **O(n)**.
 
@@ -48,7 +50,9 @@ Count each letter of `s`. Then walk `t`, subtracting one per letter. If any coun
 letter `s` doesn't have enough of. If every count survives, they match, because the lengths are equal.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** One pass over each string: **O(n)**.
+**Time.** After the length check both strings have `n` letters. The first loop adds 1 to a count for each letter of
+`s`, and the second subtracts 1 for each letter of `t`. Each update is O(1) on average, so that's `2n` updates:
+**O(n)**.
 
 **Space.** One counter per distinct letter: **O(k)**, where `k` is the alphabet size (26 for lowercase English),
 so effectively O(1).

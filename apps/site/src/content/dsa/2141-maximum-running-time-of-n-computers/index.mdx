@@ -45,7 +45,9 @@ possible exactly when that's at least n × T.
 Search T between 0 and `sum / n`. If the capped sum reaches `n × mid`, keep `mid..hi`; otherwise `lo..mid − 1`.
 
 <Complexity time="O(m log(sum))" space="O(1)">
-**Time.** log(sum) checks of O(m): **O(m log(sum))**.
+**Time.** The answer is somewhere from 0 to `sum / n` minutes, and each check halves that range, so there are at
+most about `log₂(sum)` checks. Each one walks all `m` batteries, adding up what each can give. Multiply the two:
+**O(m log(sum))**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>

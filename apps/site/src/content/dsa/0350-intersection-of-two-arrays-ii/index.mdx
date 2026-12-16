@@ -34,7 +34,9 @@ copy, gives exactly that.
 ## Approach 1: Sort both, walk two pointers
 
 <Complexity time="O(n log n)" space="O(1)">
-**Time.** The two sorts: **O(n log n)**, then a linear walk.
+**Time.** With `n` as the longer list's length, the two sorts cost at most `2n log₂ n` steps. In the walk, every
+round moves `i`, `j` or both forward, so there are at most `2n` rounds. The sorts are the bigger part: **O(n log
+n)**.
 
 **Space.** Sorting in place: **O(1)** besides the output.
 </Complexity>
@@ -44,7 +46,9 @@ copy, gives exactly that.
 Count `nums1` in a map. For each `y` in `nums2`, if its count is above 0, add `y` and lower the count.
 
 <Complexity time="O(m + n)" space="O(m)">
-**Time.** One pass over each list: **O(m + n)**.
+**Time.** Counting the first list takes `m` map updates, one per number. The loop then does one lookup, and at most
+one update, for each of the `n` numbers in the second list. Each is O(1) on average, and the two parts add: **O(m +
+n)**.
 
 **Space.** The map: **O(m)**.
 </Complexity>

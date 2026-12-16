@@ -34,7 +34,8 @@ pair up, so sort each list on its own and binary search.
 ## Approach 1: Check every flower for every person
 
 <Complexity time="O(n·m)" space="O(1)">
-**Time.** n flowers for each of m people: **O(n·m)**.
+**Time.** For each of the `m` people, the code checks every one of the `n` flowers with two comparisons. That's `n
+× m` checks: **O(n·m)**.
 
 **Space.** Nothing beyond the answers: **O(1)**.
 </Complexity>

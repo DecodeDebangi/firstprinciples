@@ -38,7 +38,9 @@ At each position, check whether the next two letters are one of the six pairs. I
 two letters; otherwise add the single letter.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Up to six comparisons per position: **O(n)**.
+**Time.** Each round moves `i` forward by 1 or 2, so there are at most `n` rounds. A round compares two letters
+with six fixed pairs, at most six comparisons however long the text is. That's at most `6n` comparisons, and
+dropping the 6 gives **O(n)**.
 
 **Space.** A fixed table: **O(1)**.
 
@@ -50,7 +52,8 @@ two letters; otherwise add the single letter.
 Walk the letters. If a letter is worth less than the next one, subtract it; otherwise add it.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One comparison per letter: **O(n)**.
+**Time.** The loop runs once for each of the `n` letters. Each round looks up two letter values, compares them, and
+adds or subtracts once, which is O(1) work. So it's `n` rounds × O(1) = **O(n)**.
 
 **Space.** The seven letter values: **O(1)**.
 </Complexity>

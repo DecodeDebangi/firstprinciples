@@ -34,7 +34,8 @@ earlier, so it can't reach back.
 ## Approach 1: Try every pair
 
 <Complexity time="O(m·n)" space="O(1)">
-**Time.** Each of the m intervals against each of the n: **O(m·n)**.
+**Time.** Each of the `m` intervals in `A` is compared with each of the `n` intervals in `B`. That's `m × n` pairs,
+and each needs one `max`, one `min` and one comparison: **O(m·n)**.
 
 **Space.** Nothing beyond the output: **O(1)**.
 </Complexity>
@@ -45,7 +46,8 @@ Keep `i` in the first list and `j` in the second. Their overlap is `[max(starts)
 the end. Then move the pointer whose interval ends first.
 
 <Complexity time="O(m + n)" space="O(1)">
-**Time.** Each step moves one pointer: **O(m + n)**.
+**Time.** Each round checks one pair in O(1) and then moves `i` or `j` forward by one. `i` can move at most `m`
+times and `j` at most `n`, and neither goes back, so there are at most `m + n` rounds: **O(m + n)**.
 
 **Space.** Two pointers, beyond the output: **O(1)**.
 </Complexity>

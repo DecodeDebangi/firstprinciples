@@ -36,7 +36,8 @@ Two rectangles miss each other only if one is entirely left of, right of, below 
 cases; if none holds, they overlap.
 
 <Complexity time="O(1)" space="O(1)">
-**Time.** Four comparisons: **O(1)**.
+**Time.** There are no loops. Whatever the coordinates are, the function makes at most four comparisons and then
+returns. A count that never grows with the input is constant: **O(1)**.
 
 **Space.** Nothing extra: **O(1)**.
 
@@ -49,7 +50,8 @@ The shared x range runs from the larger left edge to the smaller right edge; the
 lengths are positive. This also gives the shared area, if you ever need it: `width × height`.
 
 <Complexity time="O(1)" space="O(1)">
-**Time.** Two min/max pairs: **O(1)**.
+**Time.** There are no loops. The function always does the same work: two `min`s, two `max`es, two subtractions and
+two comparisons. A count that never grows with the input is constant: **O(1)**.
 
 **Space.** Two numbers: **O(1)**.
 </Complexity>

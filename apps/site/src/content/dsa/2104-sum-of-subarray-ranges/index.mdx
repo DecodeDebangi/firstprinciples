@@ -34,7 +34,9 @@ same for minimums, and subtract.
 ## Approach 1: Grow every subarray, track min and max
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n + 1)/2 subarrays, each extended in O(1): **O(n²)**.
+**Time.** For each start `i`, the inner loop extends the subarray one value at a time up to the end: `n` subarrays
+for the first start, `n − 1` for the next, and so on. That's `n + (n − 1) + … + 1 = n(n + 1)/2`. Each costs O(1),
+because `lo` and `hi` are updated and not recomputed. Dropping the half leaves **O(n²)**.
 
 **Space.** A few variables: **O(1)**.
 </Complexity>
@@ -46,7 +48,9 @@ top `j`: the new top `k` is its nearest bigger value on the left, and `i` the fi
 the maximum of `(j − k) × (i − j)` subarrays. Repeat with "at most" for minimums.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each position is pushed and popped once per pass: **O(n)**.
+**Time.** In one call of `total`, each of the `n` positions is pushed once and popped once, and each pop does O(1)
+sums. So the inner loop runs `n` times over the whole call, not `n` times per position. `total` is called twice,
+for the max and the min, which makes about `4n` steps: **O(n)**.
 
 **Space.** The stack: **O(n)**.
 </Complexity>

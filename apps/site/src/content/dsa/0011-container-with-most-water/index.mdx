@@ -35,7 +35,9 @@ short line. So after measuring, you can drop the shorter line for good.
 Measure every pair of lines and keep the largest.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n(n − 1)/2` pairs: **O(n²)**.
+**Time.** Each wall is paired with every wall after it. The first has `n − 1` after it, the next `n − 2`, and so
+on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each with O(1) work. Dropping the half and the smaller part
+leaves **O(n²)**.
 
 **Space.** A couple of numbers: **O(1)**.
 
@@ -48,7 +50,8 @@ Start with the widest container: `lo` at the left end, `hi` at the right. Measur
 sits on the shorter line inward. Repeat until they meet.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each step moves one pointer inward, so `n − 1` steps: **O(n)**.
+**Time.** The pointers start `n − 1` places apart. Each round works out one area and moves exactly one pointer one
+place inwards, so the gap shrinks by 1 every time. It reaches 0 after `n − 1` rounds of O(1) work: **O(n)**.
 
 **Space.** Two pointers and the best area: **O(1)**.
 

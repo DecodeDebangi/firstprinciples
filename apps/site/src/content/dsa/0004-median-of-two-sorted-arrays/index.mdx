@@ -38,7 +38,8 @@ Walk both arrays like a merge, always taking the smaller front number, and stop 
 last two numbers taken for the even case.
 
 <Complexity time="O(m + n)" space="O(1)">
-**Time.** About (m + n) / 2 steps: **O(m + n)**.
+**Time.** The median sits in the middle of the `m + n` numbers, so the loop runs about `(m + n) / 2` times. Each
+round makes one comparison and moves one pointer, which is O(1) work. Dropping the half leaves **O(m + n)**.
 
 **Space.** Two indexes and two numbers: **O(1)**.
 </Complexity>
