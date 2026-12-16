@@ -89,6 +89,26 @@ stack (Python stops at about 1,000 calls by default; other languages crash a lit
 stack. See [Stacks vs queues](/concepts/stacks-queues-monotonic/) for why a stack gives depth-first and a queue gives
 breadth-first.
 
+## How we get to O(n) and O(h)
+
+**Time: O(n).** Count visits and moves. Each of the `n` nodes is visited once. A tree with `n` nodes has `n − 1` edges,
+because every node except the root hangs from exactly one. A depth-first walk goes down each edge once and back up once:
+`2(n − 1)` moves. Together that's about `3n` steps of O(1) work: **O(n)**. A breadth-first walk adds each node to the
+queue once and removes it once: `2n` steps, also **O(n)**.
+
+**Space for DFS: O(h).** The calls waiting at any moment are the nodes on the path from the root to where you are. The
+longest such path is the height `h`.
+
+**How big is h?** It depends on the shape:
+
+- **Balanced.** Full levels hold 1, 2, 4, 8, … nodes, doubling each time. Together, `h` full levels hold
+  `1 + 2 + 4 + … = 2ʰ − 1` nodes. Turn that round: if `n` is about `2ʰ`, then `h` is about **log₂ n**. A million nodes fit
+  in 20 levels.
+- **A chain.** Every node has one child, so there are `n` levels and `h = n`.
+
+**Space for BFS: O(w).** The queue holds at most about one level at a time. In a full tree the last level has about half
+of all the nodes, so that's `n / 2`: **O(n)**.
+
 ## Interview theory
 
 <QA q="How do you write in-order traversal without recursion?">

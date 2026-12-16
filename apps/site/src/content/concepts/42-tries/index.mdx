@@ -68,6 +68,23 @@ Both take **O(L)** for a query of length `L`. Try searching for `car`, `cars` or
 
 The cost is memory: every node holds a map of children. For a handful of exact-match lookups, a hash set is simpler.
 
+## How we get to O(L)
+
+**Time.** Look up "cart". From the root you follow `c`, `a`, `r`, `t`: four letters, four steps. Each step is one lookup
+in a node's map of children, which is O(1). A word of `L` letters takes `L` steps: **O(L)**.
+
+The number of stored words never appears in that count. With ten words or a million in the trie, "cart" still takes four
+steps. Checking a list of `N` words one by one would compare up to `L` letters in each: O(N · L).
+
+**Building.** Inserting a word also takes one step per letter, so building the trie costs the total number of letters
+in all the words. For `N` words of up to `L` letters that's **O(N · L)**.
+
+**Space.** Each inserted letter creates at most one node, so there are at most `N · L` nodes: **O(N · L)**. Shared
+beginnings make it smaller: "car", "cat" and "cart" have 10 letters between them but need only 5 nodes below the root.
+
+**Listing every word with a prefix** costs more than finding the prefix. It's `P` steps to walk a prefix of `P` letters,
+plus a visit to every node below it.
+
 ## Interview theory
 
 <QA q="What is a trie, and what does a lookup cost?">

@@ -88,6 +88,22 @@ Every operation walks one path, so it's only fast when the tree is short. Insert
 order and each one goes to the right of the last: the "tree" is a chain, h = n, and search is back to O(n). [Balanced
 trees](/concepts/balanced-trees/) covers what balanced means, how to check it, and how to build a tree that stays short.
 
+## How we get to O(log n)
+
+Searching looks at one node per level, so its cost is the number of levels, `h`. In a balanced tree, the two sides of
+every node are about the same size, so each step down throws away about half of what's left:
+
+`n → n/2 → n/4 → … → 1`
+
+That's the same halving as in [binary search](/concepts/binary-search-invariants/). After `k` steps about `n / 2ᵏ` nodes
+are left. Only one is left when `2ᵏ = n`, so `k = log₂ n`, and a search costs **O(log n)**.
+
+Inserting is a search plus attaching one leaf: `O(log n) + O(1)`, which is **O(log n)**. Deleting is a search plus at most
+one more walk down to find the replacement: at most `h` steps in all, so also **O(log n)**.
+
+**In a chain nothing is halved.** Each step rules out just one node, so a search can take `n` steps: **O(n)**. That's why
+the honest answer for a plain binary search tree is **O(h)**: O(log n) if it's balanced, O(n) in the worst case.
+
 ## Interview theory
 
 <QA q="What's the time complexity of searching a BST?">

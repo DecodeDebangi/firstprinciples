@@ -68,6 +68,24 @@ Repeat the argument on the meetings left after `g`, and every greedy choice is p
 **exchange argument** is the standard way to prove a greedy rule: show that any optimal answer can be changed,
 step by step, into the greedy one without getting worse. If you can't make the swap work, suspect the rule.
 
+## How we get to O(n log n)
+
+A greedy solution usually has two parts, so count them separately:
+
+1. **Sort the meetings by end time.** Sorting `n` items costs **O(n log n)**: about `log₂ n` levels of merging, with `n`
+   items moved on each. ([Sorting](/concepts/sorting-which-one-when/) works that out.)
+2. **Walk through them once.** Each meeting is compared with one number, the end of the last meeting taken. That's `n`
+   checks of O(1) work: **O(n)**.
+
+Steps done one after another add up: `n log₂ n + n`. For 1,000 meetings that's about 10,000 + 1,000. The sort is the bigger
+part and pulls further ahead as `n` grows, so the total is **O(n log n)**.
+
+- **Already sorted?** Only the walk is left: **O(n)**.
+- **Trying every set of meetings instead?** Each meeting is either in or out, so there are `2 · 2 · … · 2 = 2ⁿ` sets. For
+  30 meetings that's already over a billion. The exchange argument above is what lets you look at just one.
+
+**Space: O(1)** beyond the sort, because the walk only remembers the last end time. The sort itself may use up to O(n).
+
 ## Patterns for interval problems
 
 Almost every interval problem starts with **sorting**, and the question is just *which end to sort by*:

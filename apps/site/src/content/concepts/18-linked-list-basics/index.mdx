@@ -77,6 +77,21 @@ of pointer changes, with nothing to shift. The next reads show both sides.
 | Add or remove at the front | O(n): everything shifts | O(1): change one pointer |
 | Know the length | O(1): stored | O(n): count the nodes (unless you store it yourself) |
 
+## How we get to O(n) and O(1)
+
+**Reaching a node: O(n).** In an array, item `i` sits a known distance from the start, so you jump straight to it. In a
+list, the only way to node `i` is through the `i` nodes before it. Node 0 takes 0 steps, node 1 takes 1, and the last
+takes `n − 1`. On average that's about `n / 2` steps. Drop the half and it's **O(n)**.
+
+**Walking the whole list: O(n).** `curr ← curr.next` runs once per node, so `n` nodes take `n` steps. Walking it twice,
+once to count and once to find the middle, is `2n` steps, which is still **O(n)**.
+
+**Inserting or deleting: O(1), once you're there.** You change one or two pointers, and no other node moves. But if you
+have to walk to the place first, the walk costs O(n) and is the bigger part, so the whole operation is **O(n)**. At the
+head there's nothing to walk, so it stays **O(1)**.
+
+**Space: O(1)** for a walk, because it keeps only `curr`. A recursive walk leaves one call waiting per node: **O(n)**.
+
 ## Interview theory
 
 <QA q="Why do linked-list problems give you the head and not the whole list?">

@@ -96,6 +96,32 @@ Rectangle](/dsa/maximal-rectangle/), and the same nearest-smaller boundaries cou
 the minimum of in [Sum of Subarray Minimums](/dsa/sum-of-subarray-minimums/). Flip it to keep heights *falling*, and
 each pop closes a dip instead: [Trapping Rain Water](/dsa/trapping-rain-water/) fills the water one layer at a time.
 
+## How we get to O(n)
+
+There's a `while` loop inside a `for` loop, which looks like O(n²). To see why it isn't, count the pops. Here's "next
+bigger" on `[5, 4, 3, 2, 1, 6]`:
+
+| New item | Pops | Pushes |
+|---|---|---|
+| 5 | 0 | 1 |
+| 4 | 0 | 1 |
+| 3 | 0 | 1 |
+| 2 | 0 | 1 |
+| 1 | 0 | 1 |
+| 6 | 5 | 1 |
+| **Total** | **5** | **6** |
+
+The 6 does a lot of work, but only because the five items before it did none. An item has to be pushed before it can be
+popped, and it's pushed only once. So over the whole walk there are `n` pushes and at most `n` pops.
+
+Each pop follows a comparison that said "pop". Each item also makes at most one comparison that says "stop". That's at
+most `2n` comparisons, `n` pushes and `n` pops: `4n` steps, or **O(n)**.
+
+The brute force looks right from every item until it finds a bigger one. When the values only fall, every look runs to
+the end: `(n − 1) + (n − 2) + … + 1`, which is O(n²).
+
+**Space: O(n)**, because on falling values like `5, 4, 3, 2, 1` everything waits on the stack at once.
+
 ## Interview theory
 
 <QA q="How do you tell that a problem wants a monotonic stack?">

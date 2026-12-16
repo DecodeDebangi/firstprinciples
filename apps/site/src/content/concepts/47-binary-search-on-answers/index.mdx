@@ -41,7 +41,8 @@ speed `k` fast enough?" is no for slow speeds and yes from some point on:
 
 <Viz client:visible approach="speed" />
 
-Checking a speed costs O(n) for `n` piles, and there are O(log max) checks: **O(n log max)**, instead of trying every
+Checking a speed costs O(n) for `n` piles. The speeds run from 1 to the biggest pile, `max`, and each check halves that
+range, so there are about `log₂ max` checks. Multiply the two: **O(n log max)**, instead of trying every
 speed in turn. That's [Koko Eating Bananas](/dsa/koko-eating-bananas/). The same shape solves "smallest capacity to
 ship everything in `d` days", "largest minimum distance between placements", and many more: whenever a problem asks for
 the smallest (or largest) value that makes something possible.

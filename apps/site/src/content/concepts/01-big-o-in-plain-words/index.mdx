@@ -59,6 +59,32 @@ while lo ≤ hi                     // range halves every loop
     ...
 ```
 
+## How to work one out yourself
+
+Every complexity on this site comes from the same four steps:
+
+1. **Pick the step to count**: the comparison, lookup or addition that happens most often.
+2. **Count how many times it runs** for an input of size `n`, in the worst case.
+3. **Keep the fastest-growing part** of that count.
+4. **Drop the number in front of it.**
+
+Here are the four results you'll meet most, worked out that way:
+
+| Code | Count | Simplify |
+|---|---|---|
+| One loop, 3 steps each time, plus 2 at the start | `3n + 2` | **O(n)** |
+| Compare every pair | `(n − 1) + (n − 2) + … + 1 = n²/2 − n/2` | **O(n²)** |
+| Halve what's left until 1 remains | `n → n/2 → n/4 → … → 1`, which is `log₂ n` halvings | **O(log n)** |
+| Halve the list, but touch all `n` items at every level | `log₂ n` levels × `n` items | **O(n log n)** |
+
+**What log₂ n means:** the number of times you can halve `n` before you reach 1. Halving 8 goes 4, 2, 1: three
+halvings, so `log₂ 8 = 3`. Read the other way, `2 · 2 · 2 = 8`. Doubling `n` adds only one more halving, which is why
+O(log n) grows so slowly.
+
+**Why can you drop the rest?** Take `n²/2 − n/2` at `n = 1,000`: the first part is 500,000 and the second only 500. And
+whatever number is in front, doubling `n` still makes an `n²` count about four times as big. Big-O keeps only that
+growth.
+
 ## Space complexity
 
 The same idea applies to memory: how much *extra* memory grows with the input. A hash map of everything you've seen

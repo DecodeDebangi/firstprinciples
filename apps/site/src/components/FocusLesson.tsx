@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { ArrayPlayer, ComparePlayer, type Approach, type InputField, type Prepared, type QuizQuestion } from "@firstprinciples/ui";
 import ProgressToggle from "./ProgressToggle.tsx";
 
@@ -110,6 +110,18 @@ export default function FocusLesson({ info }: { info: LessonInfo }) {
   }, [info.folder, tabs]);
 
   const current = tabs.find((t) => t.id === tab);
+  // Opens the write-up at this approach's complexity box (one box per approach, in the same order as the tabs).
+  const showWorking = (e: MouseEvent) => {
+    const notes = document.querySelector<HTMLDetailsElement>(".notes__box");
+    const box = notes?.querySelectorAll<HTMLElement>(".cx")[tabs.findIndex((t) => t.id === tab)];
+    if (!notes || !box) return; // falls back to the plain #notes link
+    e.preventDefault();
+    notes.open = true;
+    const work = box.querySelector("details");
+    if (work) work.open = true;
+    box.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    box.querySelector("summary")?.focus({ preventScroll: true });
+  };
   const head = (
     <div className="fl-head">
       <div className="fl-titlerow">
@@ -129,6 +141,7 @@ export default function FocusLesson({ info }: { info: LessonInfo }) {
         </div>
         <span className="fl-cost">
           {current ? <><code>{current.time}</code> time · <code>{current.space}</code> space{current.time !== best && <span className="fl-slow"> · slower</span>}</> : "Two approaches, one clock"}
+          {current && <>{" · "}<a className="fl-notes fl-why" href="#notes" onClick={showWorking}>How we get this ↓</a></>}
           {" · "}<a className="fl-notes" href="#notes">Notes ↓</a>
         </span>
       </div>

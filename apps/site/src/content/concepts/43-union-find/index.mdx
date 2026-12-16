@@ -56,6 +56,28 @@ The same links, with both fixes:
 Together they make each operation so close to O(1) that it's usually treated as constant. (The exact bound grows with
 the inverse Ackermann function, which is below 5 for any input that fits in a computer.)
 
+## How we get to almost O(1)
+
+The cost of a find is the number of steps up to the root, so ask how deep a tree can get.
+
+**With no fixes: O(n).** A chain of `n` items is `n − 1` steps deep. Doing `n` finds on it costs up to `n × n`: O(n²).
+
+**With union by size: O(log n).** Follow one item. It gets one level deeper only when its tree is hung under another that's
+at least as big. So each time that happens, the size of its group at least doubles:
+
+`1 → 2 → 4 → 8 → … → n`
+
+A group can't hold more than `n` items, and you can only double 1 about `log₂ n` times before reaching `n`. So no item is
+ever deeper than `log₂ n`. With a million items, that's at most 19 steps.
+
+**With path compression too: almost O(1).** A long walk happens once, then flattens the path, so later finds from those
+items are short. Averaged over many operations, the cost is written **O(α(n))**. `α` is the inverse Ackermann function,
+which stays below 5 for any real input. Proving that takes a long argument, and interviews don't ask for it: knowing the
+name and that it's "almost constant" is enough.
+
+**In a whole problem,** `n` items and `m` links cost `n` steps to set up and about one step per link: **O(n + m)** in
+practice. **Space: O(n)** for the `parent` and `size` arrays.
+
 ## Where it's used
 
 - **Counting groups** as links arrive: start with `n` groups and subtract one for each union that joins two different

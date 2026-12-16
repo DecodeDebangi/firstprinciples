@@ -70,6 +70,25 @@ This is the heart of the whole site. Most problems have a first idea that tries 
 possibility), and a better idea that gets the same answer in one pass. The [Big-O read](/concepts/big-o-in-plain-words/)
 gives you the words for it: the single loop is **O(n)**, every pair is **O(n²)**.
 
+## How we get to O(n) and O(n²)
+
+You can work out both by counting checks for a list of `n` values.
+
+**One loop.** The line inside runs once per value, so `n` values make `n` checks. Double the list and the checks
+double. That's **O(n)**.
+
+**Every pair.** Count the inner loop separately for each `i`:
+
+- The 1st value is checked against the `n − 1` values after it.
+- The 2nd is checked against `n − 2`, the 3rd against `n − 3`, and so on, down to 0 for the last value.
+
+So the total is `(n − 1) + (n − 2) + … + 1 + 0`. To add that up, pair the biggest number with the smallest, the next
+biggest with the next smallest, and so on. Every pair adds up to `n − 1`, and there are `n / 2` pairs, so the total is
+`n(n − 1) / 2`. For 5 values that's `5 · 4 / 2 = 10`, exactly what the animation counted.
+
+Multiplied out, it's `n²/2 − n/2`. For a big list the `n²` part is nearly all of it, and the "divide by 2" doesn't
+change how fast it grows. Dropping both leaves **O(n²)**.
+
 ## Functions that call themselves
 
 A function can call another function, and it can even call **itself** on a smaller piece of the problem. That's

@@ -55,8 +55,15 @@ Don't count rounds of the loops; count how far each pointer travels. `hi` moves 
 only moves right, and never past the end, so it moves at most n times **over the whole walk**, not n times for
 every position of `hi`. That's at most 2n moves of O(1) work each: **O(n)**.
 
+Compare that with the brute force, which checks every window. There are `n` windows starting at the first item, `n − 1`
+starting at the second, and so on: `n + (n − 1) + … + 1 = n(n + 1) / 2` windows, which is **O(n²)** even before adding up
+what's inside them. For 1,000 items that's 500,500 windows, against at most 2,000 pointer moves.
+
 The same reasoning works for every sliding window: if neither pointer ever moves backwards, the total work grows in
 step with n.
+
+**Space** is whatever you remember about the window. A running sum is one number: **O(1)**. A map of the letters inside it
+holds at most one entry per different letter: **O(k)** for `k` possible letters.
 
 ## The template
 

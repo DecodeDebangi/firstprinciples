@@ -67,6 +67,26 @@ finished. It compacts, filters or deduplicates an array in place, with no extra 
 | Needs | nothing | sorted input (or sort first: O(n log n)) | a "keep it?" rule |
 | Answers | any pair question | pair sums, palindromes, widest container | filter, compact, dedupe in place |
 
+## How we get to O(n)
+
+**Every pair: O(n²).** The first number pairs with `n − 1` others, the next with `n − 2` more, and so on:
+`(n − 1) + (n − 2) + … + 1 = n(n − 1) / 2` sums. For 1,000 numbers that's 499,500.
+
+**Two pointers: O(n).** Count the **gap** between the pointers instead of the pairs:
+
+- At the start, `lo = 0` and `hi = n − 1`, so the gap is `n − 1`.
+- Each sum moves exactly one pointer one place inwards, so the gap shrinks by exactly 1.
+- When the gap reaches 0 the pointers have met, and the loop stops.
+
+A gap of `n − 1` that loses 1 each time lasts at most `n − 1` sums. For 1,000 numbers that's 999, each with O(1) work:
+**O(n)**.
+
+**If the input isn't sorted,** sorting comes first. The total is `n log n + n`, and the sort is the bigger part, so the
+whole thing is **O(n log n)**.
+
+**Same direction** is simpler still: the fast pointer visits each of the `n` items once, and the slow one can never
+overtake it. That's at most `2n` moves: **O(n)**. Both shapes keep only two positions, so the extra space is **O(1)**.
+
 ## When will two pointers work?
 
 Ask: **after one comparison, can I say for certain that one end is useless?** That needs some kind of order:

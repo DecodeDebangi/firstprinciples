@@ -64,6 +64,26 @@ One resize costs O(n), because every key moves. But after doubling, you can add 
 resize. Spread over all those insertions, each one still costs **O(1)** on average. A cost averaged out like this
 is called **amortised**.
 
+## How we get to O(1)
+
+A lookup has two parts. Computing the hash and the remainder takes the same time however many keys are stored. Then you
+search one bucket, so the question is how many keys are in it.
+
+**Keys per bucket.** Spread `n` keys evenly over `m` buckets and each holds about `n / m` keys. That's the load factor.
+Resizing keeps it below a fixed number, such as 0.75, so a lookup checks about one key whether the map holds a hundred
+or a million. A count that doesn't grow with `n` is **O(1)**.
+
+**Paying for the resizes.** Start with 8 slots and double each time the table fills. By the time it holds about 1,000
+keys, the resizes have moved `8 + 16 + 32 + … + 512 = 1,016` keys. In a doubling sum like this, everything before the
+last number adds up to less than the last number, so the total always stays below `2n`. Share those moves among `n`
+inserts and each pays for fewer than 2: still **O(1)** on average.
+
+**Where a map turns O(n²) into O(n).** Searching a list for each of `n` items costs `n × n`. With a map it's `n` items ×
+one O(1) lookup = **O(n)**, paid for with O(n) memory.
+
+**The worst case.** If every key landed in the same bucket, a lookup would check all `n` of them: O(n). That's why the
+O(1) is an average and not a promise.
+
 ## What real languages do
 
 | Language | Collision strategy | Resizes when |

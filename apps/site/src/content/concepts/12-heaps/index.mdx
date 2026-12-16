@@ -68,6 +68,33 @@ so on. The total, n/4 · 1 + n/8 · 2 + n/16 · 3 + …, adds up to less than n.
 
 <GrowthChart client:visible series={growth} caption="Comparisons to build a heap from n numbers in decreasing order: n pushes vs one heapify." />
 
+## How we get to O(log n)
+
+A push or a pop moves one item along one path between the root and a leaf, one level per swap. So the cost is the number
+of levels, and that's what to count.
+
+**How many levels?** In a complete tree, each level holds twice as many items as the one above:
+
+| Levels | Items on the last level | Items in total |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 2 | 3 |
+| 3 | 4 | 7 |
+| 4 | 8 | 15 |
+| k | 2ᵏ⁻¹ | 2ᵏ − 1 |
+
+With `k` levels you can hold `2ᵏ − 1` items. Turn that round: to hold `n` items you need about `log₂ n` levels. A million
+items fit in 20.
+
+- **Push** starts at the bottom and swaps up at most once per level, with one comparison each: **O(log n)**.
+- **Pop** sinks from the top at most once per level, with two comparisons each (which child is smaller, and is it smaller
+  than me?). That's `2 log₂ n`, so **O(log n)**.
+- **Looking at the top** reads `a[0]`: **O(1)**.
+
+**In a whole problem,** multiply. Pushing and popping all `n` items is `n × log₂ n` = **O(n log n)**. If the heap never
+holds more than `k` items, it has only `log₂ k` levels, so `n` items cost **O(n log k)**. That's where the cost of "top k"
+problems comes from.
+
 ## Using heaps in your language
 
 Adding and removing the top cost O(log n); looking at the top is O(1).

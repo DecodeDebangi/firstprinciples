@@ -74,6 +74,8 @@ export const glossary = [
     def: "Constant: the same amount of work however big the input is, like reading a[5]." },
   { id: "o-log-n", term: "O(log n)", match: ["O(log n)"], read: "big-o-in-plain-words",
     def: "Logarithmic: every step halves what's left, so even a million items take only about 20 steps." },
+  { id: "logarithm", term: "Logarithm (log₂ n)", match: ["logarithm", "logarithms"], read: "big-o-in-plain-words",
+    def: "log₂ n is how many times you can halve n before you reach 1. Halving 8 goes 4, 2, 1, so log₂ 8 is 3." },
   { id: "o-n", term: "O(n)", match: ["O(n)"], read: "big-o-in-plain-words",
     def: "Linear: the work grows in step with the input. Twice the items, twice the work." },
   { id: "o-n-log-n", term: "O(n log n)", match: ["O(n log n)"], read: "big-o-in-plain-words",

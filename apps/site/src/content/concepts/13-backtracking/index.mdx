@@ -93,6 +93,36 @@ That's exponential, and unavoidable when the output itself is exponential. But i
 answers there are, or the **best** one, and the same sub-question keeps coming back, it's probably
 [dynamic programming](/concepts/memoisation-vs-tabulation/) instead.
 
+## How we get to O(n · 2ⁿ) and O(n · n!)
+
+Draw the tree of calls and count the nodes, one level at a time.
+
+**Subsets of 3 items.** Each call makes 2 more, one that takes the item and one that skips it:
+
+- Level 0: 1 call
+- Level 1: 2 calls
+- Level 2: 4 calls
+- Level 3: 8 calls, one for each finished subset
+
+That's `1 + 2 + 4 + 8 = 15` calls. For `n` items the last level has `2ⁿ` calls, and everything above it adds up to one less
+than that, so there are fewer than `2 · 2ⁿ` calls in total. Each finished subset is then copied into the answer, up to `n`
+items each. The copying is the biggest part: `2ⁿ` subsets × `n` = **O(n · 2ⁿ)**.
+
+**Permutations of 3 items.** There are 3 choices for the first place, then 2, then 1:
+
+- Level 0: 1 call
+- Level 1: 3 calls
+- Level 2: `3 · 2 = 6` calls
+- Level 3: `3 · 2 · 1 = 6` calls, one for each finished order
+
+The last level has `n · (n − 1) · … · 1 = n!` calls, and the levels above it add fewer than twice as many again. Copying
+each finished order takes `n` steps: `n!` orders × `n` = **O(n · n!)**.
+
+**Space: O(n)**, not counting the answer. Only one path of the tree is active at a time, and it's `n` calls deep.
+
+**Pruning** cuts whole branches, so real runs are often much faster. The worst case usually keeps the same formula,
+because some inputs let almost nothing be cut.
+
 ## Interview theory
 
 <QA q="Subsets vs combinations vs permutations: what changes in the code?">

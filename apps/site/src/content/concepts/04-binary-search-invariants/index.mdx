@@ -36,6 +36,39 @@ two below, on the same sorted list; press Run with a bigger list to see the gap 
 
 <Race client:visible />
 
+## How we get to O(log n)
+
+Count how many items could still be the answer after each look. Start with `n`:
+
+| After this many looks | Items left | With n = 1,024 |
+|---|---|---|
+| 0 | n | 1,024 |
+| 1 | n / 2 | 512 |
+| 2 | n / 4 = n / 2² | 256 |
+| 3 | n / 8 = n / 2³ | 128 |
+| … | … | … |
+| k | n / 2ᵏ | 1 when k = 10 |
+
+Each look halves what's left, so after `k` looks about `n / 2ᵏ` items remain. The search is nearly over when only one is
+left, so find the `k` that makes that happen:
+
+1. One item left means `n / 2ᵏ = 1`.
+2. Multiply both sides by `2ᵏ`: `n = 2ᵏ`.
+3. So `k` is the number of times you multiply 2 by itself to get `n`. That number has a name: **log₂ n**, the logarithm of
+   `n` in base 2.
+
+So there are about `log₂ n` looks, plus one to check the last item. Each look does a fixed amount of work: find the
+middle, compare, move one end. That makes the time `log₂ n + 1` looks × O(1) = **O(log n)**.
+
+**Why write log n and not log₂ n?** Changing the base only multiplies the answer by a fixed number (`log₂ n` is about 3.3
+times `log₁₀ n`), and Big-O drops fixed numbers.
+
+**What doubling the list costs:** one extra look. From 1,024 items to 2,048 goes from 11 looks to 12. Checking every item
+would cost 1,024 more.
+
+**Space: O(1).** Only `lo`, `hi` and `mid` are stored, however long the list is. Written with recursion, it's O(log n),
+because each of the `log₂ n` calls waits for the next one.
+
 The rest of this read is about writing it correctly, which is harder than the idea.
 
 ## Why it's easy to get wrong

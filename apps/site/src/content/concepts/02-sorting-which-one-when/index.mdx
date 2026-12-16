@@ -87,6 +87,34 @@ comparisons. Ideal for small ranges like exam scores 0–100; useless for arbitr
 
 <Viz client:visible approach="counting" />
 
+## How we get to O(n²) and O(n log n)
+
+**The simple sorts: O(n²).** Selection sort looks through all `n` values for the smallest, then the `n − 1` left, then
+`n − 2`, and so on. That's `(n − 1) + (n − 2) + … + 1 = n(n − 1) / 2` comparisons. Keep the fastest-growing part and drop
+the half: **O(n²)**. Bubble sort, and insertion sort on a reversed list, add up the same way.
+
+**Merge sort: O(n log n).** Count the levels, then the work on each level. With 8 values:
+
+| Level | Pieces | Work to merge |
+|---|---|---|
+| Pieces of 1 into 2s | 8 pieces | 8 values moved |
+| Pieces of 2 into 4s | 4 pieces | 8 values moved |
+| Pieces of 4 into 8 | 2 pieces | 8 values moved |
+
+- **How many levels?** The piece size doubles each time, 1 → 2 → 4 → 8, so it takes `log₂ n` levels to reach `n`. Here
+  that's 3.
+- **How much per level?** Every value is moved once, whatever size the pieces are: `n`.
+
+Multiply them: `n × log₂ n`, which is **O(n log n)**. For a million values that's about 20 million steps, against about
+500 billion for the simple sorts.
+
+**Quicksort: both.** When each pivot lands near the middle, the pieces halve, so there are about `log₂ n` levels of `n`
+work: O(n log n). When the pivot is always the smallest or largest value, each level removes just one value. That makes
+`n` levels, and `n + (n − 1) + … + 1` is O(n²).
+
+**Counting sort: O(n + k).** One pass over the `n` values to count them, then one pass over the `k` possible values to
+write them back. There are no comparisons, so there's no `log n`.
+
 ## Race them
 
 Pick any two sorts and race them on the same input. On the seven-item example, bubble sort can even beat merge sort:

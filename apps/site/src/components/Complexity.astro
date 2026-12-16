@@ -1,8 +1,8 @@
 ---
 /**
  * Time/space verdict for one approach. The badges and the "What it wastes" line (which motivates the next
- * approach) stay visible; the step-by-step working folds under "Why? Show the working", so a beginner sees the
- * answer first and opens the derivation when they want it.
+ * approach) stay visible, and the step-by-step working is open under "How we get this" (it can be folded away). The
+ * lesson's "How we get this" link scrolls to the box of the approach on screen.
  */
 interface Props {
   time: string;
@@ -19,8 +19,8 @@ const wastes = cut >= 0 ? html.slice(cut) : "";
     <div><span>Time</span><strong>{time}</strong></div>
     <div><span>Space</span><strong>{space}</strong></div>
   </div>
-  <details class="cx__work">
-    <summary>Why these? Show the working</summary>
+  <details class="cx__work" open>
+    <summary>How we get this</summary>
     <div class="cx__why" set:html={working} />
   </details>
   {wastes && <div class="cx__why cx__wastes" set:html={wastes} />}

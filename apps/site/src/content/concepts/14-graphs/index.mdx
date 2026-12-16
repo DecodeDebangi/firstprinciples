@@ -68,6 +68,33 @@ edge leads straight back the way you came, and cycles lead around in circles. He
 The fix is one line: a `seen` set, checked before visiting and updated when you first reach a node. That's what
 makes every graph search O(V + E): each node is processed once, and each edge is looked at once from each end.
 
+## How we get to O(V + E)
+
+`V` is the number of nodes and `E` the number of edges. Count the work for each separately.
+
+**Nodes.** The visited set lets each node in only once. So each joins the queue (or is called) once and leaves once:
+O(1) work for each of `V` nodes, **O(V)** in total.
+
+**Edges.** When a node is handled, the search loops over its neighbours. That's a loop inside a loop, but add up all the
+inner loops together: every undirected edge `a–b` is in two neighbour lists, once under `a` and once under `b`. So the
+lists hold `2E` entries in all, and each is read once: **O(E)**.
+
+Add them: `V + 2E`, and dropping the 2 gives **O(V + E)**.
+
+**Why not O(V × E)?** That would mean every node looks at every edge. Each node only looks at its own. With 5 nodes and
+6 edges, the inner loop runs 12 times in total, not 30.
+
+**Why keep both letters?** Either can be the bigger one. A graph with few links has more nodes than edges, and one where
+everything is linked has about `V²/2` edges.
+
+**On a grid** of `m` rows and `n` columns, each cell is a node with at most 4 neighbours. So `V = m · n`, and the neighbour
+checks are at most `4 · m · n`: **O(m · n)**.
+
+**With an adjacency matrix,** finding one node's neighbours means reading a whole row of `V` cells. For `V` nodes that's
+**O(V²)**, however few edges there are.
+
+**Space: O(V)** for the visited set and the queue or call stack.
+
 ## Which algorithm answers which question?
 
 | Question | Tool | Example |

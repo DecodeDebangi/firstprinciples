@@ -60,6 +60,24 @@ character the number 0, the next new one 1, and so on, reusing a character's num
 Two strings with the same pattern have repeats in exactly the same places, so one can be turned into the other by
 swapping characters consistently. That's [Isomorphic Strings](/dsa/isomorphic-strings/).
 
+## How we get to O(n)
+
+Take comparing the letter counts of two words of length `n`:
+
+- Counting each word reads every letter once: `n + n = 2n` steps.
+- Comparing the counts looks at 26 slots, however long the words are.
+
+The total is `2n + 26`. The 26 never grows and the 2 doesn't change the shape, so it's **O(n)**. The counts need 26
+slots for any length of text: **O(1)** space.
+
+**Sorting the letters instead** costs O(n log n), because you pay for a [sort](/concepts/sorting-which-one-when/). For
+[Group Anagrams](/dsa/group-anagrams/), with `w` words of up to `k` letters, you build `w` keys: **O(w · k log k)** with
+sorted keys, or **O(w · k)** with counted ones.
+
+**A hidden O(n²).** In many languages a string can't be changed, so `s ← s + ch` copies the whole string to add one
+letter. Building a string of `n` letters that way copies `1 + 2 + 3 + … + n = n(n + 1) / 2` letters: O(n²). For 1,000
+letters that's 500,500 copies. Collect the letters in a list and join them once at the end, and it's O(n) again.
+
 ## Interview theory
 
 <QA q="When is an array of 26 better than a hash map for counting?">

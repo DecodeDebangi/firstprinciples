@@ -36,7 +36,15 @@ Here it is on [Network Delay Time](/dsa/network-delay-time/), where each number 
 
 <Viz client:visible approach="dijkstra" />
 
-Each edge is tried once, when its node is finished, and may push one entry: **O(E log V)** with a binary heap.
+### How we get to O(E log V)
+
+- **How many heap operations?** Each edge is tried once, when its node is finished, and may push one entry. So there are
+  at most `E` pushes, and at most `E` pops to match.
+- **What does each cost?** A heap with up to `E` entries has about `log₂ E` levels, so each push or pop costs O(log E).
+- **Why log V, then?** A graph has at most about `V²` edges, and `log(V²) = 2 log V`. So `log E` is at most twice `log V`,
+  and Big-O drops the 2.
+
+Multiply: `2E` operations × O(log V) = **O(E log V)**.
 
 ## The slow but sturdy alternative: check every edge, again and again
 

@@ -52,8 +52,10 @@ Create `apps/site/src/content/dsa/<4-digit LC number>-<slug>/` with `steps.ts`, 
    - `## The problem`, **in our own words**. Never paste LeetCode's statement, examples or images. Use our own example.
    - `## The key question`: the one question every approach answers faster.
    - `## Approach N: …`, brute force first, then each improvement. Each gets a `<Complexity time space>` box that **derives** both bounds and ends with a paragraph starting
-     `**What it wastes:**` (which motivates the next one). The derivation folds under "Show the working"; the badges
-     and the "What it wastes" paragraph stay visible.
+     `**What it wastes:**` (which motivates the next one). The lesson's "How we get this" link opens this box, so the
+     derivation must stand alone: say **what is counted**, **how many times** it happens and why, then simplify. "One
+     pass: **O(n)**" isn't a derivation; "`i` visits each of the `n` values once and does one comparison, so `n` steps:
+     **O(n)**" is. Keep one box per approach, in the same order as `tabs`.
    - `## Comparing the approaches`: a summary table and `<GrowthChart client:visible series={growth} />`.
    - `## Common mistakes`, then `## Related problems`.
 
@@ -133,7 +135,8 @@ A read shows as a lesson in parts (`components/ReadLesson.astro`): each `##` sec
 island except the quiz) goes on the stage and its words in the card beside it; a section with no animation shows its
 words on the stage. So give every section one idea, and put its `<Viz>` inside that section. The topic's first read
 (lowest `order`) also gets a "When to reach for it" part, built from `data/topicGuides.ts`. A concept page explains the idea in our own words, uses animations where they help (a `steps.ts` + `Viz.tsx` like a
-problem, e.g. the six sorts), and ends with `<QA q="…">answer</QA>` interview questions and a
+problem, e.g. the six sorts). Each topic needs a `## How we get to O(…)` section that derives its main cost from a
+small count (binary search: `n / 2ᵏ = 1`, so `k = log₂ n`), placed before the interview questions or next to the idea. It ends with `<QA q="…">answer</QA>` interview questions and a
 `<Quiz client:visible questions={questions} />`, with the questions in a `quiz.ts` next to the page
 (`export const questions: QuizQuestion[] = [{ q, options, answer, why }]`). Each `why` must make sense on its own:
 the same questions feed the question bank on `/practice/`. Options are shown in a fixed shuffled order, so `answer`
