@@ -50,7 +50,8 @@ Walk the list with `prev` (the part already reversed) and `curr` (the node being
 pointing right to pointing left.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each node is visited once and its arrow changed once: **O(n)**.
+**Time.** `curr` moves forward one node per round, so the loop runs once for each of the `n` nodes. Each round
+turns one arrow round and moves two pointers, which is O(1) work. That's `n` × O(1) = **O(n)**.
 
 **Space.** Three pointers, whatever the length: **O(1)**.
 </Complexity>
@@ -62,7 +63,8 @@ Reverse everything after `head` first, then fix the one arrow between `head` and
 the two nodes point at each other, shown as a double arrow.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One call per node, O(1) work each: **O(n)**.
+**Time.** Each call handles one node and calls itself on the rest of the list, so there are `n` calls for `n`
+nodes. Besides that inner call, each one changes two pointers, which is O(1) work. That's `n` × O(1) = **O(n)**.
 
 **Space.** No call can finish until the one after it returns, so the call stack holds `n` frames at its
 deepest: **O(n)**. A very long list can even overflow the stack, which is why the loop is preferred.

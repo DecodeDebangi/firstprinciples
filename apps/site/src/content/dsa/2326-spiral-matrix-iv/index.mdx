@@ -44,7 +44,8 @@ Copy the values into an array, then fill the top row, right column, bottom row a
 bounds after each side.
 
 <Complexity time="O(m·n)" space="O(L)">
-**Time.** Every cell once: **O(m·n)**.
+**Time.** Each side that's filled is cut off by moving its border inwards, so no cell is filled twice. The grid has
+`m` rows of `n` cells, so creating it takes `m · n` steps and filling it at most `m · n` more: **O(m·n)**.
 
 **Space.** The copied list of L values, beyond the grid itself.
 </Complexity>
@@ -55,7 +56,9 @@ Keep a position and a direction. For each list node, write its value, then turn 
 step.
 
 <Complexity time="O(m·n)" space="O(1)">
-**Time.** Creating the grid is **O(m·n)**; the walk is O(L) ≤ O(m·n).
+**Time.** Creating the grid writes each of its `m · n` cells once. The walk then takes one step for each of the `L`
+values in the list, with at most one turn each. The values have to fit in the grid, so `L` is at most `m · n`.
+That's at most `2 · m · n` steps: **O(m·n)**.
 
 **Space.** Beyond the grid you must return: **O(1)**.
 </Complexity>

@@ -57,7 +57,9 @@ pointers by looking up where the original's pointers go: `copyOf[curr.next]` and
 `copyOf[none]` being `none`). It doesn't matter that a random points ahead: by pass 2, every copy exists.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes, each doing O(1) map work per node: **O(n)**.
+**Time.** The first pass makes one copy for each of the `n` nodes and stores it in the map. The second sets two
+pointers per node with a few map lookups, each O(1) on average. The passes run one after another, so that's `2n`
+rounds: **O(n)**.
 
 **Space.** The map holds one entry per node: **O(n)** on top of the copy.
 
@@ -76,7 +78,9 @@ Store the "original → copy" link in the list itself, by putting each copy righ
    real next node, so the original ends up exactly as it was.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Three passes over 2n nodes: **O(n)**.
+**Time.** Each of the three passes goes round its loop once per original node, so `n` rounds each. A round changes
+at most a few pointers, and a copy is found with one `next` step, with no searching. That's `3n` rounds of O(1)
+work: **O(n)**.
 
 **Space.** No map. Apart from the copy itself, only a few pointers: **O(1)**.
 </Complexity>

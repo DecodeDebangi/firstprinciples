@@ -35,7 +35,9 @@ Keep its most common letter and change everything else: `length − (count of th
 For each start, extend to the right, keeping letter counts and the biggest count, until the cost goes over `k`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Each start can scan to the end: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop extends the window until it needs too many changes. If it
+never does, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Each step is
+O(1), and dropping the half leaves **O(n²)**.
 
 **Space.** At most 26 letter counts: **O(1)**.
 

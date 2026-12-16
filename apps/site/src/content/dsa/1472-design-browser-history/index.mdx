@@ -41,7 +41,9 @@ Each page links to the previous and next. `visit` links a new node after `cur` (
 `back` and `forward` follow links one step at a time.
 
 <Complexity time="O(steps) per move" space="O(n)">
-**Time.** visit is **O(1)**; back and forward walk one node per step: **O(steps)**.
+**Time.** `visit` makes one node and changes a few pointers: **O(1)**. `back` and `forward` can only reach a page
+by going through the ones before it, so they take one round for each step asked for, or fewer if they reach the
+end: **O(steps)**.
 
 **Space.** One node per page: **O(n)**.
 </Complexity>
@@ -52,7 +54,9 @@ Store pages in an array. `visit` does `cur += 1`, writes the page there, and set
 `cur ← max(0, cur - steps)`, `forward` sets `cur ← min(last, cur + steps)`.
 
 <Complexity time="O(1) per call" space="O(n)">
-**Time.** Index arithmetic: **O(1)** per call (an array append is O(1) on average).
+**Time.** There are no loops. `back` and `forward` work out the new index with one sum and one `min` or `max`, then
+read that page directly, however many steps were asked for. `visit` writes one slot, or appends one, which is O(1)
+on average. So it's **O(1)** per call.
 
 **Space.** **O(n)** pages.
 </Complexity>

@@ -31,7 +31,9 @@ Copy a reference to every node into an array. Then two indexes, one at each end,
 moving inwards until they meet.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to fill the array, one to relink: **O(n)**.
+**Time.** Filling the array takes one step for each of the `n` nodes. Then `i` and `j` start at the two ends and
+move towards each other, so together they take at most `n` steps, each changing one link. That's about `2n` steps:
+**O(n)**.
 
 **Space.** The array: **O(n)**.
 
@@ -51,7 +53,9 @@ Three steps, each one a pattern from the linked list reads:
    [merging lists](/concepts/merging-and-splitting/).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each step walks at most the whole list once: **O(n)**.
+**Time.** The three parts run one after another. Finding the middle takes about `n / 2` rounds, reversing the
+second half takes about `n / 2`, and weaving the halves together takes about `n / 2`. That's about `1.5n` rounds of
+O(1) work: **O(n)**.
 
 **Space.** A handful of pointers: **O(1)**.
 

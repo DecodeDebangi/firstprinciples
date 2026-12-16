@@ -66,7 +66,9 @@ Store the last index of every character. When a repeat lands inside the window, 
 the earlier copy in a single step.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** One pass over `s`, each step O(1): exactly `n` steps, **O(n)**.
+**Time.** `right` visits each of the `n` characters once. `left` jumps straight to its new place, so there's no
+inner loop: each round is one map lookup, one map write and one comparison, all O(1) on average. That's `n` rounds
+× O(1) = **O(n)**.
 
 **Space.** The map holds one entry per distinct character: **O(k)**, where `k` is the alphabet size (128 for ASCII).
 </Complexity>

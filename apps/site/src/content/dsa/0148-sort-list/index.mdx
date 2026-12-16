@@ -34,7 +34,8 @@ Merge sort. Finding the middle takes slow and fast pointers, and merging two sor
 Copy the values into an array, sort it, and write the values back into the nodes in order.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort: **O(n log n)**.
+**Time.** Copying the `n` values out takes `n` steps and writing them back takes `n` more. Sorting them costs about
+`n log₂ n`. The total is `n log n + 2n`, and the sort is the bigger part: **O(n log n)**.
 
 **Space.** The array copy: **O(n)**.
 </Complexity>

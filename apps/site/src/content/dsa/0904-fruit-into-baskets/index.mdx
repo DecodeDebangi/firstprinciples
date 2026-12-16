@@ -38,7 +38,9 @@ hits zero keeps exactly those.
 From each start, walk right with a set of types and stop at the third.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Up to n trees from each of n starts: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop walks until it meets a third type. If there are only two
+types, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping the half
+leaves **O(n²)**.
 
 **Space.** At most three types in the set: **O(1)**.
 </Complexity>
@@ -50,7 +52,9 @@ decrease its count, deleting a type when it reaches zero. After each step, the w
 ending at `right`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each tree enters once and leaves at most once: **O(n)**.
+**Time.** Count how far each edge moves. `right` moves forward `n` times, adding one tree each time. `left` also
+only moves forward, so over the whole run it moves at most `n` times, removing one tree each time. Each move is
+O(1) map work, so that's at most `2n` moves: **O(n)**.
 
 **Space.** The count map never holds more than three types: **O(1)**.
 </Complexity>

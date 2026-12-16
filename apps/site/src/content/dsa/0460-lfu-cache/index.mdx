@@ -44,7 +44,9 @@ Store value, use count and last-use time for each key. Evicting scans every key 
 oldest time.
 
 <Complexity time="O(capacity) per put" space="O(capacity)">
-**Time.** get is O(1); a put that evicts scans every key: **O(capacity)**.
+**Time.** `get` is one map lookup and a few updates: O(1). A `put` into a full cache has to find the least used
+key, and nothing keeps the keys in that order, so it checks every one. That's `capacity` comparisons:
+**O(capacity)** for that `put`.
 
 **Space.** **O(capacity)**.
 </Complexity>
@@ -56,7 +58,9 @@ list `f` to the front of list `f + 1`, and if list `f` was the `minFreq` list an
 one. A new key goes into list 1 and sets `minFreq ← 1`. To evict, take the back of `lists[minFreq]`.
 
 <Complexity time="O(1) per call" space="O(capacity)">
-**Time.** Map lookups and a few pointer changes: **O(1)** per call.
+**Time.** There are no loops. Both maps find their entry in O(1) on average. Moving a node from one list to another
+changes a fixed number of pointers, and `minFreq` says straight away which list to evict from. The same handful of
+steps each time is **O(1)** per call.
 
 **Space.** One node per key plus at most one list per count in use: **O(capacity)**.
 </Complexity>

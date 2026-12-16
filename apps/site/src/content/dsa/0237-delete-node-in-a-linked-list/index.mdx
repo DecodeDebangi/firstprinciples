@@ -36,7 +36,8 @@ can reach.
 Copy each later value one node back, then drop the final node.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Every node after the given one: **O(n)**.
+**Time.** The loop moves one node forward per round and copies one value each time, until it reaches the end of the
+list. If the given node is near the front, that's almost all `n` nodes: **O(n)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -46,7 +47,8 @@ Copy each later value one node back, then drop the final node.
 `node.val ← node.next.val`, then `node.next ← node.next.next`.
 
 <Complexity time="O(1)" space="O(1)">
-**Time.** Two assignments: **O(1)**.
+**Time.** There's no loop. The function copies one value and changes one pointer, and the rest of the list isn't
+touched. That's the same two steps however long the list is: **O(1)**.
 
 **Space.** **O(1)**.
 </Complexity>

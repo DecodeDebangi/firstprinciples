@@ -50,7 +50,9 @@ nodes to its last node, then cut: remember the next node, set `next ← none`, a
 Once the nodes run out, `curr` is `none`, and the remaining parts are recorded as `none`.
 
 <Complexity time="O(n + k)" space="O(1)">
-**Time.** Two walks of the list plus one step per part: **O(n + k)**.
+**Time.** Counting walks the `n` nodes once. The second loop runs `k` times, once per part. Its inner loop walks
+along the part, but the parts don't overlap, so all those walks together cover at most `n` nodes. That's `2n + k`
+steps: **O(n + k)**.
 
 **Space.** A few pointers and counters: **O(1)** besides the answer.
 </Complexity>

@@ -37,7 +37,9 @@ Counting *at most* g is easy with a window, and two such counts subtract to *exa
 From each start, add numbers to the right and count each end where the sum equals `goal`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n starts, up to n ends: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop adds one value at a time until the end: `n` steps for the
+first start, `n − 1` for the next, and so on. That's `n(n + 1)/2` additions and comparisons. Dropping the half
+leaves **O(n²)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -48,7 +50,9 @@ Keep a running total and a map from each earlier total to how often it appeared 
 each position, runs ending here with sum `goal` match earlier totals of `sum - goal`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One lookup and one update per number: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. Each visit does one addition, one map lookup and one map
+update, all O(1) on average. One lookup counts every matching start at once, so there's no inner loop: `n` × O(1) =
+**O(n)**.
 
 **Space.** Up to n + 1 different totals: **O(n)**.
 </Complexity>
@@ -59,7 +63,9 @@ each position, runs ending here with sum `goal` match earlier totals of `sum - g
 to `right` works, so add `right - left + 1`. The answer is `atMost(goal) - atMost(goal - 1)`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two passes, each moving both edges forward at most n times: **O(n)**.
+**Time.** In one call of `atMost`, `right` moves forward `n` times, and `left` at most `n` times over the whole
+call, because neither goes back. That's at most `2n` moves of O(1) work. `atMost` is called twice, so `4n` at most:
+**O(n)**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>

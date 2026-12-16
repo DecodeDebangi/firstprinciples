@@ -37,7 +37,8 @@ Walk the list, counting positions, and copy each value into one of two lists: `o
 list a second time and overwrite the values in the new order.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to collect, one pass to write back: about 2n steps, **O(n)**.
+**Time.** The first loop visits each of the `n` nodes once and adds its value to one of two lists. The second
+writes all `n` values back, one per node. The loops run one after another, so that's `2n` steps: **O(n)**.
 
 **Space.** `odds` and `evens` together hold all n values: **O(n)**.
 

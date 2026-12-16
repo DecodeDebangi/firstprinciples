@@ -37,7 +37,8 @@ The number of nodes actually in it. Count the group before deciding, so a short 
 Copy the values, walk the group boundaries, reverse even-length blocks, and write back.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** **O(n)**.
+**Time.** Reading the `n` values takes `n` steps. The groups don't overlap, so all the reversals together move each
+value at most once. Writing the values back takes `n` more. That's at most `3n` steps: **O(n)**.
 
 **Space.** The array: **O(n)**.
 </Complexity>
@@ -49,7 +50,9 @@ those links, connect `prev` to the group's new first node and its new last node 
 new last node. If odd, just walk `prev` forward. Then `size += 1`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each node is counted once and relinked at most once: **O(n)**.
+**Time.** Look at one group. Counting its nodes takes one step each, and then they're either reversed or walked
+past, one more step each. The groups don't overlap, so over the whole list that's at most 2 steps for each of `n`
+nodes: **O(n)**.
 
 **Space.** A few pointers: **O(1)**.
 </Complexity>

@@ -35,7 +35,8 @@ Turn the second half around. Then the twins line up: walking both halves from th
 Copy the values, then add `vals[i] + vals[n - 1 - i]` for the first half.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** A copy and half a pass: **O(n)**.
+**Time.** Copying the values takes one step for each of the `n` nodes. The loop then adds up `n / 2` pairs, each
+found directly by index. They run one after another, so that's about `1.5n` steps: **O(n)**.
 
 **Space.** The array: **O(n)**.
 </Complexity>
@@ -46,7 +47,8 @@ Find the middle with slow and fast pointers, reverse the list from there, then w
 half side by side, summing each pair.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Three walks over at most n nodes: **O(n)**.
+**Time.** The three loops run one after another. Finding the middle takes `n / 2` rounds, reversing the second half
+takes `n / 2`, and comparing the pairs takes `n / 2`. That's `1.5n` rounds of O(1) work: **O(n)**.
 
 **Space.** A few pointers: **O(1)**. (It changes the list; reverse back if the caller needs it intact.)
 </Complexity>

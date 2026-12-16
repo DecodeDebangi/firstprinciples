@@ -32,7 +32,9 @@ Copy a reference to every node into an array. In an array, swapping positions is
 each node's `next` to the node after it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to copy, one to swap, one to relink: **O(n)**.
+**Time.** Copying the `n` nodes into an array takes `n` steps. Swapping neighbours takes at most `n / 2` swaps, and
+setting the `next` links takes `n` more steps. The loops run one after another, so that's about `2.5n` steps:
+**O(n)**.
 
 **Space.** The array of n node references: **O(n)**.
 
@@ -52,7 +54,8 @@ Keep `prev` on the node just before the next pair `a, b`, and change three links
 Then `a` is the last node of the swapped pair, so it becomes `prev` for the next one.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each pair takes three link changes: **O(n)**.
+**Time.** Each round handles one pair: it changes three links and moves `prev` two nodes forward. There are at most
+`n / 2` pairs, so that's at most about `1.5n` link changes of O(1) work: **O(n)**.
 
 **Space.** A few pointers and the dummy: **O(1)**.
 

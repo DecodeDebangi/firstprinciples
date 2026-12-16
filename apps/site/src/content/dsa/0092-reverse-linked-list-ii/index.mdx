@@ -31,7 +31,8 @@ Read the values at positions `left` to `right` into a separate list, then walk t
 values back from last to first.
 
 <Complexity time="O(n)" space="O(right − left)">
-**Time.** One walk to copy, one to write back: **O(n)**.
+**Time.** Walking to position `right` and copying the values takes at most `n` steps. Writing them back starts with
+a walk to position `left`, then covers the same stretch: at most `n` more. That's at most `2n` steps: **O(n)**.
 
 **Space.** A copy of the stretch: **O(right − left)**, which is O(n) at worst.
 

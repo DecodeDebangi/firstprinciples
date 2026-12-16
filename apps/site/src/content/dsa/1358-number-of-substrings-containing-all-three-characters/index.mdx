@@ -36,7 +36,8 @@ every earlier start works too.
 From each start, extend right, tracking the letters seen, and count each end once all three are present.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n starts, up to n ends each: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop walks to the end: `n` steps for the first start, `n − 1` for
+the next, and so on. That's `n(n + 1)/2` steps, each with one O(1) set insert. Dropping the half leaves **O(n²)**.
 
 **Space.** A set of at most 3 letters: **O(1)**.
 </Complexity>
@@ -48,7 +49,9 @@ Move `right` along the string, counting letters in the window `left..right`. Whi
 `left - 1` would put it back, so add `left` to the total.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** `left` and `right` each move at most n times: **O(n)**.
+**Time.** Count how far each edge moves. `right` moves forward `n` times. `left` also only moves forward, so it
+moves at most `n` times over the whole run. Each move updates one count and checks three, which is O(1). That's at
+most `2n` moves: **O(n)**.
 
 **Space.** Three counters: **O(1)**.
 </Complexity>

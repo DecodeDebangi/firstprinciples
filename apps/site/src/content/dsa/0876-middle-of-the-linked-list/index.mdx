@@ -35,7 +35,8 @@ Send two pointers at different speeds. When the fast one has done the whole list
 Walk once to count `n`, then walk `floor(n / 2)` steps from the head.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** n steps to count plus n/2 to walk: **O(n)**, about 1.5n steps.
+**Time.** The first walk visits all `n` nodes to count them. The second stops at the middle, after `n / 2` steps.
+They run one after another, so that's `n + n/2 = 1.5n` steps, and dropping the 1.5 gives **O(n)**.
 
 **Space.** A counter and a pointer: **O(1)**.
 </Complexity>
@@ -46,7 +47,8 @@ Both start at the head. Each round, `slow` moves one node and `fast` moves two. 
 last node; `slow` is the middle.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** fast crosses the list once: **O(n)**, about n steps.
+**Time.** `fast` moves 2 nodes per round, so it reaches the end of `n` nodes after about `n / 2` rounds. Each round
+makes three `next` steps in all, so that's about `1.5n` steps. Dropping the 1.5 gives **O(n)**.
 
 **Space.** Two pointers: **O(1)**.
 </Complexity>

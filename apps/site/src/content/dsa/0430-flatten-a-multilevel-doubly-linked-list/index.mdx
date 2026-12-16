@@ -40,7 +40,9 @@ Walk depth first: visit a node, then visit its whole child list (recursively), t
 Record the nodes in that order. Then relink them in a single chain, `next` and `prev`, and clear every `child`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each node is visited once and relinked once: **O(n)**.
+**Time.** `visit` adds each of the `n` nodes to the list exactly once, because every node sits in one place on one
+level. Setting the links takes `n − 1` steps, and clearing the children takes `n`. That's about `3n` steps:
+**O(n)**.
 
 **Space.** `order` holds all n nodes, and the recursion goes one call deeper per level: **O(n)** extra.
 

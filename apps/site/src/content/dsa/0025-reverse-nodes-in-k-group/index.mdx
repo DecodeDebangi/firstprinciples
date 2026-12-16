@@ -36,7 +36,8 @@ connect `groupPrev` to the group's new first node and the group's new last node 
 Copy the values, reverse each full block of `k`, and write them back. Simple, but it moves values, not nodes.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One copy, block reversals and one write: **O(n)**.
+**Time.** Reading the `n` values takes `n` steps. The blocks don't overlap, so all the reversals together move each
+value at most once, whatever `k` is. Writing the values back takes `n` more. That's at most `3n` steps: **O(n)**.
 
 **Space.** The array: **O(n)**. It also breaks the "move the nodes" rule.
 </Complexity>
@@ -48,7 +49,9 @@ Save `groupNext ← kth.next`, reverse the links from `groupPrev.next` to `kth`,
 first node's `next ← groupNext`, and move `groupPrev` to that old first node.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each node is counted once and relinked once: **O(n)**.
+**Time.** Look at one group of `k` nodes. Finding its last node takes `k` steps and reversing it takes `k` more, so
+`2k` for the group. There are at most `n / k` full groups, which makes `n/k × 2k = 2n` steps. The short group at
+the end adds fewer than `k`: **O(n)**, whatever `k` is.
 
 **Space.** A few pointers: **O(1)**. (A recursive version is shorter but uses O(n / k) stack.)
 </Complexity>

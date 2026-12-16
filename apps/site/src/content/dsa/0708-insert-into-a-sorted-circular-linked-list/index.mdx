@@ -68,7 +68,8 @@ where `x` belongs. There are exactly three ways that can happen:
 Then link the node in: `prev.next ← node` and `node.next ← curr`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each of the n pairs is checked at most once: **O(n)**.
+**Time.** Each round moves `prev` and `curr` one node forward and makes a few comparisons. The loop stops when
+`prev` is back at the head, so it runs at most once per node. That's at most `n` rounds of O(1) work: **O(n)**.
 
 **Space.** Two pointers and the new node: **O(1)**.
 </Complexity>

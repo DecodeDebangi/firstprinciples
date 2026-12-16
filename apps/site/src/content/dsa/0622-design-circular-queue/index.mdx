@@ -41,7 +41,8 @@ the back around to them.
 A plain array with the front at index 0. `deQueue` removes index 0 and shifts every item left.
 
 <Complexity time="O(k) per dequeue" space="O(k)">
-**Time.** Shifting: **O(k)** per dequeue; everything else O(1).
+**Time.** Removing the front item leaves a gap, so every other item shifts one place left. With `k` items in the
+queue that's `k − 1` moves: **O(k)** per dequeue. The other operations touch one end only, so they're O(1).
 
 **Space.** **O(k)**.
 </Complexity>
@@ -52,7 +53,8 @@ Keep an array of `k` slots, `head` (the front's slot) and `count`. The back is `
 item goes in `(head + count) mod k`. `deQueue` does `head ← (head + 1) mod k` and `count -= 1`.
 
 <Complexity time="O(1) per call" space="O(k)">
-**Time.** Arithmetic only: **O(1)** per call.
+**Time.** There are no loops. Each call works out one index with an addition and a remainder, then reads or writes
+at most one slot. Nothing is ever shifted, so the size of the queue doesn't matter: **O(1)** per call.
 
 **Space.** **O(k)**.
 </Complexity>

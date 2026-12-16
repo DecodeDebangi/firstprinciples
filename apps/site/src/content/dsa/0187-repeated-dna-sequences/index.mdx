@@ -35,7 +35,9 @@ A set answers that in one lookup, so each window only needs to be looked up once
 Compare each 10-letter window with every later one.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** About n²/2 pairs, each a 10-letter compare: **O(n²)**.
+**Time.** There are about `n` starting points, and each piece is compared with every piece after it: about `n²/2`
+pairs. Comparing two pieces reads at most 10 letters, which is a fixed number. That's at most `10 · n²/2 = 5n²`
+steps, and dropping the 5 gives **O(n²)**.
 
 **Space.** The answer set: **O(n)**.
 </Complexity>
@@ -46,7 +48,9 @@ Slide the window one letter at a time. If the window is already in `seen`, add i
 `seen`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** n - 9 windows, each a constant 10-letter copy and lookup: **O(n)**.
+**Time.** There are `n − 9` starting points. For each, the code copies 10 letters, looks the piece up in a set and
+adds it. A piece is always 10 letters long, so that's a fixed amount of work however long `s` is. So it's about `n`
+× O(1) = **O(n)**.
 
 **Space.** Up to n - 9 windows in the set: **O(n)**. Packing each window into a number (2 bits per letter) makes
 the keys small, but the bound is the same.

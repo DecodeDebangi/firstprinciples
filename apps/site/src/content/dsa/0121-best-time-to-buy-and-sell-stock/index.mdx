@@ -34,7 +34,9 @@ past prices, you only need to remember their minimum.
 Pair every buy day with every later sell day and keep the best profit.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** `n(n − 1)/2` pairs: **O(n²)**.
+**Time.** Each day is paired with every later day. The first has `n − 1` days after it, the next `n − 2`, and so
+on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each with O(1) work. Dropping the half and the smaller part
+leaves **O(n²)**.
 
 **Space.** Just `best`: **O(1)**.
 
@@ -48,7 +50,8 @@ cheapest (a better buy day) or is a candidate sell day: profit `price − cheape
 from the current buy day to today; it restarts whenever a cheaper day appears.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One look at each day, each O(1): **O(n)**.
+**Time.** The loop visits each of the `n` days once. Each visit does one or two comparisons and at most one
+subtraction, because `cheapest` already remembers every earlier day. That's `n` × O(1) = **O(n)**.
 
 **Space.** Two numbers, `cheapest` and `best`: **O(1)**.
 </Complexity>

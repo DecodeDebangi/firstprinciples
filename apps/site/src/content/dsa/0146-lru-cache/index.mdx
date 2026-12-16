@@ -43,7 +43,9 @@ Keep `[key, value]` pairs in a list, most recent first. Each call searches for t
 front; an overfull list drops its last item.
 
 <Complexity time="O(capacity) per call" space="O(capacity)">
-**Time.** Searching and shifting the list: **O(capacity)** per call.
+**Time.** Finding a key means checking the items one by one, up to `capacity` of them. Moving an item to the front
+also shifts the items before it, up to `capacity` more. That's at most about `2 × capacity` steps: **O(capacity)**
+per call.
 
 **Space.** **O(capacity)**.
 </Complexity>
@@ -55,7 +57,9 @@ in the map, unlinks it and adds it after `head`. `put` updates and moves an exis
 adds it after `head`, and, if over capacity, unlinks `tail.prev` and removes its key from the map.
 
 <Complexity time="O(1) per call" space="O(capacity)">
-**Time.** A map lookup and a constant number of pointer changes: **O(1)** per call.
+**Time.** There are no loops. The map finds a key's node in O(1) on average. Unlinking a node changes two pointers,
+and adding it to the front changes four, however many items the cache holds. A fixed number of steps is **O(1)**
+per call.
 
 **Space.** A node and a map entry per key: **O(capacity)**.
 </Complexity>

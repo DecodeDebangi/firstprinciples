@@ -49,7 +49,9 @@ Count the first window once. For each next window, subtract the letter leaving o
 the right, then compare the 26 counts.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two updates and a 26-count comparison per step: O(26 · n) = **O(n)**.
+**Time.** With `n` as the length of `s2`, the window has at most `n` positions. At each one, the code compares 26
+counts and updates two. Those numbers are fixed, however long the strings are, so it's at most about `28n` steps:
+**O(n)**.
 
 **Space.** Two sets of 26 counts: **O(1)**.
 </Complexity>

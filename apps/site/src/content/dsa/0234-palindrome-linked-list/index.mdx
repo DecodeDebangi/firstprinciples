@@ -51,7 +51,8 @@ Copy the values into an array, which *can* be read from both ends. Then `i` star
 and they step towards each other, comparing as they go.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to copy, then at most n / 2 comparisons: **O(n)**.
+**Time.** Copying the values takes one step for each of the `n` nodes. Then `i` and `j` move towards each other
+from the two ends and meet after at most `n / 2` comparisons. That's about `1.5n` steps: **O(n)**.
 
 **Space.** The array holds all n values: **O(n)**.
 

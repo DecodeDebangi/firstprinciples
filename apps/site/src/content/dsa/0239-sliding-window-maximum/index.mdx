@@ -45,7 +45,9 @@ Push (value, position) into a max-heap. Before reading the top, pop it while its
 Keep positions in a deque whose values decrease from front to back. A new value first removes every value at the back that's no bigger, then joins. If the front has left the window, remove it. The front is the maximum.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** Each position enters and leaves the deque once: **O(n)**.
+**Time.** Don't count the rounds of the `while` for each position; count what happens to each position. It's added
+to the deque once and removed at most once, from the back or the front. So over the whole run there are `n`
+additions and at most `n` removals: `2n` steps, or **O(n)**, whatever `k` is.
 
 **Space.** At most k positions: **O(k)**.
 </Complexity>

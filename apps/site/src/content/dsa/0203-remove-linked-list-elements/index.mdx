@@ -35,7 +35,8 @@ Walk the list and copy each value you keep into a brand-new list. Removed values
 pointer remembers the new list's last node so the next copy can be attached after it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass over the n nodes, O(1) work per node: **O(n)**.
+**Time.** The loop moves `curr` forward one node per round, so it runs once for each of the `n` nodes. Each round
+makes one comparison and at most one new node. That's `n` × O(1) = **O(n)**.
 
 **Space.** Up to n new nodes, one per value kept: **O(n)**.
 
@@ -53,7 +54,9 @@ After unlinking, `curr` stays where it is: the node that slid into `curr.next` h
 be another `val`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** The two loops together visit each node once: **O(n)**.
+**Time.** The first loop moves the head past the matching nodes at the front. The second starts where the first
+stopped, and each round either unlinks a node or moves past it. So no node is handled by both, and together they
+run at most `n` rounds of O(1) work: **O(n)**.
 
 **Space.** Just `curr`: **O(1)**.
 
@@ -68,7 +71,8 @@ so the second loop of approach 2 handles everything and the first loop disappear
 wherever the real list starts now. The read [The dummy head](/concepts/dummy-head/) covers this trick in detail.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One loop, each node checked once: **O(n)**.
+**Time.** Each round looks at the next node and either unlinks it or moves past it, so every one of the `n` nodes
+is checked exactly once. A check is one comparison and one pointer change, which is O(1): **O(n)**.
 
 **Space.** `curr` and one dummy node: **O(1)**.
 </Complexity>

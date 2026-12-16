@@ -36,7 +36,8 @@ values in the map.
 For each start, build a set and a sum of the k numbers.
 
 <Complexity time="O(n·k)" space="O(k)">
-**Time.** k steps for each of the n - k + 1 windows: **O(n·k)**.
+**Time.** There are `n − k + 1` windows. Each is built from scratch, with one set insert and one addition for each
+of its `k` numbers. That's at most `n × k` steps of O(1) work: **O(n·k)**.
 
 **Space.** The set: **O(k)**.
 </Complexity>
@@ -48,7 +49,9 @@ number leaving on the left and lower its count, removing it at zero. When the wi
 keys, compare the sum with the best.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** Constant work as each number enters and leaves: **O(n)**.
+**Time.** Each of the `n` numbers enters the window once and leaves it at most once. Entering or leaving changes
+one count and the sum, which is O(1) on average. That's at most `2n` changes plus one check per round: **O(n)**,
+whatever `k` is.
 
 **Space.** The map holds at most k + 1 values: **O(k)**.
 </Complexity>

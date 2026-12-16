@@ -35,7 +35,9 @@ from [Window budgets](/concepts/window-budgets/).
 For each start, extend to the right, counting zeros, until one more zero would go over `k`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Each start can scan to the end: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop extends the window until it holds too many zeros. If it never
+does, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping the half
+leaves **O(n²)**.
 
 **Space.** **O(1)**.
 
@@ -48,7 +50,9 @@ Move `right` along, counting zeros in the window. When the count goes over `k`, 
 After each step the window is within budget, so compare its length with the best.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** `left` and `right` each move forward at most `n` times: **O(n)**.
+**Time.** Count how far each edge moves. `right` moves forward `n` times. `left` also only moves forward, so it
+moves at most `n` times over the whole run, not `n` times for each `right`. That's at most `2n` moves of O(1) work:
+**O(n)**.
 
 **Space.** A few numbers: **O(1)**.
 </Complexity>

@@ -34,7 +34,9 @@ Right after it. Sorting puts every copy of a value in one run, so checking `curr
 Walk the list with a set, keep each first occurrence, then build a new list from them.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One walk and one build: **O(n)**.
+**Time.** The walk visits each of the `n` nodes once, with one set lookup and at most one insert, both O(1) on
+average. Building the new list makes at most `n` nodes. The two loops run one after another, so that's at most `2n`
+rounds: **O(n)**.
 
 **Space.** The set and the new nodes: **O(n)**. It also ignores that the list is sorted.
 </Complexity>
@@ -44,7 +46,8 @@ Walk the list with a set, keep each first occurrence, then build a new list from
 While `curr.next` has the same value as `curr`, set `curr.next ← curr.next.next`. When they differ, move `curr` on.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each step either unlinks a node or moves past one: **O(n)**.
+**Time.** Each round makes one comparison and then either unlinks the next node or moves past it. Either way one
+more node is finished and never looked at again as "next", so there are at most `n − 1` rounds: **O(n)**.
 
 **Space.** One pointer: **O(1)**.
 </Complexity>

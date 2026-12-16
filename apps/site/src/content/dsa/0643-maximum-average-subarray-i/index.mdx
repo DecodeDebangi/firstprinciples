@@ -34,7 +34,9 @@ See [Sliding window](/concepts/sliding-window/): only one value enters and one l
 For each starting position, add up the next `k` values.
 
 <Complexity time="O(n · k)" space="O(1)">
-**Time.** `n − k + 1` windows, `k` additions each: **O(n · k)**.
+**Time.** There are `n − k + 1` windows, and each is added up from scratch with `k` additions. That's `(n − k + 1)
+× k` additions, which is at most `n × k`: **O(n · k)**. It's worst when `k` is about half of `n`, where it's about
+`n²/4`.
 
 **Space.** **O(1)**.
 
@@ -47,7 +49,9 @@ Add up the first window. Then for each next position, add the value entering on 
 on the left, and keep the best total.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One addition and one subtraction per step: **O(n)**, whatever `k` is.
+**Time.** The first window takes `k` additions. Each of the other `n − k` windows takes one addition, one
+subtraction and one comparison, because the rest of the sum is reused. That's about `k + 3(n − k)` steps, never
+more than `3n`: **O(n)**, whatever `k` is.
 
 **Space.** **O(1)**.
 </Complexity>

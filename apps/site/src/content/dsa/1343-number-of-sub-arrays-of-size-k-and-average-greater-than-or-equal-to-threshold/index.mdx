@@ -36,7 +36,8 @@ By one number in and one number out. There's no need to add the other k - 1 agai
 For each start, add the k numbers and compare with `k × threshold`.
 
 <Complexity time="O(n·k)" space="O(1)">
-**Time.** k additions for each of n - k + 1 windows: **O(n·k)**.
+**Time.** There are `n − k + 1` windows, and each is added up from scratch with `k` additions. That's `(n − k + 1)
+× k` additions, which is at most `n × k`: **O(n·k)**.
 
 **Space.** A sum and a count: **O(1)**.
 </Complexity>
@@ -47,7 +48,9 @@ Add up the first window once. Then for each new right end, add `arr[right]` and 
 `sum ≥ k × threshold`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two operations per move: **O(n)**.
+**Time.** The first window takes `k` additions. Each of the other `n − k` windows takes one addition, one
+subtraction and one comparison, because the rest of the sum is reused. That's never more than about `3n` steps:
+**O(n)**, whatever `k` is.
 
 **Space.** **O(1)**.
 </Complexity>

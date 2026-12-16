@@ -69,7 +69,9 @@ check those two. Each bucket holds at most one value from the window, because a 
 Store buckets in a hash map and clear the bucket of the value leaving the window.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** Three map lookups, an insert and a removal per value: **O(n)**.
+**Time.** The loop visits each of the `n` values once. Each visit checks three buckets, adds one value and removes
+at most one. That's at most five map operations, each O(1) on average, whatever `k` and `t` are. So the total is at
+most `5n`: **O(n)**.
 
 **Space.** At most `k` buckets: **O(k)**.
 </Complexity>

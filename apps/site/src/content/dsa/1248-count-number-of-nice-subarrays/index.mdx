@@ -37,7 +37,8 @@ tools.
 From each start, grow the run and count each end where the odd count is exactly `k`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n starts, up to n ends: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop walks to the end: `n` steps for the first start, `n − 1` for
+the next, and so on. That's `n(n + 1)/2` steps, each with O(1) work. Dropping the half leaves **O(n²)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -48,7 +49,9 @@ Track how many odd numbers you've seen so far, and how many earlier points had e
 very start). A run ending here is nice when it starts after a point with `odds - k` odd numbers.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One lookup per number: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. Each visit does one odd check, one map lookup and one map
+update, all O(1) on average. One lookup counts every matching start at once, so there's no inner loop: `n` × O(1) =
+**O(n)**.
 
 **Space.** Up to n + 1 counts in the map: **O(n)**.
 </Complexity>
@@ -59,7 +62,9 @@ very start). A run ending here is nice when it starts after a point with `odds -
 per end. The answer is `atMost(k) - atMost(k - 1)`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two passes, both edges moving forward: **O(n)**.
+**Time.** In one call of `atMost`, `right` moves forward `n` times, and `left` at most `n` times over the whole
+call, because neither goes back. That's at most `2n` moves of O(1) work. `atMost` is called twice, so `4n` at most:
+**O(n)**.
 
 **Space.** A few counters: **O(1)**.
 </Complexity>

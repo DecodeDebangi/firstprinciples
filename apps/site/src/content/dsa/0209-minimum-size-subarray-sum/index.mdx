@@ -34,7 +34,9 @@ For each starting position, add values to the right until the total reaches the 
 starting there; keep the best.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Each of the `n` starts can add up to `n` values: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop adds values until the total reaches the target. If the target
+is never reached, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping
+the half leaves **O(n²)**.
 
 **Space.** **O(1)**.
 
@@ -48,7 +50,9 @@ Add values on the right. Whenever the total is at least the target, record the w
 value and move the left end on, and repeat while the total still reaches the target.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each value is added once and subtracted at most once: **O(n)**.
+**Time.** Count how far each edge moves, not the rounds of the loops. `right` moves forward `n` times and adds one
+value each time. `left` also only moves forward, subtracting one value each time, so it moves at most `n` times
+over the whole run. That's at most `2n` steps: **O(n)**.
 
 **Space.** **O(1)**.
 </Complexity>

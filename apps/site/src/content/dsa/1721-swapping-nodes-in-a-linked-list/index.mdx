@@ -36,7 +36,8 @@ nodes before it.
 Count `n`. The k-th from the end is the `(n - k + 1)`-th from the start; walk to both and swap their values.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One walk to count, then up to two more: **O(n)**.
+**Time.** Counting the list takes `n` steps. Finding the first node takes `k − 1` steps and finding the second
+takes `n − k`, so together they take `n − 1`. The total is about `2n` steps: **O(n)**.
 
 **Space.** **O(1)**.
 </Complexity>
@@ -47,7 +48,8 @@ Move `fast` to the k-th node and remember it as `first`. Start `second` at the h
 the last node. Swap `first.val` and `second.val`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** fast walks the list once: **O(n)**.
+**Time.** `fast` takes `k − 1` steps in the first loop and the remaining `n − k` in the second, so it crosses the
+list exactly once. `second` takes `n − k` steps in that same loop. That's fewer than `2n` steps: **O(n)**.
 
 **Space.** Three pointers: **O(1)**.
 </Complexity>

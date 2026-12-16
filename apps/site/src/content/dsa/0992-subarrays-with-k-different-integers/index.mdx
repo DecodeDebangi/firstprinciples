@@ -36,7 +36,9 @@ end is easy (every start from `left` to `right`), and two at-most counts subtrac
 From each start, extend with a set of values. Count ends with exactly `k`, and stop once there are more.
 
 <Complexity time="O(n²)" space="O(k)">
-**Time.** Up to n ends from each of n starts: **O(n²)**.
+**Time.** For each of the `n` starts, the inner loop extends the subarray until it has more than `k` different
+numbers. If that never happens, it runs to the end: `n` steps, then `n − 1`, and so on, or `n(n + 1)/2` in all.
+Each step is O(1) on average, so it's **O(n²)**.
 
 **Space.** The set holds at most k + 1 values: **O(k)**.
 </Complexity>
@@ -48,7 +50,9 @@ From each start, extend with a set of values. Count ends with exactly `k`, and s
 `right - left + 1`. Return `atMost(k) - atMost(k - 1)`.
 
 <Complexity time="O(n)" space="O(k)">
-**Time.** Two passes; each edge moves forward at most n times: **O(n)**.
+**Time.** In one call of `atMost`, `right` moves forward `n` times, and `left` at most `n` times over the whole
+call, because neither goes back. Each move is O(1) map work, so that's at most `2n` moves. `atMost` is called
+twice, so `4n` at most: **O(n)**.
 
 **Space.** The count map holds at most k + 1 values: **O(k)**.
 </Complexity>
