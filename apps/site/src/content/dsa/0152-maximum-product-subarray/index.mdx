@@ -36,7 +36,9 @@ multiplied by a negative. So carry the smallest too.
 For each start, multiply rightwards and keep the largest product seen.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n + 1) / 2 subarrays, each extended in O(1): **O(n²)**.
+**Time.** Starting at the first number, the inner loop runs `n` times, then `n − 1` times from the second, and so
+on: `n(n + 1)/2` rounds. Each adds one number to the running product and compares once, which is O(1). Dropping the
+half and the smaller part leaves **O(n²)**.
 
 **Space.** **O(1)**.
 
@@ -50,7 +52,8 @@ Keep `hi` and `lo`, the largest and smallest products of a subarray ending at th
 `lo = min(x, lo × x)`. If `x` is negative, swap `hi` and `lo` first, since multiplying by it reverses their order.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The loop visits each of the `n − 1` numbers after the first once. Each visit does two multiplications, at
+most one swap and a few comparisons, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** Three numbers: **O(1)**.
 

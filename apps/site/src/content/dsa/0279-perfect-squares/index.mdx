@@ -51,7 +51,8 @@ every k² gives the answer: it's [Coin Change](/dsa/coin-change/) with the squar
 of `dp[a − k²] + 1` over every square k² ≤ a.
 
 <Complexity time="O(n√n)" space="O(n)">
-**Time.** Amount `a` tries about √a squares, and there are n amounts: **O(n√n)**.
+**Time.** For amount `a`, the inner loop tries 1, 4, 9 and so on up to `a`. There are about `√a` squares that
+small, and `√a` is never more than `√n`. That's `n` amounts × at most `√n` squares, each O(1): **O(n√n)**.
 
 **Space.** The table: **O(n)**.
 

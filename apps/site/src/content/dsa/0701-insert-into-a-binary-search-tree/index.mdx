@@ -35,7 +35,8 @@ Compare with the root and insert into the left or right subtree. When the subtre
 call hands its subtree back so its parent can link the new node in.
 
 <Complexity time="O(h)" space="O(h)">
-**Time.** One comparison per level: **O(h)**.
+**Time.** Each call makes one comparison and then one inner call, on the left or the right, one level further down.
+It stops at the first empty spot. So there are at most `h + 1` calls for a tree with `h` levels: **O(h)**.
 
 **Space.** One waiting call per level: **O(h)**.
 
@@ -49,7 +50,8 @@ Walk down with two pointers: `node`, and `parent`, the last real node. When `nod
 node to `parent` on the correct side.
 
 <Complexity time="O(h)" space="O(1)">
-**Time.** The same single path: **O(h)**.
+**Time.** Each round makes one comparison and moves down one level, and the loop ends at the first empty spot. So
+there are at most `h` rounds for a tree with `h` levels. Attaching the new node takes one more step: **O(h)**.
 
 **Space.** Two pointers: **O(1)**.
 </Complexity>

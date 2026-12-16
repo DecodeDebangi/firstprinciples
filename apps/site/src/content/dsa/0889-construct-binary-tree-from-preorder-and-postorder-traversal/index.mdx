@@ -46,7 +46,9 @@ n + (n − 1) + … + 1, **O(n²)**.
 Record every value's position once, in a map. Then each root's split point is a single lookup.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Building the map is O(n), and each of the `n` nodes costs O(1): **O(n)**.
+**Time.** Filling the map takes one step for each of the `n` values. Then `build` makes one node per value, and the
+map finds where the left part ends in O(1) on average, with no searching. That's a fixed amount of work for each of
+`n` values: **O(n)**.
 
 **Space.** The map, the tree and the recursion (as deep as the tree): **O(n)**.
 </Complexity>

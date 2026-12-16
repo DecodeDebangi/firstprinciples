@@ -49,7 +49,8 @@ Same idea, but pass the range `lo..hi` instead of a copy. The middle is `floor((
 `lo..mid − 1` and `mid + 1..hi`. It's **divide and conquer**: split, solve each half, combine.
 
 <Complexity time="O(n)" space="O(log n)">
-**Time.** Each value becomes a node once: **O(n)**.
+**Time.** Every call with a non-empty range makes exactly one node, so there are `n` of those, plus `n + 1` calls
+on empty ranges. Each call works out one middle and copies nothing, which is O(1). That's `2n + 1` calls: **O(n)**.
 
 **Space.** The recursion is as deep as the tree, which is balanced: **O(log n)** (plus the tree itself, which is the
 answer).

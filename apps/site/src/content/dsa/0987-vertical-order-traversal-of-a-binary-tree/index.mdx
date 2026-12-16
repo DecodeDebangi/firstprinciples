@@ -45,7 +45,9 @@ Find the leftmost and rightmost columns. Then, for each column, walk the whole t
 Walk once, recording (column, row, value) for every node. Sort the list by column, then row, then value, and cut it into groups at each new column.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The walk is O(n) and the sort **O(n log n)**.
+**Time.** The walk adds one item for each of the `n` nodes, so it takes about `n` steps. Sorting `n` items takes
+about `n log₂ n` comparisons, and each compares at most three numbers. Grouping them afterwards takes `n` more. The
+sort is the biggest part: **O(n log n)**.
 
 **Space.** The list of triples: **O(n)**.
 </Complexity>

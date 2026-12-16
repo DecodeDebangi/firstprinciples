@@ -31,7 +31,8 @@ A way to walk the level left to right without a queue. In a perfect tree every c
 Walk the tree level by level with a queue, linking each node to the one taken before it.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is queued once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves it once,
+and at most one `next` pointer is set because of it. That's at most 3 steps for each of `n` nodes: **O(n)**.
 
 **Space.** The queue holds up to a whole level, about n/2 nodes at the bottom: **O(w)**.
 
@@ -43,7 +44,8 @@ Walk the tree level by level with a queue, linking each node to the one taken be
 Start at the leftmost node of a level and follow next pointers across it. For each node, `left.next ← right`, and `right.next ← next.left` if it has a next. Then go down to the next level's leftmost node.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each node is visited once as part of its level's walk: **O(n)**.
+**Time.** The inner loop walks along one level and the outer loop moves down to the next, so each node is stood on
+at most once. Standing on a node sets at most two pointers, which is O(1). That's at most `n` × O(1) = **O(n)**.
 
 **Space.** Two pointers: **O(1)**.
 </Complexity>

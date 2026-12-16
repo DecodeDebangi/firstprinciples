@@ -36,7 +36,9 @@ Write each tree out in full, marking every missing child with `#`, then compare 
 without them, different shapes can produce the same list of values.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Writing out both trees and comparing the lists: about `6n` steps, **O(n)**.
+**Time.** Say each tree has `n` nodes. Its list holds `n` values and `n + 1` markers for the empty spots, so about
+`2n` entries. Writing both lists takes `4n` steps and comparing them takes `2n` more. That's about `6n` steps:
+**O(n)**.
 
 **Space.** The two written-out lists: **O(n)**.
 

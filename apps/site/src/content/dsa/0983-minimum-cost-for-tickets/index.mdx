@@ -55,7 +55,9 @@ new: `dp[d] = dp[d − 1]`. A travel day takes the cheapest of a 1-day pass afte
 `dp[d − 7]` and a 30-day pass after `dp[d − 30]` (using day 0 when that's before the year starts).
 
 <Complexity time="O(last day)" space="O(last day)">
-**Time.** Three looks per calendar day: **O(last day)**, at most 365.
+**Time.** The loop runs once for every calendar day up to the last travel day. Each day either copies the day
+before or compares three ticket options, which is O(1). That's **O(last day)**. A year has 365 days, so it's never
+more than 365 rounds.
 
 **Space.** The table: **O(last day)**. Only the last 30 entries are ever read, so a rolling window of 30 would do.
 

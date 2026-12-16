@@ -53,7 +53,8 @@ Fill each row left to right, carrying `buy`, the best `f[t - 1][i] - prices[i]` 
 `f[t][j] = max(f[t][j - 1], buy + prices[j])`, and afterwards `buy` takes day `j` into account.
 
 <Complexity time="O(k · n)" space="O(k · n)">
-**Time.** k passes of n days: **O(k · n)**.
+**Time.** Each of the `k` trades takes one pass over the `n` days. `buy` remembers the best day to buy so far, so
+each day takes a couple of comparisons instead of a loop. That's `k` passes × `n` days = **O(k · n)**.
 
 **Space.** The table: **O(k · n)**; keeping only two rows makes it O(n).
 

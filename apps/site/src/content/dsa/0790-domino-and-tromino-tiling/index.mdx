@@ -58,7 +58,8 @@ cell of column `i` (the bottom version is a mirror image with the same count). L
   opposite jagged edge (`jag[i − 1]`).
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two sums per column: **O(n)**.
+**Time.** The loop runs once for each of the `n` columns. Each round fills two entries with a few additions, using
+entries from the last two columns. That's O(1) work however wide the board is, so `n` rounds × O(1) = **O(n)**.
 
 **Space.** Two arrays of n + 1. Each step reads only the last two columns, so a few variables bring it to **O(1)**.
 

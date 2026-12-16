@@ -47,7 +47,8 @@ Only the last three numbers. Anything older is never read again.
 Start with `a, b, c = 0, 1, 1`. Each round, slide along: `a, b, c ← b, c, a + b + c`. After `n` rounds, `a` is trib(n).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** n rounds: **O(n)**.
+**Time.** The loop runs `n` times. Each round does two additions and moves three variables along, which is O(1).
+That's `n` rounds × O(1) = **O(n)**.
 
 **Space.** Three numbers: **O(1)**.
 

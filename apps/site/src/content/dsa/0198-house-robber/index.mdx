@@ -49,7 +49,8 @@ robbed, adding its money to `dp[i − 2]`. Each entry needs only the two before 
 This is the take-or-skip shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, O(1) work per house: **O(n)**.
+**Time.** The loop fills one entry for each house, so it runs at most `n` times. Each entry compares two choices,
+rob this house or skip it, using two earlier entries. That's O(1) work for each of `n` houses: **O(n)**.
 
 **Space.** The table as drawn is O(n), but each entry only reads the two before it, so two variables are enough:
 **O(1)**.

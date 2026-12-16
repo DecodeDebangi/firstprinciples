@@ -51,7 +51,8 @@ last coins: `dp[a] = 1 + min(dp[a − c])`. Each entry only uses smaller amounts
 "best over k options" from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
 <Complexity time="O(amount · k)" space="O(amount)">
-**Time.** Each of the `amount` entries tries each of the k coins: **O(amount · k)**.
+**Time.** The outer loop goes over every amount from 1 to `amount`. For each one, the inner loop tries all `k`
+coins, with one lookup and one comparison per coin. That's `amount × k` tries of O(1) work: **O(amount · k)**.
 
 **Space.** The table: **O(amount)**.
 

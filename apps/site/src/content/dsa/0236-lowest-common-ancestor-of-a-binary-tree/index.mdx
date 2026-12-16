@@ -56,7 +56,9 @@ The root's report is the answer. This is "return a signal" from [Tree recursion]
 the signal is a node.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited at most once: **O(n)**.
+**Time.** There's at most one call for each of the `n` nodes and one for each of the `n + 1` empty spots below
+them: at most `2n + 1` calls. Each makes a few comparisons, which is O(1), because the two sides' answers come back
+from the inner calls. So it's **O(n)**.
 
 **Space.** Only the recursion: **O(h)**. No paths are stored.
 

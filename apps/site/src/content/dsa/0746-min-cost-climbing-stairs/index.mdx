@@ -39,7 +39,9 @@ it.
 is `reach(n)`.
 
 <Complexity time="O(1.6ⁿ)" space="O(n)">
-**Time.** Two calls per call, like the Fibonacci recursion: **O(1.6ⁿ)**.
+**Time.** `reach(i)` calls `reach(i − 1)` and `reach(i − 2)`, so its call count is those two counts added together,
+plus 1. Counts that grow like that, as in Fibonacci, get about 1.6 times bigger with each extra stair. After `n`
+stairs that's about **O(1.6ⁿ)** calls.
 
 **Space.** The call stack: **O(n)**.
 
@@ -51,7 +53,8 @@ is `reach(n)`.
 `best[0] = best[1] = 0`; fill `best[2]` up to `best[n]` with the same rule.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One step per stair: **O(n)**.
+**Time.** The loop fills one entry for each step from 2 to `n`, so it runs `n − 1` times. Each entry takes two
+additions and one comparison, using two entries that are already filled. That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** The table: **O(n)**.
 
@@ -63,7 +66,8 @@ is `reach(n)`.
 Hold `a` and `b`, the best costs for the last two steps, and slide them along.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** **O(n)**.
+**Time.** The loop runs once for each step from 2 to `n`, which is `n − 1` times. Each round does two additions and
+one comparison and moves two variables along, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** **O(1)**.
 

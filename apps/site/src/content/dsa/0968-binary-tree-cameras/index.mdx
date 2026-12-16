@@ -33,7 +33,10 @@ Never on a leaf. A camera on the leaf's parent watches the leaf too, plus more. 
 Try every way to place 1 camera, then 2, and so on, until some set watches every node.
 
 <Complexity time="O(2^n · n)" space="O(n)">
-**Time.** Up to all 2^n sets, each checked in O(n): **exponential**.
+**Time.** Each node either has a camera or not, so there are `2 × 2 × … × 2 = 2ⁿ` possible sets. Checking whether
+one set watches every node goes over the `n` nodes, looking at each one's few neighbours. In the worst case that's
+`2ⁿ` sets × `n` steps: **O(2^n · n)**,
+which is exponential.
 
 **Space.** The current set: **O(n)**.
 
@@ -45,7 +48,9 @@ Try every way to place 1 camera, then 2, and so on, until some set watches every
 Walk bottom-up. A node with a child that reports needs takes a camera; else a node with a camera child is covered; else it reports needs. If the root ends up needing, give it a camera.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both children's states from its inner calls, so it only makes a few comparisons: O(1). That's `2n + 1` calls:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

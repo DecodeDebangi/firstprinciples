@@ -45,7 +45,9 @@ Pre-order puts every node before anything below it, so inserting the values in t
 Read the list with one index. build(bound) makes a node from the next value if it's below bound, then builds its left subtree with the node's value as the new bound, and its right subtree with the old bound.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each value is read once: **O(n)**.
+**Time.** Each call either takes the next value and makes a node, which happens `n` times, or finds nothing that
+fits and returns, which happens `n + 1` times. `i` only moves forward, so no value is taken twice. That's `2n + 1`
+calls of O(1) work: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

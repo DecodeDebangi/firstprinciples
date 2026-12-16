@@ -38,7 +38,9 @@ string counts 1, so the value is the number taken.
 fits, take it and spend its digits. Keep the better.
 
 <Complexity time="O(2ᵏ)" space="O(k)">
-**Time.** Two choices per string: up to **2ᵏ** calls.
+**Time.** Each string is either taken or skipped, so each call can make two more. With `k` strings the number of
+calls can double `k` times: `1 + 2 + 4 + … + 2ᵏ`, which is just under `2 × 2ᵏ`. Dropping the 2 gives up to
+**O(2ᵏ)** calls.
 
 **Space.** One call per string on the deepest chain: **O(k)**.
 

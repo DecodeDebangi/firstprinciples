@@ -31,7 +31,8 @@ Right after its whole left subtree, which ends at the left subtree's rightmost n
 Collect the nodes in pre-order, then give each one no left child and the next node as its right child.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One walk and one pass: **O(n)**.
+**Time.** The pre-order walk adds each of the `n` nodes to the list once. The loop then goes over the list once,
+changing two pointers per node. They run one after the other, so that's about `2n` rounds of O(1) work: **O(n)**.
 
 **Space.** The list of nodes: **O(n)**.
 

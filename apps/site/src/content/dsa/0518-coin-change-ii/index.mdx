@@ -54,7 +54,8 @@ Keep `ways[a]` for every amount from 0 up, starting with `ways[0] = 1`. Bring in
 already updated for `c`, counts those that end with one more `c`.
 
 <Complexity time="O(n · amount)" space="O(amount)">
-**Time.** Each of the n coin values walks the row once: **O(n · amount)**.
+**Time.** The outer loop goes over the `n` coin values. For each one, the inner loop walks along the row once,
+which is at most `amount` steps with one addition each. That's at most `n × amount` additions: **O(n · amount)**.
 
 **Space.** One row of amount + 1 counts: **O(amount)**.
 

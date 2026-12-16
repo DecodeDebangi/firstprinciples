@@ -33,7 +33,9 @@ The left subtree of a node below `low`, and the right subtree of a node above `h
 Walk the whole tree, adding each value that's in range.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Every node is visited: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them, even
+when a whole side is out of range. Each does two comparisons and two additions, which is O(1). That's `2n + 1`
+calls: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 

@@ -52,7 +52,8 @@ row and left column, it's `1 + min(above, left, diagonal)`: a square of size k +
 to the left and up-left, and the smallest of the three limits it. Add every cell's size.
 
 <Complexity time="O(m · n)" space="O(1)">
-**Time.** One pass, three lookups per cell: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells, and each cell is handled once. A cell reads at most three neighbours,
+takes the smallest and does two additions, which is O(1). That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** The sizes overwrite the grid: **O(1)** extra. (Copy the grid first if you mustn't change it, for O(m · n).)
 

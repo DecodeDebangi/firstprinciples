@@ -35,7 +35,9 @@ mirror image, each level's list must be a palindrome (the same read backwards). 
 trees with the same values in different places would look alike.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Every node and every gap below a node is listed once: **O(n)**.
+**Time.** Across all the levels, the lists hold each of the `n` nodes once and each of the `n + 1` empty spots at
+most once: about `2n` entries. Each entry is listed once, reversed once and compared once, so about `6n` steps.
+Dropping the 6 gives **O(n)**.
 
 **Space.** A whole level is held at once, gaps included: **O(w)**, which is about n / 2 for a full tree.
 

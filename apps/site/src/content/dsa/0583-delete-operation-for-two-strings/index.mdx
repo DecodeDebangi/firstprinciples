@@ -53,7 +53,9 @@ side means deleting everything on the other: `i + j`. Matching last letters cost
 every other cell copies its up-left neighbour on a match, or takes 1 + the smaller of above and left.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One step per cell: **O(m · n)**.
+**Time.** The first row and column take `m + n` steps. Then the two loops fill the other `m × n` cells once each. A
+cell compares two letters and reads at most two neighbours, which is O(1). The cells are the bigger part: **O(m ·
+n)**.
 
 **Space.** The table: **O(m · n)**. Each row only reads the row above, so two rows bring it to **O(n)**.
 

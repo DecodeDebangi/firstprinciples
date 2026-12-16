@@ -54,7 +54,8 @@ paths and decoded from scratch every time.
 add `dp[i − 1]` if digit `i` isn't 0, and `dp[i − 2]` if the last two digits make 10 to 26.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two checks per digit: **O(n)**.
+**Time.** The loop runs once for each of the `n` digits. Each round checks the last digit and the last two digits,
+and does at most two additions, which is O(1). That's `n` rounds × O(1) = **O(n)**.
 
 **Space.** The table is **O(n)**. Each entry reads only the two before it, so two numbers slid along (as in
 [Climbing Stairs](/dsa/climbing-stairs/)) bring it down to **O(1)**.

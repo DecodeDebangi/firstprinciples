@@ -53,7 +53,9 @@ cell to its left (`j - 1`), so fill `i` from the second-last letter up, and `j` 
 `dp[0][n - 1]`.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** About n² / 2 ranges, each in O(1): **O(n²)**.
+**Time.** The loops go over every range from `i` to `j`, which is about `n²/2` ranges. Each one compares two
+letters and reads one or two shorter ranges that are already worked out, so it's O(1). Dropping the half leaves
+**O(n²)**.
 
 **Space.** The table: **O(n²)**. Each row only reads the row below, so two rows would also do: **O(n)**.
 

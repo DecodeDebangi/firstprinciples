@@ -62,7 +62,8 @@ right to left, so the rooms below and to the right are always ready. Treat rooms
 they're never chosen.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Constant work per room: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` rooms, and each room is worked out once. A room compares the two rooms after
+it, which are already known, and does one subtraction. That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. Each row only reads the row below, so one row brings it down to **O(n)**.
 

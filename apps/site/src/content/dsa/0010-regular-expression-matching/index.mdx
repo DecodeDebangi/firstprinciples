@@ -57,7 +57,9 @@ exponentially many splits: up to **O(2^(m+n))**.
 matters: `a*b*` matches the empty text.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Constant work per cell: **O(m · n)**.
+**Time.** The table has `m + 1` rows and `n + 1` columns, one for each possible length including empty, and each
+cell is filled once. A cell compares a letter or two and reads at most two earlier cells, which is O(1). That's
+about `m × n` cells × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. Two rows are enough, since row `i` reads only rows `i` and `i − 1`.
 

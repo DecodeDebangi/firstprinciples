@@ -35,7 +35,8 @@ Not all of them: only the nodes on the way down that haven't been returned yet. 
 In the constructor, read the tree in order into a list. `next()` returns the next item, `hasNext()` checks the index.
 
 <Complexity time="O(n) to build, then O(1) per call" space="O(n)">
-**Time.** Reading the tree once is O(n); after that each call is **O(1)**.
+**Time.** The constructor walks the whole tree and stores its `n` values, so it takes **O(n)** once. After that, `next`
+reads one list position and `hasNext` makes one comparison, with no loops: **O(1)** per call.
 
 **Space.** Every value is stored: **O(n)**.
 

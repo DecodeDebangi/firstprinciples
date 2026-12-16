@@ -40,7 +40,9 @@ edits: replace (`ed(i − 1, j − 1)`), delete `a`'s letter (`ed(i − 1, j)`) 
 add one to the cheapest.
 
 <Complexity time="O(3^(m+n))" space="O(m + n)">
-**Time.** Each mismatch branches three ways: exponential, up to about **O(3^(m+n))**.
+**Time.** When two letters differ, a call makes three more calls. Each of those uses up at least one letter, so the
+calls go at most `m + n` levels deep. Multiplying by at most 3 at each level gives `3 × 3 × … × 3`, up to `m + n`
+times: at most about **O(3^(m+n))**.
 
 **Space.** The [call stack](/concepts/recursion/), at most `m + n` deep: **O(m + n)**.
 
@@ -53,7 +55,9 @@ Store `ed(i, j)` in `dp[i][j]`, filled row by row. Row 0 and column 0 are `i + j
 diagonal; otherwise one plus the smallest of diagonal (replace), above (delete) and left (insert).
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One constant-time rule per cell: **O(m · n)**.
+**Time.** The table has `m + 1` rows and `n + 1` columns, one for each possible length including empty, and each
+cell is filled once. A cell compares two letters and reads at most three neighbours, which is O(1). That's about `m
+× n` cells × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. Each row only reads the row above, so two rows give the number in
 **O(min(m, n))** space.

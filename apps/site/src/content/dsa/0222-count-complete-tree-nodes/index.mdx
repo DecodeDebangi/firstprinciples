@@ -33,7 +33,8 @@ Perfect ones: when every level is full, a subtree with h levels holds exactly 1 
 Visit every node and add 1 for each. It works for any tree, and ignores the fact that this one is complete.
 
 <Complexity time="O(n)" space="O(log n)">
-**Time.** Every node is visited once: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them: `2n +
+1` calls. Each does two additions, which is O(1). Dropping the 2 and the 1 leaves **O(n)**.
 
 **Space.** The recursion goes as deep as the tree, and a complete tree is about log₂ n levels tall: **O(log n)**.
 

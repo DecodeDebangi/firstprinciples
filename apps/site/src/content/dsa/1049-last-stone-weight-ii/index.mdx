@@ -41,7 +41,8 @@ Put each stone into pile A or pile B, keeping track of A − B, and at the end r
 smaller result of the two choices at every stone.
 
 <Complexity time="O(2ⁿ)" space="O(n)">
-**Time.** Two choices per stone: **2ⁿ** splits.
+**Time.** Each stone goes into pile A or pile B, so each call makes two more. With `n` stones the number of calls
+doubles `n` times: `1 + 2 + 4 + … + 2ⁿ`, which is just under `2 × 2ⁿ`. Dropping the 2 gives **O(2ⁿ)**.
 
 **Space.** The recursion is one call deep per stone: **O(n)**.
 

@@ -53,7 +53,9 @@ triples with every extra number.
 `dp[1][n]`. An empty range or a single number counts as 0.
 
 <Complexity time="O(n³)" space="O(n²)">
-**Time.** About n² / 2 ranges, each trying up to n first guesses: **O(n³)**.
+**Time.** The table has one entry for each range of numbers, and there are about `n²/2` ranges. For each range, the
+inner loop tries every number in it as the first guess, which is at most `n` tries of O(1) work. That's at most
+`n²/2 × n = n³/2`, and dropping the half gives **O(n³)**.
 
 **Space.** The table: **O(n²)**.
 

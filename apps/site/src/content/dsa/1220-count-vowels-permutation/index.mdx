@@ -59,7 +59,8 @@ Read the rules backwards: a word ending in `a` is a shorter word ending in e, i 
 the rules `n − 1` times (all five at once, from the old values), and add up.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Five sums per added letter: **O(n)**.
+**Time.** The loop runs `n − 1` times, once for each letter after the first. Each round works out five new counts
+with five additions in all. Five is a fixed number, so a round is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** Five counts and their next values: **O(1)**.
 

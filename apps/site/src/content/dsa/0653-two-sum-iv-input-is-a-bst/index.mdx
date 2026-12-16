@@ -45,7 +45,9 @@ For each value `x`, walk down from the root looking for `k − x`.
 Read the values in order into a sorted list. Start `lo` at the smallest and `hi` at the largest; if the sum is too small, move `lo` up; too big, move `hi` down.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One read and one pass: **O(n)**.
+**Time.** The in-order walk reads the `n` values. Then each round moves either `lo` or `hi` one place towards the
+other, so they meet after at most `n − 1` rounds. The two parts run one after the other, so that's at most about
+`2n` steps: **O(n)**.
 
 **Space.** The list: **O(n)**. (A hash set of values seen is also O(n), and works on any tree.)
 </Complexity>

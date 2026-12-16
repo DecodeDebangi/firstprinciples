@@ -51,7 +51,8 @@ reached by going up and left. Pass 2 goes back from the bottom-right and takes `
 neighbour to the right already knows about the 0s above it from pass 1, so every direction ends up covered.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Two sweeps with O(1) per cell: **O(m · n)**.
+**Time.** Each pass goes over all `m × n` cells once. A cell reads two neighbours, takes the smaller and adds 1,
+which is O(1). Two passes make `2 · m · n` rounds, and dropping the 2 gives **O(m · n)**.
 
 **Space.** The answer grid: **O(m · n)**, and nothing else.
 

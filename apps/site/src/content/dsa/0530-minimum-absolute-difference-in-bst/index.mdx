@@ -33,7 +33,9 @@ Next to each other. If a value sat between them, it would be closer to both. A B
 Collect the values and compare every pair, keeping the smallest gap. It ignores that the tree is sorted.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** n(n − 1)/2 pairs: **O(n²)**.
+**Time.** Reading the values takes `n` steps. Then each value is paired with every one after it: `(n − 1) + (n − 2)
++ … + 1 = n(n − 1)/2` pairs, with one subtraction and one comparison each. Dropping the half and the smaller parts
+leaves **O(n²)**.
 
 **Space.** The list of values: **O(n)**.
 
@@ -45,7 +47,9 @@ Collect the values and compare every pair, keeping the smallest gap. It ignores 
 Walk the tree in order, remembering the previous value. Each new value's gap to the previous one is a candidate.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. Each
+does at most one subtraction and one comparison with the value before, which is O(1). That's `2n + 1` calls:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

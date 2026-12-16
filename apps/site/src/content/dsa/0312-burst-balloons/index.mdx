@@ -52,7 +52,9 @@ each `k` in between as the last one: `best(l, k) + v[l] × v[k] × v[r] + best(k
 sides are always ready. The answer is `dp[0][n + 1]`.
 
 <Complexity time="O(n³)" space="O(n²)">
-**Time.** About n² / 2 ranges, each trying up to n last balloons: **O(n³)**.
+**Time.** The table has one entry for each range, and there are about `n²/2` ranges. For each range, the inner loop
+tries every balloon in it as the last to burst, which is at most `n` tries of O(1) work. That's at most `n²/2 × n =
+n³/2`, and dropping the half gives **O(n³)**.
 
 **Space.** The table: **O(n²)**.
 

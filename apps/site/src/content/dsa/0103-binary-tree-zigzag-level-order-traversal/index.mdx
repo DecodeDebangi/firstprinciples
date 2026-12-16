@@ -31,7 +31,9 @@ No. Walk every level left to right as in [level order](/dsa/binary-tree-level-or
 Collect each level left to right, then reverse the odd-numbered ones before adding them.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is handled once, plus one reversal pass over the odd levels: **O(n)**.
+**Time.** Each of the `n` nodes enters the queue once and leaves it once, which is `2n` steps. Reversing a level
+moves each of its values once, and every value is in only one level, so all the reversals together take at most `n`
+steps. That's at most `3n`: **O(n)**.
 
 **Space.** The queue and the current level: **O(w)**.
 
@@ -43,7 +45,9 @@ Collect each level left to right, then reverse the odd-numbered ones before addi
 Make each level an array of its size. The k-th node taken goes to slot k on left-to-right levels and slot size − 1 − k on the others.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is handled once: **O(n)**.
+**Time.** Each of the `n` nodes enters the queue once and leaves it once. Its place in the level is worked out with
+one subtraction and written straight there, so nothing needs reversing. That's a fixed amount of work for each of
+`n` nodes: **O(n)**.
 
 **Space.** The queue and the current level: **O(w)**.
 </Complexity>

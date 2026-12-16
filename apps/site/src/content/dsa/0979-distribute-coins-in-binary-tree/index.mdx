@@ -33,7 +33,9 @@ Exactly the subtree's excess: if the nodes below an edge hold 3 more coins than 
 For every node except the root, count the coins and nodes in its subtree from scratch; their difference crosses the edge above it.
 
 <Complexity time="O(n²)" space="O(h)">
-**Time.** Each subtree is counted once per edge above it: **O(n²)** on a chain.
+**Time.** For each node, the code counts everything below it again. On a chain, the second node has `n − 1` nodes
+to count (itself included), the next has `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` visits.
+Dropping the half and the smaller part leaves **O(n²)** in the worst case.
 
 **Space.** The recursion: **O(h)**.
 
@@ -45,7 +47,9 @@ For every node except the root, count the coins and nodes in its subtree from sc
 Bottom-up, each node returns `coins + left excess + right excess − 1`. The size of each child's report is the moves across that child's edge.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both sides' extra coins from its inner calls, so it only does a few additions: O(1). That's `2n + 1` calls:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

@@ -52,7 +52,9 @@ empty sequence. (First or last makes no difference to the count; the code picks 
 every `x ≤ a`.
 
 <Complexity time="O(target · n)" space="O(target)">
-**Time.** Each total tries each number once: **O(target · n)**.
+**Time.** The outer loop goes over every total from 1 to `target`. For each one, the inner loop tries all `n`
+numbers as the last one added, with one comparison and at most one addition. That's `target × n` tries of O(1)
+work: **O(target · n)**.
 
 **Space.** The table: **O(target)**.
 

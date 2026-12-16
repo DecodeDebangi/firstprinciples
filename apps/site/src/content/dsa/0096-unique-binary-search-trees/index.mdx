@@ -45,7 +45,8 @@ For each root r, count the shapes of r − 1 values and of n − r values by cal
 Let c[k] be the number of shapes for k values, with c[0] = c[1] = 1. For each k from 2 to n, add up c[r − 1] × c[k − r] over every root r.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Size k adds k products: about n²/2 in all, **O(n²)**.
+**Time.** Filling `c[k]` adds up `k` products, one for each choice of root. Doing that for every size from 2 to `n`
+takes `2 + 3 + … + n` steps, which is about `n²/2`. Dropping the half leaves **O(n²)**.
 
 **Space.** The table: **O(n)**.
 </Complexity>

@@ -33,7 +33,9 @@ A parent can extend a path through only one side of its child, so the child retu
 For each node, measure the best path going down its left side and its right side (from scratch), skip a side worth less than 0, and add the node's value.
 
 <Complexity time="O(n²)" space="O(h)">
-**Time.** Each node measures both of its subtrees again: **O(n²)** on a chain.
+**Time.** For each node, `down` walks through everything below it. On a chain, the top node has `n − 1` nodes below
+it, the next has `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` visits. Dropping the half and the
+smaller part leaves **O(n²)** in the worst case.
 
 **Space.** The recursion: **O(h)**.
 
@@ -45,7 +47,9 @@ For each node, measure the best path going down its left side and its right side
 One bottom-up walk. Each call gets the best gain from each child (0 if that side is negative), updates the best with `node + left + right`, and returns `node + max(left, right)`.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both sides' answers from its inner calls, so it only does a few additions and comparisons: O(1). That's `2n +
+1` calls: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

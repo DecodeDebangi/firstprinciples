@@ -37,7 +37,9 @@ Build `earn[v]`, the points for all copies of `v`. Then `best(v) = max(best(v - 
 or take it and give up `v - 1`.
 
 <Complexity time="O(1.6ᵐ)" space="O(m)">
-**Time.** Two calls per call, like Fibonacci: **O(1.6ᵐ)**, plus O(n) to build `earn`.
+**Time.** Say `m` is the largest number. `best(v)` calls `best(v − 1)` and `best(v − 2)`, so its call count is
+those two counts added together, plus 1. Counts that grow like that, as in Fibonacci, get about 1.6 times bigger
+with each step up in `v`. After `m` steps that's about **O(1.6ᵐ)** calls, plus O(n) to fill `earn`.
 
 **Space.** `earn` and the call stack: **O(m)**.
 
@@ -49,7 +51,9 @@ or take it and give up `v - 1`.
 Fill `earn`, then walk `v` from 0 to `m` with two running numbers: the best up to `v - 2` and up to `v - 1`.
 
 <Complexity time="O(n + m)" space="O(m)">
-**Time.** **O(n)** to fill `earn`, **O(m)** for the walk.
+**Time.** Say `m` is the largest number. Filling `earn` takes one addition for each of the `n` numbers. Then the
+loop goes from 0 to `m`, with one addition and one comparison per value. The two parts run one after the other:
+**O(n + m)**.
 
 **Space.** The `earn` array: **O(m)**. (Sorting the distinct values instead avoids depending on m.)
 

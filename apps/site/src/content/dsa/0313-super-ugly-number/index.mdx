@@ -52,7 +52,9 @@ Keep the list `ugly`, starting with 1, and a pointer for each prime into it. Eac
 made in two ways (like 10 = 2 × 5 = 5 × 2) is added once.
 
 <Complexity time="O(n · k)" space="O(n + k)">
-**Time.** n numbers, k candidates each: **O(n · k)**.
+**Time.** The loop adds one number per round, so it runs `n − 1` times. Each round goes over the `k` primes twice:
+once to find the smallest candidate and once to move pointers. That's about `n × 2k` steps, and dropping the 2
+gives **O(n · k)**.
 
 **Space.** The list and the pointers: **O(n + k)**.
 

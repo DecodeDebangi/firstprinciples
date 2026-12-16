@@ -33,7 +33,8 @@ For `[3, 8, 4, 9, 5, 6, 2]` the answer is **4**: `3, 4, 5, 6`.
 Each number is either in or out, so there are 2ⁿ subsequences. Check each one for increasing, and keep the longest.
 
 <Complexity time="O(n · 2ⁿ)" space="O(n)">
-**Time.** 2ⁿ subsequences, each checked in up to n steps: **O(n · 2ⁿ)**.
+**Time.** Each number is either in the subsequence or not, so there are `2 × 2 × … × 2 = 2ⁿ` subsequences. Checking
+that one is increasing reads up to `n` numbers. That's `2ⁿ` subsequences × `n` steps = **O(n · 2ⁿ)**.
 
 **Space.** One subsequence at a time: **O(n)**.
 
@@ -47,7 +48,8 @@ before it must be an earlier, smaller one, so `dp[i]` is one more than the best 
 largest `dp` value. This is the "best ending here" shape from [Designing a 1D DP](/concepts/one-dimensional-dp/).
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each position looks back at every earlier one: **O(n²)**.
+**Time.** Position `i` looks back at all `i` positions before it. Over the whole list that's `1 + 2 + … + (n − 1) =
+n(n − 1)/2` looks, each with one or two comparisons. Dropping the half and the smaller part leaves **O(n²)**.
 
 **Space.** The table: **O(n)**.
 
@@ -66,7 +68,9 @@ The length of `tails` is the answer. The list itself isn't necessarily a real su
 different runs), but its length is always right.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** One binary search per number: **O(n log n)**.
+**Time.** Each of the `n` numbers does one binary search in `tails`. `tails` is sorted and has at most `n` entries,
+and each look halves what's left, so a search takes about `log₂ n` looks. Placing the number is one more step.
+That's `n × log₂ n`: **O(n log n)**.
 
 **Space.** `tails` holds at most n numbers: **O(n)**.
 

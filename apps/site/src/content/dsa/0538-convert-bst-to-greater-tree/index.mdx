@@ -33,7 +33,8 @@ Largest first: right subtree, node, left subtree. That's in-order backwards ([Bi
 Keep the original values. For each node, add up every original value at least as big as its own.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each of the `n` nodes reads all `n` values: **O(n²)**.
+**Time.** For each of the `n` nodes, the code goes through all `n` old values and adds up the ones that are big
+enough. That's `n` nodes × `n` values = `n²` checks: **O(n²)**.
 
 **Space.** The copy of the original values: **O(n)**.
 
@@ -45,7 +46,9 @@ Keep the original values. For each node, add up every original value at least as
 Walk right, node, left, keeping a running total. At each node add its value to the total and replace its value with the total.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One walk: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. Each
+does one addition, because `total` already holds the sum of every bigger value. That's `2n + 1` calls of O(1) work:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

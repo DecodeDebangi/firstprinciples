@@ -36,7 +36,8 @@ Each row only needs the row above it, and with care that row can be overwritten 
 Build rows 0 to `k`, each from the one before.
 
 <Complexity time="O(k²)" space="O(k²)">
-**Time.** Row `r` has `r + 1` numbers: about k² / 2 additions: **O(k²)**.
+**Time.** Row `r` needs `r − 1` additions, because its two ends are always 1. For rows 1 to `k` that's `0 + 1 + … +
+(k − 1) = k(k − 1)/2` additions. Dropping the half and the smaller part leaves **O(k²)**.
 
 **Space.** All rows are kept: **O(k²)**.
 
@@ -49,7 +50,8 @@ Keep a single array. To turn it into the next row, set `row[i] ← row[i] + row[
 Going right to left matters: `row[i - 1]` hasn't been updated yet, so it still holds the old row's value.
 
 <Complexity time="O(k²)" space="O(k)">
-**Time.** The same additions: **O(k²)**.
+**Time.** Round `r` updates `r` entries, with one addition each. Over `k` rounds that's `1 + 2 + … + k = k(k +
+1)/2` additions. Using one row saves memory, not work. Dropping the half and the smaller part leaves **O(k²)**.
 
 **Space.** One row: **O(k)**.
 
@@ -62,7 +64,8 @@ Entry `i` of row `k` is the number of ways to choose `i` items from `k`. Consecu
 `row[i] = row[i - 1] × (k - i + 1) / i`, and the division is always exact. Multiply before dividing.
 
 <Complexity time="O(k)" space="O(k)">
-**Time.** One step per entry: **O(k)**.
+**Time.** The loop runs once for each of the `k` entries after the first. Each is worked out from the one before it
+with one multiplication and one division, so no other rows are needed. That's `k` rounds × O(1) = **O(k)**.
 
 **Space.** The answer: **O(k)**.
 

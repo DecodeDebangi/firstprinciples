@@ -53,7 +53,8 @@ Copy the bottom row into `b`. For each row above, from the second-last up to the
 `b[c + 1]` still holds the row below. The answer is `b[0]`.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each of the n(n + 1) / 2 cells is worked out once: **O(n²)**.
+**Time.** A triangle with `n` rows has `1 + 2 + … + n = n(n + 1)/2` cells, and each is handled once. A cell takes
+one comparison and one addition, which is O(1). Dropping the half and the smaller part leaves **O(n²)**.
 
 **Space.** One row of n numbers: **O(n)**. (Writing into the triangle itself would need no extra space, but it
 changes the input.)

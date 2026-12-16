@@ -36,7 +36,9 @@ Totals of fixed blocks that nest: the whole list, each half, each quarter, and s
 Keep `pre[k]`, the total of the first k values. A range sum is `pre[r + 1] − pre[l]`, one subtraction. But changing one value changes every total after it.
 
 <Complexity time="O(n) per set" space="O(n)">
-**Time.** `sumRange` is O(1). `update` fixes up to n totals: **O(n)**.
+**Time.** `sumRange` is one subtraction: O(1). `update` has to correct every running total that includes position
+`i`, which is all the totals after it. Changing the first number corrects all `n` of them, so an update costs up to
+`n` steps: **O(n)**.
 
 **Space.** The prefix list: **O(n)**.
 

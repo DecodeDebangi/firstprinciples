@@ -57,7 +57,9 @@ the end, the root returns either a height (balanced) or −1. This is "return a 
 recursion](/concepts/tree-recursion/).
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both heights from its inner calls, so it only compares them and takes a maximum: O(1). That's `2n + 1` calls:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 

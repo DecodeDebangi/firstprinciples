@@ -51,7 +51,9 @@ some `len` up to `k`, so `dp[i]` is the largest `dp[i - len] + hi × len`. Grow 
 time, keeping its largest number as you go.
 
 <Complexity time="O(n · k)" space="O(n)">
-**Time.** n positions, up to k lengths each: **O(n · k)**.
+**Time.** The outer loop goes over the `n` positions. For each one, the inner loop tries every length up to `k` for
+the last part, with two comparisons and a little arithmetic. That's at most `n × k` tries of O(1) work: **O(n ·
+k)**.
 
 **Space.** The table: **O(n)**. Only the last k entries are read, so k + 1 of them would do.
 

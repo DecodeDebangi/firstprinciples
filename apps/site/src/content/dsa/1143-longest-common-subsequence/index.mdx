@@ -37,7 +37,9 @@ Every letter of `a` is either kept or skipped, so `a` has `2^m` subsequences. Ch
 that fits.
 
 <Complexity time="O(2^m · n)" space="O(m)">
-**Time.** `2^m` subsequences, each checked against `b` in O(n): **O(2^m · n)**.
+**Time.** Each letter of `a` is either in the subsequence or not, so there are `2 × 2 × … × 2 = 2^m` subsequences.
+Checking one against `b` takes one walk along `b`, which is up to `n` steps. That's `2^m` subsequences × `n` steps
+= **O(2^m · n)**.
 
 **Space.** One subsequence at a time: **O(m)**.
 
@@ -52,7 +54,8 @@ letters). If the last letters match, `dp[i][j] = dp[i − 1][j − 1] + 1`; othe
 above and the cell to the left.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One constant-time rule per cell: **O(m · n)**.
+**Time.** The two loops go over every pair of positions in `a` and `b`, so `m × n` cells are filled once each. A
+cell compares two letters and reads at most three neighbours, which is O(1). That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** The table, **O(m · n)**. Each row only reads the row above, so two rows are enough for the length:
 **O(min(m, n))**, by putting the shorter word along the top.

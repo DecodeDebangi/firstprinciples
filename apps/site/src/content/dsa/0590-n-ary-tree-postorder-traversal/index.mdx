@@ -31,7 +31,9 @@ Build the order backwards. Write each node when popped, and push its children le
 Call the same function on each child, left to right, and write the node only after all of them.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** Every node is visited by one call, made from its one parent, so there are `n` calls. The loops over
+children add up to only `n − 1` rounds in all, because each node except the root is a child exactly once. That's
+about `2n` steps: **O(n)**.
 
 **Space.** One waiting call per level of the current path: **O(h)**.
 
@@ -43,7 +45,8 @@ Call the same function on each child, left to right, and write the node only aft
 Pop a node, write it, and push its children left to right, so they come off right to left. That builds the exact reverse of post-order; reverse it at the end.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each node is pushed and popped once, plus one reversal: **O(n)**.
+**Time.** Each round pops one node, and a node is only ever pushed once, by its one parent. That's `n` pushes and
+`n` pops. Reversing the list at the end moves each of the `n` values once more, so it's about `3n` steps: **O(n)**.
 
 **Space.** The stack and the output: **O(n)**.
 </Complexity>

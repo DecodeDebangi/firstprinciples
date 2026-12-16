@@ -45,7 +45,9 @@ For each node, write its whole subtree out as text, including the empty children
 Walk bottom-up. Each node's key is (left child's id, value, right child's id); look it up in a table to get the node's id, giving new keys the next number. Count each id, and report the node the second time its id turns up.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One table lookup per node: **O(n)**.
+**Time.** `name` is called once for each of the `n` nodes and once for each of the `n + 1` empty spots. Its key is
+always three numbers, however big the subtree is, so making it and looking it up is O(1) on average. That's `2n +
+1` calls: **O(n)**.
 
 **Space.** The table and the counts: **O(n)**.
 </Complexity>

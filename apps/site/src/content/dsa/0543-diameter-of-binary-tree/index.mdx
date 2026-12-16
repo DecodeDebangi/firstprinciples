@@ -54,7 +54,9 @@ One walk, every node visited once. This is "return one thing, track another" fro
 recursion](/concepts/tree-recursion/).
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once, doing O(1) work: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both heights from its inner calls, so it only does two additions and two maximums: O(1). That's `2n + 1`
+calls: **O(n)**.
 
 **Space.** The recursion is as deep as the tree: **O(h)**, which is O(n) for a chain and about log₂ n when balanced.
 

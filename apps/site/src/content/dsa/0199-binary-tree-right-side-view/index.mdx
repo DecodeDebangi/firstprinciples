@@ -33,7 +33,9 @@ Being the last node on its level. So the answer is one value per level, and a [l
 For each depth, walk down from the root, trying the right child before the left, and stop at the first node found at that depth.
 
 <Complexity time="O(n · h)" space="O(h)">
-**Time.** Each depth re-walks every level above it: **O(n · h)**, O(n²) for a chain.
+**Time.** There's one walk for each of the `h` levels. A node can only be visited once in each walk, so each of the
+`n` nodes is visited at most `h` times: **O(n · h)**. On a chain, `h` equals `n` and the walks visit `1 + 2 + … +
+n` nodes, which is O(n²).
 
 **Space.** The recursion: **O(h)**.
 
@@ -45,7 +47,8 @@ For each depth, walk down from the root, trying the right child before the left,
 Use a queue. At the start of each level its length is the level's size; take that many nodes, queueing their children, and record the last one.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is queued and taken once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once and leaves it
+once, and both are O(1). That's `2n` steps for `n` nodes, plus one push per level for the answer: **O(n)**.
 
 **Space.** The queue holds at most one level: **O(w)**, the tree's widest level.
 </Complexity>

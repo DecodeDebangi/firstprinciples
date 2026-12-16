@@ -61,7 +61,8 @@ at size k: **O(m · n · s²)**. On an all-1 grid that's the worst case.
 ready; the answer is the biggest value, squared.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Constant work per cell: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells, and each cell is handled once. A cell reads three neighbours that are
+already known, takes the smallest and adds 1, which is O(1). That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. Each row only reads the row above, so one row (plus the saved up-left value) brings
 it down to **O(n)**, as in [DP on a grid](/concepts/dp-on-a-grid/).

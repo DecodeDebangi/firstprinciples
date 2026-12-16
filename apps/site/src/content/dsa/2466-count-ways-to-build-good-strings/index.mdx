@@ -55,7 +55,9 @@ when the blocks are short.
 `dp[low]` to `dp[high]`.
 
 <Complexity time="O(high)" space="O(high)">
-**Time.** Two additions per length: **O(high)**.
+**Time.** The loop runs once for each length from 1 to `high`. Each round does at most two additions, which is
+O(1). Adding up the answers at the end takes at most `high` more steps. That's at most `2 × high` rounds:
+**O(high)**.
 
 **Space.** The table: **O(high)**. Each entry reads entries up to `max(zero, one)` back, so a small circular buffer
 would do.

@@ -33,7 +33,9 @@ In a [breadth-first walk](/concepts/tree-traversals/), the queue holds exactly o
 For each depth, walk down from the root to add up the values at that depth and count them, then divide.
 
 <Complexity time="O(n · h)" space="O(h)">
-**Time.** Each depth re-walks every level above it: **O(n · h)**, O(n²) for a chain.
+**Time.** There's one walk for each of the `h` levels. A node can only be visited once in each walk, so each of the
+`n` nodes is visited at most `h` times: **O(n · h)**. On a chain, `h` equals `n` and the walks visit `1 + 2 + … +
+n` nodes, which is O(n²).
 
 **Space.** The recursion: **O(h)**.
 
@@ -45,7 +47,8 @@ For each depth, walk down from the root to add up the values at that depth and c
 Read the queue's length, take that many nodes while adding up their values and queueing their children, then record the sum divided by the length.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is queued and taken once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves it once
+and is added to one sum. That's `3n` steps for `n` nodes, plus one division per level: **O(n)**.
 
 **Space.** The queue holds at most one level: **O(w)**.
 </Complexity>

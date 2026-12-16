@@ -55,7 +55,9 @@ n.
 3, up to the whole polygon `dp[0][n − 1]`.
 
 <Complexity time="O(n³)" space="O(n²)">
-**Time.** About n² / 2 pieces, each trying up to n corners: **O(n³)**.
+**Time.** The table has one entry for each pair of corners `i` and `j`, and there are about `n²/2` pairs. For each
+pair, the inner loop tries every corner between them, which is at most `n` tries of O(1) work. That's at most `n²/2
+× n = n³/2`, and dropping the half gives **O(n³)**.
 
 **Space.** The table: **O(n²)**.
 

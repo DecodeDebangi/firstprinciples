@@ -37,7 +37,9 @@ Write out every value in order, remove `key`, and build a new balanced tree from
 root, then the same for each half.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Reading every node and building every node again: **O(n)**.
+**Time.** Reading the values takes `n` steps, and removing `key` from the list takes at most `n` more. Building the
+new tree makes one node for each value left, with O(1) work per node. The steps run one after another, so that's
+about `3n`: **O(n)**.
 
 **Space.** The list of values and the new tree: **O(n)**.
 

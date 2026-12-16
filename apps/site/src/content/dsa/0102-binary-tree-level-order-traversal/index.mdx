@@ -49,7 +49,8 @@ Put the root in a queue. Repeatedly: note how many nodes are in the queue (that'
 that many from the front, record their values, and add their children to the back.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Every node enters and leaves the queue once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves once, and
+its value is added to one level. That's 3 steps of O(1) work for each of `n` nodes: `3n`, or **O(n)**.
 
 **Space.** The queue holds at most two partial levels: **O(w)**, the width of the widest level (up to about `n / 2`).
 </Complexity>

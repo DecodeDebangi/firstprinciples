@@ -50,7 +50,8 @@ once.
 `dp[r][c] = dp[r − 1][c] + dp[r][c − 1]`.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One addition per cell: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells, and each cell is filled once. Filling one takes a single addition,
+because both neighbours are already known. That's at most `m × n` additions: **O(m · n)**.
 
 **Space.** The whole table: **O(m · n)**.
 
@@ -63,7 +64,9 @@ Keep a single row and update it in place from left to right: before the update `
 above, and `row[c − 1]` has already been updated to this row.
 
 <Complexity time="O(m · n)" space="O(n)">
-**Time.** Still one addition per cell: **O(m · n)**.
+**Time.** Keeping only one row saves memory, not work. The outer loop goes over the rows and the inner loop over
+the columns, so there's still one addition for every cell after the first row and column: `(m − 1) × (n − 1)`.
+That's **O(m · n)**.
 
 **Space.** One row: **O(n)**. Using the shorter side as the row gives O(min(m, n)).
 </Complexity>

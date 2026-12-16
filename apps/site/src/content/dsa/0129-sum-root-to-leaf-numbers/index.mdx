@@ -33,7 +33,9 @@ Only the number spelled above it. Appending a digit is `num · 10 + digit`, so t
 Collect every root-to-leaf path as a list of digits, copying the list at each step down. Then read each list as a number and add them up.
 
 <Complexity time="O(n · h)" space="O(n · h)">
-**Time.** Copying the path at every node, then reading each path again: **O(n · h)**.
+**Time.** A path is at most `h` digits long, where `h` is the height of the tree. Copying it at each of the `n`
+nodes takes at most `n × h` steps. Reading each finished path takes at most `h` more, and there are at most `n` of
+them. That's at most `2 · n · h` steps: **O(n · h)**.
 
 **Space.** All the stored paths: **O(n · h)** in the worst case.
 
@@ -45,7 +47,9 @@ Collect every root-to-leaf path as a list of digits, copying the list at each st
 Pass the number so far down to each child. A child computes `num · 10 + its digit`; a leaf returns that number; a parent returns the sum of what its two children return.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node, O(1) each: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and at most one for each of the `n + 1` empty spots below
+them. Each does one multiplication and one or two additions, because the number so far is passed down to it. That's
+at most `2n + 1` calls of O(1) work: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

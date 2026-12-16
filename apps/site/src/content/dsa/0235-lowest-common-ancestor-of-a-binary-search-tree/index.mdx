@@ -38,7 +38,9 @@ Ignore the order and use the method for any binary tree: each call reports wheth
 first node that hears from both sides is the answer.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** It may visit every node: **O(n)**.
+**Time.** There's at most one call for each of the `n` nodes and one for each of the `n + 1` empty spots below
+them. Each makes a few comparisons, which is O(1). It can't tell which side to skip, so when `p` and `q` are deep
+it visits nearly everything: **O(n)**.
 
 **Space.** The recursion along one path: **O(h)**.
 
@@ -52,7 +54,9 @@ the left subtree's call returns. Both bigger: the same with the right subtree. O
 one of them), so the node is the answer.
 
 <Complexity time="O(h)" space="O(h)">
-**Time.** One path down: **O(h)**.
+**Time.** Each call compares values at one node and then makes at most one inner call, one level further down. It
+never goes back up to try the other side. So there's at most one call per level, and the tree has `h` levels:
+**O(h)**.
 
 **Space.** One waiting call per level: **O(h)**.
 
@@ -68,7 +72,8 @@ same side of both is between them, so it's the lowest common ancestor. The [bina
 trees](/concepts/binary-search-trees/) read shows more uses of the order.
 
 <Complexity time="O(h)" space="O(1)">
-**Time.** One path down: **O(h)**.
+**Time.** Each round compares values at one node and then moves down one level. It never goes back up. So there's
+at most one round for each of the tree's `h` levels, with O(1) work in each: **O(h)**.
 
 **Space.** One pointer: **O(1)**.
 </Complexity>

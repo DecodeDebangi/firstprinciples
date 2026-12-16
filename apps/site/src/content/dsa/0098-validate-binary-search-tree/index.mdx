@@ -51,7 +51,9 @@ An in-order walk (left subtree, node, right subtree) of a BST visits the values 
 order and check that each value beats the one before it. The `#` labels show the visiting order.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** The walk calls itself once for each of the `n` nodes and once for each of the `n + 1` empty spots below
+them: at most `2n + 1` calls. Each compares a value with `prev` once at most, which is O(1). So it's **O(n)**, and
+less when a wrong value stops it early.
 
 **Space.** Recursion depth: **O(h)**, plus one variable for the previous value.
 </Complexity>
@@ -64,7 +66,9 @@ parent's value; going right raises the minimum to it. Each node checks only its 
 Handing each child the range it must fit in is the "pass information down" shape from [Tree recursion](/concepts/tree-recursion/).
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One O(1) check per node: **O(n)**, stopping at the first node outside its range.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them: at
+most `2n + 1` calls. Each makes at most two comparisons, against `lo` and `hi`, which is O(1). So it's **O(n)**,
+stopping at the first node outside its range.
 
 **Space.** Recursion depth: **O(h)**.
 </Complexity>

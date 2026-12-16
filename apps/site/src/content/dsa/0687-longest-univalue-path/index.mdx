@@ -45,7 +45,9 @@ For each node, measure how far its value continues down each side, and add the t
 Bottom-up, each node gets its children's arms, extends an arm by 1 only into a child with the same value (otherwise it's 0), records left + right as a candidate, and returns the longer arm.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both arms from its inner calls, so it only makes a few comparisons and additions: O(1). That's `2n + 1` calls:
+**O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

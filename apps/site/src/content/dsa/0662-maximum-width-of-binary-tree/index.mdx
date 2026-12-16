@@ -45,7 +45,9 @@ Walk level by level, but keep a slot for every missing node too, so positions st
 Queue each real node with its position: the root is 0, and a node at `i` puts its children at `2i` and `2i + 1`. For each level, the width is the last position minus the first, plus 1.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each real node is queued once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, with a position
+worked out by one multiplication and maybe one addition, and it leaves once. Empty spots are never queued. That's
+O(1) work for each of `n` nodes: **O(n)**.
 
 **Space.** The queue holds one level of real nodes: **O(w)**.
 </Complexity>

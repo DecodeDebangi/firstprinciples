@@ -33,7 +33,9 @@ Half of it, without looking. A node below `low` has only smaller values on its l
 Go through the nodes in pre-order (parents before children) and insert each kept value into a new tree. That rebuilds exactly the trimmed shape.
 
 <Complexity time="O(n · h)" space="O(n)">
-**Time.** Each insert walks down the new tree: **O(n · h)**, O(n²) for a chain.
+**Time.** The walk looks at each of the `n` nodes and inserts the ones in range. An insert starts at the root of
+the new tree and goes down one level per step, so it takes at most `h` steps, where `h` is the tree's height.
+That's at most `n × h`: **O(n · h)**. On a chain `h` equals `n`, so it's O(n²).
 
 **Space.** The new tree: **O(n)**.
 

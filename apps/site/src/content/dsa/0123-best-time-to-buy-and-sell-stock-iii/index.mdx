@@ -38,7 +38,9 @@ the two-trade row on top of it.
 last trade was bought on day `i` and sold on `j`: `f[t - 1][i] + prices[j] - prices[i]`. Try every `i`.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Two rows, each day trying every buy day: **O(n²)**.
+**Time.** For one number of trades, day `j` tries `j` earlier days to buy on: `1 + 2 + … + (n − 1) = n(n − 1)/2`
+tries. There are two trades, so that's done twice: `n(n − 1)` tries of O(1) work. Dropping the smaller part leaves
+**O(n²)**.
 
 **Space.** Three rows of n: **O(n)**.
 
@@ -51,7 +53,9 @@ Fill each row left to right with a running `buy`, the best `f[t - 1][i] - prices
 `f[t][j] = max(f[t][j - 1], buy + prices[j])`.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes: **O(n)**.
+**Time.** Each trade takes one pass over the days. `buy` remembers the best day to buy so far, so each day takes a
+couple of comparisons instead of a loop. With two trades that's two passes, about `2n` rounds of O(1) work:
+**O(n)**.
 
 **Space.** **O(n)** for the rows; four running numbers (buy and sell for each trade) bring it down to O(1).
 

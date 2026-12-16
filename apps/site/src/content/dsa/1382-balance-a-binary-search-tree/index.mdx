@@ -33,7 +33,9 @@ No. An in-order walk gives the values sorted, and from a sorted list you can bui
 Walk the tree in order and insert each value into a new, empty AVL tree, which rotates whenever a node's sides differ by 2. The [Rotations and AVL trees](/concepts/avl-trees/) read explains the rotations.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** n inserts, each walking a path of O(log n): **O(n log n)**.
+**Time.** Each of the `n` values is inserted once. An insert goes down one path and back up, with O(1) work per
+level and at most two rotations. The rotations keep the new tree's height at O(log n), so one insert costs O(log
+n), and `n` of them cost **O(n log n)**.
 
 **Space.** The new tree: **O(n)**.
 
@@ -45,7 +47,9 @@ Walk the tree in order and insert each value into a new, empty AVL tree, which r
 Walk the tree in order to get its values sorted. Then build: the middle value becomes the root, the values before it build the left subtree and the ones after it the right, each the same way.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One walk to list the values, and one node made per value: **O(n)**.
+**Time.** The in-order walk lists the `n` values in `n` steps. Then each `build` call with a non-empty range makes
+exactly one node, so there are `n` of those, plus `n + 1` calls on empty ranges. Each is O(1), so that's about `3n`
+steps: **O(n)**.
 
 **Space.** The list of values and the new tree: **O(n)**.
 </Complexity>

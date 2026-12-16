@@ -53,7 +53,9 @@ bottom-right: a `*` is `dp[i][j + 1] or dp[i + 1][j]`, a fitting letter or `?` c
 and anything else is false. The answer is `dp[0][0]`.
 
 <Complexity time="O(n · m)" space="O(n · m)">
-**Time.** One O(1) step per cell: **O(n · m)**.
+**Time.** The table has `n + 1` rows and `m + 1` columns, one for each position including the end, and each cell is
+filled once. A cell makes a comparison or two and reads at most two cells that are already filled, which is O(1).
+That's about `n × m` cells × O(1) = **O(n · m)**.
 
 **Space.** The table: **O(n · m)**. Each row only reads itself and the row below, so two rows would do: **O(m)**.
 

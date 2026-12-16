@@ -35,7 +35,8 @@ At each node, swap `left` and `right`, then invert both children. Watch whole su
 Each call fixes its own node, then trusts the calls on its children to fix their subtrees: the recursive habit that [Tree recursion](/concepts/tree-recursion/) builds on.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One swap per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them: `2n +
+1` calls. Each makes at most one swap, which is O(1). Dropping the 2 and the 1 leaves **O(n)**.
 
 **Space.** The call stack is as deep as the tree: **O(h)**, from about `log₂ n` (balanced) up to `n` (a chain).
 </Complexity>
@@ -45,7 +46,8 @@ Each call fixes its own node, then trusts the calls on its children to fix their
 The order of the swaps doesn't matter, so visit the nodes level by level with a queue instead of recursion.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** One swap per node: **O(n)**.
+**Time.** Each round takes one node out of the queue, swaps its children and adds them to the queue. Every node is
+added once, so there are `n` rounds. Each does a fixed amount of work: `n` × O(1) = **O(n)**.
 
 **Space.** The queue holds at most one level: **O(w)**, the width of the widest level. No risk of hitting the recursion limit.
 </Complexity>

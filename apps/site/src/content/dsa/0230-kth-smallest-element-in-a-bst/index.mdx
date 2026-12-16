@@ -33,7 +33,8 @@ No. In-order reads the values smallest first ([Binary search trees](/concepts/bi
 Read the whole tree in order into a list, then return the item at position k − 1.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Every node is read: **O(n)**.
+**Time.** The in-order walk reads all `n` values into the list, one step each, even when `k` is 1. Picking out item
+`k − 1` is one more step. That's `n + 1` steps: **O(n)**.
 
 **Space.** The list of every value: **O(n)**.
 

@@ -45,7 +45,9 @@ As with a sorted array, make the middle value the root and build each half below
 Count the list. Then build(lo, hi) builds positions lo to hi: it builds the left part first, then makes a node from the current list value and moves on, then builds the right part. By the time a node is made, the list has reached exactly its value.
 
 <Complexity time="O(n)" space="O(log n)">
-**Time.** One pass to count and one to build: **O(n)**.
+**Time.** Counting the list takes `n` steps. Then each of the `n` positions gets one `build` call that makes a node
+and moves `cur` forward once, and empty ranges add `n + 1` short calls. `cur` crosses the list only once, so that's
+about `3n` steps: **O(n)**.
 
 **Space.** The recursion: **O(log n)**.
 </Complexity>

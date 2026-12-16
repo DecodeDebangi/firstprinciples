@@ -55,7 +55,9 @@ nothing/one letter inside), which row `i + 1` has already worked out. Whenever i
 piece: `parts[i] = min(parts[i], 1 + parts[j + 1])`.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** Each (i, j) is checked once in O(1): **O(n²)**.
+**Time.** The loops go over every pair with `i ≤ j`, which is `n(n + 1)/2` pairs. Each pair compares two letters
+and reads an answer that's already in the table, so it's O(1). Dropping the half and the smaller part leaves
+**O(n²)**.
 
 **Space.** The palindrome table: **O(n²)**, plus O(n) for `parts`.
 

@@ -54,7 +54,8 @@ Go row by row, left to right, in one array `row`. Before `row[c]` changes, it ho
 `row[0] = 1` for the single path at the corner.
 
 <Complexity time="O(m · n)" space="O(n)">
-**Time.** One update per cell: **O(m · n)**.
+**Time.** The outer loop goes over `m` rows and the inner loop over `n` columns, so each cell is handled once. A
+cell is either set to 0 or gets one addition, which is O(1). That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** One row of n counts: **O(n)**.
 

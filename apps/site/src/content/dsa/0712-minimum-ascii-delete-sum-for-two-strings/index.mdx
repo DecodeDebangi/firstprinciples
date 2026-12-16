@@ -41,7 +41,9 @@ of the other side's codes; matching last letters are kept for free; otherwise tr
 its code.
 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
-**Time.** Each mismatch makes two calls: up to **O(2^(m+n))**.
+**Time.** When two letters differ, a call makes two more calls. Each of those uses up one letter, so the calls go
+at most `m + n` levels deep. The number of calls can double at each level: `2 × 2 × … × 2`, up to `m + n` times.
+That's at most about **O(2^(m+n))**.
 
 **Space.** The call chain: **O(m + n)**.
 
@@ -54,7 +56,9 @@ Row 0 and column 0 add up the codes (everything must go); every other cell copie
 takes the cheaper of "above + code of a's letter" and "left + code of b's letter".
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One step per cell: **O(m · n)**.
+**Time.** The first row and column take `m + n` steps. Then the two loops fill the other `m × n` cells once each. A
+cell compares two letters and reads at most two neighbours, which is O(1). The cells are the bigger part: **O(m ·
+n)**.
 
 **Space.** **O(m · n)** for the table; two rows are enough, for **O(n)**.
 

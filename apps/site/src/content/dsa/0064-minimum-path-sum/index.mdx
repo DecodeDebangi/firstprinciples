@@ -51,7 +51,8 @@ Fill `dp[r][c]` row by row: the start is its own cost; other cells take the chea
 the left, treating a neighbour outside the grid as infinitely expensive (`∞`), then add their own cost.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** One `min` and one addition per cell: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells, and each cell is filled once. Filling one compares two neighbours
+that are already known and does one addition, which is O(1). That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. (Writing into the input grid itself also works, if changing it is allowed.)
 
@@ -64,7 +65,8 @@ Keep one row of best costs and update it left to right: `row[c]` still holds the
 overwritten, and `row[c − 1]` is already this row's value. The first cell of each row can only come from above.
 
 <Complexity time="O(m · n)" space="O(n)">
-**Time.** **O(m · n)**, as before.
+**Time.** Keeping only one row saves memory, not work. The loops still go over `m` rows of `n` cells, and each cell
+takes one comparison and one addition. That's `m × n` × O(1) = **O(m · n)**.
 
 **Space.** One row: **O(n)**.
 </Complexity>

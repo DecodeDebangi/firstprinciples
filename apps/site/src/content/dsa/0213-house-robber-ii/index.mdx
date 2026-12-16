@@ -38,7 +38,8 @@ Go through every set of houses, keep the ones with no two neighbours (counting t
 track the best total.
 
 <Complexity time="O(2ⁿ · n)" space="O(n)">
-**Time.** 2ⁿ sets, each checked in O(n): **O(2ⁿ · n)**.
+**Time.** Each house is either in the set or not, so there are `2 × 2 × … × 2 = 2ⁿ` sets. Checking one set for
+neighbours and adding it up goes over the `n` houses once. That's `2ⁿ` sets × `n` steps = **O(2ⁿ · n)**.
 
 **Space.** One set at a time: **O(n)**.
 
@@ -53,7 +54,8 @@ Solve the straight-row House Robber on houses `0` to `n - 2` (skipping the last)
 best up to `i - 2` plus `nums[i]` (rob it), so two running numbers are enough. Return the larger result.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Two passes: **O(n)**.
+**Time.** `line` goes over a row of houses once, with one addition and one comparison per house. It's called twice,
+each time on `n − 1` houses. That's `2(n − 1)` rounds of O(1) work: **O(n)**.
 
 **Space.** Two numbers per pass: **O(1)**.
 

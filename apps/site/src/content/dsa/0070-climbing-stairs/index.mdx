@@ -50,7 +50,8 @@ Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
 `ways[0] = 1` (doing nothing is one way), `ways[1] = 1`, and each later entry is the sum of the two before it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One addition per stair: **O(n)**.
+**Time.** The loop fills one entry for each stair from 2 to `n`, so it runs `n − 1` times. Each entry is one
+addition of two numbers that are already in the table, which is O(1). That's `n − 1` additions: **O(n)**.
 
 **Space.** The table: **O(n)**.
 
@@ -62,7 +63,8 @@ Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
 Hold the last two counts and slide them along: `a, b ← b, a + b`.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** **O(n)**.
+**Time.** The loop runs `n − 1` times, once for each stair after the first. Each round does one addition and moves
+two variables along, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
 **Space.** **O(1)**.
 

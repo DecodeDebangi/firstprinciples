@@ -33,7 +33,8 @@ place for each, so the markers a general tree needs are redundant.
 Treat it like any binary tree: pre-order, with `#` for every missing child, read back by the same recursion.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass each way: **O(n)**.
+**Time.** The list holds `n` values and `n + 1` markers for the empty spots. There's one call for each entry: `2n +
+1` calls to write the list and `2n + 1` to read it back. Each handles one entry, which is O(1): **O(n)**.
 
 **Space.** `2n + 1` tokens and the recursion: **O(n)**.
 
@@ -46,7 +47,9 @@ Write only the values, in pre-order. Read them back passing each subtree its all
 narrowed at each step). If the next value is outside the range, this subtree is empty and an ancestor will place it.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each value is placed once, and each failed range check ends one call: **O(n)**.
+**Time.** Writing takes one call per node and one per empty spot: `2n + 1`. When reading, each call either places
+the next value, which happens `n` times, or finds it doesn't fit and returns, which happens `n + 1` times. That's
+`2n + 1` calls of O(1) work each way: **O(n)**.
 
 **Space.** `n` tokens and the recursion: **O(n)**, with less than half the string length.
 </Complexity>

@@ -32,7 +32,9 @@ Visit a node by visiting its left subtree, its right subtree and the node itself
 The calls waiting to finish form a stack of their own.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** There's one call for each of the `n` nodes, plus one for each empty spot below them. A binary tree with
+`n` nodes has `n + 1` empty spots, so that's `2n + 1` calls. Each does at most one push, which is O(1). Dropping
+the 2 and the 1 leaves **O(n)**.
 
 **Space.** One waiting call per level of the current path: **O(h)**, which is O(n) for a chain.
 
@@ -45,7 +47,8 @@ often ask for the version without recursion.
 Push the root. Repeatedly pop a node, write it down, and push its left child and then its right child, so the right comes out first. That writes node, right, left. Reverse the list at the end to get left, right, node.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is pushed and popped once: **O(n)**.
+**Time.** Each round pops one node, and a node is only ever pushed once, by its parent. That's `n` pushes and `n`
+pops. Reversing the list at the end moves each of the `n` values once more, so it's about `3n` steps: **O(n)**.
 
 **Space.** The stack holds about one path's worth of nodes: **O(h)**.
 </Complexity>

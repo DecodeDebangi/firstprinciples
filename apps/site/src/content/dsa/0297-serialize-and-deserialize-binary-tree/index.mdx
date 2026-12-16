@@ -34,7 +34,9 @@ Write the tree breadth-first with `#` for missing children. Read it back with a 
 two tokens as its children.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Each node and marker is written once and read once: **O(n)**.
+**Time.** A tree with `n` nodes has `n + 1` empty spots, so the list holds `n` values and `n + 1` markers: `2n + 1`
+entries. `serialize` writes each entry once and `deserialize` reads each entry once. Either way that's about `2n`
+steps of O(1) work: **O(n)**.
 
 **Space.** The tokens and the queue, which can hold a whole level: **O(n)**.
 
@@ -47,7 +49,8 @@ Write node, left, right, with `#` for missing children. Read it back with the sa
 no node, otherwise make one and read its left subtree, then its right.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass each way: **O(n)**.
+**Time.** There's one call for each entry in the list: `n` values and `n + 1` markers for the empty spots. That's
+`2n + 1` calls to write the list and `2n + 1` to read it back. Each handles one entry, which is O(1): **O(n)**.
 
 **Space.** The tokens, plus recursion as deep as the tree: **O(n)**.
 </Complexity>

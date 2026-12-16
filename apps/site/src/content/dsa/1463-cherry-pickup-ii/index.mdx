@@ -54,7 +54,9 @@ and B in column `b`: the cherries at `a` and `b` (once if equal), plus the best 
 table they can step to. The answer is row 0's entry for columns 0 and `n - 1`.
 
 <Complexity time="O(m · n²)" space="O(n²)">
-**Time.** m rows, n² column pairs, 9 moves each: **O(m · n²)**.
+**Time.** The two robots can stand in `n × n` pairs of columns, and there are `m` rows, so `m · n²` cells are
+filled once each. Each robot has 3 moves, so a cell compares at most `3 × 3 = 9` results. Nine is a fixed number,
+so the total is `9 · m · n²`: **O(m · n²)**.
 
 **Space.** Only the table for the row below is needed: **O(n²)**.
 

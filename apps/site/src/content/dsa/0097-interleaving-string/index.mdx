@@ -53,7 +53,9 @@ the next letter of `s`, try taking it; if that fails and `b[j]` matches, try tha
 `b` (and the cell to the left is true). First check that the lengths add up.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Constant work per cell: **O(m · n)**.
+**Time.** The table has `m + 1` rows and `n + 1` columns, one for each number of letters used including none, and
+each cell is filled once. A cell makes at most two letter comparisons and reads two neighbours, which is O(1).
+That's about `m × n` cells × O(1) = **O(m · n)**.
 
 **Space.** The table: **O(m · n)**. Each row reads only itself and the row above, so one row is enough: **O(n)**.
 

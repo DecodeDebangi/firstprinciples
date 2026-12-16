@@ -59,7 +59,9 @@ Keep the best fall to each cell of the current row. Start with the top row itsel
 its value plus the smallest of the up to three best values above it. After the last row, take the minimum.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Three looks per cell: **O(n²)**.
+**Time.** The grid has `n` rows of `n` cells, so `n²` cells, and each is handled once. A cell compares three cells
+from the row above and does one addition, which is O(1). Finding the smallest at the end takes `n` more steps. The
+cells are the bigger part: **O(n²)**.
 
 **Space.** Only the previous row of best values: **O(n)** (or O(1) extra by writing into the grid, if changing the
 input is allowed).

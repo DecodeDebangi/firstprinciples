@@ -31,7 +31,8 @@ Build the level below as a list while walking the level above: append each child
 Walk level by level with a queue, linking each node to the one taken before it.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node is queued once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves it once,
+and at most one `next` pointer is set because of it. That's at most 3 steps for each of `n` nodes: **O(n)**.
 
 **Space.** The queue holds up to a whole level: **O(w)**.
 
@@ -43,7 +44,9 @@ Walk level by level with a queue, linking each node to the one taken before it.
 Keep a placeholder head and a tail for the level below. Walk the current level by next pointers; append each child to the tail. Then the level below starts at the placeholder's next.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** Each node is visited once in its level's walk: **O(n)**.
+**Time.** The inner loop walks along one level, and the outer loop moves to the next, so each of the `n` nodes is
+stood on once. Each node is also linked once, as a child of the node above it. That's about `2n` steps of O(1)
+work: **O(n)**.
 
 **Space.** A few pointers and one placeholder node: **O(1)**.
 </Complexity>

@@ -45,7 +45,9 @@ At each node, compare robbing it (its value plus the best from its grandchildren
 Each node returns `(robbed, skipped)`: robbed is its value plus each child's skipped; skipped is the sum of each child's larger number. The answer is the larger of the root's two.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node, O(1) each: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. A call
+gets both answers for each side from its inner calls, so it only does a few additions and two maximums: O(1).
+That's `2n + 1` calls: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>

@@ -37,7 +37,9 @@ depth 0. The label under each node shows the depth it returned.
 Asking each subtree for an answer and combining the two is the "return answers up" shape from [Tree recursion](/concepts/tree-recursion/).
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once and does O(1) work: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them: `2n +
+1` calls. Besides its inner calls, each one takes a maximum and adds 1, which is O(1). Dropping the 2 and the 1
+leaves **O(n)**.
 
 **Space.** The call stack holds one frame per level of the current path: **O(h)**, where `h` is the tree's height.
 That's about `log₂ n` for a balanced tree, but `n` for a tree shaped like a chain.
@@ -48,7 +50,8 @@ That's about `log₂ n` for a balanced tree, but `n` for a tree shaped like a ch
 Process the tree one level at a time with a queue, counting the levels. When the queue empties, the count is the depth.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node enters and leaves the queue once: **O(n)**.
+**Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once and leaves it
+once, and both are O(1). That's `2n` steps for `n` nodes, plus one addition per level: **O(n)**.
 
 **Space.** The queue holds one level at a time: **O(w)**, where `w` is the widest level. That's up to about `n / 2`
 for a full tree, but just 1 for a chain.

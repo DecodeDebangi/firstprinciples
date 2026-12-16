@@ -38,7 +38,8 @@ Try every way to keep or drop each number. For each increasing result, compare i
 resets the count to 1, equal adds 1.
 
 <Complexity time="O(2ⁿ · n)" space="O(n)">
-**Time.** 2ⁿ subsequences, each checked in up to n steps: **O(2ⁿ · n)**.
+**Time.** Each number is either in the subsequence or not, so there are `2 × 2 × … × 2 = 2ⁿ` subsequences. Checking
+that one is increasing reads up to `n` numbers. That's `2ⁿ` subsequences × `n` steps = **O(2ⁿ · n)**.
 
 **Space.** The subsequence being checked: **O(n)**.
 
@@ -54,7 +55,9 @@ ending at a number fits in two values: their longest length and how many there a
 longest.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Every pair `j < i` once: **O(n²)**.
+**Time.** Position `i` looks back at all `i` positions before it. Over the whole list that's `1 + 2 + … + (n − 1) =
+n(n − 1)/2` looks, each with a few comparisons. Adding up the counts at the end takes about `2n` more. The pairs
+are the bigger part: **O(n²)**.
 
 **Space.** Two arrays: **O(n)**.
 

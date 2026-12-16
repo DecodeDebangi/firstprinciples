@@ -31,7 +31,9 @@ Count. When a round starts, every node in the queue is on the same level, and no
 Start with the root in a queue. Each round, take as many nodes as the queue holds right now, which is one whole level, write their values as a list, and queue their children.
 
 <Complexity time="O(n)" space="O(w)">
-**Time.** Each node enters and leaves the queue once: **O(n)**.
+**Time.** Don't multiply the loops; count what happens to each node. It's added to the queue once, as a child of
+its one parent, and taken out once. That's `2n` steps of O(1) work for `n` nodes, however many children each one
+has: **O(n)**.
 
 **Space.** The queue holds up to one level, the tree's width: **O(w)**.
 
@@ -43,7 +45,9 @@ Start with the root in a queue. Each round, take as many nodes as the queue hold
 Walk depth-first, children left to right, passing each node its depth. The first node seen at a new depth starts a new list; others are added to the end of their depth's list.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** Each node is visited once: **O(n)**.
+**Time.** Every node is visited by one call, made from its one parent, so there are `n` calls. The loops over
+children also add up to only `n − 1` rounds in all, because each node except the root is a child exactly once.
+That's about `2n` steps: **O(n)**.
 
 **Space.** The recursion goes as deep as the tree: **O(h)**, besides the answer.
 </Complexity>

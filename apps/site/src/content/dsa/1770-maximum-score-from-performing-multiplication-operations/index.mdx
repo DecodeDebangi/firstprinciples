@@ -39,7 +39,9 @@ both ends are fixed: the next left number is `nums[left]` and the next right one
 larger. It's 0 when every multiplier is used.
 
 <Complexity time="O(2^m)" space="O(m)">
-**Time.** Two choices per multiplier: **O(2^m)** calls.
+**Time.** Each multiplier is used on the left or the right number, so each call makes two more. With `m`
+multipliers the number of calls doubles `m` times: `1 + 2 + 4 + … + 2^m`, which is just under `2 × 2^m`. Dropping
+the 2 gives **O(2^m)**.
 
 **Space.** m calls open at once: **O(m)**.
 

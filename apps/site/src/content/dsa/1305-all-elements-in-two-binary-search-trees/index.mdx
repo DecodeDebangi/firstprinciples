@@ -33,7 +33,8 @@ Merge them: look at the front of each, take the smaller, repeat. That's one pass
 Gather all values from both trees with any walk, then sort the whole list.
 
 <Complexity time="O((m + n) log(m + n))" space="O(m + n)">
-**Time.** The sort dominates: **O((m + n) log(m + n))**.
+**Time.** Reading both trees gives `m + n` values in as many steps. Sorting a list of that size takes about `(m +
+n) log₂(m + n)` steps, which is more than the reading: **O((m + n) log(m + n))**.
 
 **Space.** The combined list: **O(m + n)**.
 
@@ -45,7 +46,8 @@ Gather all values from both trees with any walk, then sort the whole list.
 Walk each tree in order to get two sorted lists. Then merge them with two pointers, always taking the smaller front value.
 
 <Complexity time="O(m + n)" space="O(m + n)">
-**Time.** Two walks and one merge: **O(m + n)**.
+**Time.** The two walks read `m` and `n` values. The merge then adds one value to `out` in each round, so it runs
+exactly `m + n` rounds with a few comparisons in each. That's about `2(m + n)` steps: **O(m + n)**.
 
 **Space.** The lists and the answer: **O(m + n)**.
 </Complexity>

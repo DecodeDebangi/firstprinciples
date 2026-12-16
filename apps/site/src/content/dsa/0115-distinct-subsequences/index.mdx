@@ -51,7 +51,9 @@ is 0 elsewhere. Fill from the bottom-right: `dp[i][j] = dp[i + 1][j]`, plus `dp[
 is `dp[0][0]`.
 
 <Complexity time="O(n · m)" space="O(n · m)">
-**Time.** One O(1) step per cell: **O(n · m)**.
+**Time.** The two loops go over every pair of positions in `s` and `t`, so `n × m` cells are filled once each. A
+cell compares two letters and does at most one addition, which is O(1). Setting the last column adds `n + 1` steps.
+The total is **O(n · m)**.
 
 **Space.** The table: **O(n · m)**. Each row only reads the row below, so one row of m + 1 works if each row is filled
 from left to right (j + 1 is read before it's overwritten): **O(m)**.

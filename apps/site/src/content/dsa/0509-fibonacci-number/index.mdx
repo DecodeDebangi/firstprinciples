@@ -51,7 +51,8 @@ n goes up by one: **O(1.6ⁿ)**.
 already filled.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One addition per entry: **O(n)**.
+**Time.** The loop fills one entry for each number from 2 to `n`, so it runs `n − 1` times. Each entry is one
+addition of two numbers that are already in the table, which is O(1). That's `n − 1` additions: **O(n)**.
 
 **Space.** The table: **O(n)**.
 
@@ -63,7 +64,8 @@ already filled.
 Hold `a = fib(i)` and `b = fib(i + 1)`. Each round, slide along: `a, b ← b, a + b`. After `n` rounds, `a` is fib(n).
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** n rounds: **O(n)**.
+**Time.** The loop runs `n` times. Each round does one addition and moves two variables along, which is O(1).
+That's `n` rounds × O(1) = **O(n)**.
 
 **Space.** Two numbers: **O(1)**.
 
