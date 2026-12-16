@@ -30,7 +30,8 @@ used in both directions.
 <Viz client:visible />
 
 Recording parents is O(n) and the search is O(n), so the whole thing is O(n). Without parent links, each distance
-has to be measured through the two nodes' shared ancestor, one search from the root per node: O(n · h).
+has to be measured through the two nodes' shared ancestor, one search from the root per node. A search can visit up to
+n nodes, so that's O(n²).
 
 ## Where this comes up
 

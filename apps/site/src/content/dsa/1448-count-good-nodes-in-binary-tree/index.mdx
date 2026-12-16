@@ -9,7 +9,7 @@ insight: "A node only needs one fact about its path: the largest value above it.
 reads: [trees-from-scratch, tree-recursion]
 best: { time: "O(n)", space: "O(h)" }
 tabs:
-  - { id: paths, name: "Check root paths", time: "O(n · h)", space: "O(h)" }
+  - { id: paths, name: "Check root paths", time: "O(n²)", space: "O(h)" }
   - { id: down, name: "Pass the max down", time: "O(n)", space: "O(h)" }
 ---
 import { growth } from "./steps";
@@ -32,8 +32,11 @@ Only the largest value on it. That one number can travel down with each call, so
 
 For each node, find the path from the root to it and check whether anything on it is bigger.
 
-<Complexity time="O(n · h)" space="O(h)">
-**Time.** Each node finds and reads its root path: **O(n · h)**.
+<Complexity time="O(n²)" space="O(h)">
+**Time.** Finding the path to a node means searching from the root until you reach it. A search doesn't know which
+side to try, so the first node it meets costs 1 visit, the second costs 2, and the last costs all `n`. Doing that
+for every node takes `1 + 2 + … + n = n(n + 1)/2` visits. Reading the paths adds no more than that, so it's
+**O(n²)**.
 
 **Space.** One path at a time: **O(h)**.
 
@@ -45,7 +48,9 @@ For each node, find the path from the root to it and check whether anything on i
 Recurse from the root with the largest value seen so far. A node is good if its value is at least that; then pass the new maximum to its children.
 
 <Complexity time="O(n)" space="O(h)">
-**Time.** One visit per node: **O(n)**.
+**Time.** There's one call for each of the `n` nodes and one for each of the `n + 1` empty spots below them. Each
+makes one or two comparisons, because the largest value above is passed down to it. That's `2n + 1` calls of O(1)
+work: **O(n)**.
 
 **Space.** The recursion: **O(h)**.
 </Complexity>
@@ -54,7 +59,7 @@ Recurse from the root with the largest value seen so far. A node is good if its 
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Check each node's whole root path | O(n · h) | O(h) | Re-read each path |
+| Check each node's whole root path | O(n²) | O(h) | Re-read each path |
 | Pass the largest value so far down | **O(n)** | O(h) | One number travels down |
 
 <GrowthChart client:visible series={growth} caption="Operations for a chain of n increasing values." />

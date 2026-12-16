@@ -9,7 +9,7 @@ insight: "Record each node's parent with one walk. Then the tree is a graph: sea
 reads: [trees-from-scratch, trees-as-graphs, tree-traversals]
 best: { time: "O(n)", space: "O(n)" }
 tabs:
-  - { id: paths, name: "Shared ancestor", time: "O(n · h)", space: "O(h)" }
+  - { id: paths, name: "Shared ancestor", time: "O(n²)", space: "O(h)" }
   - { id: bfs, name: "Parent links + BFS", time: "O(n)", space: "O(n)" }
 ---
 import { growth } from "./steps";
@@ -32,8 +32,11 @@ Record each node's parent first. Then the tree is an ordinary graph, and a bread
 
 Find the root-to-target path. For every node, find its root path too; the distance is the two paths' lengths minus twice the part they share.
 
-<Complexity time="O(n · h)" space="O(h)">
-**Time.** One search from the root per node: **O(n · h)**, up to O(n²).
+<Complexity time="O(n²)" space="O(h)">
+**Time.** Finding the path to a node means searching from the root until you reach it. A search doesn't know which
+side to try, so the first node it meets costs 1 visit, the second costs 2, and the last costs all `n`. Doing that
+for every node takes `1 + 2 + … + n = n(n + 1)/2` visits. Comparing the paths adds no more than that, so it's
+**O(n²)**.
 
 **Space.** Two paths at a time: **O(h)**.
 
@@ -45,7 +48,9 @@ Find the root-to-target path. For every node, find its root path too; the distan
 One walk records every node's parent. Then search breadth-first from the target, over left, right and parent, with a seen set; after `k` rings, return the ring.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** The walk and the search each handle every node once: **O(n)**.
+**Time.** One walk records the parent of each of the `n` nodes. In the search, `seen` lets each node join a ring
+only once, and a node in a ring checks at most 3 neighbours: two children and a parent. That's at most `n + 3n =
+4n` steps, each O(1) on average: **O(n)**.
 
 **Space.** The parent map, the seen set and the queue: **O(n)**.
 </Complexity>
@@ -54,7 +59,7 @@ One walk records every node's parent. Then search breadth-first from the target,
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Measure each node's distance through their shared ancestor | O(n · h) | O(h) | Distance through the root |
+| Measure each node's distance through their shared ancestor | O(n²) | O(h) | Distance through the root |
 | Add parent links, then spread out from the start | **O(n)** | O(n) | Parents + BFS |
 
 <GrowthChart client:visible series={growth} caption="Operations for a chain of n nodes, from the bottom node with k = 1." />
