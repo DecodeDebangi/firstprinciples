@@ -7,10 +7,10 @@ added: 2026-12-04
 summary: "Assign meetings to rooms, delaying them when every room is busy, and find the room that hosts the most. Goes from scanning every room for every meeting to two heaps: free rooms by number and busy rooms by when they free up."
 insight: "Keep free rooms in a min-heap by number and busy rooms in a min-heap by end time. Before each meeting, move every room that has freed up back to the free heap. Take the lowest free room, or, if none, the busy room that frees up first, delaying the meeting."
 reads: [heaps, heaps-in-practice]
-best: { time: "O(m log n)", space: "O(n)" }
+best: { time: "O(m log m + m log n)", space: "O(n)" }
 tabs:
-  - { id: scan, name: "Scan every room", time: "O(m · n)", space: "O(n)" }
-  - { id: heaps, name: "Two heaps", time: "O(m log n)", space: "O(n)" }
+  - { id: scan, name: "Scan every room", time: "O(m log m + m · n)", space: "O(n)" }
+  - { id: heaps, name: "Two heaps", time: "O(m log m + m log n)", space: "O(n)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart, Quiz } from "@firstprinciples/ui";
@@ -32,8 +32,10 @@ Which free room has the lowest number, and if none is free, which busy room free
 
 Track when each room frees up. For each meeting, scan for the lowest room that's free at its start; if none, scan for the room that frees up earliest and push the meeting back.
 
-<Complexity time="O(m · n)" space="O(n)">
-**Time.** Every meeting scans all n rooms: **O(m · n)** after sorting.
+<Complexity time="O(m log m + m · n)" space="O(n)">
+**Time.** Sorting the `m` meetings by start takes about `m log₂ m` steps. Then each meeting looks through all `n`
+rooms, at most twice: once for a free room, and once for the first to free up. That's at most `2 · m · n` checks.
+Either part can be the bigger one, so both stay: **O(m log m + m · n)**.
 
 **Space.** One end time per room: **O(n)**.
 
@@ -44,8 +46,10 @@ Track when each room frees up. For each meeting, scan for the lowest room that's
 
 Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, room). For each meeting, move every busy room that ends by its start into the free heap. Pop the lowest free room, or else the first busy room to free up, delaying the meeting to start when it does.
 
-<Complexity time="O(m log n)" space="O(n)">
-**Time.** Each meeting moves rooms between heaps a few times, at O(log n) each: **O(m log n)** after sorting.
+<Complexity time="O(m log m + m log n)" space="O(n)">
+**Time.** Sorting the `m` meetings by start takes about `m log₂ m` steps. Then each meeting puts one room into the
+busy heap, and that room comes out at most once, so there are only a few heap operations per meeting. The heaps
+hold `n` rooms at most, so each takes about `log₂ n` steps. Added up, that's **O(m log m + m log n)**.
 
 **Space.** The two heaps: **O(n)**.
 </Complexity>
@@ -54,8 +58,8 @@ Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, r
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| For each meeting, scan every room | O(m · n) | O(n) | Scan the rooms |
-| Two heaps: free rooms and busy rooms | **O(m log n)** | O(n) | Two heaps of rooms |
+| For each meeting, scan every room | O(m log m + m · n) | O(n) | Scan the rooms |
+| Two heaps: free rooms and busy rooms | **O(m log m + m log n)** | O(n) | Two heaps of rooms |
 
 <GrowthChart client:visible series={growth} caption="Operations for n rooms and 4n meetings." />
 

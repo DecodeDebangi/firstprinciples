@@ -43,7 +43,7 @@ const scan: Approach<Input> = {
       count[room]++;
       if (t.record) t.step({ title: `Meeting ${s}–${e}`, line: 11, array: labels(M), tones: { [k]: "active" }, map: roomsPanel(count, log), vars: { "rooms free at": endAt.join(", ") }, message: msg });
     });
-    if (t.record) t.step({ line: 12, array: labels(M), map: roomsPanel(count, log), vars: { answer: best(count) }, done: "found", message: `Room ${best(count)} held the most meetings. Every meeting checked every room: O(m · n) after sorting.` });
+    if (t.record) t.step({ line: 12, array: labels(M), map: roomsPanel(count, log), vars: { answer: best(count) }, done: "found", message: `Room ${best(count)} held the most meetings. Every meeting checked every room: O(m · n), on top of sorting the meetings.` });
   },
 };
 
@@ -92,7 +92,7 @@ const heaps: Approach<Input> = {
       count[room]++;
       if (t.record) t.step({ line: 10, array: labels(M), tones: { [k]: "active" }, trees: view(), stack: freeList(), stackTitle: "free rooms", map: roomsPanel(count, log), vars: { meeting: `${s}–${e}` }, message: msg });
     });
-    if (t.record) t.step({ line: 15, array: labels(M), trees: view(), stack: freeList(), stackTitle: "free rooms", map: roomsPanel(count, log), vars: { answer: best(count) }, done: "found", message: `Room ${best(count)} held the most meetings. Each meeting costs a few heap steps: O(m log n) after sorting.` });
+    if (t.record) t.step({ line: 15, array: labels(M), trees: view(), stack: freeList(), stackTitle: "free rooms", map: roomsPanel(count, log), vars: { answer: best(count) }, done: "found", message: `Room ${best(count)} held the most meetings. Each meeting costs a few heap steps: O(m log n), on top of sorting the meetings.` });
   },
 };
 
