@@ -245,5 +245,8 @@ const indent = (l: string) => Math.floor((l.length - l.trimStart().length) / 4);
     .fs.fs--read .tree__here { display: inline; }
     .fs.fs--read .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); }
     .fs.fs--read .tree__body { max-height: 50vh; }
+    /* An open list pushes the lesson down and the page scrolls, so the list never takes the lesson's height. */
+    .fs.fs--read:has(.tree[open]) { height: auto; grid-template-rows: auto auto auto; }
+    .fs.fs--read:has(.tree[open]) .rl { height: calc(100vh - 144px); min-height: 560px; }
   }
 </style>

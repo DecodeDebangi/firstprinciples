@@ -97,7 +97,8 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
   // Narrow screens: the list starts folded, so the lesson comes first.
   // Reads need the width for their animations, so there the list folds below 1600px.
   const foldAt = document.querySelector(".fs--read") ? 1599 : 1100;
-  if (matchMedia(`(max-width: ${foldAt}px)`).matches) document.querySelector(".tree")?.removeAttribute("open");
+  const narrow = matchMedia(`(max-width: ${foldAt}px)`);
+  if (narrow.matches) document.querySelector(".tree")?.removeAttribute("open");
   // Phones: the list is a sheet that slides up from the bottom, opened from the topic bar.
   const tree = document.querySelector<HTMLDetailsElement>(".tree");
   const listBtn = document.querySelector<HTMLButtonElement>(".tbar__list");
@@ -115,6 +116,12 @@ const mapHref = `/topics/#${topicSlug(home.name)}`;
   scrim?.addEventListener("click", () => sheet(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && phone.matches && tree?.open) { sheet(false); listBtn?.focus(); } });
   tree?.addEventListener("toggle", () => { if (!tree.open && phone.matches) sheet(false); });
+  // Zooming or resizing past that width folds or opens the list too, not just loading the page there.
+  narrow.addEventListener("change", () => {
+    if (!tree) return;
+    tree.open = !narrow.matches;
+    if (tree.open) centre();
+  });
   // Keep the current problem in view inside the list (scrolling only the list, not the page).
   function centre() {
     const here = document.querySelector<HTMLElement>(".tree__list .is-here");
