@@ -33,7 +33,8 @@ The highest bit where their XORs differ. A 1 in bit b is worth more than every l
 XOR every pair of numbers and keep the largest.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n − 1)/2 pairs: **O(n²)**.
+**Time.** Each number is paired with every one after it: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs. Each pair
+takes one XOR and one comparison, which is O(1). Dropping the half and the smaller part leaves **O(n²)**.
 
 **Space.** Nothing extra: **O(1)**.
 

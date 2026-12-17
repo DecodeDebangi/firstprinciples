@@ -36,7 +36,9 @@ If the + numbers add up to P and the − numbers to M, then P + M is the total a
 Recurse through the numbers, branching on + and −, and count the leaves whose sum equals the target.
 
 <Complexity time="O(2ⁿ)" space="O(n)">
-**Time.** Two branches per number: **O(2ⁿ)** sign choices.
+**Time.** Each number gets a plus or a minus, so each call makes two more. With `n` numbers the calls double `n`
+times: `1 + 2 + 4 + … + 2ⁿ`, which is just under `2 × 2ⁿ`. Each call does one or two additions, so dropping the 2
+gives **O(2ⁿ)**.
 
 **Space.** The recursion is n deep: **O(n)**.
 

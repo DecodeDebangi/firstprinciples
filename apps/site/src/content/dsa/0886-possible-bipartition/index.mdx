@@ -39,7 +39,9 @@ Person 1 can always go in group A (swapping the two groups changes nothing). Try
 everyone else, and check every dislike against it.
 
 <Complexity time="O(2ⁿ · E)" space="O(n)">
-**Time.** Up to 2^(n − 1) splits, each checking all E dislikes: **O(2ⁿ · E)**.
+**Time.** Person 1 stays in group A, and each of the other `n − 1` people can go in either group: `2 × 2 × … × 2 =
+2^(n − 1)` splits. Checking one split looks at all `E` dislikes. That's `2^(n − 1) × E` steps, and `2^(n − 1)` is
+just half of `2ⁿ`, so it's **O(2ⁿ · E)**.
 
 **Space.** The current split: **O(n)**.
 

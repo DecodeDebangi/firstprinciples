@@ -52,7 +52,8 @@ ans[i] = ans[i >> 1] + (i & 1)
 ```
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One lookup and one addition per number: **O(n)**.
+**Time.** The loop runs once for each number from 1 to `n`. Each one looks up the answer for half the number, which
+is already filled in, and adds its last bit. That's O(1) work in each of `n` rounds: **O(n)**.
 
 **Space.** Nothing besides the answer: **O(1)** extra.
 </Complexity>

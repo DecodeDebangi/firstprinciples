@@ -55,7 +55,9 @@ letters of a string from the root and returns the node it reaches, or none if a 
 node to exist **and** be marked as the end of a word; `startsWith` only needs it to exist.
 
 <Complexity time="O(L)" space="O(N · L)">
-**Time.** Every operation walks at most one node per letter: **O(L)**, whatever `N` is.
+**Time.** For a word of `L` letters, the loop runs once per letter. Each round does one child lookup, makes a node
+at most, and moves one level down, which is O(1). The number of stored words, `N`, never comes into it. That's `L`
+rounds per call: **O(L)**.
 
 **Space.** At most one node per letter inserted: **O(N · L)**, and less when words share beginnings. Each node also
 holds a map of children (or an array of 26).

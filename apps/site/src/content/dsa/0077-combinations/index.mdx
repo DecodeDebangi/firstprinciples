@@ -36,7 +36,9 @@ Always add numbers in increasing order, so each set has one way to be built. And
 There are 2ⁿ subsets of 1 to n. Go through all of them and keep those with exactly `k` numbers.
 
 <Complexity time="O(n · 2ⁿ)" space="O(n)">
-**Time.** 2ⁿ subsets, each up to n numbers to build: **O(n · 2ⁿ)**.
+**Time.** Each number from 1 to `n` is either in the subset or not, so there are `2 × 2 × … × 2 = 2ⁿ` subsets.
+Building or copying one takes up to `n` steps. Most are then thrown away for having the wrong size, but the work is
+already done: **O(n · 2ⁿ)**.
 
 **Space.** One subset at a time, besides the answer: **O(n)**.
 

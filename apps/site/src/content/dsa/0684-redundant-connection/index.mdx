@@ -52,7 +52,9 @@ Call `union(u, v)` for each edge in order. It returns false when `u` and `v` alr
 they were already connected: that edge is the answer.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** `n` unions, each almost O(1) with union by size and path compression: about **O(n)**.
+**Time.** The loop goes over the `n` edges once, with one `union` each. Joining the smaller group to the larger and
+shortening paths along the way keeps a `union` almost O(1), whatever `n` is. That's at most `n` unions: about
+**O(n)**.
 
 **Space.** The parent and size arrays: **O(n)**.
 </Complexity>

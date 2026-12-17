@@ -54,7 +54,9 @@ tickets left, add a to the route. Every airport is added only after every trip i
 comes out back to front: reverse it.
 
 <Complexity time="O(E log E)" space="O(E)">
-**Time.** Sorting the destinations is **O(E log E)**, then each ticket is used exactly once.
+**Time.** With `E` tickets, sorting every airport's list takes at most about `E log₂ E` steps in all. After that,
+each ticket is used once and never undone, so there are `E` calls to `visit` beyond the first. Reversing the route
+takes about `E` more. The sort is the biggest part: **O(E log E)**.
 
 **Space.** The ticket lists, the route and up to E calls: **O(E)**.
 

@@ -52,7 +52,9 @@ Put every rotten orange in a queue at minute 0. Take them out in order; each rot
 later and adds them to the queue. At the end, if a fresh orange remains, return -1; otherwise return the latest minute.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Each cell is queued at most once and checks four neighbours: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells, and finding the rotten oranges looks at each cell once. An orange
+joins the queue at most once, because after that it isn't fresh any more, and it then checks 4 neighbours. That's
+at most about 5 steps per cell, plus a final look for fresh ones: **O(m · n)**.
 
 **Space.** The queue: **O(m · n)**.
 </Complexity>

@@ -36,7 +36,8 @@ Repeat 32 times: shift `out` left to make room, put `n`'s last bit (`n & 1`) int
 first bit taken from `n` (its last) has been shifted left 31 times by the end, so it's out's first.
 
 <Complexity time="O(b)" space="O(1)">
-**Time.** One round per bit: **O(b)** for a `b`-bit number, 32 here.
+**Time.** Each round moves one bit from the end of `n` to the end of `out`, with a few bit operations. So a number
+with `b` bits takes `b` rounds of O(1) work: **O(b)**. Here `b` is always 32, so that's 32 rounds.
 
 **Space.** Two numbers: **O(1)**.
 
@@ -52,7 +53,9 @@ Each step swaps all its blocks at once: a mask such as `0x00ff00ff` has 1s in th
 `(n >> 8) & mask` slides the left blocks right and `(n & mask) << 8` slides the right blocks left. OR them together.
 
 <Complexity time="O(log b)" space="O(1)">
-**Time.** The block size halves each step: **O(log b)** steps, 5 for 32 bits.
+**Time.** The blocks being swapped start at half the number and halve each time: 16, 8, 4, 2, 1. Halving `b` down
+to 1 takes `log₂ b` steps, and each step is a few bit operations on the whole number at once. That's **O(log b)**:
+5 steps for 32 bits.
 
 **Space.** **O(1)**.
 

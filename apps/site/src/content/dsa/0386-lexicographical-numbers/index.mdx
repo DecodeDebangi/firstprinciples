@@ -33,7 +33,9 @@ A trie of digits. Under 1 sit 10 to 19, under each of those 100 to 199, and so o
 Turn every number into text and sort the texts.
 
 <Complexity time="O(n log n · D)" space="O(n · D)">
-**Time.** Sorting compares texts of up to D digits: **O(n log n · D)**.
+**Time.** Sorting `n` items takes about `n log₂ n` comparisons. The items are numbers written as text, so a
+comparison isn't O(1): it may read up to `D` digits, where `D` is the length of the longest number. That's `n log₂
+n` comparisons × `D` steps = **O(n log n · D)**.
 
 **Space.** Every number as text: **O(n · D)**.
 

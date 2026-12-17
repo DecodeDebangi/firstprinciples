@@ -37,7 +37,9 @@ For each start, extend to the right while flipping a vowel's flag each time it a
 flags are 0, the substring qualifies.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n + 1) / 2 substrings, each extended in O(1): **O(n²)**.
+**Time.** From the first letter, the inner loop runs `n` times, from the second `n − 1` times, and so on: `n(n +
+1)/2` rounds. Each adds one letter to the running mask and checks whether it's 0, which is O(1). Dropping the half
+and the smaller part leaves **O(n²)**.
 
 **Space.** One mask: **O(1)**.
 
@@ -51,7 +53,9 @@ at index -1 (the empty prefix). At each position, if the mask was seen before at
 otherwise record `i` as its first appearance. Keeping only the first appearance gives the longest stretch.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass with O(1) work per letter: **O(n)**.
+**Time.** The loop visits each of the `n` letters once. Each visit does at most one XOR and one map lookup or
+insert. The map holds at most 32 masks, one for each mix of five vowels, so that's O(1). `n` rounds × O(1) =
+**O(n)**.
 
 **Space.** At most 32 masks: **O(1)**. An array of 32 works as well as a map.
 

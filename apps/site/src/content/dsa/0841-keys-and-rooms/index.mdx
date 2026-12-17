@@ -53,7 +53,9 @@ Start with room 0 on a stack. Pop a room, and for each key it holds, push that r
 stack is empty, compare the number of rooms seen with `n`.
 
 <Complexity time="O(n + k)" space="O(n)">
-**Time.** Each room is entered once and each key read once: **O(n + k)**.
+**Time.** There are `n` rooms and `k` keys in total. `seen` lets each room go on the stack only once, so at most
+`n` rooms are popped. A room's keys are read only when it's popped, so each key is read at most once. Added up,
+that's **O(n + k)**.
 
 **Space.** The seen set and the stack: **O(n)**.
 </Complexity>

@@ -33,7 +33,9 @@ Whole folder names, not letters. Then "/pics" and "/picsold" are different nodes
 For each folder, check whether any other folder plus "/" starts it. Keep it if none does.
 
 <Complexity time="O(n² · L)" space="O(1) extra">
-**Time.** n² pairs, each compared over up to L characters: **O(n² · L)**.
+**Time.** Each of the `n` folders is checked against all `n` folders, which is `n²` pairs. Checking whether one
+path starts with the other compares up to `L` characters, where `L` is the longest path. That's `n² × L` steps:
+**O(n² · L)**.
 
 **Space.** Nothing beyond the answer.
 
@@ -45,7 +47,10 @@ For each folder, check whether any other folder plus "/" starts it. Keep it if n
 Insert every folder as its list of names, marking where each listed folder ends. Then walk from the root: at a marked node, record its path and don't go further down; otherwise keep walking.
 
 <Complexity time="O(total length)" space="O(total length)">
-**Time.** Each name is inserted once and visited at most once: **O(total length)**.
+**Time.** Inserting reads each path once, so it takes as many steps as there are characters in all the paths.
+`collect` then visits each node at most once, and there are never more nodes than characters. The current path can
+be kept as a list of names and joined only when a folder is kept, so writing the answers adds no more than that:
+**O(total length)**.
 
 **Space.** The trie: **O(total length)**.
 </Complexity>

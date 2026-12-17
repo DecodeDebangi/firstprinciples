@@ -45,7 +45,9 @@ Put the words in a set. For each word, remove each of its shorter endings from t
 Insert every distinct word reversed. A word that is another's ending ends partway down that word's path, so only the leaves are nobody's ending. Add up each leaf's depth plus one.
 
 <Complexity time="O(total letters)" space="O(total letters)">
-**Time.** One step per letter to insert, and one pass over the trie: **O(total letters)**.
+**Time.** Inserting takes one step for each letter of each word, so the trie never has more nodes than there are
+letters, plus the root. Finding the leaves visits each node once. That's at most about two steps per letter:
+**O(total letters)**.
 
 **Space.** The trie: **O(total letters)**.
 </Complexity>

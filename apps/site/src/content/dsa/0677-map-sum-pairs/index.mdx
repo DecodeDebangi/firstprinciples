@@ -48,7 +48,9 @@ Keep each key's value in a map. For a sum, look at every key and add up the valu
 Each trie node keeps the total of all keys through it. Insert walks the key's path adding the change in its value (the new value minus the old one, if it was stored). Sum walks the prefix and returns the total there.
 
 <Complexity time="O(L) per operation" space="O(total letters)">
-**Time.** Both operations walk one key's letters: **O(L)**.
+**Time.** `insert` takes one step for each of the key's `L` letters: move to the child and add the difference to
+its total. `sum` takes at most one step per letter of the prefix and then reads a single number. Neither depends on
+how many keys are stored: **O(L)** per call.
 
 **Space.** One node per stored letter, plus the map of current values: **O(total letters)**.
 </Complexity>

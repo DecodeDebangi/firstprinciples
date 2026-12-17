@@ -51,7 +51,9 @@ Queue the start with length 1. Take cells out in order; add each unseen open nei
 one more. The first time the bottom-right cell comes out, its length is the answer.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** Each cell is queued at most once and checks 8 neighbours: **O(n²)**.
+**Time.** The grid has `n × n = n²` cells. Each cell joins the queue at most once, because it's marked as seen, and
+it then checks 8 neighbours. Eight is a fixed number, so that's at most `8n²` checks, and dropping the 8 gives
+**O(n²)**.
 
 **Space.** The queue and the seen marks: **O(n²)**.
 </Complexity>

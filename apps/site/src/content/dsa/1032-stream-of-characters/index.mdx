@@ -33,7 +33,9 @@ Turn everything around. Store each word reversed, and read the stream newest let
 Keep every letter received. After each new one, compare each word with the stream's last letters.
 
 <Complexity time="O(total length of words) per letter" space="O(letters received)">
-**Time.** Every letter compares every word: **O(Σ word lengths)** per letter.
+**Time.** Each new letter checks every word against the end of the stream. Checking one word compares up to all of
+its letters. Over all the words, that's as many comparisons as they have letters in total: **O(total length of words)**
+for every letter that arrives.
 
 **Space.** The stream: **O(letters received)**.
 

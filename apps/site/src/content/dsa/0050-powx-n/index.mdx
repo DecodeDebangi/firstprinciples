@@ -35,7 +35,8 @@ Reuse work: x¹³ = x⁶ · x⁶ · x, and x⁶ = x³ · x³, and x³ = x¹ · x
 Flip a negative power to a positive one with 1/x, then multiply 1 by x, n times.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** n multiplications: **O(n)**, about two billion in the worst case.
+**Time.** The loop runs `n` times, and each round does one multiplication, which is O(1). That's `n`
+multiplications: **O(n)**. `n` can be about two billion, so even one quick step per round adds up to a long wait.
 
 **Space.** **O(1)**.
 

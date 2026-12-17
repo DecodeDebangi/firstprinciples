@@ -33,7 +33,9 @@ Yes. The numbers starting with p sit together in the order, and how many there a
 Run the walk from Lexicographical Numbers and stop after k numbers.
 
 <Complexity time="O(k)" space="O(1)">
-**Time.** k steps: **O(k)**, which can be close to n, a billion.
+**Time.** The loop moves to the next number `k − 1` times. Most moves are one step. Some climb back up by dropping
+digits, but a digit has to be added before it can be dropped, so over the whole run there are never more drops than
+adds. That's at most about `2k` steps: **O(k)**. `k` can be close to `n`, up to a billion.
 
 **Space.** Only cur: **O(1)**.
 

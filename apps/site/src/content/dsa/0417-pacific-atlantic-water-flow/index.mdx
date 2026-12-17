@@ -51,7 +51,9 @@ neighbours at least as high: the water's path, backwards. So run one search from
 from all the Atlantic-edge cells, each climbing uphill, and return the cells both reach.
 
 <Complexity time="O(m · n)" space="O(m · n)">
-**Time.** Each search visits every cell at most once: **O(m · n)**.
+**Time.** The grid has `m` rows of `n` cells. In one search, `seen` lets each cell join the queue only once, and it
+then checks 4 neighbours: at most `4 · m · n` steps. There are two searches, one per ocean, plus one pass to
+compare them. That's at most about `9 · m · n`: **O(m · n)**.
 
 **Space.** Two seen sets and a queue: **O(m · n)**.
 </Complexity>

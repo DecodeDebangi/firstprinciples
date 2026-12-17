@@ -32,7 +32,9 @@ See [Bit tricks](/concepts/bit-tricks/) for how XOR cancels pairs.
 Add every value to a [hash set](/concepts/how-hash-maps-work/), then try 0, 1, 2, … until one isn't there.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Building the set and checking up to `n + 1` candidates, O(1) each: **O(n)**.
+**Time.** Adding the `n` numbers to the set takes `n` steps. The second loop then tries the candidates 0 to `n`, at
+most `n + 1` lookups. Each step is O(1) on average, and the loops run one after the other, so that's at most about
+`2n` steps: **O(n)**.
 
 **Space.** The set: **O(n)**.
 
@@ -45,7 +47,8 @@ compared with a single number that summarises the full range.
 The numbers 0 to `n` add up to `n(n + 1) / 2`. Subtract the list's total, and the difference is the missing number.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass: **O(n)**.
+**Time.** The expected total comes from a formula, so it's O(1). Adding up the real total visits each of the `n`
+numbers once, with one addition each. The subtraction at the end is one more step: **O(n)**.
 
 **Space.** Two numbers: **O(1)**.
 
@@ -60,7 +63,8 @@ once as a position (or as `n`) and once as a value, so it cancels. The missing n
 remains.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, two XORs per value: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. Each visit does two XORs, one with the position and one
+with the value, which is O(1). That's `2n` XORs, and dropping the 2 gives **O(n)**.
 
 **Space.** One number: **O(1)**, with no risk of overflow.
 </Complexity>

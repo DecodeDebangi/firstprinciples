@@ -33,7 +33,9 @@ It needs the amount still needed, a single number. The path itself can be one sh
 Each call makes a new list: the path so far plus its own value. At a leaf, keep the list if its sum matches.
 
 <Complexity time="O(n · h)" space="O(n · h)">
-**Time.** Each node copies up to `h` values: **O(n · h)**, O(n²) on a chain.
+**Time.** Each of the `n` nodes makes a new copy of the path above it. A path is at most `h` values long, where `h`
+is the height of the tree, so that's at most `n × h` values copied: **O(n · h)**. On a chain the copies have
+lengths `1 + 2 + … + n`, which is O(n²).
 
 **Space.** The copies along the current path: **O(n · h)** in the worst case.
 

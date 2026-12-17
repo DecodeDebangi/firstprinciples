@@ -32,7 +32,9 @@ tricks](/concepts/bit-tricks/) for an operation that makes pairs cancel by thems
 Count every value in a map, then return the one with a count of 1.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** Two passes with O(1) map operations: **O(n)**.
+**Time.** The first loop makes one map update for each of the `n` numbers. The second does at most `n` lookups to
+find the count of 1. Each is O(1) on average, and the loops run one after the other, so that's at most `2n` steps:
+**O(n)**.
 
 **Space.** One entry per different value, about `n / 2`: **O(n)**.
 
@@ -46,7 +48,8 @@ XOR has three rules that fit perfectly: `x xor x = 0`, `x xor 0 = x`, and the or
 values together. Whatever the order, each pair meets and cancels, and only the single value survives.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass, one XOR per value: **O(n)**.
+**Time.** The loop visits each of the `n` numbers once. Each visit does one XOR, which is O(1), and there's nothing
+to look up. That's `n` rounds × O(1) = **O(n)**.
 
 **Space.** One number: **O(1)**.
 </Complexity>

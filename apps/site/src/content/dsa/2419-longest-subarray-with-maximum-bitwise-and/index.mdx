@@ -39,7 +39,9 @@ For each start `i`, extend to the right, keeping the running AND, and track the 
 subarray that reaches it.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** n(n + 1) / 2 subarrays, each extended in O(1): **O(n²)**.
+**Time.** From the first number, the inner loop runs `n` times, from the second `n − 1` times, and so on: `n(n +
+1)/2` rounds. Each does one AND and a comparison or two, which is O(1). Dropping the half and the smaller part
+leaves **O(n²)**.
 
 **Space.** A few numbers: **O(1)**.
 
@@ -52,7 +54,9 @@ Find the largest value `top`. Walk once, counting the current run of `top`s and 
 longest run.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** One pass for the maximum, one for the runs: **O(n)**.
+**Time.** Finding the largest number takes one look at each of the `n` numbers. The second loop visits each one
+again and either extends the run or resets it, which is O(1). The loops run one after the other, so that's `2n`
+steps: **O(n)**.
 
 **Space.** **O(1)**.
 

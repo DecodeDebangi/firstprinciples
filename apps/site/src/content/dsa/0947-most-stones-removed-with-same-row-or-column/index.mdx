@@ -37,7 +37,8 @@ stones from the far ends inwards, so exactly one is left.
 Treat stones as nodes, joined when they share a row or column. Count the groups with depth-first searches.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Each stone is compared with every other: **O(n²)**.
+**Time.** `seen` makes sure `dfs` runs only once for each of the `n` stones. Each call goes through all `n` stones
+to find the ones that share its row or column, with O(1) work per stone. That's `n × n` checks: **O(n²)**.
 
 **Space.** The seen marks and recursion: **O(n)**.
 

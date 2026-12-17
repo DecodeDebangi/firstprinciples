@@ -35,7 +35,9 @@ Count how often each value from 1 to `n` appears. The value with count 2 is the 
 missing.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to count, one to scan: **O(n)**.
+**Time.** The first loop adds each of the `n` numbers to a count, one step each. The second checks the count of
+every value from 1 to `n`, another `n` steps. They run one after the other, so that's `2n` steps of O(1) work:
+**O(n)**.
 
 **Space.** The counts: **O(n)**.
 
@@ -53,7 +55,9 @@ missing.
 4. Check which one is in `nums`: that's the duplicate.
 
 <Complexity time="O(n)" space="O(1)">
-**Time.** A few passes: **O(n)**.
+**Time.** The first loop runs `n` times. The second goes over the `n` numbers and then the values 1 to `n`, which
+is `2n` rounds. Checking whether `a` is in the list takes at most `n` more. Each step is O(1), so that's at most
+`4n`: **O(n)**.
 
 **Space.** A handful of numbers: **O(1)**.
 

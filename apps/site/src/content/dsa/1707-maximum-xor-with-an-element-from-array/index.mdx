@@ -33,7 +33,8 @@ Answer the queries in order of their limit. Then the allowed set only ever grows
 For each query, look at every number at most m and keep the largest x xor a.
 
 <Complexity time="O(n · q)" space="O(1) extra">
-**Time.** Every query checks all n numbers: **O(n · q)**.
+**Time.** Each of the `q` queries goes through all `n` numbers, with one or two comparisons and at most one XOR per
+number, which is O(1). That's `q × n` checks: **O(n · q)**.
 
 **Space.** Nothing beyond the answers: **O(1)** extra.
 

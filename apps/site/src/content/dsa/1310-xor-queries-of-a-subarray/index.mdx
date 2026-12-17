@@ -49,7 +49,9 @@ For each query, start at 0 and XOR every number from `l` to `r`.
 Build `pre`, where `pre[0] = 0` and `pre[i + 1] = pre[i] xor arr[i]`. Then each query is `pre[r + 1] xor pre[l]`.
 
 <Complexity time="O(n + q)" space="O(n)">
-**Time.** **O(n)** to build the prefixes, then O(1) per query: **O(n + q)**.
+**Time.** Building `pre` takes one XOR for each of the `n` numbers. After that, each of the `q` queries is one XOR
+of two stored values, however long its range is. The two loops run one after the other, so they add up: **O(n +
+q)**.
 
 **Space.** The prefix array: **O(n)**.
 

@@ -56,7 +56,9 @@ Paint the start and put it in a queue. Take pixels from the front; paint and que
 colour.
 
 <Complexity time="O(rows × cols)" space="O(rows × cols)">
-**Time.** Each pixel joins the queue at most once: **O(rows × cols)**.
+**Time.** A pixel is painted as soon as it's queued, so it no longer has the old colour and can't be queued again.
+Each pixel that leaves the queue checks 4 neighbours. In the worst case that's every pixel, so at most `4 × rows ×
+cols` checks: **O(rows × cols)**.
 
 **Space.** The queue: **O(rows × cols)** in the worst case, but no deep recursion.
 </Complexity>

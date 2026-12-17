@@ -33,7 +33,9 @@ The shortest distance between every pair of cities. **Floyd-Warshall** builds th
 Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road). For each city `via`, for every pair (i, j), replace d[i][j] with d[i][via] + d[via][j] if that's shorter. Then count each row's entries within the limit.
 
 <Complexity time="O(V³)" space="O(V²)">
-**Time.** Three nested loops over the V cities: **O(V³)**. Counting is O(V²).
+**Time.** The three loops each go over all `V` cities: one for the city to go through, one for the start and one
+for the end. That's `V × V × V` rounds, each with one addition and one comparison. Filling the table and counting
+at the end take about `V²` each, which is smaller: **O(V³)**.
 
 **Space.** The V × V table: **O(V²)**.
 
@@ -44,7 +46,9 @@ Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road
 Run Dijkstra's algorithm from each city to get its distances to all the others, and count those within the limit as you go.
 
 <Complexity time="O(V × E log V)" space="O(V + E)">
-**Time.** V runs, each O(E log V): **O(V × E log V)**.
+**Time.** One run handles each road at most twice, once from each end, and each time may push onto the heap. A push
+or a pop takes about `log V` steps, so one run costs O(E log V). It's run once from each of the `V` cities: **O(V ×
+E log V)**. Counting adds `V²`, which only matters when there are very few roads.
 
 **Space.** The road lists, one distance array and a heap: **O(V + E)**.
 </Complexity>

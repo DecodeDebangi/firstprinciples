@@ -57,7 +57,9 @@ mark-and-queue its unmarked land neighbours. The island fills outward ring by ri
 [Searching grids](/concepts/searching-grids/) takes this further: measuring each island's area, spreading from many starting cells at once, and searching backwards from the targets.
 
 <Complexity time="O(rows × cols)" space="O(rows × cols) worst case">
-**Time.** Each cell is scanned once and queued at most once: **O(rows × cols)**.
+**Time.** The two outer loops look at each cell once. A land cell is set to 0 as soon as it's queued, so it joins a
+queue at most once in the whole run, and then it checks 4 neighbours. That's at most about 5 steps per cell,
+however the land is split up: **O(rows × cols)**.
 
 **Space.** The queue holds an island's current frontier, which is usually much smaller than the island, and there's
 no recursion to overflow. In the worst case it's still O(rows × cols).

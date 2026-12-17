@@ -37,7 +37,9 @@ With enough, every group that has a loop has a spare cable, and there are always
 Check the cable count first. Then start a search from every computer not yet reached; each start is a new group.
 
 <Complexity time="O(n + m)" space="O(n + m)">
-**Time.** Every computer and cable is visited once: **O(n + m)**.
+**Time.** With `n` computers and `m` cables, each computer is visited once, because visited ones are skipped.
+Visiting a computer looks at its cables, and every cable is seen twice, once from each end. That's about `n + 2m`
+steps: **O(n + m)**.
 
 **Space.** The adjacency lists and the visited marks: **O(n + m)**.
 
@@ -51,7 +53,8 @@ Start with `n` groups. For each cable, `union` its two ends; when it joins two d
 group. Cables whose ends were already joined are the spares.
 
 <Complexity time="O(n + m)" space="O(n)">
-**Time.** One almost-O(1) union per cable: **O(n + m)**.
+**Time.** Setting up the groups takes one step for each of the `n` computers. Then each of the `m` cables does one
+`union`, which joining by size and shortening paths keeps almost O(1). Added up, that's about **O(n + m)**.
 
 **Space.** The parent and size arrays: **O(n)**.
 </Complexity>

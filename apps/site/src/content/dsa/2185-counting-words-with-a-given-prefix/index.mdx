@@ -33,7 +33,9 @@ No. Building it reads every letter of every word; checking the first p letters o
 Insert every word into a trie that counts the words passing through each node, then walk the prefix and read the count.
 
 <Complexity time="O(total letters)" space="O(total letters)">
-**Time.** Building reads every letter: **O(total letters)**; the walk is O(p).
+**Time.** Inserting takes one step for each letter of each word, adding 1 to a count on the way. Walking down the
+prefix takes at most `p` more steps, one per letter, and then the answer is a single number. The building is the
+bigger part: **O(total letters)**.
 
 **Space.** The trie: **O(total letters)**.
 
@@ -45,7 +47,8 @@ Insert every word into a trie that counts the words passing through each node, t
 For each word, compare its first letters with the prefix, stopping at the first difference.
 
 <Complexity time="O(n · p)" space="O(1)">
-**Time.** At most p letters per word: **O(n · p)**.
+**Time.** Each of the `n` words is compared with the prefix letter by letter. That stops after at most `p` letters,
+the length of the prefix, however long the word is. So there are at most `n × p` comparisons: **O(n · p)**.
 
 **Space.** A counter: **O(1)**.
 </Complexity>

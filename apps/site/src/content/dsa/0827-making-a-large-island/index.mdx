@@ -44,7 +44,8 @@ be re-measured.
 For every 0, make it land, flood from it to measure its island, and change it back.
 
 <Complexity time="O(n⁴)" space="O(n²)">
-**Time.** Up to n² zeros, each flooding up to n² cells: **O(n⁴)**.
+**Time.** The grid has `n × n = n²` cells. Up to `n²` of them are 0, and for each one the code measures the island
+it would join, which can cover up to `n²` cells. Multiplied, that's `n² × n²`: **O(n⁴)**.
 
 **Space.** The flood's queue and seen set: **O(n²)**.
 
@@ -58,7 +59,9 @@ labels among its four neighbours and add 1 plus their sizes. Distinct matters: a
 counts once. If there are no zeros, the answer is the whole grid.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** Each cell is flooded once, and each 0 checks four neighbours: **O(n²)**.
+**Time.** The grid has `n × n = n²` cells. A cell gets its label the first time it's flooded, so each land cell is
+flooded once. Then each 0 looks up at most 4 neighbours' labels and adds at most 4 sizes, which is O(1). That's a
+fixed amount of work for each of `n²` cells: **O(n²)**.
 
 **Space.** The labels and sizes: **O(n²)**.
 </Complexity>

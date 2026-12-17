@@ -45,7 +45,9 @@ For every word, copy out each of its prefixes and count it in a map. Then, for e
 Insert every word, adding 1 to each node on its path. Then walk each word's path again, adding up the counts.
 
 <Complexity time="O(total letters)" space="O(total letters)">
-**Time.** Each word is walked twice, one step per letter: **O(total letters)**.
+**Time.** The first loop inserts every word, with one step per letter. The second walks every word down the trie
+again, adding up one count per letter. Each step is O(1), so that's two steps for every letter in the list, and
+dropping the 2 gives **O(total letters)**.
 
 **Space.** At most one node per letter: **O(total letters)**.
 </Complexity>

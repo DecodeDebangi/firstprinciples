@@ -44,7 +44,9 @@ Exactly the ones joined to an O on the border. Find those from the border, and e
 For each O, explore its whole group and check whether any cell is on the border. Capture it if none is.
 
 <Complexity time="O((rows × cols)²)" space="O(rows × cols)">
-**Time.** Each O can explore a group as big as the board: **O((rows × cols)²)**.
+**Time.** Say the board has `N = rows × cols` cells. Up to `N` of them hold an O, and for each one the code
+explores its whole group again, which can be up to `N` cells with 4 neighbours each. That's at most about `4 · N ×
+N` steps: **O((rows × cols)²)**.
 
 **Space.** The search's queue and seen set: **O(rows × cols)**.
 
@@ -57,7 +59,9 @@ From every O on the border, flood (depth-first) through neighbouring O's and mar
 board once: an O still unmarked is captured and becomes X, and every S goes back to O.
 
 <Complexity time="O(rows × cols)" space="O(rows × cols)">
-**Time.** Each cell is marked at most once and swept once: **O(rows × cols)**.
+**Time.** A cell is changed to S the first time `mark` reaches it, so it's never explored twice. Each marked cell
+makes 4 more calls, so marking takes at most about 4 calls per cell. The final sweep looks at each cell once.
+That's at most about 5 steps per cell: **O(rows × cols)**.
 
 **Space.** The recursion can be as deep as the number of O's: **O(rows × cols)**.
 </Complexity>

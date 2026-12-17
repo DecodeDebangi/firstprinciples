@@ -35,7 +35,9 @@ Turn each string into a number (double and add each digit), add them, and write 
 remainder after dividing by 2 over and over.
 
 <Complexity time="O(n + m)" space="O(n + m)">
-**Time.** Reading both strings and writing the answer: **O(n + m)**.
+**Time.** With `n` digits in one string and `m` in the other, reading them takes `n + m` steps, each one
+multiplication and one addition. The answer has at most one digit more than the longer string, so writing it takes
+no more than about `n + m` steps again. That's about `2(n + m)`: **O(n + m)**.
 
 **Space.** The answer string: **O(n + m)**.
 

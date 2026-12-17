@@ -37,7 +37,9 @@ One queen per row and per column means the queens' columns, read row by row, are
 orderings and count the ones where no two queens share a diagonal.
 
 <Complexity time="O(n² · n!)" space="O(n)">
-**Time.** n! orderings, each checked pair by pair: **O(n² · n!)**.
+**Time.** There are `n` columns to choose from for the first row, `n − 1` for the second, and so on: `n!`
+orderings. Checking one compares every pair of queens, which is `n(n − 1)/2` pairs. That's about `n! × n²/2` steps,
+and dropping the half gives **O(n² · n!)**.
 
 **Space.** One ordering at a time: **O(n)**.
 

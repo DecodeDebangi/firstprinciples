@@ -45,7 +45,9 @@ For each word, check every earlier word: does it start the word, and does it end
 Go through the words in order. For each, walk a trie keyed by (w[k], w[length − 1 − k]), adding the number of earlier words that end at each node passed. Then add 1 at the node where this word ends.
 
 <Complexity time="O(total letters)" space="O(total letters)">
-**Time.** One walk per word, one step per letter: **O(total letters)**.
+**Time.** Each word is walked down the trie once, with one step per letter. A step pairs up two letters, finds or
+makes one child, and adds one count, which is O(1) on average. Earlier words are never read again, so it's
+**O(total letters)**.
 
 **Space.** The trie: **O(total letters)**.
 </Complexity>

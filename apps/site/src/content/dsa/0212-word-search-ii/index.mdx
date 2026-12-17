@@ -33,7 +33,9 @@ Whether any word starts with it. A trie answers that in one step per letter: fol
 For each word, run the backtracking search from Word Search over the whole board, and keep the words it finds.
 
 <Complexity time="O(words · cells · 3^L)" space="O(L)">
-**Time.** Every word repeats the full board search: **O(words · cells · 3^L)**.
+**Time.** For one word, the search can start at any cell. From there, each of the word's `L` letters has at most 3
+ways to go on after the first step, because it can't turn back. That's about `3^L` tries per start. Doing that for
+every cell and every word gives **O(words · cells · 3^L)**.
 
 **Space.** The recursion: **O(L)**.
 
