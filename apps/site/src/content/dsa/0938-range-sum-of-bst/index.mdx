@@ -37,7 +37,8 @@ Walk the whole tree, adding each value that's in range.
 when a whole side is out of range. Each does two comparisons and two additions, which is O(1). That's `2n + 1`
 calls: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**.
 
 **What it wastes:** whole subtrees that can't hold a single value in range.
 </Complexity>
@@ -49,7 +50,8 @@ If the node is below `low`, only go right; above `high`, only go left; in range,
 <Complexity time="O(h + m)" space="O(h)">
 **Time.** Only the paths down to the range's edges and the `m` nodes inside it are visited: **O(h + m)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Skipping subtrees saves time, but the path to a node can still be as long as the tree is high. One
+waiting call per level is **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

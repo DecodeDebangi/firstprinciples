@@ -47,7 +47,8 @@ Keep one list. Push each node on the way down; at a leaf, join the list into the
 <Complexity time="O(n + L · h)" space="O(h)">
 **Time.** Each node is pushed and popped once, and each of the `L` leaves writes out a path of up to `h` values: **O(n + L · h)**. Writing the answer can't be avoided.
 
-**Space.** The shared path and the recursion: **O(h)**, plus the answer.
+**Space.** One `path` is shared by every call, and it never has more than `h` values. The waiting calls add at most
+`h` more, so it's **O(h)**, plus the answer.
 </Complexity>
 
 ## Comparing the approaches

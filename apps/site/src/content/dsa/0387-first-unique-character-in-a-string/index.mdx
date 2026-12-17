@@ -39,7 +39,8 @@ answer.
 **Time.** For each of the `n` positions, up to `n − 1` comparisons: **O(n²)** in the worst case, for example when
 every letter's twin is half the string away.
 
-**Space.** Two indices: **O(1)**.
+**Space.** It keeps `i`, `j` and the flag `unique`, which is set again for each letter. Nothing grows with `n`:
+**O(1)**.
 
 **What it wastes:** the same character is searched for again and again. A count per letter, made once, would answer
 "does it repeat?" in one lookup.

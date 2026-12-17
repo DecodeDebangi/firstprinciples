@@ -37,8 +37,8 @@ Start at the smaller of the two numbers, which is the biggest a divisor could be
 divides both exactly. That's guaranteed to stop by 1, which divides everything.
 
 <Complexity time="O(n · m)" space="O(1)">
-**Time.** For values up to `m`, one GCD can take up to `m` tries, as for 997 and 998 which share no divisor except
-1. With `n` nodes there are `n − 1` pairs: **O(n · m)**.
+**Time.** For values up to `m`, one GCD can take up to `m` tries, as for 997 and 998 which share no divisor except 1.
+With `n` nodes there are `n − 1` pairs: **O(n · m)**.
 
 **Space.** Each new node is part of the answer; apart from those, a few variables: **O(1)**.
 
@@ -60,7 +60,8 @@ This is **Euclid's algorithm**, over 2,000 years old and still the standard way.
 **Time.** Every two steps of Euclid's algorithm at least halve the larger number, so a GCD takes **O(log m)**
 steps. With `n − 1` pairs: **O(n · log m)**.
 
-**Space.** A few variables besides the new nodes: **O(1)**.
+**Space.** The new nodes are the answer. Besides them it keeps `curr`, `node` and `g`, plus the two numbers `gcd`
+works on: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

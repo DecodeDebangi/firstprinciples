@@ -38,7 +38,8 @@ joins the queue; a neighbour that already has the same colour proves it's imposs
 <Complexity time="O(V + E)" space="O(V)">
 **Time.** Each node is coloured once and each edge looked at from both ends: **O(V + E)**.
 
-**Space.** The colours and the queue: **O(V)**.
+**Space.** `color` has one slot for each of the `V` nodes, and a node joins the queue only when it gets its colour.
+That's at most `2V`: **O(V)**.
 </Complexity>
 
 ## Approach 2: Union-find
@@ -50,7 +51,8 @@ into one group, and before that check that `u` itself isn't already in a group w
 **Time.** One find and one union per edge end; with union by size and path compression each is nearly constant
 (α is the very slowly growing inverse Ackermann function): **O((V + E) · α(V))**.
 
-**Space.** The parent and size arrays: **O(V)**.
+**Space.** Union-find keeps a parent and a size for each of the `V` nodes, two numbers per node. That's `2V`:
+**O(V)**.
 </Complexity>
 
 ## Comparing the approaches

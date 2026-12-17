@@ -38,7 +38,8 @@ From each start, extend right with a letter count until it covers `t`, and keep 
 <Complexity time="O(n²)" space="O(1)">
 **Time.** n starts, up to n letters each, with a constant check over the alphabet: **O(n²)**.
 
-**Space.** Counts for at most the alphabet: **O(1)**.
+**Space.** `have` has at most one counter per letter of the alphabet, and it starts empty again for each `i`. The
+alphabet doesn't grow with the strings, so it's **O(1)**.
 </Complexity>
 
 ## Approach 2: Grow until covered, then shrink (optimal)
@@ -50,7 +51,8 @@ that was owed lowers `missing`. While `missing` is 0, record the window if it's 
 <Complexity time="O(n + m)" space="O(1)">
 **Time.** O(m) to count `t`; each letter of `s` enters and leaves once: **O(n + m)**.
 
-**Space.** One counter per letter of the alphabet: **O(1)**.
+**Space.** `need` has one counter per letter of the alphabet, a fixed number for strings of any length. `missing`
+and `left` are single numbers: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

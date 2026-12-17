@@ -47,7 +47,8 @@ Start at the leftmost node of a level and follow next pointers across it. For ea
 **Time.** The inner loop walks along one level and the outer loop moves down to the next, so each node is stood on
 at most once. Standing on a node sets at most two pointers, which is O(1). That's at most `n` × O(1) = **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** The `next` links already made take the place of a queue. It keeps only `leftmost` and `node`, for a tree
+of any size: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

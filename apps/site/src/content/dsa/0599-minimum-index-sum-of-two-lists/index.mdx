@@ -40,7 +40,8 @@ For each word in `list1`, scan `list2` for it, and keep the shared words with th
 **Time.** Each of the n words scans up to m words: **O(n · m)** comparisons (each comparison of two words also costs
 up to their length).
 
-**Space.** The result: **O(1)** extra.
+**Space.** It compares the words where they are and keeps only `best`. Not counting the result list, that's
+**O(1)** extra.
 
 **What it wastes:** list2 is scanned again for every word of list1.
 </Complexity>
@@ -55,7 +56,8 @@ an equal one joins it.
 of the second list. Each is O(1) on average if words are short, and the loops run one after another: **O(n + m)**.
 For long words, multiply by the word length, because hashing reads every letter.
 
-**Space.** The map: **O(n)**.
+**Space.** The map has one entry for each of the `n` words in `list1`. `list2` is only read, so it adds nothing:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

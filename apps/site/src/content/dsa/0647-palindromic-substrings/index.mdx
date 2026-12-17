@@ -38,7 +38,8 @@ For every start `i` and end `j`, check `s[i..j]` with two pointers, and count th
 **Time.** About `n² / 2` substrings, each checked in up to `n / 2` comparisons: **O(n³)** when many of them are
 palindromes, as in `aaaa…`.
 
-**Space.** A few indices and the count: **O(1)**.
+**Space.** It only counts, so no substring has to be stored. A few indices and `count` are enough for any `n`:
+**O(1)**.
 
 **What it wastes:** checking `s[i..j]` repeats the check of `s[i+1..j-1]` inside it. Going outwards from a centre,
 each wider palindrome costs just one more comparison.
@@ -54,7 +55,7 @@ palindrome.
 **Time.** `2n − 1` centres, each expanding at most about `n / 2` times: **O(n²)**. Put another way, the work is one
 step per palindrome found plus one stop per centre, and a string can have up to `n(n + 1) / 2` palindromes.
 
-**Space.** A few indices and the count: **O(1)**.
+**Space.** Each centre reuses the same `lo` and `hi`, and `count` is one number. Nothing grows with `n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

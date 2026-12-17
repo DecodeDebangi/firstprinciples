@@ -39,7 +39,7 @@ Sort all indexes by value, largest first; take the first k and sort those indexe
 original order takes about `k log₂ k`, which is never more, because `k` is at most `n`. So the first sort decides
 it: **O(n log n)**.
 
-**Space.** The index list: **O(n)**.
+**Space.** `idx` has one index for each of the `n` numbers: **O(n)**. The `k` kept ones are part of the same list.
 </Complexity>
 
 ## Approach 2: Min-heap of the k largest (optimal)
@@ -50,7 +50,8 @@ their indexes and read the numbers.
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** O(log k) per number, plus O(k log k) for the final sort: **O(n log k)**.
 
-**Space.** **O(k)**.
+**Space.** As soon as the heap has more than `k` pairs, the smallest is removed. So it never holds more than `k +
+1`: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

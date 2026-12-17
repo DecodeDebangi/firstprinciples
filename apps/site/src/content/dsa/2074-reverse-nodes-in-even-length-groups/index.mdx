@@ -40,7 +40,7 @@ Copy the values, walk the group boundaries, reverse even-length blocks, and writ
 **Time.** Reading the `n` values takes `n` steps. The groups don't overlap, so all the reversals together move each
 value at most once. Writing the values back takes `n` more. That's at most `3n` steps: **O(n)**.
 
-**Space.** The array: **O(n)**.
+**Space.** `vals` holds a copy of all `n` values, so a group can be reversed by position: **O(n)**.
 </Complexity>
 
 ## Approach 2: Relink even groups in place (optimal)
@@ -54,7 +54,8 @@ new last node. If odd, just walk `prev` forward. Then `size += 1`.
 past, one more step each. The groups don't overlap, so over the whole list that's at most 2 steps for each of `n`
 nodes: **O(n)**.
 
-**Space.** A few pointers: **O(1)**.
+**Space.** Each group is reversed by turning its own links round. That takes a few pointers, reused for every
+group, plus `size` and `len`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

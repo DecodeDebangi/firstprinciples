@@ -39,7 +39,7 @@ neighbour, and repeat until a sweep changes nothing.
 **Time.** Each sweep looks at all `n²` cells, and a winding path can need up to `n²` sweeps before its far end settles:
 **O(n⁴)**.
 
-**Space.** The distances: **O(n²)**.
+**Space.** `dist` has one slot for each of the `n × n` cells, and every round updates the same table: **O(n²)**.
 
 **What it wastes:** a sweep revisits cells whose distance is already final. BFS settles each cell exactly once, in order
 of distance.
@@ -55,7 +55,8 @@ one more. The first time the bottom-right cell comes out, its length is the answ
 it then checks 8 neighbours. Eight is a fixed number, so that's at most `8n²` checks, and dropping the 8 gives
 **O(n²)**.
 
-**Space.** The queue and the seen marks: **O(n²)**.
+**Space.** Each of the `n × n` cells is marked and joins the queue at most once. That's at most `2n²` entries:
+**O(n²)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -36,7 +36,7 @@ two; any other odd number means some other factor was in there.
 <Complexity time="O(log n)" space="O(1)">
 **Time.** Each halving removes one bit, so at most `log₂ n` halvings: **O(log n)**, at most 31 for a 32-bit number.
 
-**Space.** One number: **O(1)**.
+**Space.** Each round writes the half back into `n` itself, so it's one number for any input: **O(1)**.
 
 **What it wastes:** it checks one bit per loop. The question "is there exactly one 1?" can be answered for all the bits
 at once.
@@ -52,7 +52,7 @@ left. So `n` is a power of two exactly when `n > 0` and `n & (n − 1) = 0`. The
 **Time.** There's no loop. The function does one subtraction, one AND and two comparisons, whatever `n` is. The
 same handful of steps for every number is **O(1)**.
 
-**Space.** **O(1)**.
+**Space.** It checks `n` with one subtraction and one AND, and stores nothing: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

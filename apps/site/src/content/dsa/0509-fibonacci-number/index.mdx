@@ -40,7 +40,8 @@ once.
 **Time.** Each call makes two more, and the tree has about fib(n) leaves, which grows by a factor of about 1.6 each time
 n goes up by one: **O(1.6ⁿ)**.
 
-**Space.** The deepest chain of calls is n long: **O(n)**.
+**Space.** The deepest chain of waiting calls goes `n`, `n − 1`, down to 1. That's `n` calls at once: **O(n)**,
+even though far more are made in all.
 
 **What it wastes:** fib(2) for n = 4 is worked out twice; for n = 30, fib(2) is worked out over 300,000 times.
 </Complexity>
@@ -54,7 +55,7 @@ already filled.
 **Time.** The loop fills one entry for each number from 2 to `n`, so it runs `n − 1` times. Each entry is one
 addition of two numbers that are already in the table, which is O(1). That's `n − 1` additions: **O(n)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `f` has one slot for each number from 0 to `n`. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** it keeps every entry, but each step only reads the last two.
 </Complexity>
@@ -67,7 +68,8 @@ Hold `a = fib(i)` and `b = fib(i + 1)`. Each round, slide along: `a, b ← b, a 
 **Time.** The loop runs `n` times. Each round does one addition and moves two variables along, which is O(1).
 That's `n` rounds × O(1) = **O(n)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** Each number needs only the two before it, so `a` and `b` replace the whole table. Two numbers for any
+`n` is **O(1)**.
 
 **What it wastes:** nothing for this problem's size. (Matrix powers can get fib(n) in O(log n) steps.)
 </Complexity>

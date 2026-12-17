@@ -40,7 +40,8 @@ For each word, test whether it starts with each root, and keep the shortest that
 <Complexity time="O(W · R · L)" space="O(1)">
 **Time.** `W` words, each tested against `R` roots, each test up to `L` letters: **O(W · R · L)**.
 
-**Space.** Nothing besides the answer: **O(1)** extra.
+**Space.** For each word it keeps only `best`, the shortest root found so far, and reads the roots where they are.
+Besides the answer, that's **O(1)** extra.
 
 **What it wastes:** roots that don't even share the word's first letter are tested anyway, and roots that share a
 beginning are compared from scratch each time.

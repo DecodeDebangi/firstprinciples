@@ -42,7 +42,8 @@ the bag.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** n draws, and each removal from the middle of a list shifts up to n numbers: **O(n²)**.
 
-**Space.** The bag and the result: **O(n)**.
+**Space.** `bag` starts as a copy of all `n` cards, and `result` grows to `n`. The saved original is `n` more.
+That's at most `3n`: **O(n)**.
 
 **What it wastes:** the shifting. The numbers not placed yet can stay in the same list, at the front.
 </Complexity>

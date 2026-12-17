@@ -40,7 +40,8 @@ is the answer.
 **Time.** Sorting `n` numbers costs about `n log₂ n` steps. The scan then compares each number with the one before
 it, at most `n − 1` times. The total is `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
-**Space.** Sorting in place: **O(1)** extra.
+**Space.** The list is sorted in place, and the walk keeps only the counter `distinct`. That's **O(1)** extra,
+though some library sorts use more inside.
 
 **What it wastes:** it orders every number, when only the top three matter.
 </Complexity>
@@ -54,7 +55,8 @@ otherwise put it in the first place it beats, shifting the lower places down.
 **Time.** The loop visits each of the `n` numbers once. Each visit compares it with at most three saved values and
 moves at most three of them, however long the list is. A fixed amount of work for each number makes **O(n)**.
 
-**Space.** Three variables: **O(1)**.
+**Space.** It remembers just the top three values, `first`, `second` and `third`. Three variables for any `n` is
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

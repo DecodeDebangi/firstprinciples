@@ -36,7 +36,8 @@ A set. Build it once from one list, and every question after that costs O(1).
 **Time.** For each of the `m` numbers in the first list, the inner loop compares it with all `n` numbers in the
 second. That's `m × n` comparisons, each with O(1) work: **O(m·n)**.
 
-**Space.** Only the answer: **O(1)** besides the output.
+**Space.** It compares the two lists directly, so the only thing stored is the answer itself: **O(1)** besides the
+output.
 </Complexity>
 
 ## Approach 2: Set of the first list (optimal)
@@ -48,7 +49,7 @@ Put `nums1` in a set. Walk `nums2`; any number found in the set goes into the an
 `n` numbers of the second list once. Both operations are O(1) on average, and the steps run one after another, so
 the costs add: **O(m + n)**.
 
-**Space.** The set: **O(m)**.
+**Space.** `have` keeps the different values of `nums1`, at most all `m` of them: **O(m)**.
 </Complexity>
 
 ## Comparing the approaches

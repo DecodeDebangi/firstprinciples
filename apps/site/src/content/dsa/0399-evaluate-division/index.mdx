@@ -57,7 +57,8 @@ and wb = b / rb. A query is then `wx / wy` if x and y share a root, and -1 other
 **Time.** Two finds per equation and per query, each nearly O(1) (α is the very slowly growing inverse Ackermann
 function): **O((E + Q) · α(V))**.
 
-**Space.** The parent and ratio of each variable: **O(V)**.
+**Space.** Each variable keeps two things, its parent and its ratio to that parent. With `V` variables that's `2V`:
+**O(V)**, besides the answers.
 
 **What it wastes:** nothing more to cut: each equation and query has to be read.
 </Complexity>

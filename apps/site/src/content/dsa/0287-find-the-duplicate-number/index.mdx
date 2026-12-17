@@ -38,7 +38,8 @@ a position: the repeated value is where the path from position 0 first loops bac
 **Time.** The loop visits each number at most once and stops at the repeat. Each visit does one set lookup and one
 insert, both O(1) on average. With about `n` numbers that's at most `2n` set operations: **O(n)**.
 
-**Space.** The set: **O(n)**, which breaks the space rule.
+**Space.** In the worst case the repeat is found last, after every other number has gone into `seen`. That's up to
+`n` entries: **O(n)**, which breaks the space rule.
 </Complexity>
 
 ## Approach 2: Binary search on the value, by counting
@@ -50,7 +51,8 @@ If more than `mid` numbers are at most `mid`, a value from 1 to `mid` repeats; o
 rounds. Each round counts how many numbers are at most `mid`, which reads the whole list: `n` steps. Multiplied,
 that's `n × log₂ n`: **O(n log n)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It searches over possible values, not positions, and counts again for each guess. It keeps `lo`, `hi`,
+`mid` and `c`: **O(1)**.
 </Complexity>
 
 ## Approach 3: Slow and fast pointers (optimal)
@@ -64,7 +66,8 @@ phase `slow` is caught before it finishes one lap of the loop, so it takes at mo
 both pointers walk to the loop's entrance, at most `n` steps each. A fixed number of passes of `n` steps is
 **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** The list itself serves as the links to follow. Only the two pointers `slow` and `fast` are stored, so
+it's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

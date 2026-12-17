@@ -41,7 +41,8 @@ track the best total.
 **Time.** Each house is either in the set or not, so there are `2 × 2 × … × 2 = 2ⁿ` sets. Checking one set for
 neighbours and adding it up goes over the `n` houses once. That's `2ⁿ` sets × `n` steps = **O(2ⁿ · n)**.
 
-**Space.** One set at a time: **O(n)**.
+**Space.** It holds one set of houses at a time, and a set has at most `n` of them: **O(n)**. The `2ⁿ` sets are
+never stored together.
 
 **What it wastes:** most sets are invalid or clearly worse, and the good choices for each house depend only on the
 houses just before it.
@@ -57,7 +58,8 @@ best up to `i - 2` plus `nums[i]` (rob it), so two running numbers are enough. R
 **Time.** `line` goes over a row of houses once, with one addition and one comparison per house. It's called twice,
 each time on `n − 1` houses. That's `2(n − 1)` rounds of O(1) work: **O(n)**.
 
-**Space.** Two numbers per pass: **O(1)**.
+**Space.** Each pass keeps two numbers, `a` and `b`. The parts of `nums` don't need copying, since `line` can read
+them where they are, so it's **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

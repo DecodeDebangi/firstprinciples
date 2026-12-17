@@ -35,7 +35,8 @@ For each root r, count the shapes of r − 1 values and of n − r values by cal
 <Complexity time="O(3ⁿ) about" space="O(n)">
 **Time.** Each call makes calls for every smaller size, again and again: the number of calls roughly triples with each extra value, **exponential**.
 
-**Space.** The recursion goes n deep: **O(n)**.
+**Space.** Each call waits for a smaller one: `n`, then `n − 1`, down to 1. Only one such chain is waiting at any
+moment, at most `n` calls deep: **O(n)**.
 
 **What it wastes:** recounting. The shapes of, say, 2 values are counted from scratch every time they're needed.
 </Complexity>
@@ -48,7 +49,7 @@ Let c[k] be the number of shapes for k values, with c[0] = c[1] = 1. For each k 
 **Time.** Filling `c[k]` adds up `k` products, one for each choice of root. Doing that for every size from 2 to `n`
 takes `2 + 3 + … + n` steps, which is about `n²/2`. Dropping the half leaves **O(n²)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `c` has one slot for each number of values from 0 to `n`. That's `n + 1` slots: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ only needs to check the top.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Up to n/2 cuts, each followed by a scan of up to n letters: **O(n²)**.
 
-**Space.** The shrinking copy of the text: **O(n)**.
+**Space.** It works on a copy of the text, which starts with `n` letters and gets shorter with every removal:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Stack (optimal)
@@ -49,7 +50,7 @@ at the end is the answer. The order of cuts doesn't change it.
 **Time.** The loop visits each of the `n` letters once. Each visit looks at the top of the stack and then does one
 push or one pop, all O(1). Every pair removed is found right away, so there's no second pass: **O(n)**.
 
-**Space.** The stack: **O(n)**.
+**Space.** If no "AB" or "CD" ever forms, nothing is popped and all `n` letters stay on the stack: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

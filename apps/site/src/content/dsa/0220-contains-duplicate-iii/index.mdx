@@ -40,7 +40,7 @@ Compare every value with each of the next `k`.
 <Complexity time="O(n · k)" space="O(1)">
 **Time.** Up to `k` comparisons for each of the `n` values: **O(n · k)**, which is O(n²) when `k` is close to `n`.
 
-**Space.** Nothing extra: **O(1)**.
+**Space.** It compares numbers where they are and stores only the two indices `i` and `j`: **O(1)**.
 
 **What it wastes:** each new value is compared with every value in the window, when only the ones near it in size could
 possibly match.
@@ -56,7 +56,8 @@ trees](/concepts/binary-search-trees/), and a [balanced tree](/concepts/balanced
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** A lookup, an insert and a removal per value, each O(log k): **O(n log k)**.
 
-**Space.** The window: **O(k)**.
+**Space.** Each number is removed `k` steps after it was added, so `window` never holds more than `k + 1` values:
+**O(k)**.
 
 **What it wastes:** the sorting. It only matters whether a value is *close* to `x`, not its exact rank.
 </Complexity>
@@ -73,7 +74,8 @@ Store buckets in a hash map and clear the bucket of the value leaving the window
 at most one. That's at most five map operations, each O(1) on average, whatever `k` and `t` are. So the total is at
 most `5n`: **O(n)**.
 
-**Space.** At most `k` buckets: **O(k)**.
+**Space.** A bucket holds one value, because a second one would end the search. Old values are removed after `k`
+steps, so there are at most `k + 1` buckets: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

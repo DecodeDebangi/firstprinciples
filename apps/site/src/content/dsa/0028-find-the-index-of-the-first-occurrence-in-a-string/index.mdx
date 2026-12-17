@@ -40,7 +40,8 @@ of the word.
 **Time.** `n − m + 1` starts, each costing up to `m` comparisons. In a text like `aaaa…a` with the word `aa…ab`, every
 start matches almost all of the word before failing: **O(n · m)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** It keeps the start `i` and the number of letters matched, `j`. Nothing is copied out of the text:
+**O(1)**.
 
 **What it wastes:** comparing a whole window letter by letter just to rule it out. One number per window, updated as the
 window slides, can rule most windows out in a single comparison.
@@ -57,7 +58,8 @@ window's hash equals the word's are the letters compared, because two different 
 window whose hash matches. With a large `M`, false matches are rare, so that's the average. An unlucky text can still
 force O(n · m).
 
-**Space.** A few numbers: **O(1)**.
+**Space.** A window of `m` letters is squeezed into one number, its hash. It keeps `hp`, `h` and `top`, the same
+three for any length: **O(1)**.
 </Complexity>
 
 KMP guarantees O(n + m) even in the worst case: after a mismatch, a table built from the word says how much of it is

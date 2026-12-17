@@ -39,7 +39,8 @@ so the change happens just before it.
 … · 1 = n!` orderings. Writing each one down takes `n` steps, so just listing them costs **O(n!·n)**. Sorting them
 all costs even more on top.
 
-**Space.** All of them stored: **O(n!·n)**.
+**Space.** `all` stores every ordering. There are up to `n!` of them, and each is a list of `n` numbers:
+**O(n!·n)**.
 </Complexity>
 
 ## Approach 2: Pivot, swap, reverse (optimal)
@@ -53,7 +54,8 @@ all costs even more on top.
 left at most `n − 1`, and reversing the tail takes at most `n / 2` swaps. Together that's under `3n` steps:
 **O(n)**.
 
-**Space.** In place: **O(1)**.
+**Space.** The swap and the reversal both happen inside `nums`. Only the indices `i` and `j` are extra, plus the
+two used for reversing: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

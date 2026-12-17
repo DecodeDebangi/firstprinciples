@@ -38,7 +38,7 @@ h that has enough is the answer.
 **Time.** `h` can go from `n` down to 0, so there are up to `n + 1` guesses. Each guess counts the papers by
 reading all `n` of them. That's `(n + 1) × n = n² + n` reads. Keeping the fastest-growing part gives **O(n²)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** For each `h` it counts the papers again from 0, so it needs just `h` and `papers`: **O(1)**.
 
 **What it wastes:** each guess recounts from scratch, though the papers with at least h citations are exactly those
 with at least h + 1, plus the ones with exactly h.
@@ -71,7 +71,7 @@ counting idea from [Sorting as a tool](/concepts/sorting-as-a-tool/).
 buckets with one addition and one comparison each. The loops run one after another, so that's about `2n` steps:
 **O(n)**.
 
-**Space.** n + 1 buckets: **O(n)**.
+**Space.** `count` has one slot for every possible answer from 0 to `n`. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** extra memory, compared with sorting in place. It's the fastest possible, since every paper
 must be looked at once.

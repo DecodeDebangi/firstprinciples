@@ -36,7 +36,8 @@ Start with chance 1 at `start` and 0 elsewhere. Sweep every edge in both directi
 <Complexity time="O(V × E)" space="O(V)">
 **Time.** Each sweep checks all E edges both ways, and up to V − 1 sweeps can be needed: **O(V × E)**.
 
-**Space.** The best chances: **O(V)**.
+**Space.** `best` keeps one chance for each of the `V` nodes, and the edges are read from the input where they are:
+**O(V)**.
 
 **What it wastes:** each sweep rechecks every edge, even where nothing changed.
 </Complexity>
@@ -48,7 +49,8 @@ Keep a max-heap of (chance, node), starting with (1, start). Pop the likeliest. 
 <Complexity time="O(E log V)" space="O(V + E)">
 **Time.** Each edge is tried at most twice, once from each end, and may push one entry at O(log V): **O(E log V)**.
 
-**Space.** The lists of neighbours and the heap: **O(V + E)**.
+**Space.** Each of the `E` edges appears in two neighbour lists, and it can push at most one heap entry from each
+end. `best` adds `V` more: **O(V + E)**.
 </Complexity>
 
 ## Comparing the approaches

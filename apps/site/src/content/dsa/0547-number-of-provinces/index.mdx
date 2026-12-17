@@ -37,7 +37,8 @@ reachable from it with a [DFS](/concepts/graphs/), marking each city visited.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each city is visited once and scans its row of `n` entries: **O(n²)**, the size of the grid.
 
-**Space.** The visited list and the recursion's [call stack](/concepts/recursion/): **O(n)**.
+**Space.** `visited` has one mark per city. If the cities form one long chain, up to `n` calls also wait on the
+[call stack](/concepts/recursion/). That's `2n`: **O(n)**.
 
 **What it wastes:** nothing, for a fixed grid. But if connections arrived one at a time, each new one would need a fresh
 search to update the count.
@@ -51,7 +52,8 @@ there's one province fewer.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Reading the grid is O(n²), and each union is almost O(1) with union by size and path compression: **O(n²)**.
 
-**Space.** The parent and size arrays: **O(n)**.
+**Space.** Union-find keeps a parent and a size for each of the `n` cities, two numbers per city. That's `2n`:
+**O(n)**.
 </Complexity>
 
 Both are O(n²) here because the input is a whole grid. Union-find pulls ahead when the input is a list of links, or when

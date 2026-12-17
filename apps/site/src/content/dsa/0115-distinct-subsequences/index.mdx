@@ -39,7 +39,8 @@ first. Otherwise it's `ways(i + 1, j)`, plus `ways(i + 1, j + 1)` if `s[i] = t[j
 <Complexity time="O(2ⁿ)" space="O(n)">
 **Time.** Every matching letter splits the search in two: up to **O(2ⁿ)** calls for n letters in s.
 
-**Space.** Each call moves one letter along s: **O(n)** open at once.
+**Space.** Each call moves one letter along `s` and waits for the rest. `s` has `n` letters, so at most `n + 1`
+calls wait at once: **O(n)**.
 
 **What it wastes:** the same (i, j) is reached by different earlier choices. There are only (n + 1) · (m + 1) pairs.
 </Complexity>

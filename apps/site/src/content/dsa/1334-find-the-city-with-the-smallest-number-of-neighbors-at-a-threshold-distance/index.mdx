@@ -37,7 +37,8 @@ Fill a table with the road lengths (0 on the diagonal, ∞ where there's no road
 for the end. That's `V × V × V` rounds, each with one addition and one comparison. Filling the table and counting
 at the end take about `V²` each, which is smaller: **O(V³)**.
 
-**Space.** The V × V table: **O(V²)**.
+**Space.** `d` has one slot for each pair of cities, `V` rows of `V` numbers. It's updated in place for each `via`,
+so there's only one table: **O(V²)**.
 
 </Complexity>
 

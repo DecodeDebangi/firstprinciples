@@ -41,7 +41,8 @@ Try every `i`.
 <Complexity time="O(k · n²)" space="O(k · n)">
 **Time.** k rows of n days, each trying up to n buy days: **O(k · n²)**.
 
-**Space.** The table: **O(k · n)**.
+**Space.** `f` has one number for each number of trades and each day: `k + 1` rows of `n` days. Dropping the 1
+leaves **O(k · n)**.
 
 **What it wastes:** for day `j` it recomputes the best `f[t - 1][i] - prices[i]` over all earlier `i`, though only one
 new `i` appears each day.

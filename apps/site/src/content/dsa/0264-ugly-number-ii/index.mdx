@@ -37,7 +37,8 @@ Start a min-heap with 1. n times: pop the smallest, and push its multiples by 2,
 more than about `2n` numbers. A push or a pop moves along one path of the heap, about `log₂ n` steps. That's at
 most `4n` heap operations × `log₂ n`: **O(n log n)**.
 
-**Space.** The heap and the seen set: **O(n)**.
+**Space.** Each of the `n` pops adds at most 3 new numbers, to the heap and to `seen`. That's at most about `3n` in
+each: **O(n)**.
 
 **What it wastes:** a heap to merge just three lists, plus a set to avoid repeats.
 </Complexity>
@@ -51,7 +52,7 @@ Keep the list so far and three pointers. The candidates are list[i2] × 2, list[
 finds the smallest of three and moves at most three pointers. Three is a fixed number, so a round is O(1). That's
 `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** The list: **O(n)**.
+**Space.** `ugly` grows to exactly `n` numbers, and the three positions `i2`, `i3` and `i5` are fixed: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

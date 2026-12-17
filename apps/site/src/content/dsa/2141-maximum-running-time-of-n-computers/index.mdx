@@ -37,7 +37,8 @@ possible exactly when that's at least n × T.
 <Complexity time="O(m · sum / n)" space="O(1)">
 **Time.** Up to sum / n targets, each checked in O(m): **O(m · sum / n)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps the time `T`, and each check adds up one number, `usable`. The batteries are only read:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the running time (optimal)
@@ -49,7 +50,8 @@ Search T between 0 and `sum / n`. If the capped sum reaches `n × mid`, keep `mi
 most about `log₂(sum)` checks. Each one walks all `m` batteries, adding up what each can give. Multiply the two:
 **O(m log(sum))**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps `lo`, `hi` and `mid`, and each check adds up one number, `usable`. The batteries are only read:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

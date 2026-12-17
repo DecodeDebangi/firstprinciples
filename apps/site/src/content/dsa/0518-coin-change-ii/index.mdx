@@ -41,7 +41,8 @@ one more of it and stay on `i`. It's 1 when nothing is left and 0 when the coin 
 **Time.** Every call can branch twice, and a chain of calls can be as long as the amount (all 1s) plus the number of
 coin values: exponential, about **O(2^amount)** in the worst case.
 
-**Space.** The deepest chain of calls: **O(n + amount)**.
+**Space.** Each call either moves to the next of the `n` coins or takes at least 1 off the amount. So the deepest
+chain has about `n + amount` calls: **O(n + amount)**.
 
 **What it wastes:** the same (coin, amount left) pair comes up on different branches, and each is counted from scratch.
 There are only n · (amount + 1) different pairs.
@@ -57,7 +58,8 @@ already updated for `c`, counts those that end with one more `c`.
 **Time.** The outer loop goes over the `n` coin values. For each one, the inner loop walks along the row once,
 which is at most `amount` steps with one addition each. That's at most `n × amount` additions: **O(n · amount)**.
 
-**Space.** One row of amount + 1 counts: **O(amount)**.
+**Space.** `ways` has one count for each amount from 0 to `amount`, and the same row is reused for every coin:
+**O(amount)**.
 
 **What it wastes:** nothing more to cut: every (coin, amount) pair is used once.
 </Complexity>

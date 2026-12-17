@@ -41,7 +41,8 @@ or take it and give up `v - 1`.
 those two counts added together, plus 1. Counts that grow like that, as in Fibonacci, get about 1.6 times bigger
 with each step up in `v`. After `m` steps that's about **O(1.6ᵐ)** calls, plus O(n) to fill `earn`.
 
-**Space.** `earn` and the call stack: **O(m)**.
+**Space.** `earn` has one slot for each value from 0 to `m`, the biggest number. The deepest chain of waiting calls
+goes down from `m` by 1, so it's about `m` more: **O(m)**.
 
 **What it wastes:** best(2) is worked out twice for m = 4, and exponentially often for larger m.
 </Complexity>

@@ -38,7 +38,8 @@ equations are impossible.
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each `!=` runs a search over up to all the `==` edges: O(n) each, **O(n²)** for `n` equations.
 
-**Space.** The graph over at most 26 letters: **O(1)**, besides the input.
+**Space.** There are only 26 letters, so the graph has at most 26 nodes and 325 different edges, however many
+equations there are. Besides the input, that's **O(1)**.
 
 **What it wastes:** every search rediscovers the same groups.
 </Complexity>
@@ -53,7 +54,8 @@ and must be equal, so return false.
 are only 26 letters, and shortening the paths keeps each of those almost O(1). Going over the list twice, once for
 each kind, is at most `2n` rounds: **O(n)**.
 
-**Space.** Parent and size arrays for at most 26 letters: **O(1)**.
+**Space.** There are only 26 letters, so union-find needs at most 26 parents and 26 sizes, however many equations
+there are: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

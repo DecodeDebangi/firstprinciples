@@ -39,7 +39,7 @@ cases; if none holds, they overlap.
 **Time.** There are no loops. Whatever the coordinates are, the function makes at most four comparisons and then
 returns. A count that never grows with the input is constant: **O(1)**.
 
-**Space.** Nothing extra: **O(1)**.
+**Space.** It compares the eight corner values it was given and stores nothing new, so the space is **O(1)**.
 
 **What it wastes:** nothing, but it's four cases to get right, with `≤` (touching) in each.
 </Complexity>
@@ -53,7 +53,7 @@ lengths are positive. This also gives the shared area, if you ever need it: `wid
 **Time.** There are no loops. The function always does the same work: two `min`s, two `max`es, two subtractions and
 two comparisons. A count that never grows with the input is constant: **O(1)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** It works out `width` and `height`. Two numbers, whatever the size of the rectangles, is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

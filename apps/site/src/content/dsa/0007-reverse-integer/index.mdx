@@ -38,7 +38,8 @@ Turn `|x|` into text, reverse it, read it back as a number, restore the sign, an
 <Complexity time="O(log x)" space="O(log x)">
 **Time.** A number x has about log₁₀ x digits, and each is handled once: **O(log x)**.
 
-**Space.** The text copy of the digits: **O(log x)**.
+**Space.** `s` is a copy of the digits as text, one character per digit. A number `x` has about `log₁₀ x` digits,
+so the copy takes **O(log x)**.
 
 **What it wastes:** reading the reversed text back needs a number type bigger than 32 bits, which the problem rules
 out.
@@ -54,7 +55,8 @@ after checking that this stays within the limit (2147483647, or 2147483648 for a
 rounds it's `x / 10ᵏ`. The loop stops when nothing is left, which takes one round per digit, about `log₁₀ x + 1`.
 Each round is a few sums, so the total is **O(log x)**.
 
-**Space.** A few numbers, all within 32 bits: **O(1)**.
+**Space.** It keeps only `sign`, `limit`, `rev` and the current digit `d`. A longer number means more rounds, not
+more variables, so that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

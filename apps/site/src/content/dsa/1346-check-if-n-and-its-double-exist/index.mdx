@@ -35,7 +35,7 @@ Its double or its half. A set answers "seen it?" in O(1), so one pass is enough.
 **Time.** Each of the `n` values is compared with each of the `n − 1` others, in both orders. When there's no
 match, that's all `n(n − 1) = n² − n` pairs. Keeping the fastest-growing part gives **O(n²)**.
 
-**Space.** Nothing extra: **O(1)**.
+**Space.** It compares pairs where they are and stores only the two positions `i` and `j`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Seen set (optimal)
@@ -46,7 +46,7 @@ For each `x`: if `2x` is in the set, or `x` is even and `x / 2` is, return `true
 **Time.** The loop visits each of the `n` values at most once. Each visit does at most two set lookups and one
 insert, all O(1) on average. That's at most `3n` set operations: **O(n)**.
 
-**Space.** The set: **O(n)**.
+**Space.** When no match turns up, every number has been added to `seen`. That's up to `n` entries: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

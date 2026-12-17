@@ -38,7 +38,8 @@ that works, between the heaviest package and the total weight.
 at the latest. So there can be up to `sum − max` tries. Each try walks all `n` packages to count the days.
 Multiplied, that's at most `n × sum` steps: **O(n·sum)**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It keeps `cap`, and each check needs just `need` and `load`. The days are counted, not stored, so it's
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the capacity (optimal)
@@ -51,7 +52,8 @@ the lower half including `mid`; otherwise the upper half.
 Each check halves that range, so there are about `log₂(sum)` checks. Each one walks all `n` packages to count the
 days. Multiply the two: **O(n log(sum))**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It keeps `lo`, `hi` and `mid`, and each check needs just `need` and `load`. The days are counted, not
+stored: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

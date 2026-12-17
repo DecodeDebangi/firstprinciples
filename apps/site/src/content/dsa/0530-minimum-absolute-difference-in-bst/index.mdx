@@ -33,11 +33,11 @@ Next to each other. If a value sat between them, it would be closer to both. A B
 Collect the values and compare every pair, keeping the smallest gap. It ignores that the tree is sorted.
 
 <Complexity time="O(n²)" space="O(n)">
-**Time.** Reading the values takes `n` steps. Then each value is paired with every one after it: `(n − 1) + (n − 2)
-+ … + 1 = n(n − 1)/2` pairs, with one subtraction and one comparison each. Dropping the half and the smaller parts
+**Time.** Reading the values takes `n` steps. Then each value is paired with every one after it: `(n − 1) + (n − 2) +
+… + 1 = n(n − 1)/2` pairs, with one subtraction and one comparison each. Dropping the half and the smaller parts
 leaves **O(n²)**.
 
-**Space.** The list of values: **O(n)**.
+**Space.** `vals` holds a copy of every value in the tree, `n` of them: **O(n)**.
 
 **What it wastes:** almost every comparison. Only neighbours in sorted order can be the closest pair.
 </Complexity>
@@ -51,7 +51,8 @@ Walk the tree in order, remembering the previous value. Each new value's gap to 
 does at most one subtraction and one comparison with the value before, which is O(1). That's `2n + 1` calls:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**. `prev` and `best` are two shared variables.
 </Complexity>
 
 ## Comparing the approaches

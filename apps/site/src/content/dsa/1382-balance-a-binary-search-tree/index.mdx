@@ -37,7 +37,8 @@ Walk the tree in order and insert each value into a new, empty AVL tree, which r
 level and at most two rotations. The rotations keep the new tree's height at O(log n), so one insert costs O(log
 n), and `n` of them cost **O(n log n)**.
 
-**Space.** The new tree: **O(n)**.
+**Space.** The new tree has one node for each of the `n` values. It stays balanced, so an insert waits on only
+about `log₂ n` calls: **O(n)** in all.
 
 **What it wastes:** rotations. The values are already sorted, so the balanced shape can be built directly instead of repaired insert by insert.
 </Complexity>
@@ -51,7 +52,8 @@ Walk the tree in order to get its values sorted. Then build: the middle value be
 exactly one node, so there are `n` of those, plus `n + 1` calls on empty ranges. Each is O(1), so that's about `3n`
 steps: **O(n)**.
 
-**Space.** The list of values and the new tree: **O(n)**.
+**Space.** `vals` holds `n` values and the new tree has `n` nodes, which is `2n`. The recursion halves the list
+each time, so it adds only about `log₂ n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

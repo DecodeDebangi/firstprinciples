@@ -40,7 +40,8 @@ closes the loop.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** Each search can visit every node and edge added so far, O(n), and there are `n` edges: **O(n²)**.
 
-**Space.** The adjacency lists and the search: **O(n)**.
+**Space.** There are `n` edges, and each appears in two adjacency lists: `2n` entries. A search marks at most `n`
+nodes, so it's at most about `3n`: **O(n)**.
 
 **What it wastes:** each search rediscovers groups that the previous searches already found. Keeping the groups up to
 date as edges arrive answers "connected?" without searching.
@@ -56,7 +57,8 @@ they were already connected: that edge is the answer.
 shortening paths along the way keeps a `union` almost O(1), whatever `n` is. That's at most `n` unions: about
 **O(n)**.
 
-**Space.** The parent and size arrays: **O(n)**.
+**Space.** Union-find keeps a parent and a size for each of the `n` nodes, two numbers per node. That's `2n`:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

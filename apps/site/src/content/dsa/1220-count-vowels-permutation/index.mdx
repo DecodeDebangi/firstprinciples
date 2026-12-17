@@ -46,7 +46,8 @@ Start from each vowel and add every allowed letter until the word has `n` letter
 **Time.** One call per word prefix. Each letter allows 2 choices on average, so the number of words (and calls)
 roughly doubles with every extra letter.
 
-**Space.** The call chain is n deep: **O(n)**.
+**Space.** Each call adds one letter and waits, so at most `n` calls wait at once. If they share one word, adding a
+letter and taking it off again, that's **O(n)**.
 
 **What it wastes:** "aei" and "uei" end in the same letter, so they continue in exactly the same ways, yet each is
 extended separately.
@@ -62,7 +63,8 @@ the rules `n − 1` times (all five at once, from the old values), and add up.
 **Time.** The loop runs `n − 1` times, once for each letter after the first. Each round works out five new counts
 with five additions in all. Five is a fixed number, so a round is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** Five counts and their next values: **O(1)**.
+**Space.** There are only five vowels, so five counts and their five next values are enough. That's ten numbers for
+any `n`: **O(1)**.
 
 **What it wastes:** nothing for this problem's limits. For enormous `n`, the same update can be written as a 5 × 5
 matrix and raised to a power in O(log n) steps.

@@ -35,7 +35,7 @@ For each word, check every earlier word: does it start the word, and does it end
 <Complexity time="O(n² · L)" space="O(1) extra">
 **Time.** Every pair is compared over up to L letters at each end: **O(n² · L)**.
 
-**Space.** Nothing extra.
+**Space.** It compares pairs of words where they are and keeps only `total` and the two positions: **O(1)** extra.
 
 **What it wastes:** comparing pairs that differ in their very first letter.
 </Complexity>
@@ -49,7 +49,8 @@ Go through the words in order. For each, walk a trie keyed by (w[k], w[length �
 makes one child, and adds one count, which is O(1) on average. Earlier words are never read again, so it's
 **O(total letters)**.
 
-**Space.** The trie: **O(total letters)**.
+**Space.** Each letter of each word adds at most one node, keyed by a pair of letters. So there are at most as many
+nodes as letters, plus the root: **O(total letters)**.
 </Complexity>
 
 ## Comparing the approaches

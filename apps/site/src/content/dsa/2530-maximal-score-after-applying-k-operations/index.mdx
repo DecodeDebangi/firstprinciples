@@ -39,7 +39,8 @@ Each operation scans the array for its largest value.
 **Time.** Each of the `k` operations looks through all `n` numbers to find the largest, then changes it in O(1).
 That's `k × n` comparisons: **O(k·n)**.
 
-**Space.** **O(1)**.
+**Space.** The largest number is made smaller in the list itself, and only `score` and the index `i` are stored:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Max-heap (optimal)
@@ -50,7 +51,8 @@ Heapify `nums` as a max-heap. Each operation pops the top, adds it to the score,
 **Time.** Turning the list into a heap takes O(n). Each of the `k` operations is one pop and one push, and each of
 those moves along one path of the heap: about `2 log₂ n` steps. Added up, that's **O(n + k log n)**.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap holds all `n` numbers. Each round takes one out and puts one back, so it stays that size:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

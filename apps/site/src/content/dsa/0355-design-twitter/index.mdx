@@ -36,7 +36,8 @@ For a feed, collect every tweet by the user and everyone they follow, sort them 
 **Time.** `postTweet`, `follow` and `unfollow` each touch one list or set: **O(1)**. A feed sorts all T tweets from
 those users: **O(T log T)**.
 
-**Space.** The gathered tweets: **O(T)**.
+**Space.** Besides the stored tweets, each feed copies all `T` tweets of `u` and the people `u` follows into `all`:
+**O(T)**.
 
 **What it wastes:** sorting every old tweet when only the newest 10 are shown.
 </Complexity>
@@ -49,7 +50,8 @@ For a feed, push each followed user's newest tweet (with its time and its place 
 **Time.** `postTweet`, `follow` and `unfollow` stay **O(1)**. For a feed, building the heap is O(F) for F users, then at
 most 10 pops and pushes: **O(F + 10 log F)**.
 
-**Space.** The heap holds one tweet per user: **O(F)**.
+**Space.** When a tweet is popped, the next one by the same person takes its place. So the heap holds at most one
+tweet for each of the `F` people: **O(F)** per feed, besides the stored tweets.
 </Complexity>
 
 ## Comparing the approaches

@@ -55,7 +55,8 @@ the bottom up, each left to right.
 <Complexity time="O(n³)" space="O(n²)">
 **Time.** About n² / 2 stretches, each checking up to n positions for a matching letter: **O(n³)**.
 
-**Space.** The table: **O(n²)**.
+**Space.** `dp` has one slot for each start `i` and end `j`, `n × n` of them. Only half are used, but dropping the
+half still leaves **O(n²)**.
 
 **What it wastes:** runs of the same letter. Squashing `"aaabb"` to `"ab"` first changes nothing and shrinks n.
 </Complexity>

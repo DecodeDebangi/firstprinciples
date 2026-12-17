@@ -44,7 +44,8 @@ same way.
 the tree where every node passes is balanced, so it's only about log₂ n levels deep. Each node is then re-measured
 once per ancestor, about log₂ n times: **O(n log n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** The calls waiting are the ones on the path to the current node, and measuring a height goes no deeper
+than the tree. With `h` levels, that's **O(h)**.
 
 **What it wastes:** heights. A node's height is computed again for every ancestor above it, and it never changes.
 </Complexity>
@@ -61,7 +62,8 @@ recursion](/concepts/tree-recursion/).
 gets both heights from its inner calls, so it only compares them and takes a maximum: O(1). That's `2n + 1` calls:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**.
 
 **What it wastes:** after finding a −1 it still visits the rest of the tree, unless the code stops early (returning
 −1 right after the left child fails, before visiting the right). That doesn't change the bound.

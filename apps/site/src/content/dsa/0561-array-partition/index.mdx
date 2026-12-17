@@ -41,7 +41,8 @@ full pairing, compare its score with the best.
 **Time.** The first number has n - 1 choices of partner, the next n - 3, and so on: (n - 1) × (n - 3) × … × 1 pairings,
 written **O(n!!)**. That's exponential.
 
-**Space.** The recursion goes one level per pair: **O(n)**.
+**Space.** Each call makes one pair and waits, so at most `n/2` calls wait at once. If used numbers are marked
+rather than copying the rest each time, that's **O(n)**.
 
 **What it wastes:** almost every pairing it tries wastes a big number on a small partner.
 </Complexity>
@@ -55,7 +56,8 @@ is the one at an even index. Add those up.
 **Time.** Sorting the `n` numbers takes about `n log₂ n` steps. The walk then adds up every second number, which is
 `n / 2` additions. The sort is the bigger part: **O(n log n)**.
 
-**Space.** **O(1)** beyond the sort (an in-place sort).
+**Space.** The list is sorted in place, and the loop keeps only `total` and the index `i`. Beyond the sort, that's
+**O(1)**.
 
 **What it wastes:** nothing much. If the values come from a small range, a counting sort makes it O(n + range).
 </Complexity>

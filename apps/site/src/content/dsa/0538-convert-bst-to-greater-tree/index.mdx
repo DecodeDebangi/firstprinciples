@@ -36,7 +36,7 @@ Keep the original values. For each node, add up every original value at least as
 **Time.** For each of the `n` nodes, the code goes through all `n` old values and adds up the ones that are big
 enough. That's `n` nodes × `n` values = `n²` checks: **O(n²)**.
 
-**Space.** The copy of the original values: **O(n)**.
+**Space.** `old` keeps all `n` original values, because the tree's own values change along the way: **O(n)**.
 
 **What it wastes:** the same large values are added again for every smaller node.
 </Complexity>
@@ -50,7 +50,8 @@ Walk right, node, left, keeping a running total. At each node add its value to t
 does one addition, because `total` already holds the sum of every bigger value. That's `2n + 1` calls of O(1) work:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**. `total` is one shared number.
 </Complexity>
 
 ## Comparing the approaches

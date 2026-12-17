@@ -40,7 +40,8 @@ compare with the target.
 **Time.** There can be up to about n / 2 leaves, each with a path of up to h nodes to copy and add up: **O(n · h)**,
 which is O(n²) for a long spine with a leaf hanging off each step.
 
-**Space.** All the saved paths: **O(n · h)** in the worst case.
+**Space.** Every root-to-leaf path is saved as its own list of up to `h` values. A tree can have about `n/2`
+leaves, so that's up to `n/2 · h` values: **O(n · h)** in the worst case.
 
 **What it wastes:** paths share their top nodes, yet each one re-adds them from scratch, and every path is copied
 just to be added up once.
@@ -58,7 +59,8 @@ the other child. And the search can stop the moment a leaf matches.
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node does one subtraction: **O(n)**, and often less, because it stops at the first match.
 
-**Space.** The recursion is as deep as the tree: **O(h)**.
+**Space.** Nothing is saved except the number `need` in each waiting call. There's at most one waiting call per
+level, so it's **O(h)**.
 
 **What it wastes:** nothing. In the worst case (no match) every node must be checked.
 </Complexity>

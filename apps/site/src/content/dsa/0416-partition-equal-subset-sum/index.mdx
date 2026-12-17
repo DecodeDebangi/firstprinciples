@@ -40,7 +40,8 @@ is needed, and with false when the numbers run out or the amount needed goes bel
 <Complexity time="O(2ⁿ)" space="O(n)">
 **Time.** Each number doubles the choices, so in the worst case (no answer) all 2ⁿ ways are tried: **O(2ⁿ)**.
 
-**Space.** One call per number on the stack: **O(n)**.
+**Space.** Each call decides one number, take or skip, and waits for the rest. With `n` numbers, at most `n + 1`
+calls wait at once: **O(n)**.
 
 **What it wastes:** different branches reach the same spot. With `[1, 2, 3, 6]`, taking 1 and 2, or taking only 3,
 both arrive at the 6 still needing the same amount, and each works it out from scratch. Only the position and the
@@ -56,7 +57,8 @@ still the value from before `x` was added; going up would let `x` be used twice.
 <Complexity time="O(n · total)" space="O(total)">
 **Time.** For each of n numbers, up to half the total sums are checked: **O(n · total)**.
 
-**Space.** One array of half the total plus one: **O(total)**.
+**Space.** `can` has one value for each sum from 0 to half the total, and the same array is reused for every
+number. Dropping the half leaves **O(total)**.
 
 **What it wastes:** the time depends on how big the numbers are, not just how many there are. That's fine here, but
 with huge numbers the table would be huge.

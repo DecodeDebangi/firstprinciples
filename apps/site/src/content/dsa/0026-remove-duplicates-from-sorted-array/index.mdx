@@ -38,7 +38,7 @@ Walk the array, adding each value that differs from the last one in a second lis
 the kept values back, at most `n` of them. The passes run one after another, so that's at most `2n` steps:
 **O(n)**.
 
-**Space.** The second list holds up to `n` values: **O(n)**.
+**Space.** `distinct` is a second list. If no value repeats, all `n` of them are copied into it: **O(n)**.
 
 **What it wastes:** a second array that the problem doesn't allow, when the distinct values could be written straight
 into the front of `nums`.
@@ -54,7 +54,8 @@ This is the same move as [Remove Element](/dsa/remove-element/), with a differen
 **Time.** The read pointer visits each of the `n` values once. Each visit makes one comparison and at most one
 write, which is O(1) work. The write pointer never goes back either, so the total is `n` × O(1) = **O(n)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** The kept values are written over the front of the same list. Only the two indices `r` and `w` are extra:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

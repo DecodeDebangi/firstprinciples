@@ -39,7 +39,8 @@ Keep a count per time unit. Reject the request if any unit it needs is already a
 <Complexity time="O(end - start) per call" space="O(range of times)">
 **Time.** One step per unit of the booking: **O(end - start)** per call. With times up to a billion this is hopeless.
 
-**Space.** A count for every unit ever used.
+**Space.** `count` has one entry for every single unit of time ever booked. A booking of 1,000 units adds up to
+1,000 entries, so it's **O(range of times)**.
 </Complexity>
 
 ## Approach 2: Bookings plus their overlaps (optimal)

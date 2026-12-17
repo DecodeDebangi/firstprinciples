@@ -41,7 +41,8 @@ become `none`), cut the last node off, and attach it in front of the head.
 **Time.** Each round walks about n nodes, and there are k rounds: **O(n · k)**. With `k` in the billions, that's
 billions of walks, even for a list of 5 nodes.
 
-**Space.** A couple of pointers: **O(1)**.
+**Space.** Each turn relinks the last node, using `prev` and `last`. They're reused for the next turn, so it's
+**O(1)**.
 
 **What it wastes:** every n rounds bring the list back to where it started, so all but the last `k % n` rounds do
 nothing useful. And even those can be done with a single cut.
@@ -60,7 +61,7 @@ nothing useful. And even those can be done with a single cut.
 <Complexity time="O(n)" space="O(1)">
 **Time.** One walk of n − 1 steps to count, then fewer than n steps to the cut: **O(n)**, however big `k` is.
 
-**Space.** A few pointers: **O(1)**.
+**Space.** It keeps the length `n`, `tail`, `newTail` and `newHead`. The nodes are relinked, not copied: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

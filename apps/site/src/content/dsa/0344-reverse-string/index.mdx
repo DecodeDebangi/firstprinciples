@@ -36,7 +36,7 @@ Make a second array `rev` with `rev[i] = s[n − 1 − i]`, then copy it over `s
 **Time.** The first loop copies all `n` characters into a new array, and the second writes all `n` back. The loops
 run one after another, so their costs add: `2n` writes, and dropping the 2 gives **O(n)**.
 
-**Space.** The second array: **O(n)**.
+**Space.** `rev` is a second array with a slot for each of the `n` letters: **O(n)**.
 
 **What it wastes:** a full copy, which the problem forbids. Swapping two characters keeps both, so mirror pairs can
 trade places directly.
@@ -51,7 +51,8 @@ meet or cross. With an odd length, the middle character is its own mirror and st
 **Time.** `lo` and `hi` start `n − 1` apart, and each swap brings them 2 closer. They meet after `floor(n / 2)`
 swaps of O(1) work each. Half of `n` still doubles when `n` doubles, so it's **O(n)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** Each swap happens inside the array itself. Only `lo` and `hi` are extra, however long the string is:
+**O(1)**.
 </Complexity>
 
 A recursive version, "swap the ends, then reverse the inside", does the same swaps, but each call waits on the

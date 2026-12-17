@@ -37,7 +37,8 @@ For every ordered pair of words, join them and check whether the result reads th
 about `n²`. Joining two words of up to `L` letters and checking the result reads up to `2L` letters. Multiply, and
 drop the 2: **O(n² · L)**.
 
-**Space.** One joined string at a time: **O(L)**.
+**Space.** It joins one pair at a time and throws the result away before the next. Two words of up to `L` letters
+make at most `2L` letters: **O(L)** beyond the answer.
 
 **What it wastes:** checking pairs whose ends can't possibly mirror each other.
 </Complexity>
@@ -49,7 +50,8 @@ Map every word, reversed, to its position. Cut each word w into left and right a
 <Complexity time="O(n · L²)" space="O(n · L)">
 **Time.** Each word has L + 1 cuts, each with an O(L) palindrome check and lookup: **O(n · L²)**.
 
-**Space.** The map of reversed words: **O(n · L)**.
+**Space.** The map stores all `n` words reversed, with up to `L` letters in each: `n · L` letters. The pieces
+`left` and `right` add only `L` more, so it's **O(n · L)**.
 </Complexity>
 
 ## Comparing the approaches

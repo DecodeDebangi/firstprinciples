@@ -54,7 +54,8 @@ pointers meet, every pair has matched.
 **Time.** Every step moves `i` right or `j` left (or both), and they stop when they meet, so there are at most
 `n` steps, each O(1): **O(n)**. On a clean palindrome that's only `n/2` comparisons.
 
-**Space.** Two indices, whatever the length of `s`: **O(1)**.
+**Space.** It compares letters in the original string, without making a cleaned copy. That leaves the two indices
+`i` and `j`, whatever the length of `s`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ Only the last three numbers. Anything older is never read again.
 <Complexity time="O(1.84ⁿ)" space="O(n)">
 **Time.** Three calls per call: the tree grows by a factor of about 1.84 each time n goes up by one: **O(1.84ⁿ)**.
 
-**Space.** The deepest chain of calls: **O(n)**.
+**Space.** The deepest chain of waiting calls goes `n`, `n − 1`, down to 2. That's about `n` calls at once:
+**O(n)**, even though far more are made in all.
 
 **What it wastes:** trib(3) is worked out twice for n = 5, and exponentially often for larger n.
 </Complexity>
@@ -50,7 +51,8 @@ Start with `a, b, c = 0, 1, 1`. Each round, slide along: `a, b, c ← b, c, a + 
 **Time.** The loop runs `n` times. Each round does two additions and moves three variables along, which is O(1).
 That's `n` rounds × O(1) = **O(n)**.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** Each number needs only the three before it, so `a`, `b` and `c` replace the whole table. Three numbers
+for any `n` is **O(1)**.
 
 **What it wastes:** nothing. (A table of n + 1 entries works too, with O(n) space.)
 </Complexity>

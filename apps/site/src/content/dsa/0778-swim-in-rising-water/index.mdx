@@ -36,7 +36,8 @@ For a guess t, flood out from the start through cells of elevation at most t, an
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** Each guess floods up to n² cells, and binary search over n² possible times needs O(log n²) = O(log n) guesses: **O(n² log n)**.
 
-**Space.** The seen table and the stack: **O(n²)**.
+**Space.** `seen` has one slot for each of the `n × n` cells, and each cell joins the stack at most once. That's at
+most `2n²`: **O(n²)**. Every check starts with fresh ones.
 
 **What it wastes:** each guess floods again from scratch; it's the same order of time as the heap here, but repeats work.
 </Complexity>
@@ -48,7 +49,8 @@ Keep the best time found so far for each cell and a min-heap of (time, cell), st
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** n² cells, each pushed and popped a few times at O(log n²) = O(log n): **O(n² log n)**.
 
-**Space.** The best table and the heap: **O(n²)**.
+**Space.** `best` has one slot for each of the `n × n` cells. A cell is pushed at most once per neighbour, so the
+heap has at most `4n²` entries. Dropping the fixed numbers leaves **O(n²)**.
 </Complexity>
 
 ## Comparing the approaches

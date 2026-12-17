@@ -10,7 +10,7 @@ reads: [sorting-as-a-tool, numbers-and-remainders]
 best: { time: "O(n)", space: "O(1)" }
 brief: "Given clock times as HH:MM, return the smallest gap in minutes between any two of them. The clock wraps at midnight."
 tabs:
-  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(n)" }
+  - { id: pairs, name: "Every pair", time: "O(n²)", space: "O(1)" }
   - { id: sort, name: "Sort minutes", time: "O(n log n)", space: "O(n)" }
   - { id: slots, name: "1440 slots", time: "O(n)", space: "O(1)" }
 ---
@@ -36,12 +36,13 @@ Neighbours, and one more: the latest and the earliest time, which are neighbours
 Turn each time into minutes after midnight. For each pair, the distance is `d` one way round or `1440 − d` the other;
 keep the smallest.
 
-<Complexity time="O(n²)" space="O(n)">
+<Complexity time="O(n²)" space="O(1)">
 **Time.** Each time is compared with every time after it. The first has `n − 1` after it, the next `n − 2`, and so
 on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each with O(1) work. Dropping the half and the smaller part
 leaves **O(n²)**.
 
-**Space.** The minutes: **O(n)**.
+**Space.** Each pair's times are turned into minutes on the spot, and only `d` and `best` are kept. Nothing grows
+with `n`: **O(1)**.
 
 **What it wastes:** most pairs aren't neighbours on the clock.
 </Complexity>
@@ -55,7 +56,7 @@ Sort the minutes, compare neighbours, and add the gap across midnight: `first + 
 does one subtraction for each of the `n − 1` neighbouring pairs. The sort is the biggest part of that sum: **O(n
 log n)**.
 
-**Space.** The minutes: **O(n)**.
+**Space.** `m` holds each time as minutes after midnight, one number for each of the `n` times: **O(n)**.
 
 **What it wastes:** a comparison sort, when the values only range over 1440 minutes.
 </Complexity>
@@ -69,14 +70,15 @@ between marked slots, plus the gap across midnight, give the answer.
 **Time.** n marks plus a walk over 1440 slots: **O(n + 1440)**, which is O(n). (With more than 1440 times, some time
 repeats, so the answer is 0 straight away.)
 
-**Space.** 1440 slots, a fixed size: **O(1)**.
+**Space.** A day always has 1440 minutes, so `seen` has 1440 slots for 5 times or for 5,000. A size that never
+changes is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Compare every pair | O(n²) | O(n) | All pairs |
+| Compare every pair | O(n²) | O(1) | All pairs |
 | Sort the minutes | O(n log n) | O(n) | Neighbours plus midnight |
 | A slot for every minute | **O(n)** | **O(1)** | Counting sort over 1440 minutes |
 

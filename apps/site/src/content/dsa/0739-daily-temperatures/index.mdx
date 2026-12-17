@@ -36,7 +36,8 @@ For each day, scan forward until a warmer one appears.
 <Complexity time="O(n²)" space="O(1) extra">
 **Time.** When temperatures only fall, every scan runs to the end: `n(n − 1)/2` comparisons, **O(n²)**.
 
-**Space.** Nothing beyond the answer: **O(1) extra**.
+**Space.** It searches forward from each day and remembers nothing for the next. Beyond the answer there are only
+`i` and `j`: **O(1) extra**.
 
 **What it wastes:** the same stretch of cool days is re-scanned by every day before it.
 </Complexity>
@@ -53,7 +54,8 @@ circular array, and measuring the largest rectangle in a histogram.
 **Time.** Every day is pushed once and popped at most once, so all the `while` loops together run at most `n`
 times: **O(n)** overall, even though one day can pop several.
 
-**Space.** If temperatures only fall, every day waits on the stack: **O(n)**.
+**Space.** The stack holds the days still waiting for a warmer one. If temperatures only fall, no day is ever
+popped and all `n` wait there: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

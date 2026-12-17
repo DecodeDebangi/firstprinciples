@@ -53,7 +53,7 @@ once.
 **Time.** The grid has `m` rows of `n` cells, and each cell is filled once. Filling one takes a single addition,
 because both neighbours are already known. That's at most `m × n` additions: **O(m · n)**.
 
-**Space.** The whole table: **O(m · n)**.
+**Space.** `dp` has one number for each cell of the grid, `m` rows of `n`: **O(m · n)**.
 
 **What it wastes:** every finished row is kept, though only the latest one is ever read.
 </Complexity>

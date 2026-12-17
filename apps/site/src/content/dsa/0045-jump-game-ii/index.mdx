@@ -41,7 +41,7 @@ you jumped from, only where each group ends.
 first spot, `n − 2` from the second, and so on, which adds up to `n(n − 1)/2` updates. Dropping the half and the
 smaller part leaves **O(n²)**.
 
-**Space.** The `best` array: **O(n)**.
+**Space.** `best` has one number for each of the `n` positions, the fewest jumps to reach it: **O(n)**.
 
 **What it wastes:** the same spots get offered the same jump count by many different spots.
 </Complexity>
@@ -57,7 +57,7 @@ spot, since you don't jump from it.
 checks whether the current jump has run out, which is O(1). There's no inner loop over the spots a jump can reach.
 That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps `jumps`, `end` and `far`, not a number per position. Three numbers for any `n` is **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

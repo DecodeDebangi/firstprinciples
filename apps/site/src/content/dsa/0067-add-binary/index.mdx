@@ -39,7 +39,8 @@ remainder after dividing by 2 over and over.
 multiplication and one addition. The answer has at most one digit more than the longer string, so writing it takes
 no more than about `n + m` steps again. That's about `2(n + m)`: **O(n + m)**.
 
-**Space.** The answer string: **O(n + m)**.
+**Space.** `x` and `y` hold every digit of the two strings, `n + m` bits. The answer has at most one digit more
+than the longer string, so in all it's **O(n + m)**.
 
 **What it wastes:** correctness, not time. A 64-bit integer holds at most 64 binary digits, so a 100-digit input
 overflows. Big-number libraries hide this, but they do column addition inside.

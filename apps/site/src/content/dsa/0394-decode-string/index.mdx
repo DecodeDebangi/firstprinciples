@@ -37,7 +37,8 @@ save them then, on stacks, since groups close in the reverse order they open.
 **Time.** Each expansion rebuilds the text; with nested groups the long text is rebuilt once per level:
 **O(depth × output)**.
 
-**Space.** The text: **O(output)**.
+**Space.** It keeps one text, which grows with each replacement until it's the final answer. So its size is the
+length of the output: **O(output)**.
 </Complexity>
 
 ## Approach 2: Stacks of counts and texts (optimal)
@@ -49,7 +50,8 @@ and `cur` and resets both; `]` pops them and sets `cur` to the saved text plus `
 **Time.** Every output character is written a constant number of times per closing bracket it passes; in practice
 proportional to the output: **O(output)**.
 
-**Space.** The stacks and texts: **O(output)**.
+**Space.** `cur` and the texts waiting on the stack are all pieces of the final answer, so together they can't be
+much longer than it. `counts` has one number per open bracket. That's **O(output)**.
 </Complexity>
 
 ## Comparing the approaches

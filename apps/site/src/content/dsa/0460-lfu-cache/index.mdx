@@ -48,7 +48,8 @@ oldest time.
 key, and nothing keeps the keys in that order, so it checks every one. That's `capacity` comparisons:
 **O(capacity)** for that `put`.
 
-**Space.** **O(capacity)**.
+**Space.** Each key has one map entry with its value, count and last use. The map never grows past the capacity, so
+it's **O(capacity)**.
 </Complexity>
 
 ## Approach 2: A list per use count, plus minFreq (optimal)

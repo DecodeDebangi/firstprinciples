@@ -38,7 +38,8 @@ everything back on top of it.
 <Complexity time="O(n) per push" space="O(n)">
 **Time.** pop, peek and empty (is `main` empty?) are O(1), but each push moves all `n` values out and back: **O(n)** per push.
 
-**Space.** The two stacks: **O(n)**.
+**Space.** Every value is in exactly one of the two stacks, since moving it takes it off the other. So together
+they hold the `n` values once each: **O(n)**.
 
 **What it wastes:** values are reordered at every push, even if nothing is popped for a long time. Reordering is only
 needed when the front is actually asked for.
@@ -53,7 +54,8 @@ reverses the order and puts the oldest value on top.
 **Time.** A single pour can move many values, but each value is pushed once, poured once and popped once. `n`
 operations cost O(n) in total, **O(1) amortised** per operation. `empty` checks both stacks, which is always O(1).
 
-**Space.** The two stacks together hold each value once: **O(n)**.
+**Space.** A value waits in `inn` and later moves to `out`, and it's never in both. So together the stacks hold the
+`n` values once each: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

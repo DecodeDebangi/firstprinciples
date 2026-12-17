@@ -38,7 +38,8 @@ Keep each key's value in a map. For a sum, look at every key and add up the valu
 <Complexity time="O(n · L) per sum" space="O(total letters)">
 **Time.** Each sum checks all n keys, comparing up to L letters each: **O(n · L)**. Inserts are O(L).
 
-**Space.** The map: **O(total letters)**.
+**Space.** `vals` stores every key in full, with one number beside it. All the keys together have "total letters"
+letters: **O(total letters)**.
 
 **What it wastes:** rechecking every key on every sum, though the keys sharing a prefix could be grouped once.
 </Complexity>

@@ -40,7 +40,8 @@ narrowest width it covers, so keep that minimum as you go.
 <Complexity time="O(rows² · cols)" space="O(rows · cols)">
 **Time.** Each of the `rows · cols` corners can grow up through every row above it: **O(rows² · cols)**.
 
-**Space.** The width of every cell: **O(rows · cols)**.
+**Space.** `width` has one number for each cell of the grid: **O(rows · cols)**. The other variables are single
+numbers.
 
 **What it wastes:** a column of `1`s is re-climbed from every corner beneath it, row by row, even though the same
 heights could be carried down from the row above in O(1).
@@ -58,7 +59,8 @@ patterns](/concepts/monotonic-stack-patterns/) explains why that pass is O(n).
 **Time.** Each row updates `cols` heights and runs one stack pass that pushes and pops each bar once:
 **O(rows · cols)**.
 
-**Space.** The heights and the stack: **O(cols)**.
+**Space.** `heights` has one number per column and is updated for each row, not copied. The stack inside
+`largestRectangle` holds at most one index per column. That's about `2 · cols`: **O(cols)**.
 </Complexity>
 
 ## Comparing the approaches

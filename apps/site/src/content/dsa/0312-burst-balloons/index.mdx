@@ -41,7 +41,8 @@ each `k` in between as the last one: `best(l, k) + v[l] × v[k] × v[r] + best(k
 <Complexity time="exponential" space="O(n)">
 **Time.** Each range tries every balloon as last, each splitting into two ranges: the calls grow exponentially.
 
-**Space.** The ranges shrink with each call: **O(n)** open at once.
+**Space.** Each call works on a range at least one balloon smaller than the one before it. So at most about `n`
+calls wait at once: **O(n)**.
 
 **What it wastes:** there are only about n² / 2 ranges, and each is solved many times.
 </Complexity>
@@ -56,7 +57,8 @@ sides are always ready. The answer is `dp[0][n + 1]`.
 tries every balloon in it as the last to burst, which is at most `n` tries of O(1) work. That's at most `n²/2 × n =
 n³/2`, and dropping the half gives **O(n³)**.
 
-**Space.** The table: **O(n²)**.
+**Space.** `dp` has one slot for each pair of ends `l` and `r`. With `m = n + 2` balloons that's `(n + 2) × (n +
+2)` slots: **O(n²)**.
 
 **What it wastes:** nothing simple: this is the usual cost of a table over ranges with a split point.
 </Complexity>

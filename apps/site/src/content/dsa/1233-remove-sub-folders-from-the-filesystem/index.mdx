@@ -37,7 +37,8 @@ For each folder, check whether any other folder plus "/" starts it. Keep it if n
 path starts with the other compares up to `L` characters, where `L` is the longest path. That's `n² × L` steps:
 **O(n² · L)**.
 
-**Space.** Nothing beyond the answer.
+**Space.** It compares the folder names where they are and keeps one flag, `inside`. Beyond the answer, that's
+**O(1)** extra.
 
 **What it wastes:** comparing folders from unrelated branches.
 </Complexity>
@@ -52,7 +53,8 @@ Insert every folder as its list of names, marking where each listed folder ends.
 be kept as a list of names and joined only when a folder is kept, so writing the answers adds no more than that:
 **O(total length)**.
 
-**Space.** The trie: **O(total length)**.
+**Space.** The trie has at most one node per folder name in each path, and a name is stored once where paths share
+it. That's never more than the input itself: **O(total length)**.
 </Complexity>
 
 ## Comparing the approaches

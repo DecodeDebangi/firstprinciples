@@ -35,7 +35,8 @@ Walk level by level, but keep a slot for every missing node too, so positions st
 <Complexity time="O(2^h)" space="O(2^h)">
 **Time.** Every level stores all its slots, real or not, and the number of slots doubles each level: up to **O(2^h)**, even for a tree with few nodes.
 
-**Space.** The slots of one level: **O(2^h)**.
+**Space.** Empty spots take slots too. Each level can have twice as many slots as the one above, so the last of `h`
+levels can have about `2^h`: **O(2^h)**.
 
 **What it wastes:** storing nothing. Most slots are empty, yet they all have to be kept and copied.
 </Complexity>
@@ -49,7 +50,8 @@ Queue each real node with its position: the root is 0, and a node at `i` puts it
 worked out by one multiplication and maybe one addition, and it leaves once. Empty spots are never queued. That's
 O(1) work for each of `n` nodes: **O(n)**.
 
-**Space.** The queue holds one level of real nodes: **O(w)**.
+**Space.** Only real nodes go into the queue, each with its position number. It never holds more than two levels'
+worth, so with `w` nodes in the widest level it's **O(w)**.
 </Complexity>
 
 ## Comparing the approaches

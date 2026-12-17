@@ -39,7 +39,8 @@ that, and so on.
 nodes each, the result has n / k, 2n / k, 3n / k, … nodes as it grows, which adds up to about k · n / 2:
 **O(k · n)**.
 
-**Space.** Merging linked lists only relinks nodes: **O(1)** extra.
+**Space.** Merging only changes the links between nodes that already exist, so no new list is stored. A few
+pointers are enough: **O(1)** extra.
 
 **What it wastes:** the first lists' nodes are walked over again in every later merge, up to k times each.
 </Complexity>
@@ -53,7 +54,8 @@ This is the second pattern in [Heaps in practice](/concepts/heaps-in-practice/).
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** Each of the n nodes is pushed once and popped once, on a heap of at most k nodes: **O(n log k)**.
 
-**Space.** The heap holds at most one node per list: **O(k)**.
+**Space.** When a node is popped, the next one from its own list takes its place. So the heap never holds more than
+one node for each of the `k` lists: **O(k)**.
 
 **What it wastes:** nothing significant. Merging in **pairs** (list 0 with 1, 2 with 3, then the results, like
 merge sort) also reaches O(n log k), with O(1) extra space, because each node is walked over only log k times.

@@ -42,7 +42,7 @@ Keep all keys in one list; every operation searches it.
 turn. With `n` keys stored, a missing key costs all `n` comparisons. Every call starts with that search: **O(n)**
 per call.
 
-**Space.** **O(n)**.
+**Space.** `keys` holds one slot for each key in the set, so `n` keys take `n` slots: **O(n)**.
 </Complexity>
 
 ## Approach 2: Buckets with chaining (optimal)
@@ -53,7 +53,8 @@ chained in its list.
 <Complexity time="O(1) average" space="O(n + B)">
 **Time.** One bucket: **O(1)** on average when B grows with n; O(n) if every key collides.
 
-**Space.** **O(n + B)**.
+**Space.** The `B` buckets exist from the start, even when they're empty, and each of the `n` keys sits in one of
+them. That's `B + n`: **O(n + B)**.
 </Complexity>
 
 ## Comparing the approaches

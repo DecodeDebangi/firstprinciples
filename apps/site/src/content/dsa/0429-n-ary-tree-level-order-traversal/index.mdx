@@ -35,7 +35,8 @@ Start with the root in a queue. Each round, take as many nodes as the queue hold
 its one parent, and taken out once. That's `2n` steps of O(1) work for `n` nodes, however many children each one
 has: **O(n)**.
 
-**Space.** The queue holds up to one level, the tree's width: **O(w)**.
+**Space.** The queue holds the rest of one level and the children found so far, at most two levels' worth. With `w`
+nodes in the widest level, that's **O(w)**.
 
 **What it wastes:** nothing in time. A very wide tree makes for a big queue.
 </Complexity>

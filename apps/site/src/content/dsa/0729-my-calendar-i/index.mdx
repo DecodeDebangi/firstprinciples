@@ -42,7 +42,8 @@ Two bookings `[a, b)` and `[c, d)` overlap when `a < d` and `c < b`. Check the r
 bookings accepted, that's up to `n` checks of O(1) work: **O(n) per call**. Over `n` calls that's `0 + 1 + 2 + … +
 (n − 1)` checks, which is O(n²).
 
-**Space.** The bookings: **O(n)**.
+**Space.** `booked` keeps a start and an end for every booking accepted. After `n` bookings that's `2n` numbers:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Sorted bookings, check the neighbours (optimal)
@@ -55,7 +56,8 @@ booking with the largest start `≤ start` and the one with the smallest start `
 n` levels. Each call does two lookups and at most one insert, so about `3 log₂ n` steps plus two comparisons.
 Dropping the 3 gives **O(log n) per call**.
 
-**Space.** The bookings: **O(n)**.
+**Space.** The ordered map keeps one entry, start → end, for every booking accepted. After `n` bookings that's `n`
+entries: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

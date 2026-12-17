@@ -36,7 +36,7 @@ Not half the list: the drop could be on either side. But `hi` itself can go, bec
 **Time.** The loop compares every number with the smallest so far. It can't stop early, because a smaller one could
 still come. That's `n` comparisons: **O(n)**.
 
-**Space.** One number: **O(1)**.
+**Space.** It keeps one number, `best`, and updates it as it reads the list: **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search against the right end
@@ -47,7 +47,8 @@ If equal, `hi -= 1`.
 <Complexity time="O(log n) usually" space="O(1)">
 **Time.** Usually **O(log n)**; when most values are equal the tie step runs often, up to O(n).
 
-**Space.** Three indices: **O(1)**.
+**Space.** It keeps the three indices `lo`, `hi` and `mid`. Copies may add more rounds, but never more variables:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

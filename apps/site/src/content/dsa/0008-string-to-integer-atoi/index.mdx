@@ -42,7 +42,8 @@ Follow rules 1 to 3, building the whole number, then apply the sign and clamp it
 **Time.** The position only moves forward: past the spaces, past one sign, then along the digits. So each of the
 `n` characters is read at most once, with a few O(1) steps for each. That's at most about `n` steps: **O(n)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps the position `i`, the `sign`, the `result` so far and one digit `d`. A longer string adds no
+variables: **O(1)**.
 
 **What it wastes:** nothing in time, but it's only correct if the number type can hold whatever the text contains. In
 Python, whose integers grow as needed, it works. In Java, C++ or JavaScript, a long run of digits overflows inside the

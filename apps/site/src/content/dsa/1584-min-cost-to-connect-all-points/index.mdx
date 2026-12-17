@@ -44,7 +44,8 @@ and add the cheapest. After n − 1 rounds every point is in.
 <Complexity time="O(n³)" space="O(n)">
 **Time.** n − 1 rounds, each looking at up to (points in) × (points out) ≤ n² / 4 links: **O(n³)**.
 
-**Space.** The set of points in the tree: **O(n)**.
+**Space.** `inTree` grows to hold all `n` points. Distances are worked out when they're needed and not stored:
+**O(n)**.
 
 **What it wastes:** each round measures again links it already measured the round before.
 </Complexity>
@@ -58,7 +59,8 @@ after n − 1 links.
 <Complexity time="O(n² log n)" space="O(n²)">
 **Time.** Sorting about n² / 2 links is **O(n² log n)**; each find and union is nearly O(1).
 
-**Space.** The list of links: **O(n²)**.
+**Space.** There's one link for each pair of points, `n(n − 1)/2` of them, and all are stored so they can be
+sorted. Dropping the half and the smaller part leaves **O(n²)**.
 
 **What it wastes:** here every pair of points can be linked, so the list is huge, and sorting it costs more than needed.
 </Complexity>

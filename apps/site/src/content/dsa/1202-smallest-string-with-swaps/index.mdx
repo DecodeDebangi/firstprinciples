@@ -42,7 +42,8 @@ appears, and keep the smallest.
 **Time.** A group of k positions can be arranged in up to k! ways, so there can be up to n! strings, each trying all
 P pairs and building an n-letter string: **O(n! · P · n)**.
 
-**Space.** Every string seen: **O(n! · n)**.
+**Space.** If every ordering can be reached, `seen` stores all `n!` of them, and each is a string of `n` letters:
+**O(n! · n)**.
 
 **What it wastes:** it lists every arrangement when only the sorted one matters.
 </Complexity>
@@ -55,7 +56,8 @@ group's letters and write them back into its positions from left to right.
 <Complexity time="O(n log n + P)" space="O(n)">
 **Time.** P unions, nearly O(1) each, and sorting the letters of every group, **O(n log n)** in all.
 
-**Space.** The parent array and the groups: **O(n)**.
+**Space.** Union-find keeps a parent and a size for each of the `n` positions, and `groups` holds each position
+once. That's about `3n`: **O(n)**.
 
 **What it wastes:** nothing that matters. With only 26 letters, counting each group's letters instead of sorting makes
 it O(n + P).

@@ -39,7 +39,8 @@ Count `n`. The k-th from the end is the `(n - k + 1)`-th from the start; walk to
 **Time.** Counting the list takes `n` steps. Finding the first node takes `k − 1` steps and finding the second
 takes `n − k`, so together they take `n − 1`. The total is about `2n` steps: **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps the length `n` and the pointers `first` and `second`. Only two values are swapped, and no nodes
+are copied: **O(1)**.
 </Complexity>
 
 ## Approach 2: One walk with a lagging pointer (optimal)
@@ -51,7 +52,7 @@ the last node. Swap `first.val` and `second.val`.
 **Time.** `fast` takes `k − 1` steps in the first loop and the remaining `n − k` in the second, so it crosses the
 list exactly once. `second` takes `n − k` steps in that same loop. That's fewer than `2n` steps: **O(n)**.
 
-**Space.** Three pointers: **O(1)**.
+**Space.** It keeps the three pointers `fast`, `first` and `second`, for a list of any length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

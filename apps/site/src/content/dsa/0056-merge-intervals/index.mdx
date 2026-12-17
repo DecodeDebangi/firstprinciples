@@ -36,7 +36,8 @@ Look for any two intervals that overlap, replace them with one covering both, an
 <Complexity time="O(n³)" space="O(1)">
 **Time.** Each round compares every pair, O(n²), and up to `n − 1` merges need a round each: **O(n³)**.
 
-**Space.** Merging in place: **O(1)** extra.
+**Space.** Each merge replaces two intervals with one in the list itself, so it only gets shorter. Nothing else is
+stored: **O(1)** extra.
 
 **What it wastes:** without order, every interval has to be compared with every other, again after each merge.
 </Complexity>
@@ -51,7 +52,7 @@ end; otherwise start a new merged interval.
 and compares it only with the last merged one, so it adds `n` steps of O(1) work. The sort is the bigger part:
 **O(n log n)**.
 
-**Space.** The result, up to `n` intervals: **O(n)**.
+**Space.** If no intervals overlap, none of them merge, and `result` holds all `n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

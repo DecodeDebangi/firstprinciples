@@ -44,7 +44,8 @@ two corners there's no triangle: 0. Otherwise try each `k` between them:
 **Time.** Each call tries up to n corners and makes two calls for each, so the number of calls grows exponentially with
 n.
 
-**Space.** The chain of calls is at most n deep: **O(n)**.
+**Space.** Each call works on a range at least one corner smaller than the one before it. So at most about `n`
+calls wait at once: **O(n)**.
 
 **What it wastes:** only about n² / 2 pieces exist, and the same piece is reached through many different cuts.
 </Complexity>
@@ -59,7 +60,7 @@ n.
 pair, the inner loop tries every corner between them, which is at most `n` tries of O(1) work. That's at most `n²/2
 × n = n³/2`, and dropping the half gives **O(n³)**.
 
-**Space.** The table: **O(n²)**.
+**Space.** `dp` has one slot for each pair of corners `i` and `j`, `n × n` of them: **O(n²)**.
 
 **What it wastes:** nothing big; this is the expected solution for n up to about 50.
 </Complexity>

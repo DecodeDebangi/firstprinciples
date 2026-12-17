@@ -38,7 +38,7 @@ For each start `i`, scan from the far end inward. The first `j` with `a[i] ≤ a
 **Time.** When the values only fall there are no ramps, so every start scans everything after it: about `n²/2`
 checks, **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps `best` and the two indices `i` and `j`, whatever the length of the list: **O(1)**.
 
 **What it wastes:** it tries starts that can never win, and rescans the same ends for every start.
 </Complexity>

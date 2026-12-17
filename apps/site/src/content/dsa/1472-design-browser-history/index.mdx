@@ -45,7 +45,8 @@ Each page links to the previous and next. `visit` links a new node after `cur` (
 by going through the ones before it, so they take one round for each step asked for, or fewer if they reach the
 end: **O(steps)**.
 
-**Space.** One node per page: **O(n)**.
+**Space.** Each visited page is one node with two links. If no forward pages are dropped, `n` visits make `n`
+nodes, plus the homepage: **O(n)**.
 </Complexity>
 
 ## Approach 2: Array with cur and last (optimal)
@@ -58,7 +59,8 @@ Store pages in an array. `visit` does `cur += 1`, writes the page there, and set
 read that page directly, however many steps were asked for. `visit` writes one slot, or appends one, which is O(1)
 on average. So it's **O(1)** per call.
 
-**Space.** **O(n)** pages.
+**Space.** `pages` has one slot for each page visited, at most `n` visits plus the homepage. `cur` and `last` are
+two numbers: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

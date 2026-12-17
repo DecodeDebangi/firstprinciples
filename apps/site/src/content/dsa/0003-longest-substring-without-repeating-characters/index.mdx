@@ -39,7 +39,8 @@ From each start position, extend right until a character repeats, and keep the l
 `n²/2` checks, **O(n²)**. (With `k` possible characters a run can't be longer than `k`, but for long strings of
 distinct characters that's still quadratic.)
 
-**Space.** The `seen` set holds one run: at most `k` characters, **O(k)**.
+**Space.** `seen` starts empty for each `i` and holds one run of different characters. There are only `k` different
+characters, so it can't pass `k`: **O(k)**.
 
 **What it wastes:** after a repeat it starts over one position later and re-checks letters it has just seen.
 </Complexity>
@@ -55,7 +56,8 @@ This is the "longest window within a budget" shape from [Window budgets](/concep
 **Time.** `right` moves `n` times and `left` moves at most `n` times in total, because each character enters and
 leaves the window at most once: at most `2n` steps, **O(n)**.
 
-**Space.** The set holds the window: at most `k` characters, **O(k)**.
+**Space.** The set holds the characters in the window, and they're all different. There are only `k` different
+characters, so it can't pass `k`: **O(k)**.
 
 **What it wastes:** on a repeat it shrinks one character at a time, even though it could know exactly where to cut.
 </Complexity>

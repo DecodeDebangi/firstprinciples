@@ -43,7 +43,8 @@ copy, and every other copy of the chosen letter.
 **Time.** With `k` different letters there are `k` picks; each can try up to `k` letters, and checking one reads the
 rest of the string: **O(k² · n)**. Since `k ≤ 26`, that's O(n) with a big constant.
 
-**Space.** The shrinking copy of the string: **O(n)**.
+**Space.** `s` is a copy of the string that starts with `n` letters and shrinks every round. `result` has at most
+one of each letter, so the copy is the bigger part: **O(n)**.
 
 **What it wastes:** every pick reads the rest of the string again for every letter it tries.
 </Complexity>

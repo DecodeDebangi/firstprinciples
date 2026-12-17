@@ -41,7 +41,7 @@ root, then the same for each half.
 new tree makes one node for each value left, with O(1) work per node. The steps run one after another, so that's
 about `3n`: **O(n)**.
 
-**Space.** The list of values and the new tree: **O(n)**.
+**Space.** `vals` holds up to `n` values, and the rebuilt tree has up to `n` new nodes. That's `2n`: **O(n)**.
 
 **What it wastes:** deleting one node only changes the area around it, yet every node is read and rebuilt.
 </Complexity>
@@ -58,7 +58,8 @@ Search for `key`. When you find it:
 <Complexity time="O(h)" space="O(h)">
 **Time.** One walk down to the node and at most one more down to its successor: **O(h)**.
 
-**Space.** The recursive calls along the path: **O(h)**.
+**Space.** Each call goes one level down and waits for the answer, so there's at most one waiting call per level:
+**O(h)**.
 </Complexity>
 
 ## Comparing the approaches

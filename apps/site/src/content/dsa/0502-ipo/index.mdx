@@ -36,7 +36,7 @@ For each of the k rounds, look through every unused project for the largest prof
 **Time.** Each round goes through all `n` projects to find the best one it can afford, with a comparison or two per
 project. There are at most `k` rounds, one for each project chosen. That's `k × n` checks: **O(k · n)**.
 
-**Space.** The used marks: **O(n)**.
+**Space.** It needs one mark per project to remember which are used. That's `n` marks: **O(n)**.
 
 **What it wastes:** rechecking projects that were already affordable, or still far out of reach, every round.
 </Complexity>
@@ -48,7 +48,8 @@ Sort projects by the capital they need. Before each round, move every project no
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting, then each project is pushed and popped at most once: **O(n log n + k log n)**.
 
-**Space.** The heap: **O(n)**.
+**Space.** `order` has one entry for each of the `n` projects, and the heap can hold all of their profits. That's
+at most `2n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

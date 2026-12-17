@@ -36,7 +36,7 @@ Copy all n² values into one list, sort it, and take position k.
 **Time.** The matrix has `n` rows of `n` values, so `n²` in all. Sorting `n²` items takes about `n² × log₂(n²)`
 steps. Since `log₂(n²)` is just `2 log₂ n`, that's `2 · n² log₂ n`, and dropping the 2 gives **O(n² log n)**.
 
-**Space.** The copy: **O(n²)**.
+**Space.** `all` is a copy of the whole matrix, `n` rows of `n` values: **O(n²)**.
 
 **What it wastes:** ignoring that each row is already sorted, and ordering values far past position k.
 </Complexity>
@@ -48,7 +48,8 @@ Push each row's first value into a min-heap. Then k − 1 times: pop the smalles
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Building the heap is O(n); each of the k − 1 pops and pushes is O(log n): **O(n + k log n)**.
 
-**Space.** The heap holds at most one value per row: **O(n)**.
+**Space.** When a value is popped, the next one from the same row takes its place. So the heap holds at most one
+value for each of the `n` rows: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

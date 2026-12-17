@@ -38,7 +38,8 @@ column is out; too small means the whole row is out.
 **Time.** The grid has `m` rows of `n` cells. If the target is missing, the two loops compare it with every cell
 before giving up. That's `m × n` comparisons: **O(m·n)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** It looks at one value at a time and keeps nothing but its place in the grid, a row and a column:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Staircase from the top-right (optimal)
@@ -50,7 +51,8 @@ when you leave the grid.
 **Time.** Each round makes one comparison and then moves one row down or one column left, never back. There are `m`
 rows to go down and `n` columns to go left, so the walk leaves the grid after at most `m + n` rounds: **O(m + n)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** It walks through the grid keeping only where it is, `r` and `c`, and the value there. Dropped rows and
+columns need no record: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ Turn every number into text and sort the texts.
 comparison isn't O(1): it may read up to `D` digits, where `D` is the length of the longest number. That's `n log₂
 n` comparisons × `D` steps = **O(n log n · D)**.
 
-**Space.** Every number as text: **O(n · D)**.
+**Space.** All `n` numbers are written out as text, with up to `D` digits each. That's at most `n · D` characters:
+**O(n · D)**.
 
 **What it wastes:** the sort. The order has a fixed shape that can simply be walked.
 </Complexity>
@@ -49,7 +50,8 @@ Start at 1. After writing cur, go to its first child (cur × 10) if that's ≤ n
 <Complexity time="O(n)" space="O(1) extra">
 **Time.** Each move is a constant amount of work spread over the n numbers written: **O(n)**.
 
-**Space.** Only cur, besides the answer: **O(1)**.
+**Space.** The next number is worked out from `cur` alone, so nothing else has to be remembered. Besides the
+answer, that's one variable: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

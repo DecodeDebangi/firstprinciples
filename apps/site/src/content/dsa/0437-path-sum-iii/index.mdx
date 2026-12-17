@@ -35,7 +35,8 @@ Treat every node as a starting point and walk all paths down from it, counting t
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each node is walked once from every ancestor and from itself: **O(n · h)**, O(n²) on a chain.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Both functions recurse downwards, and only the calls on the current path are waiting at any moment. A
+path has at most `h` nodes, where `h` is the height of the tree: **O(h)**.
 
 **What it wastes:** each stretch of path is added up again for every place it could start.
 </Complexity>

@@ -42,7 +42,8 @@ Store the running totals once. For each pick, draw `r` and walk until a total re
 **Time.** Building the running totals takes `n` additions, once. After that, each pick walks the totals until one
 reaches `r`. If `r` falls in the last part, the walk reads all `n` of them: **O(n) per pick**.
 
-**Space.** The running totals: **O(n)**.
+**Space.** `prefix` has one running total for each of the `n` weights. It's built once and reused by every pick:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Binary search the running totals (optimal)
@@ -54,7 +55,8 @@ The totals only grow, so find the first one that is at least `r` by binary searc
 them: every step halves what's left, so one of the `n` positions remains after about `log₂ n` steps. That's **O(log
 n) per pick**.
 
-**Space.** The running totals: **O(n)**.
+**Space.** `prefix` has one running total for each of the `n` weights: **O(n)**. The search itself adds only `lo`,
+`hi` and `mid`.
 </Complexity>
 
 ## Comparing the approaches

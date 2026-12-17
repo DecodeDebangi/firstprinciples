@@ -39,7 +39,8 @@ between them, so keep that minimum up to date as `j` moves.
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Every pair `i ≤ j` is tried, each in O(1) thanks to the running minimum: `n(n + 1)/2` pairs, **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps `best`, `low` and the two edges `i` and `j`. `low` is updated as the rectangle widens, so
+nothing is stored per bar: **O(1)**.
 
 **What it wastes:** most pairs can't be the answer. Only the `n` rectangles that stretch as far as each bar's height
 allows matter.
@@ -54,7 +55,8 @@ right ones. Then each bar's rectangle is its height × (right − left − 1).
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each pass pushes every bar once and pops it at most once, and the final loop is `n` steps: **O(n)**.
 
-**Space.** The `left` and `right` arrays and the stack: **O(n)**.
+**Space.** `left` and `right` have `n` slots each, and the stack can hold up to `n` indices. That's at most `3n`:
+**O(n)**.
 
 **What it wastes:** two passes and two extra arrays, when one pass can find both neighbours at once.
 </Complexity>
@@ -69,7 +71,8 @@ height 0. [Monotonic stack patterns](/concepts/monotonic-stack-patterns/) walks 
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each bar is pushed once and popped once, and each pop measures one rectangle in O(1): **O(n)**.
 
-**Space.** If heights only rise, every bar waits on the stack: **O(n)**.
+**Space.** Each bar is pushed once, and leaves only when a bar of the same height or lower arrives. If the heights
+only rise, all `n` are waiting at the end: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

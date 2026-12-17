@@ -41,7 +41,8 @@ empty sequence. (First or last makes no difference to the count; the code picks 
 **Time.** Each call branches up to n ways, and with a 1 in the list a chain can be `target` deep: up to
 **O(n^target)** calls.
 
-**Space.** The deepest chain: **O(target)**.
+**Space.** The deepest chain uses the number 1 every time: `target`, `target − 1`, down to 0. That's `target + 1`
+calls waiting at once: **O(target)**.
 
 **What it wastes:** only `target + 1` different totals exist, but each is recounted every time it's reached.
 </Complexity>
@@ -56,7 +57,7 @@ every `x ≤ a`.
 numbers as the last one added, with one comparison and at most one addition. That's `target × n` tries of O(1)
 work: **O(target · n)**.
 
-**Space.** The table: **O(target)**.
+**Space.** `dp` has one slot for each total from 0 to `target`. That's `target + 1` slots: **O(target)**.
 
 **What it wastes:** nothing; each total is worked out once.
 </Complexity>

@@ -46,7 +46,8 @@ Walk the list with `curr`, counting steps. At every node, rewalk the nodes befor
 **Time.** At the k-th node, the rewalk checks up to k earlier nodes. Over n nodes that's about n² / 2 checks:
 **O(n²)**.
 
-**Space.** Just `curr`, `check` and a counter: **O(1)**.
+**Space.** It doesn't record visited nodes; it walks from the head again to check. That needs `curr`, `check` and
+the counter `steps`: **O(1)**.
 
 **What it wastes:** it walks the same early nodes again and again, because it doesn't remember where it's been.
 </Complexity>
@@ -60,7 +61,8 @@ themselves, not their values: two different nodes can hold the same number.
 **Time.** Every node is visited once before the first repeat (or before `none`), and each set check is O(1) on
 average: **O(n)**.
 
-**Space.** The set can hold all n nodes: **O(n)**.
+**Space.** `seen` gets one entry for each node visited before the cycle closes, which can be all `n` nodes:
+**O(n)**.
 
 **What it wastes:** memory for every node, just to spot one repeat.
 </Complexity>
@@ -95,7 +97,8 @@ take whole laps. So `p` from the head and `slow` from the meeting point both nee
 **Time.** Part 1 takes O(n) rounds, as in Linked List Cycle. In part 2, `p` walks from the head to the loop's
 start, at most n nodes. Together: **O(n)**.
 
-**Space.** Three pointers (`slow`, `fast`, `p`): **O(1)**.
+**Space.** It keeps the three pointers `slow`, `fast` and `p`, and no record of visited nodes. That's the same for
+any list: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

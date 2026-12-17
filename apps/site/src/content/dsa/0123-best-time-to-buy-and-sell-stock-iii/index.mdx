@@ -42,7 +42,7 @@ last trade was bought on day `i` and sold on `j`: `f[t - 1][i] + prices[j] - pri
 tries. There are two trades, so that's done twice: `n(n − 1)` tries of O(1) work. Dropping the smaller part leaves
 **O(n²)**.
 
-**Space.** Three rows of n: **O(n)**.
+**Space.** `f` has `k + 1` rows of `n` numbers, and `k` is always 2 here. That's `3n`: **O(n)**.
 
 **What it wastes:** the best `f[t - 1][i] - prices[i]` is recomputed for every day `j`.
 </Complexity>

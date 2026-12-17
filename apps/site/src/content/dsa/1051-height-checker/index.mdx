@@ -39,7 +39,7 @@ Sort a copy of the heights and count the positions that differ.
 **Time.** Copying the list takes `n` steps and sorting the copy costs about `n log₂ n`. Comparing the two lists
 position by position takes `n` more. The total is `n log n + 2n`, and the sort is the bigger part: **O(n log n)**.
 
-**Space.** The sorted copy: **O(n)**.
+**Space.** `expected` is a full copy of the list, sorted. That's `n` more numbers: **O(n)**.
 
 **What it wastes:** comparing people with each other, when the small range of heights allows counting instead.
 </Complexity>
@@ -54,7 +54,8 @@ sorted order holds at this position. Compare, and use up one `want`.
 only moves up, so over the whole loop it moves at most `k` times, where `k` is the tallest possible height. The
 rest is O(1) per student. That's `2n + k` steps: **O(n + k)**.
 
-**Space.** The k counts: **O(k)**, here 101 numbers.
+**Space.** `freq` has one counter for each possible height. With `k` possible heights that's **O(k)**, and here `k`
+is always 101.
 </Complexity>
 
 ## Comparing the approaches

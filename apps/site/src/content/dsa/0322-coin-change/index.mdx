@@ -38,7 +38,8 @@ one. An amount no coin fits into can't be made, so it returns ∞.
 <Complexity time="O(k^amount)" space="O(amount)">
 **Time.** Each call branches into up to k calls, up to `amount` levels deep: exponential, **O(k^amount)** at worst.
 
-**Space.** The recursion can go `amount` calls deep (all 1-coins): **O(amount)**.
+**Space.** The deepest chain uses a coin of 1 every time: `amount`, `amount − 1`, down to 0. That's `amount + 1`
+calls waiting at once: **O(amount)**.
 
 **What it wastes:** there are only `amount + 1` different questions, but small amounts are answered over and over,
 each time with everything below them.
@@ -54,7 +55,7 @@ last coins: `dp[a] = 1 + min(dp[a − c])`. Each entry only uses smaller amounts
 **Time.** The outer loop goes over every amount from 1 to `amount`. For each one, the inner loop tries all `k`
 coins, with one lookup and one comparison per coin. That's `amount × k` tries of O(1) work: **O(amount · k)**.
 
-**Space.** The table: **O(amount)**.
+**Space.** `dp` has one slot for each amount from 0 to `amount`. That's `amount + 1` slots: **O(amount)**.
 
 **What it wastes:** it fills in every amount below the target, even ones the answer never uses. That's the price of a
 simple fill order, and it's what makes the time predictable.

@@ -39,7 +39,7 @@ Sort with that comparison, largest first, and take position k.
 O(1): when two have the same length, it may read all `L` digits. That's `n log₂ n` comparisons × up to `L` steps =
 **O(n log n · L)**.
 
-**Space.** The sorted copy: **O(n)**.
+**Space.** Sorting a copy, so the input isn't changed, takes one entry for each of the `n` numbers: **O(n)**.
 </Complexity>
 
 ## Approach 2: Min-heap of the k largest (optimal)
@@ -51,7 +51,8 @@ Push each number into a min-heap using the same comparison; pop when it holds mo
 numbers, so each push or pop makes about `log₂ k` comparisons. A comparison may read up to `L` digits. Multiplied
 together, that's **O(n log k · L)**.
 
-**Space.** **O(k)**.
+**Space.** As soon as the heap has more than `k` numbers, the smallest is removed. So it never holds more than `k +
+1`: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

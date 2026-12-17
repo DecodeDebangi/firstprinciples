@@ -38,7 +38,8 @@ side to try, so the first node it meets costs 1 visit, the second costs 2, and t
 for every node takes `1 + 2 + … + n = n(n + 1)/2` visits. Reading the paths adds no more than that, so it's
 **O(n²)**.
 
-**Space.** One path at a time: **O(h)**.
+**Space.** `path` is built again for each node and has at most one value per level. The search for it goes no
+deeper than the tree: **O(h)**.
 
 **What it wastes:** the path above each node was already walked on the way down to it.
 </Complexity>
@@ -52,7 +53,8 @@ Recurse from the root with the largest value seen so far. A node is good if its 
 makes one or two comparisons, because the largest value above is passed down to it. That's `2n + 1` calls of O(1)
 work: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each waiting call keeps one number, `most`, in place of the whole path. There's at most one waiting call
+per level: **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

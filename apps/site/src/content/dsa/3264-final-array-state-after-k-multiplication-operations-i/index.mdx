@@ -39,7 +39,7 @@ Each operation scans the whole array for the leftmost minimum.
 **Time.** Each of the `k` operations looks through all `n` numbers to find the first smallest one, then multiplies
 it in O(1). That's `k × n` comparisons: **O(k·n)**.
 
-**Space.** **O(1)**.
+**Space.** The smallest number is multiplied in the list itself, and only its index `i` is stored: **O(1)**.
 </Complexity>
 
 ## Approach 2: Min-heap of (value, index) (optimal)
@@ -50,7 +50,8 @@ back into `nums`, and pushes the new pair.
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Heapify is O(n); each of the k operations is a pop and a push: **O(n + k log n)**.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap holds one pair for each of the `n` numbers. Each round takes one out and puts one back, so it
+stays that size: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

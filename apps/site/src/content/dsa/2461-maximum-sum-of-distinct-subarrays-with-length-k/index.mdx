@@ -39,7 +39,8 @@ For each start, build a set and a sum of the k numbers.
 **Time.** There are `n − k + 1` windows. Each is built from scratch, with one set insert and one addition for each
 of its `k` numbers. That's at most `n × k` steps of O(1) work: **O(n·k)**.
 
-**Space.** The set: **O(k)**.
+**Space.** `seen` is filled from one window of `k` numbers and starts empty for the next, so it never holds more
+than `k`: **O(k)**.
 </Complexity>
 
 ## Approach 2: Slide with counts and a running sum (optimal)
@@ -53,7 +54,8 @@ keys, compare the sum with the best.
 one count and the sum, which is O(1) on average. That's at most `2n` changes plus one check per round: **O(n)**,
 whatever `k` is.
 
-**Space.** The map holds at most k + 1 values: **O(k)**.
+**Space.** The new number goes in just before the oldest comes out, so `count` has at most `k + 1` entries. That's
+**O(k)**.
 </Complexity>
 
 ## Comparing the approaches

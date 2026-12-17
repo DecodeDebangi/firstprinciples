@@ -42,7 +42,7 @@ until a sweep changes nothing.
 <Complexity time="O(n²)" space="O(n)">
 **Time.** On a long falling slope, each sweep can settle just one more kid, so up to n sweeps of n kids: **O(n²)**.
 
-**Space.** The candy counts: **O(n)**.
+**Space.** `c` has one count for each of the `n` children, and every round updates the same list: **O(n)**.
 
 **What it wastes:** sweeps in the wrong direction. A falling slope should be filled from the bottom up, in one go.
 </Complexity>

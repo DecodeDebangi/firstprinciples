@@ -42,7 +42,8 @@ For every two positions `i` and `j`, `s` must repeat a character there exactly w
 position 1 with `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs. Dropping the half and the
 smaller part leaves **O(n²)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** For each pair of positions it keeps `i`, `j` and two true/false values, then reuses them for the next
+pair: **O(1)**.
 
 **What it wastes:** each character is compared with every other position, again and again. Remembering what each
 character has been paired with answers the same question with one lookup per position.

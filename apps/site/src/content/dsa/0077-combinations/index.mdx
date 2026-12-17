@@ -40,7 +40,7 @@ There are 2ⁿ subsets of 1 to n. Go through all of them and keep those with exa
 Building or copying one takes up to `n` steps. Most are then thrown away for having the wrong size, but the work is
 already done: **O(n · 2ⁿ)**.
 
-**Space.** One subset at a time, besides the answer: **O(n)**.
+**Space.** It holds one subset at a time, with at most `n` numbers in it. Besides the answer, that's **O(n)**.
 
 **What it wastes:** most subsets have the wrong size. Choosing 2 from 20 keeps 190 of about a million.
 </Complexity>

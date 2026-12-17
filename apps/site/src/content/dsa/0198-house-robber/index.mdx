@@ -36,7 +36,8 @@ or robbed, giving its money plus `best(i + 2)` (the next house must be skipped).
 **Time.** Each call makes two more, one for i + 1 and one for i + 2, so the number of calls grows like the Fibonacci
 numbers: roughly **1.6ⁿ**. At n = 40 that's hundreds of millions of calls.
 
-**Space.** The recursion goes up to n calls deep: **O(n)**.
+**Space.** The deepest chain skips one house per call: `best(0)`, `best(1)`, up to `best(n)`. That's about `n`
+calls waiting at once: **O(n)**.
 
 **What it wastes:** there are only n different questions, `best(0)` to `best(n − 1)`, but each is answered again
 every time it comes up.

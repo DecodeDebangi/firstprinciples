@@ -38,7 +38,8 @@ call hands its subtree back so its parent can link the new node in.
 **Time.** Each call makes one comparison and then one inner call, on the left or the right, one level further down.
 It stops at the first empty spot. So there are at most `h + 1` calls for a tree with `h` levels: **O(h)**.
 
-**Space.** One waiting call per level: **O(h)**.
+**Space.** Each call makes one inner call, one level down, and waits for it so it can link the result. That's at
+most one waiting call per level: **O(h)**.
 
 **What it wastes:** the waiting calls. Nothing has to happen on the way back up except relinking children that didn't
 change.
@@ -53,7 +54,8 @@ node to `parent` on the correct side.
 **Time.** Each round makes one comparison and moves down one level, and the loop ends at the first empty spot. So
 there are at most `h` rounds for a tree with `h` levels. Attaching the new node takes one more step: **O(h)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It walks down with a loop, so no calls are waiting. It keeps the pointers `parent` and `node`, and adds
+the one new node: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

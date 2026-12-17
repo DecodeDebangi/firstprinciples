@@ -45,7 +45,8 @@ its code.
 at most `m + n` levels deep. The number of calls can double at each level: `2 × 2 × … × 2`, up to `m + n` times.
 That's at most about **O(2^(m+n))**.
 
-**Space.** The call chain: **O(m + n)**.
+**Space.** Each call drops at least one letter, of `a` or of `b`, and waits for the rest. There are `m + n`
+letters, so at most about that many calls wait at once: **O(m + n)**.
 
 **What it wastes:** the same pairs of prefixes are solved again and again.
 </Complexity>

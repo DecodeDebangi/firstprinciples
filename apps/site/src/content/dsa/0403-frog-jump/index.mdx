@@ -42,7 +42,8 @@ lands on a stone, recurse from there. Return true as soon as one reaches the las
 **Time.** Up to three choices per jump, over up to n jumps: **O(3ⁿ)** in the worst case. (Many choices land in the
 water, so real counts are smaller, but still exponential.)
 
-**Space.** The call chain is at most one call per stone: **O(n)**.
+**Space.** Every jump lands on a later stone, so a chain of waiting calls has at most one call per stone. With `n`
+stones, that's **O(n)**.
 
 **What it wastes:** the same (stone, last jump) pair is reached by different routes and explored again each time.
 Remembering the result per pair (memoisation) caps the work at about n² pairs.

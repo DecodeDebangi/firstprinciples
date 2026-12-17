@@ -42,7 +42,8 @@ two letters; otherwise add the single letter.
 with six fixed pairs, at most six comparisons however long the text is. That's at most `6n` comparisons, and
 dropping the 6 gives **O(n)**.
 
-**Space.** A fixed table: **O(1)**.
+**Space.** The table of values has 7 single letters and 6 pairs, 13 entries for any input. With `total` and `i`,
+that's still a fixed amount: **O(1)**.
 
 **What it wastes:** a special table of pairs, checked at every position, where one comparison would do.
 </Complexity>
@@ -55,7 +56,8 @@ Walk the letters. If a letter is worth less than the next one, subtract it; othe
 **Time.** The loop runs once for each of the `n` letters. Each round looks up two letter values, compares them, and
 adds or subtracts once, which is O(1) work. So it's `n` rounds × O(1) = **O(n)**.
 
-**Space.** The seven letter values: **O(1)**.
+**Space.** There are always seven letter values to store, however long `s` is. With `total`, `v` and `next` added,
+it's still **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

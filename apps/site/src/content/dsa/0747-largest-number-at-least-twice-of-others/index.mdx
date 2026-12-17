@@ -42,7 +42,8 @@ failure and move on to the next.
 `[1, 2, 3, …, n]` a candidate `v` survives until it meets a number bigger than `v/2`, about `v/2` checks. Summed
 over all candidates that's about `n²/4`: **O(n²)**.
 
-**Space.** A few loop variables: **O(1)**.
+**Space.** It keeps the indices `i` and `j` and the flag `ok`, which is set again for each `i`. None of that grows
+with `n`: **O(1)**.
 
 **What it wastes:** it tests numbers that can't possibly win. Any number smaller than the maximum loses the moment
 it meets the maximum.
@@ -57,7 +58,8 @@ Only the largest can win, so find it first (one pass), then check it against eve
 checks every number except the biggest: `n − 1` more. They run one after another, so that's `2n − 2` comparisons:
 **O(n)**.
 
-**Space.** Just the index `best` and the loop variable: **O(1)**.
+**Space.** Both passes share the single index `best`, and each has its own loop variable. Nothing grows with `n`,
+so it's **O(1)**.
 
 **What it wastes:** the second pass checks everyone, but only one comparison matters: the one against the runner-up.
 </Complexity>
@@ -71,7 +73,8 @@ runner-up. At the end, a single comparison decides: `largest ≥ 2 × runner-up`
 **Time.** One pass of `n` steps, each with at most two comparisons: **O(n)**. It's the same Big-O as Approach 2,
 but one pass instead of two, which matters when the data is streamed and can't be read twice.
 
-**Space.** Three variables (`first`, `second`, `best`): **O(1)**.
+**Space.** It remembers only the two biggest values and where the biggest is: `first`, `second` and `best`. That's
+the same for any `n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

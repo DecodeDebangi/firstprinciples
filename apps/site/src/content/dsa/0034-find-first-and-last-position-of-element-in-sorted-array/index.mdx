@@ -37,7 +37,8 @@ one, move `lo` above `mid` instead.
 **Time.** The loop never stops early, because the last copy of the target could be anywhere. So it reads all `n`
 numbers, with at most two comparisons each: **O(n)**.
 
-**Space.** Two positions: **O(1)**.
+**Space.** It keeps `first`, `last` and the index `i`. Extra copies of the target only update `last`, so nothing
+grows: **O(1)**.
 </Complexity>
 
 ## Approach 2: Two binary searches (optimal)
@@ -50,7 +51,8 @@ for the first copy, right for the last.
 one is left when `k = log₂ n`. A match doesn't stop it, but the range still halves. Two searches make `2 log₂ n`
 rounds, and dropping the 2 gives **O(log n)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** Each search keeps `lo`, `hi`, `mid` and `found`. The second search starts after the first has finished,
+so it's never more than a few numbers: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

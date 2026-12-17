@@ -38,7 +38,8 @@ If `n < 1`, false. If `n = 1`, true. If `n` isn't divisible by 3, false. Otherwi
 <Complexity time="O(log n)" space="O(log n)">
 **Time.** Each call divides by 3, so at most log₃ n calls: **O(log n)** (about 20 for 32-bit numbers).
 
-**Space.** The recursion: **O(log n)**; a loop instead makes it O(1).
+**Space.** Each call divides `n` by 3 and waits for the next one, and that can happen about `log₃ n` times: **O(log
+n)**. A loop instead makes it O(1).
 
 **What it wastes:** nothing much, but there's a single-check version.
 </Complexity>
@@ -52,7 +53,7 @@ divide it exactly are 3⁰, 3¹, …, 3¹⁹. So return `n > 0 and 1162261467 mo
 **Time.** There's no loop. The function makes two comparisons and works out one remainder, whatever `n` is. The
 same few steps for every number is **O(1)**.
 
-**Space.** **O(1)**.
+**Space.** It does one division with one fixed number and stores nothing, for any `n`: **O(1)**.
 </Complexity>
 
 The trick needs a prime base. For powers of 6 it would fail: 2 divides 6¹⁰, but 2 isn't a power of 6.

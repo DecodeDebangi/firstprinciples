@@ -45,7 +45,8 @@ one of each pair is added up.
 **Time.** The BFS runs cost O(n · (n + E)). Then n! orders (half of them, skipping reverses), each with n − 1
 additions: **O(n! · n)**. Already 10! is over 3.6 million orders.
 
-**Space.** The `dist` table: **O(n²)**, plus the order being built.
+**Space.** `dist` has one slot for each pair of nodes, `n × n` of them. The order being tried adds only `n`, so the
+table decides: **O(n²)**.
 
 **What it wastes:** orders that start the same way share their beginning, yet every order adds it up again. The
 walk's future depends only on where it stands and which nodes are done, not on the order those were visited in.

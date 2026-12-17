@@ -37,7 +37,8 @@ Sort the distinct values, then walk once: extend the run while each value is one
 **Time.** Sorting `n` values costs about `n log₂ n` steps. The scan then compares each value with the one before
 it: `n − 1` steps. The total is `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
-**Space.** The sorted copy of distinct values: **O(n)**.
+**Space.** The sorted list of unique values is a new list. If all `n` numbers are different it holds all of them:
+**O(n)**.
 
 **What it wastes:** it puts everything in order, but runs only need "is x + 1 here?", which a set answers in O(1).
 </Complexity>
@@ -52,7 +53,8 @@ Put every number in a set. For each number, skip it if `x − 1` is in the set. 
 from run starts, and each number is stepped over by exactly one run. Across the whole loop that's at most `n`
 extra steps: **O(n)**.
 
-**Space.** The set: **O(n)**.
+**Space.** The set keeps one entry per different number, which is up to `n` entries. `run` and `best` add two
+numbers, so the total is **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -35,7 +35,8 @@ As with a sorted array, make the middle value the root and build each half below
 <Complexity time="O(n log n)" space="O(log n)">
 **Time.** Each level of the recursion walks over the whole list again to find its middles: about n/2 steps per level, over log n levels: **O(n log n)**.
 
-**Space.** The recursion: **O(log n)**.
+**Space.** Each call builds half of the one above it, so the sizes go `n`, `n/2`, `n/4` and so on. After about
+`log₂ n` halvings nothing is left, so at most that many calls wait: **O(log n)** besides the tree.
 
 **What it wastes:** walks. Every level re-walks the list just to find middles.
 </Complexity>
@@ -49,7 +50,8 @@ Count the list. Then build(lo, hi) builds positions lo to hi: it builds the left
 and moves `cur` forward once, and empty ranges add `n + 1` short calls. `cur` crosses the list only once, so that's
 about `3n` steps: **O(n)**.
 
-**Space.** The recursion: **O(log n)**.
+**Space.** Each call builds half of the one above it, so at most about `log₂ n` calls wait at once. `cur` is one
+shared pointer, and besides the tree that's **O(log n)**.
 </Complexity>
 
 ## Comparing the approaches

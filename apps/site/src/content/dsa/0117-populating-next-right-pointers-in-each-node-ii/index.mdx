@@ -34,7 +34,8 @@ Walk level by level with a queue, linking each node to the one taken before it.
 **Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves it once,
 and at most one `next` pointer is set because of it. That's at most 3 steps for each of `n` nodes: **O(n)**.
 
-**Space.** The queue holds up to a whole level: **O(w)**.
+**Space.** The queue holds the rest of one level and the children found so far, at most two levels' worth. With `w`
+nodes in the widest level, that's **O(w)**.
 
 **What it wastes:** the queue, when the linked level above can be walked directly.
 </Complexity>
@@ -48,7 +49,8 @@ Keep a placeholder head and a tail for the level below. Walk the current level b
 stood on once. Each node is also linked once, as a child of the node above it. That's about `2n` steps of O(1)
 work: **O(n)**.
 
-**Space.** A few pointers and one placeholder node: **O(1)**.
+**Space.** The `next` links already made take the place of a queue. It keeps `head`, `tail` and `node`, plus one
+placeholder node per level that can be thrown away: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

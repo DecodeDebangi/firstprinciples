@@ -36,7 +36,8 @@ For each index, count how many 1s follow it in a row, and keep the largest count
 <Complexity time="O(n²)" space="O(1)">
 **Time.** On a list of all 1s, start 0 counts n ones, start 1 counts n − 1, and so on: about n²/2 checks, **O(n²)**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It keeps the two positions `i` and `j` and the two counts `run` and `best`. Four numbers for any `n` is
+**O(1)**.
 
 **What it wastes:** a run of length k is counted again from each of its k starts.
 </Complexity>
@@ -49,7 +50,7 @@ Walk once with two counters. A `1` adds one to `run` and may raise `best`; a `0`
 **Time.** The loop reads each of the `n` numbers once. For each it either adds 1 to the run and compares it with
 the best, or resets the run. Both are O(1), so it's `n` steps: **O(n)**.
 
-**Space.** Two counters: **O(1)**.
+**Space.** It needs `run` and `best`, and nothing from earlier in the list. Two counters for any `n` is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -38,7 +38,8 @@ Only how to cut the rest, which is the same problem on fewer numbers. So try eve
 <Complexity time="O(kⁿ)" space="O(n)">
 **Time.** Each call makes up to k calls, and a chain of calls can be n long: up to **O(kⁿ)** calls.
 
-**Space.** At most n calls are open at once: **O(n)**.
+**Space.** Each call takes at least one number off the list and waits for the rest. So at most `n + 1` calls wait
+at once: **O(n)**.
 
 **What it wastes:** there are only n + 1 different starting points, but best(3) is reached from best(2) and best(1),
 and so on down the line, each time from scratch.

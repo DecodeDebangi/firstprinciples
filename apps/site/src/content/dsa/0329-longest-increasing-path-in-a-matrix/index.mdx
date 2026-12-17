@@ -48,7 +48,8 @@ Keep a table best, 0 meaning not known yet. longest(r, c) returns best[r][c] if 
 <Complexity time="O(m × n)" space="O(m × n)">
 **Time.** Each cell is worked out once, checking its 4 neighbours; every later call is one lookup: **O(m × n)**.
 
-**Space.** The table and the call stack: **O(m × n)**.
+**Space.** `best` has one slot per cell. If one rising path winds through the whole grid, up to `m × n` calls also
+wait at once. That's `2 · m × n`: **O(m × n)**.
 </Complexity>
 
 ## Comparing the approaches

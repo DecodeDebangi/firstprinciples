@@ -35,7 +35,8 @@ Push (value, position) into a max-heap. Before reading the top, pop it while its
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Each value is pushed and popped at most once, on a heap that can hold up to n values: **O(n log n)**.
 
-**Space.** The heap, stale values included: **O(n)**.
+**Space.** A stale value is removed only when it reaches the top. If the numbers only rise, the stale ones stay
+underneath, and the heap grows to all `n` pairs: **O(n)**.
 
 **What it wastes:** keeping values that can never be the maximum again, and paying log n to order them.
 </Complexity>
@@ -49,7 +50,8 @@ Keep positions in a deque whose values decrease from front to back. A new value 
 to the deque once and removed at most once, from the back or the front. So over the whole run there are `n`
 additions and at most `n` removals: `2n` steps, or **O(n)**, whatever `k` is.
 
-**Space.** At most k positions: **O(k)**.
+**Space.** Positions that leave the window are removed from the front, so `dq` never holds more than about `k` of
+them: **O(k)** beyond the answer.
 </Complexity>
 
 ## Comparing the approaches

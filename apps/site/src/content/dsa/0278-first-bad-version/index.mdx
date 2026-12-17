@@ -38,7 +38,7 @@ Call `isBadVersion(1)`, then 2, and so on, until one is bad.
 **Time.** The loop tests the versions in order and stops at the first bad one. If only the last version is bad, it
 makes all `n` calls: **O(n)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** It tries the versions one at a time and keeps only the current number `v`: **O(1)**.
 
 **What it wastes:** each good answer only rules out one version, though it actually tells you every earlier version is
 good too.
@@ -54,7 +54,7 @@ Keep the first bad version inside `[lo, hi)`. Test the middle: if it's bad, set 
 one is left when `2ᵏ = n`, so it takes about `log₂ n` calls: **O(log n)**. For two billion versions that's about 31
 calls.
 
-**Space.** Two indices: **O(1)**.
+**Space.** The versions aren't a stored list, just numbers. It keeps `lo`, `hi` and `mid` for any `n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

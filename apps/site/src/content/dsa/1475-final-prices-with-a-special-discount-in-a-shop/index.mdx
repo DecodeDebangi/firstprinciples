@@ -41,7 +41,8 @@ For each item, scan to the right until a price no higher than its own appears.
 **Time.** If prices only rise, no scan finds a discount, so item `i` checks every later item: `n(n − 1)/2` checks,
 **O(n²)**.
 
-**Space.** Nothing beyond the answer: **O(1) extra**.
+**Space.** It searches forward from each item and remembers nothing for the next. Beyond the answer there are only
+`i` and `j`: **O(1) extra**.
 
 **What it wastes:** a run of rising prices is scanned again by every item before it.
 </Complexity>
@@ -57,7 +58,8 @@ answers.
 **Time.** Every item is pushed once and popped at most once, so all the `while` loops together run at most `n` times:
 **O(n)**.
 
-**Space.** If prices only rise, every item waits on the stack: **O(n)**.
+**Space.** The stack holds the items still waiting for a discount. If prices only rise, nothing is ever popped and
+all `n` wait there: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

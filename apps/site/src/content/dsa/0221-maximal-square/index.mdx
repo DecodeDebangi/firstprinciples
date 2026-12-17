@@ -49,7 +49,8 @@ new edge, until it would hit a 0 or leave the grid.
 **Time.** Each of the m · n cells grows a square up to side s (the smaller of m and n), checking about 2k new cells
 at size k: **O(m · n · s²)**. On an all-1 grid that's the worst case.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It checks the squares where they are in the grid and keeps only `best`, `k` and the loop indices:
+**O(1)**.
 
 **What it wastes:** neighbouring corners grow almost the same squares, rechecking the same cells.
 </Complexity>

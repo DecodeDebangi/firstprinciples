@@ -40,7 +40,7 @@ list a second time and overwrite the values in the new order.
 **Time.** The first loop visits each of the `n` nodes once and adds its value to one of two lists. The second
 writes all `n` values back, one per node. The loops run one after another, so that's `2n` steps: **O(n)**.
 
-**Space.** `odds` and `evens` together hold all n values: **O(n)**.
+**Space.** Every value goes into either `odds` or `evens`, so together they hold all `n` of them: **O(n)**.
 
 **What it wastes:** a copy of every value, when the nodes could simply be relinked. It also changes the values
 instead of moving the nodes, which the problem asks you not to do (in a real program, other code might be
@@ -65,7 +65,8 @@ sorted yet.
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each round moves one node into each chain, so the loop runs about n / 2 times: **O(n)**.
 
-**Space.** Four pointers (`odd`, `even`, `evenHead`, `head`), and no new nodes: **O(1)**.
+**Space.** The nodes are relinked where they are and no new ones are made. It keeps four pointers, `odd`, `even`,
+`evenHead` and `head`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -48,7 +48,8 @@ For each O, explore its whole group and check whether any cell is on the border.
 explores its whole group again, which can be up to `N` cells with 4 neighbours each. That's at most about `4 · N ×
 N` steps: **O((rows × cols)²)**.
 
-**Space.** The search's queue and seen set: **O(rows × cols)**.
+**Space.** One region can cover the whole board, so a search can mark and queue every cell, `rows × cols` of them.
+Its marks are thrown away before the next search: **O(rows × cols)**.
 
 **What it wastes:** every O in a group explores the same group again.
 </Complexity>

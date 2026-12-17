@@ -38,7 +38,8 @@ recurses on what's left. Reaching the end of `s` means success.
 **Time.** When many words overlap, like `a`, `aa` and `aaa` on `"aaaa…ab"`, each position branches several ways and
 the same endings are re-checked exponentially often: up to **O(2ⁿ)** calls.
 
-**Space.** The recursion goes up to n calls deep: **O(n)**.
+**Space.** Each call matches a word of at least one letter and waits for the rest. `s` has `n` letters, so at most
+`n + 1` calls wait at once: **O(n)**.
 
 **What it wastes:** "can the rest from position i be split?" has one answer per position, but it's worked out again
 for every way of reaching i.
@@ -54,7 +55,8 @@ the choice is where the last word starts.
 <Complexity time="O(n · k · L)" space="O(n)">
 **Time.** For each of the n positions, try each of the k words, comparing up to L letters: **O(n · k · L)**.
 
-**Space.** The table: **O(n)** (plus the word list).
+**Space.** `dp` has one true/false value for each length from 0 to `n`. That's `n + 1` values: **O(n)**, plus the
+word list you were given.
 
 **What it wastes:** it compares every word at every position. Putting the words in a [trie](/concepts/tries/) or
 a set, and only trying lengths that exist, cuts the checks down when the list is large.

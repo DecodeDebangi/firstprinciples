@@ -35,7 +35,8 @@ For each value `x`, walk down from the root looking for `k − x`.
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Each of the `n` nodes runs a search of up to `h` steps: **O(n · h)**.
 
-**Space.** A pointer and the walk: **O(h)**.
+**Space.** Walking over the nodes waits on at most one call per level. Each search moves a single pointer down, so
+it's **O(h)**.
 
 **What it wastes:** every search starts again from the root.
 </Complexity>

@@ -42,7 +42,8 @@ push, pop and top are a normal stack. getMin looks through every value.
 because the smallest could be anywhere in the stack. With `n` items stored that's `n` comparisons on every call:
 **O(n)** per `getMin`.
 
-**Space.** Nothing beyond the stack itself: **O(1)** extra.
+**Space.** `getMin` uses one variable, `best`, and reads the stack where it is. Nothing is stored beyond the stack
+itself: **O(1)** extra.
 
 **What it wastes:** the minimum below each level never changes while that level is in the stack, yet it's searched for
 again on every call.

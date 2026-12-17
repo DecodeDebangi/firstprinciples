@@ -45,7 +45,8 @@ it. If `curr` is one of them, it's a node we've already passed, so the list loop
 **Time.** At the k-th node, the rewalk checks up to k earlier nodes. Over n nodes that's 0 + 1 + … + n, about
 n² / 2 checks: **O(n²)**. A list of 10,000 nodes takes about 50 million checks.
 
-**Space.** Just `curr`, `check` and a counter: **O(1)**.
+**Space.** It doesn't record visited nodes; it walks from the head again to check. That needs `curr`, `check` and
+the counter `steps`: **O(1)**.
 
 **What it wastes:** it rewalks the same early nodes again and again, because it doesn't remember where it's been.
 </Complexity>
@@ -60,7 +61,8 @@ can hold the same number.
 **Time.** Each node is visited once before the first repeat (or before `none`), and each set check is O(1) on
 average: **O(n)**.
 
-**Space.** The set can end up holding all n nodes: **O(n)**.
+**Space.** `seen` gets one entry for each node visited. With no cycle, or a cycle at the very end, that's all `n`
+nodes: **O(n)**.
 
 **What it wastes:** memory for every node, when all we need to know is *whether* a repeat happens.
 </Complexity>
@@ -81,7 +83,7 @@ This is often called Floyd's algorithm, or the tortoise and the hare.
 within n moves, and from then on the gap closes by one node per round, so they meet before `slow` finishes one
 lap. That's at most about 2n rounds: **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It keeps where the two pointers are, `slow` and `fast`, and no record of visited nodes: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

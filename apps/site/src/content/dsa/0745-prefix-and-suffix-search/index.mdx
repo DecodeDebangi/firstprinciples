@@ -35,7 +35,8 @@ For each query, look at the words from the last one back, and return the first t
 <Complexity time="O(n · L) per query" space="O(1) extra">
 **Time.** A query may check every word, comparing up to L letters at each end: **O(n · L)**.
 
-**Space.** Nothing beyond the words: **O(1)**.
+**Space.** It keeps a reference to the words it was given and checks them one by one. Nothing is built beyond them:
+**O(1)** extra.
 
 **What it wastes:** rechecking all the words on every query.
 </Complexity>
@@ -47,7 +48,8 @@ For each word w at index i, and each of its endings e (including the empty one),
 <Complexity time="O(L) per query" space="O(n · L²)">
 **Time.** Building inserts L + 1 keys of up to 2L + 1 letters per word: O(L²). Each query is one walk: **O(L)**.
 
-**Space.** All those keys: **O(n · L²)** letters.
+**Space.** A word of `L` letters gives `L + 1` keys, one for each ending, and each key has up to about `2L`
+letters. That's about `2L²` per word, so `n` words take **O(n · L²)**.
 </Complexity>
 
 ## Comparing the approaches

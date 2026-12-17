@@ -41,7 +41,7 @@ Look for zeros in a copy of the grid, which never changes, and write into the re
 **Time.** Scanning the copy is O(m · n). Each original 0 then writes `m + n` cells, and there can be up to `m · n`
 zeros: **O(m · n · (m + n))** in the worst case.
 
-**Space.** The copy: **O(m · n)**.
+**Space.** `old` is a copy of the whole grid, one value for each of the `m · n` cells: **O(m · n)**.
 
 **What it wastes:** two zeros in the same row clear that row twice. And the whole copy is kept just to answer two
 questions: does row `r` contain a 0, and does column `c`?
@@ -56,7 +56,8 @@ grid. Pass 2 sets a cell to 0 if its row or its column is marked.
 **Time.** The grid has `m · n` cells. The first pass reads each one and may set two flags; the second reads two
 flags and may write the cell. Both do O(1) work per cell, so the total is `2 · m · n` steps: **O(m · n)**.
 
-**Space.** One true/false value per row and per column: **O(m + n)**.
+**Space.** `zeroRow` has one true/false value for each of the `m` rows, and `zeroCol` one for each of the `n`
+columns. Together that's `m + n` values: **O(m + n)**.
 
 **What it wastes:** two separate lists, when the grid already has a row and a column of exactly the right lengths:
 row 0 has a cell for every column, and column 0 has a cell for every row.
@@ -77,7 +78,8 @@ used.
 **Time.** Checking row 0 and column 0 is O(m + n). Then two passes over the rest of the grid, and at most one more
 pass over row 0 and column 0: **O(m · n)**.
 
-**Space.** Two true/false values and the loop indices: **O(1)**.
+**Space.** The marks go into the grid's own first row and column, so no new arrays are needed. Only `row0`, `col0`
+and the loop indices are extra: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -38,7 +38,8 @@ The nearest right-flyer before it, which is the last survivor so far. That's the
 code scans from the left to find the next pair about to collide, up to `n` steps. Multiplied, that's about `n²`
 steps: **O(n²)**.
 
-**Space.** The shrinking copy: **O(n)**.
+**Space.** The list starts with all `n` asteroids and only gets shorter as they explode. Its biggest size is `n`:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Stack of survivors (optimal)
@@ -51,7 +52,8 @@ going; if equal, pop and `x` is gone; if bigger, `x` is gone. If `x` survives, p
 at most once and popped at most once. Every other round of the `while` ends it, so that's at most one more per
 asteroid. In all, at most `3n` steps: **O(n)**.
 
-**Space.** The stack: **O(n)**.
+**Space.** If no two asteroids ever meet, for example when they all move right, all `n` stay on the stack:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

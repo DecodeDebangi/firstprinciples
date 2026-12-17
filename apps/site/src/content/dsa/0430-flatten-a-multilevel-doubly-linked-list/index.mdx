@@ -65,7 +65,8 @@ their own, they get spliced in when `curr` reaches them, so the deeper levels en
 **Time.** `curr` visits each node once. Each tail search walks one child list once, at the moment it's spliced,
 and never again. Together: **O(n)**.
 
-**Space.** `curr`, `child` and `tail`: **O(1)**.
+**Space.** Child lists are linked into the main list as they're met, so nothing has to wait on a stack. It keeps
+`curr`, `child` and `tail`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

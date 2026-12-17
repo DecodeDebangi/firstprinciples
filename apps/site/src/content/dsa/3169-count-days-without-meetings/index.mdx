@@ -39,7 +39,8 @@ Mark each day of each meeting, then count the unmarked days.
 **Time.** Every meeting marks each of its days (total = all meeting lengths added up), plus a pass over all days:
 **O(days + total)**.
 
-**Space.** One mark per day: **O(days)**.
+**Space.** `busy` has one true/false mark for each day, plus an unused slot 0. That's `days + 1` marks:
+**O(days)**.
 
 **What it wastes:** days can be up to a billion, while there are far fewer meetings.
 </Complexity>
@@ -52,7 +53,8 @@ free days before it. Then `last` becomes the larger of `last` and the meeting's 
 <Complexity time="O(m log m)" space="O(1)">
 **Time.** The sort is **O(m log m)**; the walk is O(m). The number of days doesn't matter.
 
-**Space.** Sorting in place: **O(1)** extra.
+**Space.** The list is sorted in place, and the walk keeps only `free` and `last`. That's **O(1)** extra, though
+some library sorts use more inside.
 </Complexity>
 
 ## Comparing the approaches

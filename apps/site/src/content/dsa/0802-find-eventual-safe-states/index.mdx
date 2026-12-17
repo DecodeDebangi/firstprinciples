@@ -46,7 +46,8 @@ Count each node's arrows out. Dead ends have zero: put them in a queue. Take a n
 <Complexity time="O(V + E)" space="O(V + E)">
 **Time.** Each node joins the queue at most once, and each arrow is followed backwards once: **O(V + E)**.
 
-**Space.** The reversed lists, counts and queue: **O(V + E)**.
+**Space.** `into` has `V` lists with the `E` links spread over them. `outdeg`, `safe` and the queue add at most `V`
+each, so it's about `4V + E`: **O(V + E)**.
 </Complexity>
 
 ## Comparing the approaches

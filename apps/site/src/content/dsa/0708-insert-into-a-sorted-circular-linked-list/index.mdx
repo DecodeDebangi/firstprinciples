@@ -49,7 +49,8 @@ this is where the ring "starts". Then:
 **Time.** Finding the largest walks at most once round the ring, and the second walk at most once more: up to
 **2n** steps, **O(n)**.
 
-**Space.** A couple of pointers and the one new node: **O(1)**.
+**Space.** It creates one new node and keeps the pointers `big` and `prev`. That's the same for a list of any
+length: **O(1)**.
 
 **What it wastes:** it can walk most of the ring twice: once just to find the largest, then again to the gap.
 </Complexity>
@@ -71,7 +72,8 @@ Then link the node in: `prev.next ← node` and `node.next ← curr`.
 **Time.** Each round moves `prev` and `curr` one node forward and makes a few comparisons. The loop stops when
 `prev` is back at the head, so it runs at most once per node. That's at most `n` rounds of O(1) work: **O(n)**.
 
-**Space.** Two pointers and the new node: **O(1)**.
+**Space.** It creates one new node and keeps the pointers `prev` and `curr`. That's the same for a list of any
+length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

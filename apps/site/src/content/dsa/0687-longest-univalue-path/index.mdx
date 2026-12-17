@@ -35,7 +35,8 @@ For each node, measure how far its value continues down each side, and add the t
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Arms are re-measured from every node above them: **O(n²)** for a chain of equal values.
 
-**Space.** The recursion: **O(h)**.
+**Space.** The walk over the nodes waits on at most one call per level, and so does each call of `arm`. That's at
+most `2h`: **O(h)**.
 
 **What it wastes:** each arm is measured again by every ancestor with the same value.
 </Complexity>
@@ -49,7 +50,8 @@ Bottom-up, each node gets its children's arms, extends an arm by 1 only into a c
 gets both arms from its inner calls, so it only makes a few comparisons and additions: O(1). That's `2n + 1` calls:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**. `best` is one shared number.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ For each start, drive around, adding `gas − cost` at each station, and stop th
 **Time.** There are `n` stations to start from. From each one, the car may drive past up to `n` stations before it
 runs out or gets back to the start. That's at most `n × n = n²` steps, each O(1): **O(n²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `tank`, `ok` and the indices. They start again for each new start, so nothing grows with `n`:
+**O(1)**.
 
 **What it wastes:** a failed lap from `s` to `i` says more than "not `s`": every station between them fails at `i` too,
 yet each is tried separately.
@@ -54,7 +55,8 @@ answer.
 tank runs dry, the start jumps forward past everything already tried, so no station is driven twice. That's `n`
 rounds × O(1) = **O(n)**.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps `tank`, `total` and `start`, and reads the two lists where they are. Three numbers for any `n`
+is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

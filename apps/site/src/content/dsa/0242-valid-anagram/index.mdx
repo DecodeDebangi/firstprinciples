@@ -39,7 +39,8 @@ compare them position by position.
 afterwards takes at most `n` steps. The total is `2n log n + n`; keep the biggest part and drop the 2: **O(n log
 n)**.
 
-**Space.** The two sorted copies: **O(n)**.
+**Space.** `a` and `b` are new sorted copies of the two strings, with `n` letters each. That's `2n` letters:
+**O(n)**.
 
 **What it wastes:** it computes a full order, but only the counts matter.
 </Complexity>

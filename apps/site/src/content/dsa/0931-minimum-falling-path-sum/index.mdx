@@ -47,7 +47,8 @@ value to the smallest `best` among the cells above it. Try every cell of the bot
 **Time.** Each call makes up to 3 calls on the row above, n rows deep, for each of the n bottom cells: up to
 **O(n · 3ⁿ)**.
 
-**Space.** The call chain is one call per row: **O(n)**.
+**Space.** Each call goes one row up and waits for its answers, so there's at most one waiting call per row. With
+`n` rows, that's **O(n)**.
 
 **What it wastes:** there are only n² cells, but neighbouring cells share the cells above them, and each is worked out
 again every time.

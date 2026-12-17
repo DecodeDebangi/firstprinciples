@@ -36,7 +36,8 @@ Each number is either in or out, so there are 2ⁿ subsequences. Check each one 
 **Time.** Each number is either in the subsequence or not, so there are `2 × 2 × … × 2 = 2ⁿ` subsequences. Checking
 that one is increasing reads up to `n` numbers. That's `2ⁿ` subsequences × `n` steps = **O(n · 2ⁿ)**.
 
-**Space.** One subsequence at a time: **O(n)**.
+**Space.** It holds one subsequence at a time, with at most `n` numbers in it: **O(n)**. The `2ⁿ` subsequences are
+never stored together.
 
 **What it wastes:** every subsequence is checked from scratch, though most share their beginnings with others.
 </Complexity>
@@ -51,7 +52,8 @@ largest `dp` value. This is the "best ending here" shape from [Designing a 1D DP
 **Time.** Position `i` looks back at all `i` positions before it. Over the whole list that's `1 + 2 + … + (n − 1) =
 n(n − 1)/2` looks, each with one or two comparisons. Dropping the half and the smaller part leaves **O(n²)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `dp` has one length for each of the `n` positions, because a later number may look back at any of them:
+**O(n)**.
 
 **What it wastes:** to find the best run to extend, it scans every earlier position, even though only one fact
 matters: for each possible length, how small can a run of that length end?
@@ -72,7 +74,8 @@ different runs), but its length is always right.
 and each look halves what's left, so a search takes about `log₂ n` looks. Placing the number is one more step.
 That's `n × log₂ n`: **O(n log n)**.
 
-**Space.** `tails` holds at most n numbers: **O(n)**.
+**Space.** Each number either adds one entry to `tails` or replaces one. If the numbers only rise, all `n` are
+added: **O(n)**.
 
 **What it wastes:** nothing significant. It can't easily rebuild the subsequence itself without extra bookkeeping.
 </Complexity>

@@ -38,7 +38,8 @@ same for minimums, and subtract.
 for the first start, `n − 1` for the next, and so on. That's `n + (n − 1) + … + 1 = n(n + 1)/2`. Each costs O(1),
 because `lo` and `hi` are updated and not recomputed. Dropping the half leaves **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps `sum`, `lo`, `hi` and the two indices. `lo` and `hi` are updated as the subarray grows, so
+nothing else is stored: **O(1)**.
 </Complexity>
 
 ## Approach 2: Monotonic stack (optimal)
@@ -52,7 +53,8 @@ the maximum of `(j − k) × (i − j)` subarrays. Repeat with "at most" for min
 sums. So the inner loop runs `n` times over the whole call, not `n` times per position. `total` is called twice,
 for the max and the min, which makes about `4n` steps: **O(n)**.
 
-**Space.** The stack: **O(n)**.
+**Space.** Each position is pushed once, so the stack never holds more than `n`. The passes for max and min run one
+after the other and each has its own stack: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

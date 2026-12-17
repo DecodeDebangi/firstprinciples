@@ -44,7 +44,8 @@ one already free, adding a new chair if none is.
 Each arrival checks the chairs one by one, which is at most `n` checks, and there are `n` arrivals: `n × n = n²`.
 Sorting the arrivals first adds only `n log n`, which is smaller: **O(n²)**.
 
-**Space.** One time per chair: **O(n)**.
+**Space.** `freeAt` has one time per chair. A new chair is added only when none is free, so there are never more
+chairs than the `n` friends: **O(n)**.
 
 **What it wastes:** it rechecks chairs that are still busy at every arrival.
 </Complexity>
@@ -59,7 +60,8 @@ arrival, pop from `taken` every chair whose owner left by now and push it back i
 **Time.** Sorting the friends is O(n log n), and each friend causes at most one push and one pop on each heap, O(log n) each:
 **O(n log n)**.
 
-**Space.** The two heaps: **O(n)**.
+**Space.** Every chair from 0 to `n − 1` is in exactly one of the heaps, `free` or `taken`. So together they hold
+`n` entries: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,7 @@ at the end. So that half always contains one.
 **Time.** The loop compares each number with the next one and stops at the first drop. If the numbers only rise,
 there's no drop, so it makes all `n − 1` comparisons: **O(n)**.
 
-**Space.** One index: **O(1)**.
+**Space.** It compares each number with the one after it, so it stores only the index `i`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search uphill (optimal)
@@ -49,7 +49,7 @@ If `nums[mid] < nums[mid + 1]`, set `lo = mid + 1`; otherwise `hi = mid`. When `
 / 2ᵏ` positions are left. Only one is left when `2ᵏ = n`, so it takes about `log₂ n` rounds of O(1) work: **O(log
 n)**.
 
-**Space.** Three indices: **O(1)**.
+**Space.** It keeps the three indices `lo`, `hi` and `mid`, and no part of the list is copied: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

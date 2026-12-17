@@ -39,7 +39,7 @@ Sort the distinct values by count, most frequent first, and take the first `k`.
 **Time.** Counting is O(n). Sorting the `m` distinct values is O(m log m), and `m` can be as large as `n`:
 **O(n log n)**.
 
-**Space.** The count map and the sorted list: **O(n)**.
+**Space.** If every value is different, the map and the sorted list each have `n` entries. That's `2n`: **O(n)**.
 
 **What it wastes:** it puts every value in order, when only the top `k` matter.
 </Complexity>
@@ -56,7 +56,8 @@ A heap of size k is the "top k" pattern from [Heaps in practice](/concepts/heaps
 `k + 1` items: O(m log k). Together **O(n + m log k)**, which is at most O(n log k). When `k` is small, that's
 close to linear.
 
-**Space.** The count map is O(n); the heap is only O(k).
+**Space.** If every value is different, the map has `n` entries. The heap holds at most `k + 1` pairs, and `k` is
+never more than `n`, so the map decides: **O(n)**.
 </Complexity>
 
 ## Approach 3: Count, then buckets by frequency (optimal)
@@ -68,7 +69,8 @@ the values that appear exactly `c` times. Then walk the buckets from `n` down an
 **Time.** Counting is O(n), filling the buckets is O(m), and walking them is O(n) for the bucket indices plus O(m)
 for the values inside: **O(n)** overall.
 
-**Space.** The count map and `n + 1` buckets: **O(n)**.
+**Space.** There are `n + 1` buckets, and the map and the buckets hold each different value once. That's at most
+about `3n`: **O(n)**.
 </Complexity>
 
 This works because counts are small whole numbers with a known maximum, so they can be used directly as array

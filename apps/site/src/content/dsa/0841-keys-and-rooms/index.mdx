@@ -42,7 +42,8 @@ whole sweep opens nothing new.
 **Time.** Each sweep re-reads every key in every open room, O(n + k), and a long chain of rooms needs up to `n` sweeps:
 **O(n · (n + k))**.
 
-**Space.** The open set: **O(n)**.
+**Space.** `open` has at most one entry for each of the `n` rooms. The keys are read from the rooms, not copied:
+**O(n)**.
 
 **What it wastes:** rooms already searched are searched again every sweep, though their keys never change.
 </Complexity>
@@ -57,7 +58,8 @@ stack is empty, compare the number of rooms seen with `n`.
 `n` rooms are popped. A room's keys are read only when it's popped, so each key is read at most once. Added up,
 that's **O(n + k)**.
 
-**Space.** The seen set and the stack: **O(n)**.
+**Space.** A room goes onto the stack only when it first joins `seen`. So each holds at most `n` rooms, `2n`
+together: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

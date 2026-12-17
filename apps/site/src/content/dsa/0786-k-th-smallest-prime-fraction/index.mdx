@@ -41,7 +41,8 @@ Build all n(n − 1)/2 fractions, sort them (compare a/b with c/d as a·d with c
 Sorting that many takes about `n²/2 × log₂(n²)` steps, and `log₂(n²)` is just `2 log₂ n`. That comes to about `n²
 log₂ n`: **O(n² log n)**.
 
-**Space.** Every fraction: **O(n²)**.
+**Space.** It stores one fraction for each pair of numbers, `n(n − 1)/2` of them. Dropping the half and the smaller
+part leaves **O(n²)**.
 
 **What it wastes:** it puts every fraction in order, though only the first k matter.
 </Complexity>
@@ -55,7 +56,8 @@ kth smallest. This is the same idea as merging sorted lists.
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Seeding is O(n); each of the k − 1 pops does at most one push, O(log n) each: **O(n + k log n)**.
 
-**Space.** One fraction per row at most: **O(n)**.
+**Space.** When a fraction is popped, the next one from the same row takes its place. There are `n − 1` rows with
+at most one fraction each: **O(n)**.
 </Complexity>
 
 There is also a binary search on the value of the fraction (count how many fractions are below a guess), which avoids

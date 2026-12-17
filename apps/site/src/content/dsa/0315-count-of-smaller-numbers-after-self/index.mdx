@@ -37,7 +37,8 @@ For each position, look at every position after it and count the smaller values.
 so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` comparisons. Dropping the half and the smaller part leaves
 **O(n²)**.
 
-**Space.** Only the answer list: **O(1)** extra.
+**Space.** It counts straight into the answer list. Beyond that there are only the indices `i` and `j`: **O(1)**
+extra.
 
 **What it wastes:** comparisons repeated across positions. Each number re-scans the same tail the previous one already scanned.
 </Complexity>
@@ -49,7 +50,8 @@ Sort the distinct values and give each a rank from 1. Walk from the right. For e
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting is O(n log n), then each number does one prefix and one add of O(log n): **O(n log n)**.
 
-**Space.** The ranks and the tree: **O(n)**.
+**Space.** `vals` has at most `n` different values, and `tree` has one slot for each of them. That's at most `2n`
+numbers beyond the answer: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -43,7 +43,8 @@ Take each connection out in turn, search from one of its ends, and see whether t
 twice, once from each end: O(V + E). The code runs a new search for each connection, so that's `E` searches: **O(E
 · (V + E))**.
 
-**Space.** The neighbour lists and one search's seen set: **O(V + E)**.
+**Space.** Each of the `E` connections appears in two neighbour lists, and there are `V` lists. One search marks at
+most `V` nodes, and its marks are thrown away before the next: **O(V + E)**.
 
 **What it wastes:** each search rediscovers almost the same network as the one before.
 </Complexity>

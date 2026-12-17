@@ -40,7 +40,8 @@ Sort the list, then walk it looking for 1, 2, 3, ... in turn.
 **Time.** Sorting `n` values costs about `n log₂ n` steps. The walk then looks at each value once: `n` more steps.
 Added together that's `n log n + n`, and the sort is the bigger part: **O(n log n)**.
 
-**Space.** Sorting in place: **O(1)** extra (some sorts use O(log n)).
+**Space.** The list is sorted in place, and after that the loop needs only `want`. That's **O(1)** extra, though
+some library sorts use O(log n) or more inside.
 
 **What it wastes:** it orders every number, but only "is k present?" matters.
 </Complexity>
@@ -54,7 +55,8 @@ Put every number in a set, then try 1, 2, 3, ... until one is missing.
 one needs a different value in the set, and the set holds at most `n`, so it stops after at most `n` rounds plus
 one failed lookup. That's about `2n` steps: **O(n)**.
 
-**Space.** The set: **O(n)**.
+**Space.** In the worst case all `n` numbers are different, and each one gets its own entry in `seen`: `n` entries,
+**O(n)**.
 
 **What it wastes:** the set's memory. The list itself has n slots, exactly enough to record 1..n.
 </Complexity>
@@ -69,7 +71,8 @@ the answer, or `n + 1` if every slot does.
 **Time.** Every swap puts a value in its home for good, so there are at most n swaps across the whole loop, plus n
 checks: **O(n)**.
 
-**Space.** The list is rewritten in place: **O(1)**.
+**Space.** The list itself does the job of the set: each number is swapped into its own slot. The only extras are
+`i` and `v`, so that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

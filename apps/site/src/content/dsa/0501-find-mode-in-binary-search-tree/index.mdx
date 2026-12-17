@@ -35,7 +35,7 @@ Walk the tree in any order, counting each value in a map. Then return the values
 and then picking its keys goes over the map twice, and it has at most `n` keys. That's at most `3n` steps:
 **O(n)**.
 
-**Space.** The map holds every distinct value: **O(n)**.
+**Space.** The map has one entry per different value. If no value repeats, that's all `n` of them: **O(n)**.
 
 **What it wastes:** memory. Copies of a value are next to each other in order, so one counter is enough.
 </Complexity>
@@ -49,7 +49,8 @@ Walk in order. If the value equals the previous one, the run grows; otherwise it
 compares the value with `prev` and updates a run length, which is O(1). Each value joins `out` at most once. That's
 `2n + 1` calls: **O(n)**.
 
-**Space.** Only the recursion and a few variables: **O(h)**.
+**Space.** Equal values meet in order, so one run is counted at a time with `prev`, `run` and `most`. What grows is
+the waiting calls, at most one per level: **O(h)**, besides the answer.
 </Complexity>
 
 ## Comparing the approaches

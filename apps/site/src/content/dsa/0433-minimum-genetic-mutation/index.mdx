@@ -36,7 +36,8 @@ Search breadth-first. For each gene taken from the queue, compare it with every 
 <Complexity time="O(N² × 8)" space="O(N)">
 **Time.** Each of the N genes is compared with all N at 8 letters each: **O(N² × 8)**.
 
-**Space.** The queue and the seen set: **O(N)** genes.
+**Space.** Each of the `N` genes joins `seen` and the queue at most once. Every gene has 8 letters, a fixed size,
+so that's at most about `2N` genes: **O(N)**.
 
 **What it wastes:** comparing with every gene in the bank, when only a few are one mutation away.
 </Complexity>
@@ -48,7 +49,8 @@ Put the bank in a set. For each gene taken from the queue, change each of its 8 
 <Complexity time="O(N × 8 × 4)" space="O(N)">
 **Time.** Each of the N genes generates 32 candidates (24 real mutations): **O(N × 8 × 4)**.
 
-**Space.** The set, the queue and the seen set: **O(N)**.
+**Space.** `dict` holds the `N` genes, and each joins `seen` and the queue at most once. Every gene has 8 letters,
+a fixed size, so at most about `3N` genes are stored: **O(N)**.
 </Complexity>
 
 ## Comparing the approaches

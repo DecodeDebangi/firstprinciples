@@ -39,7 +39,7 @@ Read the tree in order (left, node, right), which gives the values sorted, find 
 **Time.** The in-order walk reads all `n` values into the list. Finding `p` in that list checks at most `n` of
 them. They run one after the other, so that's at most `2n` steps: **O(n)**.
 
-**Space.** The list of every value: **O(n)**.
+**Space.** `vals` holds all `n` values of the tree, though only two neighbours are needed: **O(n)**.
 
 **What it wastes:** all the values far from `p`. The answer only depends on the nodes on `p`'s path.
 </Complexity>
@@ -54,7 +54,8 @@ the answer. The [binary search trees](/concepts/binary-search-trees/) read shows
 **Time.** Each round makes one comparison and moves down one level, left or right, and never goes back up. So
 there's at most one round for each of the tree's `h` levels, with O(1) work in each: **O(h)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It walks down with a loop, so no calls are waiting. Only the pointers `node` and `succ` are kept:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

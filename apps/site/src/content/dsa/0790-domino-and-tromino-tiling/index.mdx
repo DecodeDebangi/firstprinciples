@@ -41,7 +41,8 @@ Find the first empty cell, column by column, and try every piece that covers it 
 <Complexity time="O(2ⁿ) or so" space="O(n)">
 **Time.** One call per partial tiling, and the number of tilings itself more than doubles with each column.
 
-**Space.** The board and the call chain: **O(n)**.
+**Space.** One board of `2 × n` cells is shared by every call. Each call covers at least two cells, so at most
+about `n` calls wait at once: **O(n)**.
 
 **What it wastes:** two partial tilings with the same edge finish in exactly the same ways, but each is finished
 separately.

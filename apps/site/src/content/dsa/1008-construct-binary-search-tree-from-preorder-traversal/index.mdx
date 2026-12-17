@@ -35,7 +35,8 @@ Pre-order puts every node before anything below it, so inserting the values in t
 <Complexity time="O(n²)" space="O(h)">
 **Time.** Each insert walks down from the root; an increasing list makes a chain: **O(n²)** in the worst case.
 
-**Space.** The tree's own height for the walks: **O(h)**.
+**Space.** Besides the tree itself, each insert waits on one call per level as it walks down. A tree with `h`
+levels needs **O(h)**.
 
 **What it wastes:** walking down from the root for every value, when the list already says where each one goes.
 </Complexity>
@@ -49,7 +50,8 @@ Read the list with one index. build(bound) makes a node from the next value if i
 fits and returns, which happens `n + 1` times. `i` only moves forward, so no value is taken twice. That's `2n + 1`
 calls of O(1) work: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** A call waits while its left and right sides are built, so there's at most one waiting call per level.
+Besides the tree itself, that's **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

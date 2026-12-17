@@ -34,10 +34,10 @@ Count each word, then sort all the different words: most frequent first, alphabe
 
 <Complexity time="O(n + m log m)" space="O(m)">
 **Time.** Counting takes one step for each of the `n` words. Sorting the `m` different words takes about `m log₂ m`
-comparisons, and words are short, so each one counts as O(1). One part runs after the other, so they add up: **O(n
-+ m log m)**.
+comparisons, and words are short, so each one counts as O(1). One part runs after the other, so they add up: **O(n +
+m log m)**.
 
-**Space.** The counts: **O(m)**.
+**Space.** `count` and `order` have one entry for each of the `m` different words. That's `2m`: **O(m)**.
 
 **What it wastes:** ordering words that are nowhere near the top k.
 </Complexity>
@@ -49,7 +49,8 @@ Count each word. Push each distinct word into a min-heap where weaker means a sm
 <Complexity time="O(n + m log k)" space="O(m)">
 **Time.** Counting is O(n); each of the m words costs O(log k) heap work: **O(n + m log k)**.
 
-**Space.** The counts, plus a heap of k + 1: **O(m)**.
+**Space.** `count` has one entry for each of the `m` different words. The heap never holds more than `k + 1`, and
+`k` is at most `m`, so the counts decide: **O(m)**.
 </Complexity>
 
 ## Comparing the approaches

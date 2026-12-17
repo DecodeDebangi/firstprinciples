@@ -9,7 +9,7 @@ insight: "Go through the words shortest first, keeping the ones seen in a trie. 
 reads: [tries, memoisation-vs-tabulation]
 best: { time: "O(Σ L²)", space: "O(total letters)" }
 tabs:
-  - { id: recursive, name: "Every split", time: "exponential", space: "O(L)" }
+  - { id: recursive, name: "Every split", time: "exponential", space: "O(total letters)" }
   - { id: trie, name: "Trie + reach", time: "O(Σ L²)", space: "O(total letters)" }
 ---
 import { growth } from "./steps";
@@ -32,10 +32,11 @@ Only whether a run of cuts can land there. If it can, every listed word starting
 
 For each word, try every first piece that is a listed word, then split the rest the same way, backing up when a choice leads nowhere. Count the pieces so a word doesn't count as made of itself.
 
-<Complexity time="exponential" space="O(L)">
+<Complexity time="exponential" space="O(total letters)">
 **Time.** The same tail of a word can be split again and again from different first cuts: for words like a, aa, aaa, …, the number of tries grows **exponentially** with the length.
 
-**Space.** The recursion: **O(L)**.
+**Space.** `dict` stores every word, which is all the letters of the input. The recursion takes at least one letter
+per call, so it's at most one word deep. The set is the bigger part: **O(total letters)**.
 
 **What it wastes:** retrying the same tails. Whether "aaab" can be split is worked out again after every different way of cutting the front.
 </Complexity>
@@ -47,14 +48,15 @@ Sort the words by length and go through them shortest first. For each word, mark
 <Complexity time="O(Σ L²)" space="O(total letters)">
 **Time.** Each of a word's L positions starts at most one trie walk of up to L letters: **O(L²)** per word.
 
-**Space.** The trie and one list of marks: **O(total letters)**.
+**Space.** The trie has at most one node for each letter of each word. `ok` has one slot more than the current word
+has letters, which is never bigger than that: **O(total letters)**.
 </Complexity>
 
 ## Comparing the approaches
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Try every split, recursively | exponential | O(L) | Every way of cutting |
+| Try every split, recursively | exponential | O(total letters) | Every way of cutting |
 | Shorter words in a trie, and which positions a cut can reach | **O(Σ L²)** | O(total letters) | Mark reachable positions |
 
 <GrowthChart client:visible series={growth} caption="Operations for a, aa, …, and a final word of n a's and a b, which can never be completed." />

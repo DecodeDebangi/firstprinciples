@@ -38,7 +38,7 @@ Copy the values, then add `vals[i] + vals[n - 1 - i]` for the first half.
 **Time.** Copying the values takes one step for each of the `n` nodes. The loop then adds up `n / 2` pairs, each
 found directly by index. They run one after another, so that's about `1.5n` steps: **O(n)**.
 
-**Space.** The array: **O(n)**.
+**Space.** `vals` holds a copy of all `n` values, so each twin can be read by its position: **O(n)**.
 </Complexity>
 
 ## Approach 2: Reverse the second half (optimal)

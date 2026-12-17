@@ -38,7 +38,8 @@ For each number as the target, walk left adding the cost of raising each neighbo
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to n steps left for each of n targets: **O(n²)**, plus O(n log n) to sort.
 
-**Space.** Sorting in place: **O(1)** extra.
+**Space.** The list is sorted in place, and the search keeps `best`, `cost`, `l` and `r`. That's **O(1)** extra,
+though some library sorts use more inside.
 </Complexity>
 
 ## Approach 2: Sort, then slide a window (optimal)
@@ -49,7 +50,8 @@ Grow the window to the right, keeping its sum. Making every number equal the rig
 <Complexity time="O(n log n)" space="O(1)">
 **Time.** Sorting is **O(n log n)**; the window moves each edge at most n times: O(n).
 
-**Space.** **O(1)** beyond the sort.
+**Space.** Beyond the sort, it keeps the two ends of the window, its `sum` and the `best` size. Four numbers for
+any `n` is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

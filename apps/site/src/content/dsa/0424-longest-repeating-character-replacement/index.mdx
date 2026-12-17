@@ -39,7 +39,8 @@ For each start, extend to the right, keeping letter counts and the biggest count
 never does, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Each step is
 O(1), and dropping the half leaves **O(n²)**.
 
-**Space.** At most 26 letter counts: **O(1)**.
+**Space.** `counts` has at most one entry for each of the 26 letters, and it starts empty again for each `left`. 26
+is a fixed size: **O(1)**.
 
 **What it wastes:** the next start's window overlaps this one, and all its letters are counted again.
 </Complexity>
@@ -53,7 +54,8 @@ best.
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each letter enters and leaves once, and the largest of 26 counts is found in 26 steps: O(26 · n) = **O(n)**.
 
-**Space.** 26 counts: **O(1)**.
+**Space.** `counts` has at most one entry for each of the 26 letters, however long the string is. With `left` and
+`best`, that's still **O(1)**.
 </Complexity>
 
 A well-known refinement keeps a running "largest count ever seen" instead of recomputing the maximum. It never shrinks

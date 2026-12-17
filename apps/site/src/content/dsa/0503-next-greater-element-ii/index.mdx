@@ -39,7 +39,8 @@ From each value, step forward up to `n − 1` times, wrapping past the end, unti
 **Time.** If all values are equal, nothing is bigger, so every walk takes all `n − 1` steps: `n(n − 1)` checks,
 **O(n²)**.
 
-**Space.** Nothing beyond the answer: **O(1) extra**.
+**Space.** Wrapping round is done with `mod`, so the list is never doubled. Beyond the answer there are only `i`,
+`k` and `j`: **O(1) extra**.
 
 **What it wastes:** the same stretch of small values is walked again by every value before it.
 </Complexity>

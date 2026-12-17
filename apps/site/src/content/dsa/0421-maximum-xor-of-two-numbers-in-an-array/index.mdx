@@ -36,7 +36,7 @@ XOR every pair of numbers and keep the largest.
 **Time.** Each number is paired with every one after it: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs. Each pair
 takes one XOR and one comparison, which is O(1). Dropping the half and the smaller part leaves **O(n²)**.
 
-**Space.** Nothing extra: **O(1)**.
+**Space.** It compares the numbers where they are and keeps only `best` and the two indices: **O(1)**.
 
 **What it wastes:** pairs that can't win: anything whose XOR has a 0 in a bit where some other pair has a 1.
 </Complexity>
@@ -48,7 +48,8 @@ Insert every number as B bits, highest first. Then for each number, walk down: a
 <Complexity time="O(n · B)" space="O(n · B)">
 **Time.** Each number is inserted and walked in B steps: **O(n · B)**, with B ≤ 31.
 
-**Space.** The trie: up to **n · B** nodes.
+**Space.** Each number adds at most one node per bit, so `n` numbers of `B` bits add at most `n · B` nodes. Shared
+beginnings make it smaller: **O(n · B)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -42,7 +42,8 @@ Sort the marks and add 0 and `n` at the ends: `c`. `cost(a, b)` is the cheapest 
 **Time.** Every mark can be the first cut, then every mark in each half, and so on: the number of calls grows
 exponentially with k.
 
-**Space.** The pieces shrink with every call: **O(k)** calls open at once.
+**Space.** Each call works on a range with at least one cut fewer than the one before it. With `k` cuts, at most
+about `k` calls wait at once: **O(k)**.
 
 **What it wastes:** there are only about k² / 2 pieces between two marks, but each is reached from many different
 larger pieces.

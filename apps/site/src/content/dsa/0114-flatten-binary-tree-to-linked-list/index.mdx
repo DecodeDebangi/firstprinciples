@@ -34,7 +34,7 @@ Collect the nodes in pre-order, then give each one no left child and the next no
 **Time.** The pre-order walk adds each of the `n` nodes to the list once. The loop then goes over the list once,
 changing two pointers per node. They run one after the other, so that's about `2n` rounds of O(1) work: **O(n)**.
 
-**Space.** The list of nodes: **O(n)**.
+**Space.** `nodes` holds a reference to each of the `n` nodes, so they can be relinked in order: **O(n)**.
 
 **What it wastes:** memory. The order can be built by relinking the existing nodes as you go.
 </Complexity>
@@ -46,7 +46,8 @@ Walk down the right pointers. At a node with a left subtree, find that subtree's
 <Complexity time="O(n)" space="O(1)">
 **Time.** Each node is the current node once, and the rightmost searches never walk the same edge twice: **O(n)**.
 
-**Space.** A couple of pointers: **O(1)**.
+**Space.** The links are changed inside the tree, with no list and no recursion. It keeps the two pointers `node`
+and `last`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,7 @@ They all work too. So the candidates split into "works" then "fails", and binary
 square root, so there are about `√x` rounds, each with one multiplication and one comparison: **O(√x)**. For `x` =
 1,000,000 that's 1,000 rounds.
 
-**Space.** One counter: **O(1)**.
+**Space.** It counts `r` upwards and stores nothing else. One number for any `x` is **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the answer (optimal)
@@ -50,7 +50,7 @@ smaller: `hi = mid − 1`. Round `mid` up so the range always shrinks.
 about `x / 2ᵏ` values are left, and only one is left when `2ᵏ = x`, so `k = log₂ x`. Each round is one
 multiplication and one comparison: **O(log x)**. For `x` = 1,000,000 that's about 20 rounds.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps `lo`, `hi` and `mid`. A bigger `x` means a few more rounds, not more variables: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

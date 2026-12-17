@@ -36,7 +36,8 @@ In every session, gather the candidates from both ends of those still available 
 **Time.** Each of the `k` hiring rounds looks through the candidates at both ends. With `c` candidates per end,
 that's at most `2c` workers. So there are at most `k × 2c` comparisons, and dropping the 2 gives **O(k · c)**.
 
-**Space.** The list of available workers: **O(n)**.
+**Space.** It keeps a list of the workers still available, which starts with all `n` of them and shrinks by one
+each round: **O(n)**.
 
 **What it wastes:** rescanning the same candidates every session.
 </Complexity>
@@ -48,7 +49,8 @@ Keep a left heap and a right heap, and two pointers lo and hi to the next worker
 <Complexity time="O((k + c) log c)" space="O(c)">
 **Time.** Each worker enters a heap at most once and each hire is one pop: **O((k + c) log c)**.
 
-**Space.** The two heaps: **O(c)**.
+**Space.** Each heap is filled only up to `c` candidates, from its own end. Two heaps make at most `2c` entries:
+**O(c)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -39,7 +39,7 @@ For every letter of every word, scan `allowed` for it. A word is consistent if n
 **Time.** Each of the L letters across all words can scan all A allowed letters: **O(L · A)**. With at most 26
 allowed letters that's still linear, but up to 26 times slower.
 
-**Space.** **O(1)**.
+**Space.** It searches `allowed` where it is and keeps only `count` and the flag `ok`: **O(1)**.
 
 **What it wastes:** it searches the same short string again for every letter.
 </Complexity>
@@ -53,7 +53,8 @@ every letter that isn't allowed, and the AND keeps any of those the word uses.
 <Complexity time="O(L + A)" space="O(1)">
 **Time.** One OR per letter of `allowed` and of every word, and one AND per word: **O(L + A)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** A whole set of letters fits in the bits of one number, at most 26 of them. It keeps `mask`, `bits` and
+`count`: **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

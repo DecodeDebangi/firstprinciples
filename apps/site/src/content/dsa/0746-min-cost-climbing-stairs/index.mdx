@@ -43,7 +43,8 @@ is `reach(n)`.
 plus 1. Counts that grow like that, as in Fibonacci, get about 1.6 times bigger with each extra stair. After `n`
 stairs that's about **O(1.6ⁿ)** calls.
 
-**Space.** The call stack: **O(n)**.
+**Space.** The deepest chain of waiting calls goes `n`, `n − 1`, down to 1. That's `n` calls at once: **O(n)**,
+even though far more are made in all.
 
 **What it wastes:** reach(2) is worked out twice for four steps, and far more often for longer staircases.
 </Complexity>
@@ -56,7 +57,7 @@ stairs that's about **O(1.6ⁿ)** calls.
 **Time.** The loop fills one entry for each step from 2 to `n`, so it runs `n − 1` times. Each entry takes two
 additions and one comparison, using two entries that are already filled. That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `best` has one slot for each step, plus one for the top. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** each entry reads only the two before it.
 </Complexity>
@@ -69,7 +70,8 @@ Hold `a` and `b`, the best costs for the last two steps, and slide them along.
 **Time.** The loop runs once for each step from 2 to `n`, which is `n − 1` times. Each round does two additions and
 one comparison and moves two variables along, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** Each step needs only the two costs before it, so `a` and `b` replace the whole table. With `c`, that's
+three numbers: **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

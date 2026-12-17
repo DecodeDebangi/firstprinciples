@@ -38,7 +38,8 @@ For each number, scan the whole list and count the smaller values.
 **Time.** For each of the `n` numbers, the inner loop reads the whole list of `n` values and compares each one.
 That's `n × n = n²` comparisons, each with O(1) work: **O(n²)**.
 
-**Space.** Only the output: **O(1)** extra.
+**Space.** It counts straight into the output list. Beyond that there's only the index `i` and the current `x`:
+**O(1)** extra.
 
 **What it wastes:** every scan answers nearly the same question again. Two copies of 2 do two identical scans.
 </Complexity>
@@ -54,7 +55,8 @@ value's first position in sorted order is how many values are smaller, in O(n lo
 **Time.** One pass to count (O(n)), one over the k possible values for the totals (O(k)), and one lookup per
 number (O(n)): **O(n + k)**.
 
-**Space.** Two tables of k entries: **O(k)**.
+**Space.** `count` and `below` have one slot each for every possible value. That's `2k` slots, with `k` = 101 here,
+and dropping the 2 leaves **O(k)**.
 
 **What it wastes:** only works because k is small. With values up to a billion, sort a copy instead.
 </Complexity>

@@ -39,7 +39,8 @@ Compare each 10-letter window with every later one.
 pairs. Comparing two pieces reads at most 10 letters, which is a fixed number. That's at most `10 · n²/2 = 5n²`
 steps, and dropping the 5 gives **O(n²)**.
 
-**Space.** The answer set: **O(n)**.
+**Space.** Each sequence has 10 letters, a fixed size. The answer set can hold at most one for each start, about
+`n` of them: **O(n)**.
 </Complexity>
 
 ## Approach 2: Set of windows seen (optimal)

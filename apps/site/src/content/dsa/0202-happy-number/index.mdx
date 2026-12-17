@@ -38,7 +38,8 @@ speeds: in a loop, the fast one catches the slow one.
 **Time.** Each step costs one unit per digit, and the numbers quickly drop below a few hundred, so the total is
 dominated by the first step: **O(log n)**.
 
-**Space.** The set of numbers seen: **O(log n)** by the same argument.
+**Space.** The first number in `seen` is `n` itself, with about `log₁₀ n` digits. The numbers after it quickly drop
+to a few hundred, so only a limited count of them can follow. The part that grows is the first one: **O(log n)**.
 </Complexity>
 
 ## Approach 2: Slow and fast pointers (optimal)
@@ -51,7 +52,7 @@ digit, so even a huge number drops to a few hundred in a step or two. From then 
 possible values, so the rest of the walk has a fixed limit. Walking the chain with two pointers about triples the
 work, which Big-O drops. The first step is what grows: **O(log n)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** It keeps only where the two pointers are, `slow` and `fast`, and no list of what it has seen: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

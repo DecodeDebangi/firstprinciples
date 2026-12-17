@@ -41,7 +41,8 @@ everyone after can still be served; if not, back up and try a $10 and a $5.
 <Complexity time="O(2^n)" space="O(n)">
 **Time.** Each $20 can split the search in two, so n customers can mean up to **O(2^n)** branches.
 
-**Space.** One call per customer on the current path: **O(n)**.
+**Space.** Each call serves one customer and waits for the rest. With `n` customers, at most `n + 1` calls wait at
+once: **O(n)**.
 
 **What it wastes:** it tries the three-$5s choice even though giving away $5s is never better.
 </Complexity>
@@ -59,7 +60,8 @@ the $10 and one $5 instead. The till then holds two more $5s and one fewer $10, 
 counts, `fives` and `tens`, so it's O(1) however many bills are in the till. That's at most `n` rounds × O(1) =
 **O(n)**.
 
-**Space.** Two counters: **O(1)**.
+**Space.** It keeps how many fives and tens are in the till. Twenties are never given as change, so two counters
+are enough: **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

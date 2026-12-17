@@ -38,7 +38,8 @@ For each node, read through `nums` to see whether its value is there.
 **Time.** For each of the `n` nodes, the check reads up to `m` values of `nums`: **O(n · m)**. With 100,000 of each,
 that's 10 billion checks.
 
-**Space.** Just the dummy and `curr`: **O(1)**.
+**Space.** It searches `nums` where it is and unlinks nodes from the list itself. It keeps `curr`, `found` and one
+dummy node: **O(1)**.
 
 **What it wastes:** it reads the same `nums` from the start again for every single node.
 </Complexity>
@@ -52,7 +53,8 @@ O(1) lookup. The walk itself is unchanged: `curr` starts on the dummy and looks 
 <Complexity time="O(n + m)" space="O(m)">
 **Time.** Building the set is `m` adds, and the walk is `n` checks, each O(1) on average: **O(n + m)**.
 
-**Space.** The set holds up to `m` values: **O(m)**.
+**Space.** `remove` has one entry for each different number in `nums`, at most `m` entries. The list is changed
+where it is: **O(m)**.
 </Complexity>
 
 ## Comparing the approaches

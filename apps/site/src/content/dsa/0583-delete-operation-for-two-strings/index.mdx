@@ -42,7 +42,8 @@ side means deleting everything on the other: `i + j`. Matching last letters cost
 <Complexity time="O(2^(m+n))" space="O(m + n)">
 **Time.** Each mismatch makes two calls, and each call shortens one word by a letter: up to **O(2^(m+n))**.
 
-**Space.** The call chain removes one letter per call: **O(m + n)**.
+**Space.** Each call drops at least one letter, of `a` or of `b`, and waits for the rest. There are `m + n`
+letters, so at most about that many calls wait at once: **O(m + n)**.
 
 **What it wastes:** only (m + 1)(n + 1) different pairs of prefixes exist, and they are reached again and again.
 </Complexity>

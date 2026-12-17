@@ -37,7 +37,7 @@ could be on either side. Then all you can do is drop the two ends and look again
 **Time.** The loop checks one number per round. If the target is last, or missing, it checks all `n` numbers with
 one comparison each: **O(n)**.
 
-**Space.** One index: **O(1)**.
+**Space.** It looks at one value `x` at a time and stores nothing else, however long the list is: **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the sorted half
@@ -49,7 +49,8 @@ Otherwise one half is in order: if the target lies within it, search there; else
 **Time.** Usually **O(log n)**. A list that's mostly one repeated value can force the shrink step every time:
 O(n) in the worst case, no better than a scan.
 
-**Space.** Three indices: **O(1)**.
+**Space.** It keeps the three indices `lo`, `hi` and `mid`. Copies may add more rounds, but never more variables:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

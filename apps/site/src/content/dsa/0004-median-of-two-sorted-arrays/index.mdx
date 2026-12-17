@@ -41,7 +41,8 @@ last two numbers taken for the even case.
 **Time.** The median sits in the middle of the `m + n` numbers, so the loop runs about `(m + n) / 2` times. Each
 round makes one comparison and moves one pointer, which is O(1) work. Dropping the half leaves **O(m + n)**.
 
-**Space.** Two indexes and two numbers: **O(1)**.
+**Space.** It walks the two lists without building the merged one. It needs only the positions `i` and `j` and the
+last two values, `prev` and `cur`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search the cut (optimal)
@@ -59,7 +60,8 @@ Search over the shorter array, so `j` always lands inside `b`.
 <Complexity time="O(log min(m, n))" space="O(1)">
 **Time.** Each try halves the range of `i`, which runs over the shorter array: **O(log min(m, n))**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps the search range `lo` and `hi`, the cuts `i` and `j`, and the four values next to them. That's
+the same handful for lists of any length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

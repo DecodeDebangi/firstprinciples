@@ -37,7 +37,8 @@ Guess a building; it's reachable if, after putting the ladders on the biggest cl
 guess sorts up to `n` climbs, which takes about `n log₂ n` steps. Multiplied, that's `log₂ n × n log₂ n`: **O(n
 log² n)**.
 
-**Space.** The sorted climbs: **O(n)**.
+**Space.** `climbs` holds the climbs before `mid`, at most `n − 1` of them, and is built again for each guess:
+**O(n)**.
 
 **What it wastes:** re-sorting the same early climbs for every guess.
 </Complexity>
@@ -49,7 +50,8 @@ Walk forward. Push every climb into a min-heap (it gets a ladder for now). If th
 <Complexity time="O(n log L)" space="O(L)">
 **Time.** Each climb is pushed and popped at most once, on a heap of at most L + 1: **O(n log L)**.
 
-**Space.** The heap: **O(L)**.
+**Space.** The heap holds the climbs that have a ladder. As soon as there are more than `L`, the smallest is
+removed, so it never holds more than `L + 1`: **O(L)**.
 </Complexity>
 
 ## Comparing the approaches

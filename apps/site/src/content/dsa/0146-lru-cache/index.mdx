@@ -47,7 +47,8 @@ front; an overfull list drops its last item.
 also shifts the items before it, up to `capacity` more. That's at most about `2 × capacity` steps: **O(capacity)**
 per call.
 
-**Space.** **O(capacity)**.
+**Space.** `items` keeps one key and value per entry. After a put that passes the limit, the last item is removed,
+so there's never more than one above the capacity: **O(capacity)**.
 </Complexity>
 
 ## Approach 2: Map plus doubly linked list (optimal)
@@ -61,7 +62,8 @@ adds it after `head`, and, if over capacity, unlinks `tail.prev` and removes its
 and adding it to the front changes four, however many items the cache holds. A fixed number of steps is **O(1)**
 per call.
 
-**Space.** A node and a map entry per key: **O(capacity)**.
+**Space.** Each key has one node in the list and one entry in the map, so that's at most about twice the capacity.
+The two end nodes are fixed: **O(capacity)**.
 </Complexity>
 
 ## Comparing the approaches

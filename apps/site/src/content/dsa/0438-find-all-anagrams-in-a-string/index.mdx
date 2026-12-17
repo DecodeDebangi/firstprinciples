@@ -40,7 +40,8 @@ For each start `i`, count the letters of `s[i..i+m-1]` and compare the 26 counts
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** `n − m + 1` windows, each counted in `m` steps and compared in 26: **O(n · m)**.
 
-**Space.** Two sets of 26 counts: **O(1)**.
+**Space.** `need` and `have` hold 26 counts each: 52 numbers, however long the strings are. Besides the answer,
+that's **O(1)**.
 
 **What it wastes:** the next window shares `m − 1` letters with this one, yet they're all counted again.
 </Complexity>
@@ -55,7 +56,8 @@ This is the fixed window with counts from [Window budgets](/concepts/window-budg
 <Complexity time="O(n)" space="O(1)">
 **Time.** Two updates and one comparison of 26 counts per window: O(26 · n), which is **O(n)**.
 
-**Space.** Two sets of 26 counts: **O(1)**, besides the answer.
+**Space.** `need` and `have` hold 26 counts each. Sliding changes two of the counts and adds none, so besides the
+answer it's **O(1)**.
 </Complexity>
 
 The 26-count comparison can be avoided too: keep a number `matches` saying how many of the 26 letters currently have

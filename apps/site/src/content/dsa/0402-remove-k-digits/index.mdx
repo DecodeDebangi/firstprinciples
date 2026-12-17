@@ -41,7 +41,8 @@ digits never drop, remove the last one, the biggest.
 **Time.** Each of the `k` rounds scans up to `n` digits and shifts the rest left after removing one: **O(n · k)**,
 which is O(n²) when `k` is about `n / 2`.
 
-**Space.** The digits as a list: **O(n)**.
+**Space.** Deleting digits one at a time needs a list of them. It starts with all `n` digits and only gets shorter:
+**O(n)**.
 
 **What it wastes:** each round starts again from the left, rereading digits that the previous round already found to
 be in rising order.
@@ -59,7 +60,8 @@ the questions it usually answers.
 **Time.** Each digit is pushed once and popped at most once, and the final cut and the zero stripping are one pass
 each: **O(n)**, whatever `k` is.
 
-**Space.** The stack holds up to `n` digits: **O(n)**.
+**Space.** If the digits never fall, nothing is popped and all `n` are on the stack. The result is built from them,
+so it's no longer than that: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

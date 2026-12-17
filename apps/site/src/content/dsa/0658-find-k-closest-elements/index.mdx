@@ -41,7 +41,8 @@ what's left.
 numbers, so each push or pop takes about `log₂ k` steps. That's at most `2n × log₂ k`. Sorting the `k` answers at
 the end adds no more than that: **O(n log k)**.
 
-**Space.** **O(k)**. It doesn't use the sorted order at all.
+**Space.** As soon as the heap has more than `k` numbers, the farthest is removed, so it never holds more than `k +
+1`: **O(k)**. It doesn't use the sorted order at all.
 </Complexity>
 
 ## Approach 2: Binary search the window's start (optimal)
@@ -55,7 +56,8 @@ starts after `mid`; otherwise it starts at `mid` or earlier.
 of them, so about `log₂(n − k)` rounds are enough. Copying the `k` answers takes `k` more steps. Together that's
 **O(log(n − k) + k)**.
 
-**Space.** **O(1)** beyond the answer.
+**Space.** The window isn't copied while searching; only `lo`, `hi` and `mid` move. Beyond the answer, that's
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

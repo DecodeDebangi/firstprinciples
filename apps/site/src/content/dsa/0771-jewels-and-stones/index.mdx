@@ -38,7 +38,7 @@ For every stone, compare it with each jewel type until one matches.
 <Complexity time="O(j · s)" space="O(1)">
 **Time.** Each of the s stones may compare against all j jewel types: **O(j · s)**.
 
-**Space.** A counter: **O(1)**.
+**Space.** Both strings are only read. The one thing it stores is the number `count`: **O(1)**.
 
 **What it wastes:** the same jewel list is scanned again for every stone.
 </Complexity>
@@ -51,7 +51,8 @@ Add every jewel type to a set, then count the stones that are in the set.
 **Time.** The first loop adds each of the `j` jewels to the set, and the second looks up each of the `s` stones.
 Both are O(1) on average. The loops run one after another, so their costs add instead of multiplying: **O(j + s)**.
 
-**Space.** The set of jewel types: **O(j)**, at most 52 letters.
+**Space.** The set has one entry per jewel type, which is `j` entries: **O(j)**. There are only 52 upper and lower
+case letters, so it can never pass 52.
 </Complexity>
 
 ## Comparing the approaches

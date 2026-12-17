@@ -36,7 +36,7 @@ Read the values in order, sort a copy, and find the two positions where they dif
 **Time.** Reading the `n` values takes `n` steps, and comparing them with the sorted copy takes `n` more. Sorting
 costs about `n log₂ n`. The total is `n log n + 2n`, and the sort is the bigger part: **O(n log n)**.
 
-**Space.** Two lists of every value: **O(n)**.
+**Space.** `vals` has all `n` values and `good` is a sorted copy with `n` more. That's `2n`: **O(n)**.
 
 **What it wastes:** sorting. Only the two places where the order drops matter.
 </Complexity>
@@ -50,7 +50,8 @@ Walk in order, remembering the previous node. At each drop (previous > current),
 before and updates a few variables, which is O(1). The single swap at the end adds a fixed amount: `n` × O(1) =
 **O(n)**.
 
-**Space.** The walk's stack: **O(h)**. ([Morris traversal](/concepts/morris-traversal/) brings it down to O(1).)
+**Space.** The walk keeps at most one waiting node per level: **O(h)**. `first`, `second` and `prev` are just three
+pointers. ([Morris traversal](/concepts/morris-traversal/) brings it down to O(1).)
 </Complexity>
 
 ## Comparing the approaches

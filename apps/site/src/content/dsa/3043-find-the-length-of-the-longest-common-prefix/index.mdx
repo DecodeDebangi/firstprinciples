@@ -35,7 +35,8 @@ For every x in arr1 and y in arr2, count the leading digits they share, and keep
 <Complexity time="O(n · m · D)" space="O(D)">
 **Time.** n · m pairs, each compared over up to D digits: **O(n · m · D)**.
 
-**Space.** The digits being compared: **O(D)**.
+**Space.** It writes out the digits of one pair of numbers at a time, up to `D` each. That's `2D` digits, reused
+for the next pair: **O(D)**.
 
 **What it wastes:** re-reading the same prefixes for every pair.
 </Complexity>
@@ -47,7 +48,8 @@ Insert every number of arr1 into a trie, one digit per node. For each number of 
 <Complexity time="O((n + m) · D)" space="O(n · D)">
 **Time.** Each number is inserted or walked once, one step per digit: **O((n + m) · D)**.
 
-**Space.** The trie: up to **n · D** nodes.
+**Space.** Each of the `n` numbers in `arr1` adds at most one node per digit, so there are at most `n · D` nodes.
+`arr2` is only walked: **O(n · D)**.
 </Complexity>
 
 ## Comparing the approaches

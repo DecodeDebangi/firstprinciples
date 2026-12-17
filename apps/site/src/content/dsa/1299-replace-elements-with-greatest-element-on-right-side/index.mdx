@@ -52,7 +52,8 @@ then let the old number update `best`.
 **Time.** `i` goes from the last position down to 0, so the loop runs `n` times. Each round reads one value, writes
 one and does one `max`, which is O(1) work. So it's `n` rounds × O(1) = **O(n)**.
 
-**Space.** Rewrites the list in place with two variables: **O(1)**.
+**Space.** Each answer is written over the number it replaces, so there's no second list. Only `best` and `x` are
+extra: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

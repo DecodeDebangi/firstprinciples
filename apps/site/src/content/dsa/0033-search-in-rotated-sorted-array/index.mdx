@@ -37,7 +37,7 @@ Compare each value with the target.
 **Time.** The loop checks one number per round and stops when it finds the target. If the target is last, or
 missing, it checks all `n` numbers with one comparison each: **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** It reads the list where it is and stores only the index `i`: **O(1)**.
 
 **What it wastes:** the list is almost sorted. Every comparison could rule out half of what's left, as in plain
 [binary search](/dsa/binary-search/).
@@ -54,7 +54,8 @@ Search that half if so, and the other half if not.
 rounds about `n / 2ᵏ` numbers are left. Only one is left when `2ᵏ = n`, so `k = log₂ n` rounds of O(1) work each:
 **O(log n)**.
 
-**Space.** **O(1)**.
+**Space.** The half it drops is never copied; `lo` and `hi` just move. With `mid`, that's three indices for any
+`n`: **O(1)**.
 </Complexity>
 
 Another way: first find the minimum's position with [the drop search](/dsa/find-minimum-in-rotated-sorted-array/), then

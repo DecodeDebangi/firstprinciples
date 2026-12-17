@@ -38,7 +38,8 @@ For each window of `m` letters, count its letters and compare with `s1`'s counts
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** Up to `n − m + 1` windows, each counted in O(m): **O(n · m)**.
 
-**Space.** Two sets of 26 counts: **O(1)**.
+**Space.** The counts of `s1` and of the current window are 26 numbers each: 52 in all, however long the strings
+are. That's **O(1)**.
 
 **What it wastes:** neighbouring windows share `m − 1` letters, all counted again.
 </Complexity>
@@ -53,7 +54,7 @@ the right, then compare the 26 counts.
 counts and updates two. Those numbers are fixed, however long the strings are, so it's at most about `28n` steps:
 **O(n)**.
 
-**Space.** Two sets of 26 counts: **O(1)**.
+**Space.** `need` and `have` hold 26 counts each. Sliding changes two of the counts and adds none: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

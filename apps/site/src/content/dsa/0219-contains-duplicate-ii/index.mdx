@@ -39,7 +39,7 @@ For each position, compare with the k numbers before it.
 **Time.** Each of the `n` numbers is compared with the numbers up to `k` places before it: at most `k` comparisons.
 With no match to stop early, that's up to `n × k` comparisons: **O(n·k)**.
 
-**Space.** Two indexes: **O(1)**.
+**Space.** It compares numbers where they are and stores only the two indices `i` and `j`: **O(1)**.
 </Complexity>
 
 ## Approach 2: A set of the last k numbers (optimal)
@@ -51,7 +51,8 @@ set holds more than k, remove the number that just fell k + 1 places behind.
 **Time.** The loop visits each of the `n` numbers once. Each visit does one set lookup, one insert and at most one
 removal, all O(1) on average. The size of the window doesn't matter, so it's at most `3n` set operations: **O(n)**.
 
-**Space.** At most k numbers in the set: **O(k)**.
+**Space.** As soon as `window` has more than `k` numbers, the oldest is removed. So it never holds more than `k +
+1`: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

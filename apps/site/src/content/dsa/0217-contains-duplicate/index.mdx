@@ -39,7 +39,7 @@ Compare every number with every number after it.
 next with `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` comparisons. Dropping the half and the
 smaller part leaves **O(n²)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** It compares numbers where they are and stores only the two indices `i` and `j`: **O(1)**.
 
 **What it wastes:** each number is compared against the rest from scratch, with nothing remembered.
 </Complexity>

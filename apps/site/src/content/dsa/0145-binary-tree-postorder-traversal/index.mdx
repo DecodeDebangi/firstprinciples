@@ -50,7 +50,8 @@ Push the root. Repeatedly pop a node, write it down, and push its left child and
 **Time.** Each round pops one node, and a node is only ever pushed once, by its parent. That's `n` pushes and `n`
 pops. Reversing the list at the end moves each of the `n` values once more, so it's about `3n` steps: **O(n)**.
 
-**Space.** The stack holds about one path's worth of nodes: **O(h)**.
+**Space.** After a node is popped its right child is read next, so only left children stay behind, at most one per
+level. With `h` levels, that's **O(h)** beyond the output.
 </Complexity>
 
 ## Comparing the approaches

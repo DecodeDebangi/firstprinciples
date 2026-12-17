@@ -37,7 +37,8 @@ earlier, so it can't reach back.
 **Time.** Each of the `m` intervals in `A` is compared with each of the `n` intervals in `B`. That's `m × n` pairs,
 and each needs one `max`, one `min` and one comparison: **O(m·n)**.
 
-**Space.** Nothing beyond the output: **O(1)**.
+**Space.** For each pair it works out `lo` and `hi`, then reuses them for the next pair. Beyond the output, that's
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Two pointers (optimal)
@@ -49,7 +50,8 @@ the end. Then move the pointer whose interval ends first.
 **Time.** Each round checks one pair in O(1) and then moves `i` or `j` forward by one. `i` can move at most `m`
 times and `j` at most `n`, and neither goes back, so there are at most `m + n` rounds: **O(m + n)**.
 
-**Space.** Two pointers, beyond the output: **O(1)**.
+**Space.** Beyond the output it keeps one pointer per list, `i` and `j`, plus `lo` and `hi`. That's four numbers
+for lists of any length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

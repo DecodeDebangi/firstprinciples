@@ -52,7 +52,8 @@ no node, otherwise make one and read its left subtree, then its right.
 **Time.** There's one call for each entry in the list: `n` values and `n + 1` markers for the empty spots. That's
 `2n + 1` calls to write the list and `2n + 1` to read it back. Each handles one entry, which is O(1): **O(n)**.
 
-**Space.** The tokens, plus recursion as deep as the tree: **O(n)**.
+**Space.** The saved form has `n` values and `n + 1` marks for empty spots, which is `2n + 1` tokens. The recursion
+adds at most `n` waiting calls, on a chain: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -40,7 +40,8 @@ Treat stones as nodes, joined when they share a row or column. Count the groups 
 **Time.** `seen` makes sure `dfs` runs only once for each of the `n` stones. Each call goes through all `n` stones
 to find the ones that share its row or column, with O(1) work per stone. That's `n × n` checks: **O(n²)**.
 
-**Space.** The seen marks and recursion: **O(n)**.
+**Space.** `seen` gets one mark for each of the `n` stones, and if the stones form one chain, `n` calls wait at
+once. That's `2n`: **O(n)**.
 
 **What it wastes:** it checks every pair, though stones only connect through their row and column.
 </Complexity>
@@ -53,7 +54,8 @@ lines end up in the same union-find group are in the same stone group. The answe
 <Complexity time="O(n · α(n))" space="O(n)">
 **Time.** One union per stone, nearly constant with union by size and path compression: **O(n · α(n))**.
 
-**Space.** At most 2n lines: **O(n)**.
+**Space.** Each stone brings at most one new row and one new column, so there are at most `2n` lines. Each needs a
+parent and a size: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -40,7 +40,8 @@ Your number plus the cheaper of the two. The bottom row needs nothing below it, 
 **Time.** Every call above the bottom row makes two more, and a path has n rows, so there are about 2ⁿ calls:
 **O(2ⁿ)**.
 
-**Space.** The call stack is one call per row: **O(n)**.
+**Space.** Each call goes one row down and waits for both answers, so there's one waiting call per row. With `n`
+rows, that's **O(n)**.
 
 **What it wastes:** the middle cells are shared by two parents. best(2, 1) runs from best(1, 0) and again from
 best(1, 1), and the repeats double with each extra row, although there are only n(n + 1) / 2 different cells.

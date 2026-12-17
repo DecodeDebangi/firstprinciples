@@ -36,7 +36,8 @@ For every `i`, count its 1s with the `x & (x − 1)` loop from [Bit tricks](/con
 <Complexity time="O(n log n)" space="O(1)">
 **Time.** A number up to `n` has at most `log₂ n` ones, so each costs up to O(log n): **O(n log n)** in total.
 
-**Space.** Nothing besides the answer: **O(1)** extra.
+**Space.** It counts straight into the answer list. Besides that there's only `i` and its working copy `x`:
+**O(1)** extra.
 
 **What it wastes:** `6 = 110` and `3 = 11` share the bits `11`, yet both are counted from scratch. Smaller numbers'
 answers are already sitting in the list.
@@ -55,7 +56,8 @@ ans[i] = ans[i >> 1] + (i & 1)
 **Time.** The loop runs once for each number from 1 to `n`. Each one looks up the answer for half the number, which
 is already filled in, and adds its last bit. That's O(1) work in each of `n` rounds: **O(n)**.
 
-**Space.** Nothing besides the answer: **O(1)** extra.
+**Space.** It looks up an earlier answer, so the answer list is also its memory. Nothing else is stored: **O(1)**
+extra.
 </Complexity>
 
 Building each answer from smaller answers like this is [dynamic programming](/concepts/memoisation-vs-tabulation/).

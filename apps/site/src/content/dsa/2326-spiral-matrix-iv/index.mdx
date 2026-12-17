@@ -47,7 +47,8 @@ bounds after each side.
 **Time.** Each side that's filled is cut off by moving its border inwards, so no cell is filled twice. The grid has
 `m` rows of `n` cells, so creating it takes `m · n` steps and filling it at most `m · n` more: **O(m·n)**.
 
-**Space.** The copied list of L values, beyond the grid itself.
+**Space.** `vals` is a copy of the list's values, one for each of its `L` nodes. Beyond the grid you must return,
+that's **O(L)**.
 </Complexity>
 
 ## Approach 2: Walk the list, turn when blocked (optimal)
@@ -60,7 +61,8 @@ step.
 values in the list, with at most one turn each. The values have to fit in the grid, so `L` is at most `m · n`.
 That's at most `2 · m · n` steps: **O(m·n)**.
 
-**Space.** Beyond the grid you must return: **O(1)**.
+**Space.** It reads values straight from the list, so it keeps just `curr`, the position `r` and `c`, and the
+direction `d`. Beyond the grid you must return, that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

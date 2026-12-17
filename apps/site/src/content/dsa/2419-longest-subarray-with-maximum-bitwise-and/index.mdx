@@ -43,7 +43,8 @@ subarray that reaches it.
 1)/2` rounds. Each does one AND and a comparison or two, which is O(1). Dropping the half and the smaller part
 leaves **O(n²)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps `best`, `size`, the running AND `a` and the two indices. `a` starts again for each `i`, so
+nothing grows: **O(1)**.
 
 **What it wastes:** almost every subarray it tries contains a smaller number, which drags the AND down.
 </Complexity>
@@ -58,7 +59,7 @@ longest run.
 again and either extends the run or resets it, which is O(1). The loops run one after the other, so that's `2n`
 steps: **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `top`, `size` and `run`, the current stretch. Three numbers for any `n` is **O(1)**.
 
 **What it wastes:** nothing. (It can even be one pass: reset the run and the answer whenever a new maximum appears.)
 </Complexity>

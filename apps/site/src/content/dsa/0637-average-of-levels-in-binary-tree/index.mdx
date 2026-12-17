@@ -37,7 +37,8 @@ For each depth, walk down from the root to add up the values at that depth and c
 `n` nodes is visited at most `h` times: **O(n · h)**. On a chain, `h` equals `n` and the walks visit `1 + 2 + … +
 n` nodes, which is O(n²).
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each depth is added up from the root again, so only one path of calls is waiting at a time. That's at
+most one per level: **O(h)**.
 
 **What it wastes:** the upper levels are walked again for every level below them.
 </Complexity>
@@ -50,7 +51,8 @@ Read the queue's length, take that many nodes while adding up their values and q
 **Time.** Don't multiply the two loops; count what happens to each node. It enters the queue once, leaves it once
 and is added to one sum. That's `3n` steps for `n` nodes, plus one division per level: **O(n)**.
 
-**Space.** The queue holds at most one level: **O(w)**.
+**Space.** The queue holds the rest of one level and the children found so far, at most two levels' worth. With `w`
+nodes in the widest level, that's **O(w)**.
 </Complexity>
 
 ## Comparing the approaches

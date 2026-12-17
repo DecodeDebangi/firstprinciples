@@ -48,7 +48,8 @@ Put the list in a set. For each word taken from the queue, change each position 
 <Complexity time="O(N × L × 26)" space="O(N × L)">
 **Time.** Each of the N words generates 26 × L candidates, and each lookup hashes a word of length L: **O(N × 26 × L²)**, usually written **O(N × L × 26)** treating the lookup as O(L).
 
-**Space.** The set, the queue and the seen set: **O(N × L)**.
+**Space.** `dict` holds `N` words of `L` letters each. The queue and `seen` hold at most those same words again, so
+that's about `3 · N × L` letters: **O(N × L)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -38,7 +38,7 @@ for removing the lowest 1.
 <Complexity time="O(b)" space="O(1)">
 **Time.** One loop per bit up to the highest 1. With `b` bits that's **O(b)**, at most 32.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** It keeps `count` and the shrinking number `n`. Two numbers for any input is **O(1)**.
 
 **What it wastes:** a loop for every 0 bit, which adds nothing to the count. A number like `10000000…` has one 1 but
 needs the full walk.
@@ -51,7 +51,7 @@ needs the full walk.
 <Complexity time="O(k)" space="O(1)">
 **Time.** One loop per 1 bit. With `k` ones that's **O(k)**, never more than approach 1.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** It keeps `count` and the number `n`, which loses a 1 each round. Two numbers for any input is **O(1)**.
 </Complexity>
 
 Many languages and processors also have a built-in "population count" that does it in one instruction.

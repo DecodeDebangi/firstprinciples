@@ -36,7 +36,8 @@ each node's `next` to the node after it.
 setting the `next` links takes `n` more steps. The loops run one after another, so that's about `2.5n` steps:
 **O(n)**.
 
-**Space.** The array of n node references: **O(n)**.
+**Space.** `nodes` holds a reference to each of the `n` nodes. The nodes themselves aren't copied, but `n`
+references is still **O(n)**.
 
 **What it wastes:** memory. Each swap only involves the two nodes and the one before them, so there's no need to
 hold every node at once.
@@ -57,7 +58,8 @@ Then `a` is the last node of the swapped pair, so it becomes `prev` for the next
 **Time.** Each round handles one pair: it changes three links and moves `prev` two nodes forward. There are at most
 `n / 2` pairs, so that's at most about `1.5n` link changes of O(1) work: **O(n)**.
 
-**Space.** A few pointers and the dummy: **O(1)**.
+**Space.** The nodes are relinked where they are. It keeps `prev`, `a`, `b` and one dummy node, and reuses them for
+every pair: **O(1)**.
 
 **What it wastes:** nothing. Every node must be visited once.
 </Complexity>

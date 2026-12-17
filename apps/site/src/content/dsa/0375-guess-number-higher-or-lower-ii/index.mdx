@@ -42,7 +42,8 @@ to pay. Otherwise try each first guess and keep the smallest `k + max(cost(l, k 
 **Time.** Each call tries every number in its range and makes up to two calls for each: the number of calls roughly
 triples with every extra number.
 
-**Space.** The chain of calls is at most n deep: **O(n)**.
+**Space.** Each call works on a range at least one number smaller than the one before it. So at most `n` calls wait
+at once: **O(n)**.
 
 **What it wastes:** only about n² / 2 ranges exist, and the same range is reached through many different guesses.
 </Complexity>
@@ -57,7 +58,7 @@ triples with every extra number.
 inner loop tries every number in it as the first guess, which is at most `n` tries of O(1) work. That's at most
 `n²/2 × n = n³/2`, and dropping the half gives **O(n³)**.
 
-**Space.** The table: **O(n²)**.
+**Space.** `dp` has one slot for each pair of ends `l` and `r`. That's `(n + 2) × (n + 2)` slots: **O(n²)**.
 
 **What it wastes:** nothing big; this is the expected solution for n up to a few hundred.
 </Complexity>

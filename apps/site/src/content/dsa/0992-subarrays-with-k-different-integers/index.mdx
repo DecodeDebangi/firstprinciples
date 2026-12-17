@@ -40,7 +40,7 @@ From each start, extend with a set of values. Count ends with exactly `k`, and s
 numbers. If that never happens, it runs to the end: `n` steps, then `n − 1`, and so on, or `n(n + 1)/2` in all.
 Each step is O(1) on average, so it's **O(n²)**.
 
-**Space.** The set holds at most k + 1 values: **O(k)**.
+**Space.** The search stops once `seen` passes `k` values, so the set never holds more than `k + 1`: **O(k)**.
 </Complexity>
 
 ## Approach 2: At most k minus at most k - 1 (optimal)
@@ -54,7 +54,8 @@ Each step is O(1) on average, so it's **O(n²)**.
 call, because neither goes back. Each move is O(1) map work, so that's at most `2n` moves. `atMost` is called
 twice, so `4n` at most: **O(n)**.
 
-**Space.** The count map holds at most k + 1 values: **O(k)**.
+**Space.** When a value too many enters, the window shrinks until there are at most `k` again. So `count` never has
+more than `k + 1` entries: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

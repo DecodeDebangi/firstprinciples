@@ -38,7 +38,8 @@ back empty. The shaded nodes show what each walk had to pass through again.
 **Time.** The walk for depth `d` passes every node above it again. Over `h` levels that's up to `n · h` visits:
 **O(n²)** for a tree shaped like a chain.
 
-**Space.** Recursion depth: **O(h)**.
+**Space.** Every search starts again from the root, so only one path of calls is waiting at a time, at most one per
+level: **O(h)**. The answer itself isn't counted.
 
 **What it wastes:** the top of the tree is walked once for every level below it.
 </Complexity>

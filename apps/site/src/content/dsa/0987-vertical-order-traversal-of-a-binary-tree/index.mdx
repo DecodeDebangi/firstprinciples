@@ -35,7 +35,8 @@ Find the leftmost and rightmost columns. Then, for each column, walk the whole t
 <Complexity time="O(n · w)" space="O(n)">
 **Time.** Each of the `w` columns walks all `n` nodes: **O(n · w)**, which is O(n²) for a tree leaning to one side, where every node has its own column.
 
-**Space.** The collected nodes: **O(n)**.
+**Space.** `here` collects one column at a time and `out` grows to hold all `n` values. Together they hold at most
+`2n` entries: **O(n)**.
 
 **What it wastes:** each walk looks at every node but keeps only one column's worth.
 </Complexity>
@@ -49,7 +50,8 @@ Walk once, recording (column, row, value) for every node. Sort the list by colum
 about `n log₂ n` comparisons, and each compares at most three numbers. Grouping them afterwards takes `n` more. The
 sort is the biggest part: **O(n log n)**.
 
-**Space.** The list of triples: **O(n)**.
+**Space.** `items` has one triple (column, row, value) for each of the `n` nodes. The recursion adds at most `n`
+waiting calls, on a chain: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

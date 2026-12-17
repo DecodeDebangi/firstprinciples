@@ -59,7 +59,8 @@ left of `i` is `prefix[i]`, and the sum right of `i` is `total − prefix[i + 1]
 **Time.** Building `prefix` is one pass of `n` additions. Checking every index is a second pass of `n` O(1)
 lookups. `n + n = 2n`, so **O(n)**.
 
-**Space.** `prefix` holds `n + 1` numbers: **O(n)**.
+**Space.** `prefix` holds a running total for each of the `n` numbers, plus the 0 at the start: `n + 1` numbers,
+**O(n)**.
 
 **What it wastes:** the check walks left to right, and at each step it only ever reads `prefix[i]`, the left sum
 so far. Storing the whole table isn't needed. One running number would do.
@@ -73,7 +74,8 @@ index, `right = total − left − nums[i]`. Compare, then add `nums[i]` to `lef
 <Complexity time="O(n)" space="O(1)">
 **Time.** One pass for `total`, one pass for the check, each step O(1): `2n` steps, **O(n)**.
 
-**Space.** Three integers (`total`, `left`, `right`), whatever the size of `n`: **O(1)**.
+**Space.** The right side is worked out from `total` and `left`, so no list of totals is stored. Two numbers and an
+index, whatever the size of `n`: **O(1)**.
 
 It's the same arithmetic as prefix sums. We just never keep the parts of the table we've already used.
 </Complexity>

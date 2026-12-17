@@ -40,7 +40,8 @@ to date in O(1) and add it to the total.
 <Complexity time="O(n²)" space="O(1)">
 **Time.** There are `n(n + 1)/2` subarrays, and each costs O(1) thanks to the running minimum: **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps `total`, `low` and the two indices. `low` is updated as the subarray grows, so nothing is
+stored per subarray: **O(1)**.
 
 **What it wastes:** a small value is found as the minimum again and again, once for every subarray it's in, instead of
 being counted once.
@@ -64,7 +65,8 @@ smallest value.
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each pass pushes every value once and pops it at most once, and the final loop is `n` steps: **O(n)**.
 
-**Space.** The `left` and `right` arrays and the stack: **O(n)**.
+**Space.** `left` and `right` have `n` slots each, and the stack can hold up to `n` indices. That's at most `3n`:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

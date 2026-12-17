@@ -35,7 +35,8 @@ Start from all zeros (unless it's a dead end). Keep the current ring of combinat
 <Complexity time="O(10ʷ × w)" space="O(10ʷ)">
 **Time.** Each of the 10ʷ combinations is visited at most once and has 2 × w neighbours, each built in O(w): **O(10ʷ × w²)**, usually written O(10ʷ × w).
 
-**Space.** The seen set holds up to 10ʷ combinations: **O(10ʷ)**.
+**Space.** With `w` wheels of 10 digits there are `10 × 10 × … × 10 = 10ʷ` combinations. `seen` can end up holding
+all of them: **O(10ʷ)**.
 
 </Complexity>
 
@@ -46,7 +47,8 @@ Keep two sets, one growing from the start and one from the target, and always gr
 <Complexity time="O(10ʷ × w)" space="O(10ʷ)">
 **Time.** The worst case is the same as one-sided search, **O(10ʷ × w)**. But each side only goes about half the depth, so in practice it visits far fewer combinations.
 
-**Space.** The two sets and the seen set: **O(10ʷ)**.
+**Space.** With `w` wheels of 10 digits there are `10ʷ` combinations, and each joins `seen` at most once. Meeting
+in the middle usually stores far fewer, but the worst case is still **O(10ʷ)**.
 </Complexity>
 
 ## Comparing the approaches

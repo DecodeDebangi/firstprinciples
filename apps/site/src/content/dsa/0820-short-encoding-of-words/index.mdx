@@ -35,7 +35,8 @@ Put the words in a set. For each word, remove each of its shorter endings from t
 <Complexity time="O(Σ L²)" space="O(Σ L)">
 **Time.** A word of length L has L − 1 shorter endings, and copying each out to look it up costs up to L letters: **O(L²)** per word.
 
-**Space.** The set: **O(Σ L)**.
+**Space.** `keep` starts with every word stored in full, and only gets smaller. All the letters together are `Σ L`:
+**O(Σ L)**.
 
 **What it wastes:** copying. Each ending is built letter by letter just to look it up.
 </Complexity>
@@ -49,7 +50,8 @@ Insert every distinct word reversed. A word that is another's ending ends partwa
 letters, plus the root. Finding the leaves visits each node once. That's at most about two steps per letter:
 **O(total letters)**.
 
-**Space.** The trie: **O(total letters)**.
+**Space.** Each letter of each word adds at most one node, and words with the same ending share nodes. So there are
+at most as many nodes as letters, plus the root: **O(total letters)**.
 </Complexity>
 
 ## Comparing the approaches

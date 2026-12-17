@@ -49,7 +49,8 @@ Push each node onto one shared list and pass down `remain − node.val`. At a le
 <Complexity time="O(n + k · h)" space="O(h)">
 **Time.** Each node is pushed and popped once, and each of the `k` matching paths is copied once: **O(n + k · h)**.
 
-**Space.** The shared path and the recursion: **O(h)**, plus the answer.
+**Space.** One `path` is shared by every call, and it never has more than `h` values. The waiting calls add at most
+`h` more, so it's **O(h)**, plus the answer.
 </Complexity>
 
 ## Comparing the approaches

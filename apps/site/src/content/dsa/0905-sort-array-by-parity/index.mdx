@@ -37,7 +37,8 @@ one that is wrong on the other side.
 **Time.** The loop visits each of the `n` numbers once, with one even-or-odd check and one append. Joining the two
 lists at the end copies `n` numbers. That's `2n` steps: **O(n)**.
 
-**Space.** Two new lists holding every number: **O(n)**.
+**Space.** Every number goes into either `evens` or `odds`, so together the two lists hold all `n` of them:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Two pointers, swap in place (optimal)
@@ -50,7 +51,7 @@ odd, move `r`. Otherwise `nums[l]` is odd and `nums[r]` is even: swap them.
 which the next two rounds must move them. So there are at most `n − 1` moves and `n / 2` swaps, each O(1):
 **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** Numbers are swapped inside the same list. The two pointers `l` and `r` are the only extras: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

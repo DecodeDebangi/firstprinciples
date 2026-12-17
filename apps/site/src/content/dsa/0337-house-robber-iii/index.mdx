@@ -35,7 +35,8 @@ At each node, compare robbing it (its value plus the best from its grandchildren
 <Complexity time="O(2^n)" space="O(h)">
 **Time.** Grandchildren are asked both by their grandparent and by their parent, and the repeats multiply down the tree: exponential on a long chain.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Every call goes at least one level down, and only the calls on the current path are waiting. That's at
+most one per level: **O(h)**.
 
 **What it wastes:** every subtree's answer is worked out again by each path that reaches it.
 </Complexity>
@@ -49,7 +50,8 @@ Each node returns `(robbed, skipped)`: robbed is its value plus each child's ski
 gets both answers for each side from its inner calls, so it only does a few additions and two maximums: O(1).
 That's `2n + 1` calls: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each waiting call keeps just a few numbers. There's at most one waiting call per level of the tree, so
+it's **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

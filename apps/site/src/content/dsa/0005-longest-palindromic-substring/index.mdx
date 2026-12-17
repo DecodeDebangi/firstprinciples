@@ -38,7 +38,8 @@ For every start `i` and end `j`, check `s[i..j]` with two pointers from its ends
 **Time.** About `n² / 2` substrings, each checked in up to `n / 2` comparisons. When many substrings are palindromes or
 nearly so (`aaaa…` is the worst), the checks run long: **O(n³)**.
 
-**Space.** A few indices: **O(1)**.
+**Space.** It needs the indices `i` and `j`, plus two more while checking a palindrome. The best one can be kept as
+its start and end, so nothing grows with `n`: **O(1)**.
 
 **What it wastes:** checking `s[i..j]` repeats the work of checking `s[i+1..j-1]` inside it, which was already
 checked. Growing a palindrome outwards from its centre reuses that work: each new pair of ends costs one comparison.

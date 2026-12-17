@@ -43,7 +43,8 @@ must be going round a loop.
 **Time.** Each of the `n` indexes is tried as a start. From each one, the walk makes at most `n` jumps before it
 either stops or must be stuck in a loop. Each jump is O(1), so that's up to `n × n` jumps: **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps the start `s`, the current position `cur` and the next one `nxt`. It counts jumps instead of
+storing visited positions: **O(1)**.
 </Complexity>
 
 ## Approach 2: Slow and fast, clearing dead paths (optimal)
@@ -57,7 +58,8 @@ start to 0, so later starts stop as soon as they reach it.
 many, and clearing the path takes `p` more: a fixed number of steps per index. Cleared indexes are 0, so no later
 start explores them again. All the paths together have at most `n` indexes: **O(n)**.
 
-**Space.** The marks are written into nums itself: **O(1)**.
+**Space.** Finished paths are marked by writing 0 into `nums` itself, so there's no visited list. Beyond that there
+are only `i`, `slow` and `fast`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

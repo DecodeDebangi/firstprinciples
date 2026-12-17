@@ -39,7 +39,8 @@ For every land cell, run a fresh flood fill from it and record the size of its i
 **Time.** Each land cell re-measures its whole island. If one island covers the grid, that's `m · n` flood fills of
 `m · n` cells each: **O((m · n)²)**.
 
-**Space.** One flood fill's seen set and stack: **O(m · n)**.
+**Space.** One island can cover the whole grid, so a flood can mark all `m · n` cells with as many waiting. The
+marks are thrown away before the next flood: **O(m · n)**.
 
 **What it wastes:** every cell of an island measures the same island again.
 </Complexity>

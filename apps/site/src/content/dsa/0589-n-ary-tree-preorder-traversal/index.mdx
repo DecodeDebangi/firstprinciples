@@ -35,7 +35,8 @@ Write the node, then call the same function on each child, left to right.
 children add up to only `n − 1` rounds in all, because each node except the root is a child exactly once. That's
 about `2n` steps: **O(n)**.
 
-**Space.** One waiting call per level of the current path: **O(h)**.
+**Space.** A call waits while its children are being read, so the waiting calls are the ones on the current path,
+one per level: **O(h)**.
 
 **What it wastes:** nothing in time. A very tall tree can run out of call stack, which the next approach avoids.
 </Complexity>

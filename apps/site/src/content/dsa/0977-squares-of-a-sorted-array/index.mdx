@@ -37,7 +37,8 @@ can always find the next largest square.
 **Time.** Squaring the `n` numbers takes `n` steps. Squaring breaks the order of the negative ones, so the list is
 sorted again, which costs about `n log₂ n` steps. The sort is the bigger part: **O(n log n)**.
 
-**Space.** The output list: **O(n)**.
+**Space.** `out` holds one square for each of the `n` numbers: **O(n)**. It's the answer itself, sorted where it
+is.
 
 **What it wastes:** nums was already sorted, and the sort throws that away.
 </Complexity>
@@ -51,7 +52,8 @@ last free slot of the output, and that pointer moves inward.
 **Time.** `k` goes from `n − 1` down to 0, so the loop runs `n` times. Each round makes one comparison, writes one
 square and moves one pointer, which is O(1) work. So it's `n` rounds × O(1) = **O(n)**.
 
-**Space.** The output list: **O(n)**.
+**Space.** `out` has a slot for each of the `n` squares: **O(n)**. Beyond the answer there are only the indices
+`l`, `r` and `k`.
 </Complexity>
 
 ## Comparing the approaches

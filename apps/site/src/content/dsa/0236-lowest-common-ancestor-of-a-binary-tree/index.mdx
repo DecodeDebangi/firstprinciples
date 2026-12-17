@@ -60,7 +60,8 @@ the signal is a node.
 them: at most `2n + 1` calls. Each makes a few comparisons, which is O(1), because the two sides' answers come back
 from the inner calls. So it's **O(n)**.
 
-**Space.** Only the recursion: **O(h)**. No paths are stored.
+**Space.** No paths are stored. Only the calls on the way from the root to the current node are waiting, at most
+one per level: **O(h)**.
 
 **What it wastes:** it can't stop early, since the root only knows the answer once both sides have reported. That
 doesn't change the O(n) bound.

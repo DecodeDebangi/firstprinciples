@@ -42,7 +42,8 @@ an email.
 <Complexity time="O(n³ · k)" space="O(E)">
 **Time.** Each merge rescans the pairs, comparing up to k emails per account: up to **O(n³ · k)**.
 
-**Space.** The accounts themselves: **O(E)** for E emails in all.
+**Space.** The emails are only moved from one account to another, never duplicated. So it holds the `E` emails it
+started with: **O(E)**.
 
 **What it wastes:** after every merge it starts over, re-comparing pairs it already knows don't match.
 </Complexity>
@@ -55,7 +56,8 @@ unions the current account with its owner. Finally group the emails by the root 
 <Complexity time="O(E log E)" space="O(E)">
 **Time.** One map lookup and at most one near-constant union per email, then sorting the emails: **O(E log E)**.
 
-**Space.** The owner map and the groups: **O(E)**.
+**Space.** `owner` has at most one entry for each of the `E` emails, and the groups hold each email once. There
+can't be more accounts than emails, so it's **O(E)**.
 </Complexity>
 
 ## Comparing the approaches

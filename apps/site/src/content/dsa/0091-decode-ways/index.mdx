@@ -42,7 +42,8 @@ the rest, then take two digits (if they make 26 or less) and count the rest. Rea
 **Time.** On a string like "1111…" both choices always work, so each call makes two more and the count grows like the
 Fibonacci numbers: **O(1.6ⁿ)**.
 
-**Space.** The deepest chain of calls is one per digit: **O(n)**.
+**Space.** The deepest chain takes one digit per call and waits for the rest, so at most `n + 1` calls wait at
+once: **O(n)**.
 
 **What it wastes:** there are only n + 1 starting positions, but the same position is reached by many different
 paths and decoded from scratch every time.

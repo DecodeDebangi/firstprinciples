@@ -37,7 +37,8 @@ everything in one pass.
 **Time.** Splitting reads each of the `n` numbers (twice, if it's done as two passes). The loop then runs `n / 2`
 times and appends two numbers each time: `n` appends. That's at most `3n` steps: **O(n)**.
 
-**Space.** Two lists of n/2 plus the output: **O(n)**.
+**Space.** `pos` and `neg` hold `n/2` numbers each, so `n` together, and the output is `n` more. That's `2n`:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Write each number straight to its slot
@@ -49,7 +50,7 @@ moves on by 2.
 **Time.** The loop visits each of the `n` numbers once. `p` and `q` already hold the next free slots, so placing a
 number takes one comparison, one write and one addition. That's `n` × O(1) = **O(n)**.
 
-**Space.** Only the output list: **O(n)**.
+**Space.** `out` has a slot for each of the `n` numbers: **O(n)**. Beyond the answer there are only `p` and `q`.
 </Complexity>
 
 ## Comparing the approaches

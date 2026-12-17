@@ -37,7 +37,7 @@ Walk from the left and stop at the first number that's at least `target`.
 **Time.** The loop checks one number per round and stops at the first one that's at least the target. If the target
 is bigger than everything, it checks all `n` numbers with one comparison each: **O(n)**.
 
-**Space.** One index: **O(1)**.
+**Space.** It reads the list from the left and keeps only the index `i` and the value `x`: **O(1)**.
 
 **What it wastes:** it ignores the sorted order, which could rule out half the list per comparison.
 </Complexity>
@@ -53,7 +53,7 @@ When the target is missing, the final `lo` is the first index where `nums[i] ≥
 numbers are left, and only one is left when `2ᵏ = n`, so `k = log₂ n`. One last round checks that number, which
 makes about `log₂ n + 1` rounds of O(1) work: **O(log n)**.
 
-**Space.** Three indices: **O(1)**.
+**Space.** It keeps the three indices `lo`, `hi` and `mid`, and no part of the list is copied: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

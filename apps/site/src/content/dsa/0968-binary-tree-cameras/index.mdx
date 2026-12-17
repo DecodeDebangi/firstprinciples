@@ -38,7 +38,8 @@ one set watches every node goes over the `n` nodes, looking at each one's few ne
 `2ⁿ` sets × `n` steps: **O(2^n · n)**,
 which is exponential.
 
-**Space.** The current set: **O(n)**.
+**Space.** It holds one set of nodes at a time, with at most `n` of them, and the check marks at most `n` nodes:
+**O(n)**.
 
 **What it wastes:** almost every set tried is obviously wasteful, like cameras on leaves.
 </Complexity>
@@ -52,7 +53,8 @@ Walk bottom-up. A node with a child that reports needs takes a camera; else a no
 gets both children's states from its inner calls, so it only makes a few comparisons: O(1). That's `2n + 1` calls:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each call waits for its two children, so the waiting calls are the ones on the current path, at most one
+per level: **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

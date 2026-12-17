@@ -42,7 +42,8 @@ cells), place it and recurse; if the recursion fails, clear it and try the next.
 **Time.** With b blanks, up to 9 choices each, and every check scans 27 cells: **O(9^b · 27)** in the worst case,
 though real puzzles prune most of it.
 
-**Space.** The recursion goes one level per blank: **O(b)**.
+**Space.** Each call fills one blank and waits while the rest are tried. With `b` blanks, at most `b` calls wait at
+once, and the digits go onto the board itself: **O(b)**.
 
 **What it wastes:** it guesses at a blank with two options while another blank has only one, and pays for the wrong
 guess later.
@@ -57,7 +58,8 @@ return false at once. Keeping the used digits of each row, column and box in set
 **Time.** The worst case is still exponential, **O(9^b)**, but forced moves come first, so the search tree is usually
 tiny. Each call also rescans the blanks, O(b · 9).
 
-**Space.** The recursion: **O(b)**.
+**Space.** Each call fills one blank and waits while the rest are tried. Choosing a better blank doesn't change the
+depth: with `b` blanks it's at most `b` waiting calls, **O(b)**.
 </Complexity>
 
 ## Comparing the approaches

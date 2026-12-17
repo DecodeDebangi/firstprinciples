@@ -39,7 +39,8 @@ that would go negative), `*` does all three. At the end, `s` can be balanced if 
 <Complexity time="O(n²)" space="O(n)">
 **Time.** The set can hold up to n counts, updated at each of n characters: **O(n²)**.
 
-**Space.** The set: **O(n)**.
+**Space.** With `n` characters there can be anywhere from 0 to `n` open brackets, so `can` holds at most `n + 1`
+counts. `next` holds at most as many: **O(n)**.
 
 **What it wastes:** the set is always a range, so listing every number in it is unnecessary.
 </Complexity>
@@ -54,7 +55,8 @@ Keep only `lo` and `hi`, the ends of the range. `(` raises both, `)` lowers both
 **Time.** The loop reads each of the `n` characters once. Each one changes two numbers, `lo` and `hi`, and makes a
 couple of comparisons, however many `*` came before it. That's at most `n` rounds × O(1) = **O(n)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** The possible counts have no gaps that matter, so the fewest and the most, `lo` and `hi`, stand for the
+whole set. Two numbers for any `n` is **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

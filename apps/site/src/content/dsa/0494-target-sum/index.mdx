@@ -40,7 +40,8 @@ Recurse through the numbers, branching on + and −, and count the leaves whose 
 times: `1 + 2 + 4 + … + 2ⁿ`, which is just under `2 × 2ⁿ`. Each call does one or two additions, so dropping the 2
 gives **O(2ⁿ)**.
 
-**Space.** The recursion is n deep: **O(n)**.
+**Space.** Each call decides the sign of one number and waits for the rest. With `n` numbers, at most `n + 1` calls
+wait at once: **O(n)**.
 
 **What it wastes:** many branches reach the same running sum at the same index and redo the same work.
 </Complexity>
@@ -54,7 +55,8 @@ If `total + target` is odd, or `|target| > total`, the answer is 0. Otherwise le
 <Complexity time="O(n · total)" space="O(total)">
 **Time.** For each of n numbers, up to `want` sums, and `want` is at most the total: **O(n · total)**.
 
-**Space.** The `ways` array: **O(total)**.
+**Space.** `ways` has one slot for each sum from 0 to `want`, and `want` is at most the total of all the numbers.
+The same array is reused for every number: **O(total)**.
 </Complexity>
 
 ## Comparing the approaches

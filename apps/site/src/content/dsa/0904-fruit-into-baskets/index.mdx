@@ -42,7 +42,8 @@ From each start, walk right with a set of types and stop at the third.
 types, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping the half
 leaves **O(n²)**.
 
-**Space.** At most three types in the set: **O(1)**.
+**Space.** The search stops as soon as `types` has a third fruit, so the set never holds more than 3 entries:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Window with at most two types (optimal)
@@ -56,7 +57,8 @@ ending at `right`.
 only moves forward, so over the whole run it moves at most `n` times, removing one tree each time. Each move is
 O(1) map work, so that's at most `2n` moves: **O(n)**.
 
-**Space.** The count map never holds more than three types: **O(1)**.
+**Space.** When a third type enters, the window shrinks until it's back to two. So `count` never has more than 3
+entries, for any `n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

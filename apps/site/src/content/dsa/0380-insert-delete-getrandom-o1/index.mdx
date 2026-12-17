@@ -47,7 +47,7 @@ Store the numbers in a list. `getRandom` picks a random index, but `insert` must
 shifts every item after it one place left: up to `n − 1` moves. That's at most about `2n` steps: **O(n)** per call.
 getRandom jumps straight to one index, so it's O(1).
 
-**Space.** The list: **O(n)**.
+**Space.** `items` holds each number once. With `n` numbers stored, that's `n` slots: **O(n)**.
 
 **What it wastes:** every lookup is a scan.
 </Complexity>
@@ -61,7 +61,7 @@ A set makes `insert` and `remove` O(1), but it has no positions, so `getRandom` 
 one: a set has no positions, so reaching the `k`-th number means stepping past the ones before it. That's `n / 2`
 steps on average and `n` at worst: **O(n)** for that call.
 
-**Space.** The set: **O(n)**.
+**Space.** The set holds each number once, so `n` stored numbers take `n` entries: **O(n)**.
 
 **What it wastes:** it can't jump to a position.
 </Complexity>
@@ -76,7 +76,8 @@ removed number from the map. `getRandom` picks a random index.
 **Time.** Each operation does a few map lookups and list writes at the end: **O(1)** on average (hash maps are O(1)
 on average).
 
-**Space.** The list and the map: **O(n)**.
+**Space.** Each number is stored twice: once in the list, and once in the map with its index. That's `2n` entries,
+and dropping the 2 leaves **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

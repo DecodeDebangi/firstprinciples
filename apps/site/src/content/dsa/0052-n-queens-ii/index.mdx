@@ -41,7 +41,8 @@ orderings and count the ones where no two queens share a diagonal.
 orderings. Checking one compares every pair of queens, which is `n(n − 1)/2` pairs. That's about `n! × n²/2` steps,
 and dropping the half gives **O(n² · n!)**.
 
-**Space.** One ordering at a time: **O(n)**.
+**Space.** It checks one ordering at a time, a list of `n` columns, and replaces it with the next: **O(n)**. The
+`n!` orderings are never stored together.
 
 **What it wastes:** if the first two queens already clash, every ordering starting that way is still built and checked.
 </Complexity>
@@ -55,7 +56,8 @@ diagonal is taken. Otherwise mark all three, add `place(r + 1)`, and unmark. Rea
 **Time.** Row r has at most n − r free columns, so there are at most n! paths, and in practice far fewer:
 **O(n!)** as an upper bound.
 
-**Space.** The three sets and the recursion, n deep: **O(n)**.
+**Space.** Each queen placed adds one entry to each of the three sets, and one call waits per row. With `n` rows,
+that's at most about `4n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -35,7 +35,8 @@ For each window, copy its k values, sort them, and take the middle (or the mean 
 <Complexity time="O(n · k log k)" space="O(k)">
 **Time.** Sorting each of the n − k + 1 windows: **O(n · k log k)**.
 
-**Space.** One sorted copy: **O(k)**.
+**Space.** `w` is a sorted copy of one window, `k` numbers, and it's thrown away before the next one: **O(k)**
+beyond the answer.
 
 **What it wastes:** re-sorting k − 1 values that were already in order in the last window.
 </Complexity>
@@ -47,7 +48,8 @@ Add each new value to the low half if it's no bigger than low's top, otherwise t
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Each value is pushed, moved and popped a few times at O(log n) each: **O(n log n)**.
 
-**Space.** The heaps can hold stale values, plus the gone counts: **O(n)**.
+**Space.** A number that leaves the window is only marked, and it stays in its heap until it reaches the top. So
+the heaps can grow to hold nearly all `n` numbers: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

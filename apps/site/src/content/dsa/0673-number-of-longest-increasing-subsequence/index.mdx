@@ -41,7 +41,8 @@ resets the count to 1, equal adds 1.
 **Time.** Each number is either in the subsequence or not, so there are `2 × 2 × … × 2 = 2ⁿ` subsequences. Checking
 that one is increasing reads up to `n` numbers. That's `2ⁿ` subsequences × `n` steps = **O(2ⁿ · n)**.
 
-**Space.** The subsequence being checked: **O(n)**.
+**Space.** It holds one subsequence at a time, with at most `n` numbers in it: **O(n)**. The `2ⁿ` subsequences are
+never stored together.
 
 **What it wastes:** subsequences that share an ending are rebuilt from scratch. Everything that matters about the runs
 ending at a number fits in two values: their longest length and how many there are.
@@ -59,7 +60,7 @@ longest.
 n(n − 1)/2` looks, each with a few comparisons. Adding up the counts at the end takes about `2n` more. The pairs
 are the bigger part: **O(n²)**.
 
-**Space.** Two arrays: **O(n)**.
+**Space.** `len` and `cnt` have one number each for every position. That's `2n` numbers: **O(n)**.
 
 **What it wastes:** for each i, every earlier j is scanned. Faster O(n log n) versions exist, but they need trees that
 count by value, well beyond this problem's needs.

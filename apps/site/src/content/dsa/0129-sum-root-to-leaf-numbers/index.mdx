@@ -37,7 +37,8 @@ Collect every root-to-leaf path as a list of digits, copying the list at each st
 nodes takes at most `n × h` steps. Reading each finished path takes at most `h` more, and there are at most `n` of
 them. That's at most `2 · n · h` steps: **O(n · h)**.
 
-**Space.** All the stored paths: **O(n · h)** in the worst case.
+**Space.** Every root-to-leaf path is stored with up to `h` digits. A tree can have about `n/2` leaves, so that's
+up to `n/2 · h` digits: **O(n · h)** in the worst case.
 
 **What it wastes:** the lists. The number can be built as you go, one digit per step, without remembering the digits.
 </Complexity>
@@ -51,7 +52,8 @@ Pass the number so far down to each child. A child computes `num · 10 + its dig
 them. Each does one multiplication and one or two additions, because the number so far is passed down to it. That's
 at most `2n + 1` calls of O(1) work: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each waiting call keeps one number, `num`, in place of the whole path. There's at most one waiting call
+per level: **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -42,7 +42,8 @@ counter passes the capacity.
 <Complexity time="O(n · L)" space="O(L)">
 **Time.** Each of the n trips can cover up to L kilometres (L is the last stop): **O(n · L)**.
 
-**Space.** One counter per kilometre: **O(L)**.
+**Space.** `load` has one counter for each kilometre up to the last stop. With `L` kilometres, that's about `L`
+counters: **O(L)**.
 
 **What it wastes:** a long trip touches every kilometre, though the load only changes at its two ends.
 </Complexity>
@@ -56,7 +57,8 @@ pick-up, pop everyone whose drop-off is at or before it. Then add the new people
 **Time.** The sort is O(n log n); each trip is pushed and popped once, O(log n) each: **O(n log n)**, however long
 the road.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap holds one entry for each trip still on board. If the trips all overlap, that's all `n` of them:
+**O(n)**.
 
 **What it wastes:** the sort and the heap. When the stops are small whole numbers, there's no need to order anything.
 </Complexity>
@@ -69,7 +71,8 @@ is the number of people riding from that kilometre on. If it ever passes the cap
 <Complexity time="O(n + L)" space="O(L)">
 **Time.** Two writes per trip, then one pass over L + 1 stops: **O(n + L)**.
 
-**Space.** The change array: **O(L)**.
+**Space.** `change` has one slot for each kilometre up to the last stop. With `L` kilometres, that's about `L`
+slots: **O(L)**.
 </Complexity>
 
 ## Comparing the approaches

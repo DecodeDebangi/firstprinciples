@@ -38,7 +38,7 @@ pointer remembers the new list's last node so the next copy can be attached afte
 **Time.** The loop moves `curr` forward one node per round, so it runs once for each of the `n` nodes. Each round
 makes one comparison and at most one new node. That's `n` × O(1) = **O(n)**.
 
-**Space.** Up to n new nodes, one per value kept: **O(n)**.
+**Space.** It builds a new node for every value it keeps. If `val` never appears, that's `n` new nodes: **O(n)**.
 
 **What it wastes:** memory for a whole second list, when the nodes we keep are already there and only need
 unlinking from the ones we don't. It also still needs a special case: the first copy has no tail to attach to.
@@ -58,7 +58,8 @@ be another `val`.
 stopped, and each round either unlinks a node or moves past it. So no node is handled by both, and together they
 run at most `n` rounds of O(1) work: **O(n)**.
 
-**Space.** Just `curr`: **O(1)**.
+**Space.** Nodes are unlinked from the list itself, using the single pointer `curr`. That's the same for any `n`:
+**O(1)**.
 
 **What it wastes:** no time or memory, but code: two loops doing the same job, only because the head is different.
 That extra branch is where linked-list bugs usually hide.
@@ -74,7 +75,7 @@ wherever the real list starts now. The read [The dummy head](/concepts/dummy-hea
 **Time.** Each round looks at the next node and either unlinks it or moves past it, so every one of the `n` nodes
 is checked exactly once. A check is one comparison and one pointer change, which is O(1): **O(n)**.
 
-**Space.** `curr` and one dummy node: **O(1)**.
+**Space.** It adds one dummy node and the pointer `curr`. One extra node, however long the list is, is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

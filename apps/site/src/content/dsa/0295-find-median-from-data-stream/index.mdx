@@ -37,7 +37,7 @@ of the list.
 **Time.** Binary search finds the spot in O(log n), but inserting into a list shifts every larger value one place:
 **O(n)** per add, so O(n²) for a stream of n. Reading the median is **O(1)**.
 
-**Space.** Every number is stored: **O(n)**.
+**Space.** The median can depend on any number seen, so `vals` keeps all `n` of them: **O(n)**.
 
 **What it wastes:** it keeps the whole list in order, when the median only ever looks at the middle.
 </Complexity>
@@ -55,7 +55,7 @@ apart (the smaller half may hold one extra), move one top across.
 **Time.** An add is one push plus at most one pop and one push to rebalance, each **O(log n)**. The median reads
 one or two tops: **O(1)**.
 
-**Space.** Every number sits in one of the heaps: **O(n)**.
+**Space.** Every number is in exactly one of the two heaps, so together they hold all `n`: **O(n)**.
 
 **What it wastes:** nothing for a general stream. If every number is known to be small (say 0 to 100), a count per
 value gives O(1) adds and O(100) medians.

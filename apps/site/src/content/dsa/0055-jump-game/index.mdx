@@ -39,7 +39,7 @@ position gets marked.
 `n − 1` from the first, `n − 2` from the second, and so on, which adds up to `n(n − 1)/2` marks. Dropping the half
 and the smaller part leaves **O(n²)**.
 
-**Space.** The marks: **O(n)**.
+**Space.** `reach` has one true/false mark for each of the `n` positions: **O(n)**.
 
 **What it wastes:** the reachable positions always form one unbroken stretch from 0, so a single number, its far end,
 says everything the marks do.
@@ -55,7 +55,8 @@ Walk forward with `far`, the farthest reachable position. At each position `i �
 comparisons, because `far` already sums up everything reachable so far. That's at most `n` rounds × O(1) =
 **O(n)**.
 
-**Space.** One number: **O(1)**.
+**Space.** Every position up to `far` can be reached, so one number replaces all the marks. That's the same for any
+`n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

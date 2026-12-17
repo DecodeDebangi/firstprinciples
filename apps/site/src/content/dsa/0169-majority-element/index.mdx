@@ -38,7 +38,8 @@ For each value, count how often it appears in the whole list.
 **Time.** The inner loop reads all `n` values to count one candidate. The outer loop may try up to `n` candidates
 before it meets the majority value. That's `n` counts × `n` reads = `n²` steps: **O(n²)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** There's one `count`, and it starts again from 0 for each `x` instead of being kept. One counter for any
+`n` is **O(1)**.
 
 **What it wastes:** the same values are recounted from scratch every time.
 </Complexity>
@@ -65,7 +66,8 @@ one. When the count drops to zero, the next value becomes the new candidate. The
 **Time.** The loop visits each of the `n` values once. Each visit compares `x` with the candidate and moves the
 count up or down by 1, which is O(1) work. So it's `n` visits × O(1) = **O(n)**.
 
-**Space.** Two variables: **O(1)**.
+**Space.** Unlike the map, it remembers one `candidate` and one `count`, never a count per value. Two variables for
+any `n` is **O(1)**.
 
 **Why it works:** each cancellation removes one majority copy and one other value at most. With more than
 `n / 2` majority copies, they can't all be cancelled.

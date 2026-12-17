@@ -39,7 +39,8 @@ if the count is 1.
 **Time.** Say the two sentences have `w` words together. The outer loop takes each of them, and the inner loop
 compares it with all `w` words to count its copies. That's `w × w` comparisons: **O(w²)**.
 
-**Space.** **O(1)** beyond the word list and the answer.
+**Space.** For each word it keeps one counter, `times`, which starts again at 0 for the next word. Beyond the word
+list and the answer, that's **O(1)**.
 
 **What it wastes:** every count is redone from scratch, even for repeated words.
 </Complexity>
@@ -51,7 +52,7 @@ Walk all the words once, adding 1 to each word's count in a map. Then return the
 <Complexity time="O(w)" space="O(w)">
 **Time.** One map update per word, then one pass over the map: **O(w)** (times the word length for hashing).
 
-**Space.** The map: **O(w)**.
+**Space.** If every word is different, the map has one entry for each of the `w` words: **O(w)**.
 </Complexity>
 
 ## Comparing the approaches

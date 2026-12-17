@@ -40,7 +40,7 @@ For each k from 2 to n − 1, try dividers d = 2, 3, ... while d × d ≤ k. If 
 `√k` divisions. Every `k` is below `n`, so no test needs more than `√n`. With about `n` numbers to test, that's at
 most `n × √n` divisions: **O(n√n)**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** Each number is tested and then forgotten. Only `count`, `k`, `d` and `prime` are kept, so it's **O(1)**.
 
 **What it wastes:** it rediscovers the same facts. Every even number is tested again, even though 2 already rules them
 all out.
@@ -55,7 +55,7 @@ out p × p, p × p + p, p × p + 2p, ... Then count what's left.
 **Time.** Prime p crosses out about n / p numbers. Adding n / p over the primes gives n × (1/2 + 1/3 + 1/5 + ...),
 and that sum of prime reciprocals grows like log log n: **O(n log log n)**, almost linear.
 
-**Space.** One flag per number: **O(n)**.
+**Space.** `isPrime` has one true/false value for every number from 0 to `n − 1`. That's `n` values: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

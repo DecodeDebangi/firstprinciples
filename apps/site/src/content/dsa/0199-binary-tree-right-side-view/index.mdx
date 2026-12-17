@@ -37,7 +37,8 @@ For each depth, walk down from the root, trying the right child before the left,
 `n` nodes is visited at most `h` times: **O(n · h)**. On a chain, `h` equals `n` and the walks visit `1 + 2 + … +
 n` nodes, which is O(n²).
 
-**Space.** The recursion: **O(h)**.
+**Space.** Each depth is searched from the root again, so only one path of calls is waiting at a time. That's at
+most one per level: **O(h)**.
 
 **What it wastes:** the upper levels are walked again for every level below them.
 </Complexity>

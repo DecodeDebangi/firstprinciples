@@ -42,7 +42,8 @@ starts at row `r - r % 3` and column `c - c % 3`: rounding down to a multiple of
 **Time.** Up to `n²` digits, each compared with about `3n` other cells: **O(n³)**. On a 9 × 9 board that's at most
 81 · 24 = 1,944 comparisons.
 
-**Space.** A few indices: **O(1)**.
+**Space.** It reads the board where it is and stores only positions (`r`, `c`, `k`) and the current value `v`.
+Nothing is copied: **O(1)**.
 
 **What it wastes:** the same row is searched again for every digit in it. A set per row, column and box would remember
 what's been seen and answer in one lookup.

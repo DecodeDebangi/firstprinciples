@@ -41,7 +41,8 @@ that fits.
 Checking one against `b` takes one walk along `b`, which is up to `n` steps. That's `2^m` subsequences × `n` steps
 = **O(2^m · n)**.
 
-**Space.** One subsequence at a time: **O(m)**.
+**Space.** It holds one subsequence of `a` at a time, with at most `m` letters in it: **O(m)**. The `2^m`
+subsequences are never stored together.
 
 **What it wastes:** subsequences that share a beginning are checked from scratch every time. The answers depend only on
 how much of each word has been used, which is just `(m + 1)(n + 1)` different situations.

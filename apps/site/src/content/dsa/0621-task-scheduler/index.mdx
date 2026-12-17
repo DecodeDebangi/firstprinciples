@@ -35,7 +35,8 @@ Keep a max-heap of remaining counts and a queue of tasks cooling down. Each time
 <Complexity time="O(answer · log 26)" space="O(26)">
 **Time.** One loop pass per time unit, idle or not, with heap work over at most 26 tasks: **O(answer · log 26)**.
 
-**Space.** The heap and queue hold at most 26 tasks: **O(1)**.
+**Space.** There are only 26 kinds of task, and each is either in the heap or in the queue. So they never hold more
+than 26 entries: **O(26)**, which is O(1).
 
 **What it wastes:** ticking through idle units one by one, when their number can be counted directly.
 </Complexity>
@@ -49,7 +50,8 @@ Find the largest count, top, and how many tasks share it, ties. The answer is ma
 different letters, so finding the largest count and how many share it takes at most about 52 steps. The formula is
 O(1). Only the counting grows: **O(n)**.
 
-**Space.** 26 counters: **O(1)**.
+**Space.** `count` has at most 26 entries, one per kind of task, however many tasks there are. With `top` and
+`ties`, that's still **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

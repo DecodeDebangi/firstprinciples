@@ -36,7 +36,8 @@ An if-chain. Check divisibility by 15 first, because a multiple of 15 would othe
 **Time.** The loop runs once for each number from 1 to `n`. Each round does at most three remainder checks and one
 push, however big `n` is. That's at most `4n` steps: **O(n)**.
 
-**Space.** Nothing beyond the answer list: **O(1)** extra.
+**Space.** Each word goes straight into the answer list, and nothing else is remembered. Besides that list there's
+only `k`: **O(1)** extra.
 
 **What it wastes:** nothing in time, but the order of the branches matters, and every new rule multiplies the combinations.
 </Complexity>
@@ -50,7 +51,8 @@ still empty.
 **Time.** The loop runs once for each number from 1 to `n`. Each round does two remainder checks, joins at most two
 short words and pushes once. The work per round never grows, so it's `n` × O(1) = **O(n)**.
 
-**Space.** **O(1)** extra.
+**Space.** `w` is built again for each number and never has more than 8 letters ("FizzBuzz") or the few digits of
+`k`. Besides the answer, that's **O(1)** extra.
 </Complexity>
 
 ## Comparing the approaches

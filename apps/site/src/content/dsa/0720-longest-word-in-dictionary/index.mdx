@@ -40,7 +40,8 @@ beginnings. If they're all there and the word beats the best so far, keep it.
 <Complexity time="O(N · L²)" space="O(N · L)">
 **Time.** Each word has up to `L` beginnings, and building and hashing one costs up to `L`: **O(N · L²)**.
 
-**Space.** The set: **O(N · L)**.
+**Space.** The set stores every word in full. `N` words with up to `L` letters each make at most `N · L` letters:
+**O(N · L)**.
 
 **What it wastes:** `cats` checks `c`, `ca` and `cat`, then `cab` checks `c` and `ca` again. Shared beginnings are
 re-checked for every word that has them.

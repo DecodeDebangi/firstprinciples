@@ -37,7 +37,8 @@ with the result, and repeat until one value is left.
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to `n / 2` operators, and each collapse scans from the left and shifts the rest of the list: **O(n²)**.
 
-**Space.** The list is changed in place: **O(1)** extra.
+**Space.** Each result is written back into the token list, which only gets shorter. Beyond that there are just
+`i`, `a`, `b` and `r`: **O(1)** extra.
 
 **What it wastes:** every scan starts again from the beginning, passing the same numbers. The values waiting for an
 operator could simply be kept, most recent last.
@@ -52,7 +53,8 @@ on the stack is the answer.
 **Time.** The loop visits each of the `n` tokens once. A number costs one push. An operator costs two pops, one sum
 and one push. Either way it's at most four O(1) steps per token, so the total is at most `4n`: **O(n)**.
 
-**Space.** The stack can hold about `n / 2` numbers: **O(n)**.
+**Space.** The stack is fullest when all the numbers come before the operators. There's one more number than
+operators, so about `n / 2` of them can be waiting: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

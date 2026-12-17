@@ -39,7 +39,7 @@ missing.
 every value from 1 to `n`, another `n` steps. They run one after the other, so that's `2n` steps of O(1) work:
 **O(n)**.
 
-**Space.** The counts: **O(n)**.
+**Space.** `count` has one slot for each number from 0 to `n`. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** memory. Only two numbers are wanted.
 </Complexity>
@@ -59,7 +59,8 @@ every value from 1 to `n`, another `n` steps. They run one after the other, so t
 is `2n` rounds. Checking whether `a` is in the list takes at most `n` more. Each step is O(1), so that's at most
 `4n`: **O(n)**.
 
-**Space.** A handful of numbers: **O(1)**.
+**Space.** It XORs everything into `x`, then into `a` and `b`. With `bit`, that's four numbers for any `n`:
+**O(1)**.
 
 **What it wastes:** nothing in memory; it reads the list a few times.
 </Complexity>

@@ -39,7 +39,8 @@ For each start, extend to the right, counting zeros, until one more zero would g
 does, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping the half
 leaves **O(n²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `best`, `zeros` and the two indices. `zeros` starts again for each `left`, so nothing grows:
+**O(1)**.
 
 **What it wastes:** the window from the next start mostly overlaps this one, and its zeros are counted again.
 </Complexity>
@@ -54,7 +55,8 @@ After each step the window is within budget, so compare its length with the best
 moves at most `n` times over the whole run, not `n` times for each `right`. That's at most `2n` moves of O(1) work:
 **O(n)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** The window isn't copied. It keeps the two ends, the number of `zeros` inside and the `best` length: four
+numbers, **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

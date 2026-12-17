@@ -37,7 +37,8 @@ For every node except the root, count the coins and nodes in its subtree from sc
 to count (itself included), the next has `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` visits.
 Dropping the half and the smaller part leaves **O(n²)** in the worst case.
 
-**Space.** The recursion: **O(h)**.
+**Space.** The walk over the nodes waits on at most one call per level, and so does counting under a node. That's
+at most `2h`: **O(h)**.
 
 **What it wastes:** the same subtrees are counted again for every edge above them.
 </Complexity>
@@ -51,7 +52,8 @@ Bottom-up, each node returns `coins + left excess + right excess − 1`. The siz
 gets both sides' extra coins from its inner calls, so it only does a few additions: O(1). That's `2n + 1` calls:
 **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**. `moves` is one shared number.
 </Complexity>
 
 ## Comparing the approaches

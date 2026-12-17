@@ -39,7 +39,8 @@ Try each inner index as the peak, and check that everything before it climbs and
 two inner loops together compare all `n − 1` neighbouring pairs. Multiplied, that's about `n²` comparisons:
 **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** For each peak it keeps one flag, `ok`, and the indices `p` and `i`. They're reused for the next peak:
+**O(1)**.
 
 **What it wastes:** the climb is the same for every peak. Only the highest point of the climb can be the peak.
 </Complexity>
@@ -53,7 +54,7 @@ move `i` forward while the next number is smaller. It's a mountain exactly when 
 **Time.** Both `while` loops move the same `i`, and it never goes back. It starts at 0 and can't pass `n − 1`, so
 the two loops together run at most `n − 1` times, with two comparisons each: **O(n)**.
 
-**Space.** One index: **O(1)**.
+**Space.** The same index `i` climbs up and then walks down. One number, however long the list is, is **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

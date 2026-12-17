@@ -36,7 +36,8 @@ Treat it like any binary tree: pre-order, with `#` for every missing child, read
 **Time.** The list holds `n` values and `n + 1` markers for the empty spots. There's one call for each entry: `2n +
 1` calls to write the list and `2n + 1` to read it back. Each handles one entry, which is O(1): **O(n)**.
 
-**Space.** `2n + 1` tokens and the recursion: **O(n)**.
+**Space.** The saved form has `n` values and `n + 1` marks for empty spots: `2n + 1` tokens. The recursion adds at
+most `n` waiting calls, on a chain: **O(n)**.
 
 **What it wastes:** the `n + 1` markers, which carry no information a BST doesn't already have.
 </Complexity>

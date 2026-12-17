@@ -39,7 +39,8 @@ the last two letters. Stop when none can go.
 <Complexity time="O(a + b + c)" space="O(1)">
 **Time.** Each round adds one letter after checking at most three: **O(a + b + c)**.
 
-**Space.** Three counters, plus the answer itself: **O(1)** extra.
+**Space.** `left` always has three counters, one per letter, however big they are. Not counting the answer, that's
+**O(1)** extra.
 
 **What it wastes:** nothing for three letters. It re-sorts the letters every round, which only matters if there are
 many letter types.
@@ -57,7 +58,8 @@ and the last b is blocked with nothing to separate it: `bbabbcbb`.
 <Complexity time="O(a + b + c)" space="O(1)">
 **Time.** Each letter added costs a few heap operations on at most three items: **O(a + b + c)**.
 
-**Space.** The heap holds at most three letters: **O(1)** extra.
+**Space.** There are only three letters, so the heap never holds more than three entries. Not counting the answer,
+that's **O(1)** extra.
 </Complexity>
 
 ## Comparing the approaches

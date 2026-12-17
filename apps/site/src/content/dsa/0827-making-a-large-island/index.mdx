@@ -47,7 +47,8 @@ For every 0, make it land, flood from it to measure its island, and change it ba
 **Time.** The grid has `n × n = n²` cells. Up to `n²` of them are 0, and for each one the code measures the island
 it would join, which can cover up to `n²` cells. Multiplied, that's `n² × n²`: **O(n⁴)**.
 
-**Space.** The flood's queue and seen set: **O(n²)**.
+**Space.** One flood can cover the whole grid, so its seen set and queue hold up to `n × n` cells. They're emptied
+before the next flood: **O(n²)**.
 
 **What it wastes:** the same islands are measured over and over, once for every 0 next to them.
 </Complexity>
@@ -63,7 +64,8 @@ counts once. If there are no zeros, the answer is the whole grid.
 flooded once. Then each 0 looks up at most 4 neighbours' labels and adds at most 4 sizes, which is O(1). That's a
 fixed amount of work for each of `n²` cells: **O(n²)**.
 
-**Space.** The labels and sizes: **O(n²)**.
+**Space.** The labels are written into the grid itself. A flood can still have up to `n × n` cells waiting, and
+`size` has at most one entry per cell: **O(n²)**.
 </Complexity>
 
 Union-find gives the same labels: union neighbouring land cells, and use each root's size.

@@ -35,7 +35,8 @@ For every word, copy out each of its prefixes and count it in a map. Then, for e
 <Complexity time="O(Σ L²)" space="O(Σ L²)">
 **Time.** A word of length L has L prefixes of lengths 1 to L, and copying them costs about L²/2 letters: **O(Σ L²)** over all words.
 
-**Space.** The map's keys are all those copies: **O(Σ L²)**.
+**Space.** A word of `L` letters has beginnings of length 1, 2, up to `L`, and each is stored as its own key.
+That's `L(L + 1)/2` letters per word, so in all it's **O(Σ L²)**.
 
 **What it wastes:** copying. The prefix "car" is built letter by letter again for every word that has it.
 </Complexity>
@@ -49,7 +50,8 @@ Insert every word, adding 1 to each node on its path. Then walk each word's path
 again, adding up one count per letter. Each step is O(1), so that's two steps for every letter in the list, and
 dropping the 2 gives **O(total letters)**.
 
-**Space.** At most one node per letter: **O(total letters)**.
+**Space.** Each letter of each word adds at most one node, and words with the same beginning share nodes. So there
+are at most as many nodes as letters: **O(total letters)**.
 </Complexity>
 
 ## Comparing the approaches

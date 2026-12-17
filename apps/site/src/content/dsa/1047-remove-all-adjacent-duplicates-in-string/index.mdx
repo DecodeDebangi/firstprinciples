@@ -38,7 +38,8 @@ Scan from the left for two equal neighbours, delete them, and scan again from th
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Up to `n / 2` deletions, each with a scan and a shift of O(n): **O(n²)**.
 
-**Space.** Changing the string in place: **O(1)** extra.
+**Space.** Letters are deleted from the string itself, and the only extra variable is the position `i`. That's
+**O(1)** extra, where strings can be changed in place.
 
 **What it wastes:** every scan re-reads the letters before the pair, which are already known to have no pairs.
 </Complexity>

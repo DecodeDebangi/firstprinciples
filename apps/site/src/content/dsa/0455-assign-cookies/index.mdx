@@ -40,7 +40,7 @@ needs first with the smallest fit keeps the big cookies for the big needs.
 <Complexity time="O(n · m)" space="O(m)">
 **Time.** Each of the `n` kids scans all `m` cookies: **O(n · m)**, plus O(n log n) to sort.
 
-**Space.** One "used" flag per cookie: **O(m)**.
+**Space.** `used` has one true/false flag for each of the `m` cookies: **O(m)**. The sort happens in place.
 
 **What it wastes:** each kid rescans cookies that were already ruled out as too small.
 </Complexity>
@@ -54,7 +54,8 @@ runs out.
 <Complexity time="O(n log n + m log m)" space="O(1)">
 **Time.** Sorting is **O(n log n + m log m)**; the walk moves a pointer every step, so it's O(n + m).
 
-**Space.** Two pointers: **O(1)** beyond the sort.
+**Space.** Both lists are sorted in place, and the walk keeps one pointer for each, `i` and `j`. Beyond the sort,
+that's **O(1)**.
 
 **What it wastes:** nothing; each cookie is looked at once after sorting.
 </Complexity>

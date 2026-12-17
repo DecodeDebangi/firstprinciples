@@ -42,7 +42,8 @@ stack at the end are dropped too.
 O(1). Building the result reads the string once more, with one set lookup per character. That's about `2n` steps:
 **O(n)**.
 
-**Space.** The stack and the set of dropped positions: **O(n)**.
+**Space.** Each position goes into at most one of the two at a time: `open` if it's a `(`, or `drop` if it's an
+extra `)`. That's at most `n` positions, plus the answer's `n` letters: **O(n)**.
 </Complexity>
 
 ## Approach 2: Two passes with a counter
@@ -55,7 +56,8 @@ any `(` when that count is 0.
 Each visit does one or two comparisons, one count and one append. The passes run one after another, so that's at
 most `2n` visits: **O(n)**.
 
-**Space.** The kept characters: **O(n)**.
+**Space.** `keep` holds at most all `n` characters, and `out` at most that many again. Dropping the 2 from `2n`
+leaves **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

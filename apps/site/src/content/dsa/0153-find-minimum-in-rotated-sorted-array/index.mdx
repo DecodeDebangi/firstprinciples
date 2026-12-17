@@ -37,7 +37,7 @@ Keep the smallest value seen.
 **Time.** The loop compares every number with the smallest so far. It can't stop early, because a smaller one could
 still come. That's `n` comparisons: **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps one number, `best`, and updates it as it reads the list: **O(1)**.
 
 **What it wastes:** it ignores that the list is two sorted runs. The minimum is exactly where the second run starts, and
 that point can be found by halving.
@@ -54,7 +54,8 @@ minimum. Find it with the first-yes template.
 about `n / 2ᵏ` numbers are left. Only one is left when `2ᵏ = n`, so it takes about `log₂ n` rounds of O(1) work:
 **O(log n)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `last` and the three indices `lo`, `hi` and `mid`. No part of the list is copied, so it's
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

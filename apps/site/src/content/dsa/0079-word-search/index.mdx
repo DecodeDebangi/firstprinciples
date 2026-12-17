@@ -35,7 +35,7 @@ From each cell, walk every way possible through unused neighbours until the path
 <Complexity time="O(cells · 4 · 3^(L−1))" space="O(L)">
 **Time.** From each cell, the first step has up to 4 choices and every later one up to 3: about **cells · 3^L** paths, each built in full.
 
-**Space.** The current path: **O(L)**.
+**Space.** It holds one path at a time, and a path has as many cells as the word has letters, `L`: **O(L)**.
 
 **What it wastes:** building paths that were already wrong at their first or second letter.
 </Complexity>
@@ -47,7 +47,8 @@ From each cell, call dfs(r, c, 0): if this cell matches word[i], mark it, try it
 <Complexity time="O(cells · 3^L)" space="O(L)">
 **Time.** The worst case is still exponential (a board of all the same letter), but each wrong letter cuts off everything that would have followed: on most boards, far fewer steps.
 
-**Space.** The recursion, one call per letter: **O(L)**.
+**Space.** Each call matches one more letter, so at most `L + 1` calls wait at once. Used cells are marked on the
+board itself, not in a set: **O(L)**.
 </Complexity>
 
 ## Comparing the approaches

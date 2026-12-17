@@ -44,7 +44,8 @@ Equal-length digit strings compare like the numbers they spell, leading zeros in
 <Complexity time="O(q · n log n · L)" space="O(n)">
 **Time.** Each of q queries sorts n strings of up to L digits: **O(q · n log n · L)**.
 
-**Space.** The pairs for one query: **O(n)**.
+**Space.** `pairs` has one entry per number, built again for each query. If an entry keeps just the index and reads
+the digits from `nums`, that's `n` small entries: **O(n)** beyond the answers.
 
 **What it wastes:** it sorts everything when only the k smallest matter.
 </Complexity>
@@ -57,7 +58,8 @@ k smallest, the top, is the answer.
 <Complexity time="O(q · n log k · L)" space="O(k)">
 **Time.** n pushes on a heap of size k per query, each comparison up to L digits: **O(q · n log k · L)**.
 
-**Space.** The heap: **O(k)**.
+**Space.** As soon as the heap has more than `k` entries, the largest is removed, so it never holds more than `k +
+1`. If entries read their digits from `nums`, that's **O(k)** beyond the answers.
 
 **What it wastes:** queries with the same trim redo the same work.
 </Complexity>
@@ -71,7 +73,8 @@ query `(k, trim)` is then `sortedBy[trim][k − 1]`.
 <Complexity time="O(n · L + q)" space="O(n · L)">
 **Time.** L counting-sort passes over n numbers, then O(1) per query: **O(n · L + q)**.
 
-**Space.** One saved order per pass: **O(n · L)**.
+**Space.** `sortedBy` keeps one saved order for each of the `L` digit positions, and each order has `n` indices.
+That's `n · L`: **O(n · L)**.
 </Complexity>
 
 ## Comparing the approaches

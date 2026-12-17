@@ -39,7 +39,8 @@ peak with that total as the check.
 there are at most `maxSum` rounds. Each works out the total with a formula instead of adding up the array, so it's
 O(1): **O(maxSum)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It never builds the array, only works out what its total would be. That takes `v` and a few numbers
+inside `need`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the peak (optimal)
@@ -51,7 +52,8 @@ Search peaks from 1 to `maxSum`. If the cheapest list for `mid` fits, the answer
 `maxSum / 2ᵏ` values are left, so it takes about `log₂(maxSum)` checks. Each uses a formula for the total, which is
 O(1): **O(log maxSum)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It never builds the array, only works out what its total would be. It keeps `lo`, `hi`, `mid` and a few
+numbers inside `need`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

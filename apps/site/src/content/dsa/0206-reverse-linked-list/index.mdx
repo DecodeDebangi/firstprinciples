@@ -38,7 +38,7 @@ to get right, but it duplicates the whole list.
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to copy `n` values and one pass to build `n` nodes: `2n` steps, **O(n)**.
 
-**Space.** The copied values plus `n` new nodes: **O(n)**.
+**Space.** `vals` holds `n` copied values, and the new list has `n` new nodes. That's `2n`: **O(n)**.
 
 **What it wastes:** the nodes already exist. Only their arrows need to change.
 </Complexity>
@@ -53,7 +53,8 @@ pointing right to pointing left.
 **Time.** `curr` moves forward one node per round, so the loop runs once for each of the `n` nodes. Each round
 turns one arrow round and moves two pointers, which is O(1) work. That's `n` × O(1) = **O(n)**.
 
-**Space.** Three pointers, whatever the length: **O(1)**.
+**Space.** The links are turned round inside the list itself. It needs three pointers, `prev`, `curr` and `nxt`,
+whatever the length: **O(1)**.
 </Complexity>
 
 ## Approach 3: Recursive

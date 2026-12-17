@@ -40,7 +40,8 @@ Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
 **Time.** Each call makes two more; the count grows like the Fibonacci numbers, about 1.6 times for each extra stair:
 **O(1.6ⁿ)**.
 
-**Space.** The deepest chain of calls: **O(n)**.
+**Space.** The deepest chain of waiting calls goes `n`, `n − 1`, `n − 2` and so on down to 2. That's about `n`
+calls at once: **O(n)**, even though far more are made in all.
 
 **What it wastes:** ways(3) is counted twice for n = 5, and far more often for bigger n.
 </Complexity>
@@ -53,7 +54,7 @@ Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
 **Time.** The loop fills one entry for each stair from 2 to `n`, so it runs `n − 1` times. Each entry is one
 addition of two numbers that are already in the table, which is O(1). That's `n − 1` additions: **O(n)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `ways` has one slot for each step from 0 to `n`. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** it keeps all n entries but reads only the last two.
 </Complexity>
@@ -66,7 +67,8 @@ Hold the last two counts and slide them along: `a, b ← b, a + b`.
 **Time.** The loop runs `n − 1` times, once for each stair after the first. Each round does one addition and moves
 two variables along, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** Each step needs only the two counts before it, so `a` and `b` replace the whole table. Two numbers for
+any `n` is **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

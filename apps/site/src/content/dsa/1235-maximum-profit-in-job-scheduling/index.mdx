@@ -43,7 +43,8 @@ or take it and continue from the first later job that starts once it ends.
 **Time.** Each call makes two more. When the jobs barely overlap, both lead one job further on, so the calls double
 with every job: **O(2ⁿ)**.
 
-**Space.** The call chain is at most n + 1 deep: **O(n)**.
+**Space.** Each call moves on by at least one job and waits for the rest. With `n` jobs, at most `n + 1` calls wait
+at once: **O(n)**.
 
 **What it wastes:** `best(i)` depends only on `i`, yet it's worked out again every time a different set of choices
 reaches job `i`. Storing it (memoisation) already makes this O(n²), or O(n log n) with a binary search for the next job.
@@ -59,7 +60,7 @@ those are exactly the first `j` jobs for some `j`, and since the end times are s
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** Sorting is O(n log n), and each of the n jobs does one binary search, O(log n): **O(n log n)**.
 
-**Space.** The table and the sorted list: **O(n)**.
+**Space.** The sorted list has `n` jobs and `dp` has `n + 1` numbers. That's about `2n`: **O(n)**.
 
 **What it wastes:** nothing for this problem; the sort alone already costs O(n log n).
 </Complexity>

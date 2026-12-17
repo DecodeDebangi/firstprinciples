@@ -40,7 +40,8 @@ without them, different shapes can produce the same list of values.
 `2n` entries. Writing both lists takes `4n` steps and comparing them takes `2n` more. That's about `6n` steps:
 **O(n)**.
 
-**Space.** The two written-out lists: **O(n)**.
+**Space.** Each list has an entry for every node and every empty spot: up to `2n + 1` entries. Two lists make about
+`4n`: **O(n)**.
 
 **What it wastes:** it always writes out both trees completely, even when the roots already differ.
 </Complexity>
@@ -55,7 +56,8 @@ Recursing on a pair of nodes is one of the shapes in [Tree recursion](/concepts/
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each pair of nodes is compared at most once, and the walk stops at the first difference: **O(n)** worst case.
 
-**Space.** The call stack is as deep as the tree: **O(h)**.
+**Space.** Only the calls on the path to the current pair are waiting, one per level. So the stack is as deep as
+the tree, `h` levels: **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

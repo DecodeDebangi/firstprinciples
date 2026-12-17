@@ -37,7 +37,8 @@ Whenever the CPU is free, look through every task for the shortest that has arri
 arrival, and after a jump there's always a task to run. So there are at most `2n` rounds of `n` steps: `2n²`.
 Dropping the 2 gives **O(n²)**.
 
-**Space.** The done marks: **O(n)**.
+**Space.** It has to remember which of the `n` tasks are finished, and `ready` can hold up to `n` too. That's at
+most `2n`: **O(n)**.
 
 **What it wastes:** rescanning tasks that have run, or haven't arrived, at every choice.
 </Complexity>
@@ -51,7 +52,8 @@ Sort the task indices by arrival. Keep a time and a pointer: push every task tha
 once, so there are `2n` heap operations of about `log₂ n` steps each. That's about `3 · n log₂ n` in all: **O(n log
 n)**.
 
-**Space.** The heap and the order: **O(n)**.
+**Space.** `order` has one entry for each of the `n` tasks, and the heap can hold all of them if they arrive
+together. That's at most `2n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ Each round, scan the courses from 0 and take the first one not yet taken whose p
 <Complexity time="O(V × (V + E))" space="O(V + E)">
 **Time.** Each of up to V rounds may scan every course and every prerequisite list: **O(V × (V + E))**.
 
-**Space.** The prerequisite lists and the taken flags: **O(V + E)**.
+**Space.** `needs` has `V` lists, and the `E` prerequisites are spread over them. `taken` and `order` add `V` each,
+so it's about `3V + E`: **O(V + E)**.
 
 **What it wastes:** every round rechecks courses that were blocked last round and are still blocked.
 </Complexity>

@@ -39,7 +39,8 @@ For each cell, search every cell its water can flow to, and check whether that s
 <Complexity time="O((m · n)²)" space="O(m · n)">
 **Time.** Each of the `m · n` cells runs a search over up to `m · n` cells: **O((m · n)²)**.
 
-**Space.** One search's seen set: **O(m · n)**.
+**Space.** Water from one cell can reach the whole grid, so one search may mark all `m · n` cells. The marks are
+thrown away before the next search: **O(m · n)**.
 
 **What it wastes:** neighbouring cells' water usually follows the same paths, which are searched over and over.
 </Complexity>
@@ -55,7 +56,8 @@ from all the Atlantic-edge cells, each climbing uphill, and return the cells bot
 then checks 4 neighbours: at most `4 · m · n` steps. There are two searches, one per ocean, plus one pass to
 compare them. That's at most about `9 · m · n`: **O(m · n)**.
 
-**Space.** Two seen sets and a queue: **O(m · n)**.
+**Space.** `pac` and `atl` hold at most `m · n` cells each, and the queue never holds more than that. That's at
+most `3 · m · n`: **O(m · n)**.
 </Complexity>
 
 ## Comparing the approaches

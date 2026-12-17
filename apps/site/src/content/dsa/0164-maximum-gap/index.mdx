@@ -40,7 +40,8 @@ Sort, then take the largest difference between neighbours.
 subtraction for each of the `n − 1` neighbouring pairs. The total is `n log n + n`, and the sort is the bigger
 part: **O(n log n)**.
 
-**Space.** Sorting in place: **O(1)** extra.
+**Space.** The list is sorted in place, and the pass over it keeps only `best`. That's **O(1)** extra, though some
+library sorts use more inside.
 
 **What it wastes:** it orders numbers that sit too close together to matter.
 </Complexity>
@@ -54,7 +55,8 @@ gap runs from one non-empty bucket's max to the next non-empty bucket's min.
 <Complexity time="O(n)" space="O(n)">
 **Time.** One pass to fill the buckets and one over them; there are at most about n buckets: **O(n)**.
 
-**Space.** Two numbers per bucket: **O(n)**.
+**Space.** There are at most about `n` buckets, and each keeps two numbers: its smallest and its biggest value.
+That's about `2n` numbers: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -43,7 +43,8 @@ everyone else, and check every dislike against it.
 2^(n − 1)` splits. Checking one split looks at all `E` dislikes. That's `2^(n − 1) × E` steps, and `2^(n − 1)` is
 just half of `2ⁿ`, so it's **O(2ⁿ · E)**.
 
-**Space.** The current split: **O(n)**.
+**Space.** It holds one split at a time, which is one group (A or B) for each of the `n` people: **O(n)**. The `2ⁿ`
+splits are never stored together.
 
 **What it wastes:** it chooses a group for people whose group is already forced by someone they dislike.
 </Complexity>

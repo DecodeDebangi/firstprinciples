@@ -42,7 +42,7 @@ removals last. Stop at the first count bigger than what's left: every later one 
 to sort, which takes about `n log₂ n` steps. The loop then goes over the counts once, at most `n` steps. The sort
 is the biggest part: **O(n log n)**.
 
-**Space.** The map and the list of counts: **O(n)**.
+**Space.** If every number is different, `count` and `sizes` have `n` entries each. That's `2n`: **O(n)**.
 
 **What it wastes:** the sort. Counts are whole numbers from 1 to n, which don't need a comparison sort.
 </Complexity>
@@ -58,7 +58,8 @@ either, so stop.
 most `n` more. The last loop tries each count from 1 to `n` once, with a division and a few other O(1) steps.
 That's at most `3n` rounds: **O(n)**.
 
-**Space.** The map and the `many` array: **O(n)**.
+**Space.** `count` has at most `n` entries, and `many` has one slot for each possible count from 0 to `n`. That's
+at most about `2n`: **O(n)**.
 
 **What it wastes:** nothing.
 </Complexity>

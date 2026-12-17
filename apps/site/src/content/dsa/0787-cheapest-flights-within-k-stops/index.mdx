@@ -48,7 +48,8 @@ Keep the cheapest fare to each city, starting with 0 at `src`. For each of k + 1
 <Complexity time="O(k × E)" space="O(V)">
 **Time.** k + 1 rounds, each checking all E flights and copying V fares: **O(k × (V + E))**, usually written **O(k × E)**.
 
-**Space.** Two arrays of V fares: **O(V)**.
+**Space.** `cost` and `next` have one fare for each of the `V` cities. Each round replaces the old pair, so it
+stays at `2V`: **O(V)**.
 </Complexity>
 
 ## Comparing the approaches

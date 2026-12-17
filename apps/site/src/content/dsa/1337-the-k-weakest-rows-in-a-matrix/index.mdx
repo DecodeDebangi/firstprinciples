@@ -41,7 +41,7 @@ Count each row's 1s cell by cell, sort `(count, index)` pairs, and take the firs
 their counts takes about `m log₂ m` comparisons. Either part can be the bigger one, so both stay: **O(m·n + m log
 m)**.
 
-**Space.** The pairs: **O(m)**.
+**Space.** `rows` has one pair, a count and an index, for each of the `m` rows: **O(m)**.
 </Complexity>
 
 ## Approach 2: Binary search the counts, keep k in a heap (optimal)
@@ -52,7 +52,8 @@ than k, pop the top (the strongest of them). At the end, pop everything and reve
 <Complexity time="O(m log n + m log k)" space="O(k)">
 **Time.** O(log n) per search and O(log k) per heap step: **O(m log n + m log k)**.
 
-**Space.** The heap: **O(k)**.
+**Space.** As soon as the heap has more than `k` rows, the strongest is removed. So it never holds more than `k +
+1`: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

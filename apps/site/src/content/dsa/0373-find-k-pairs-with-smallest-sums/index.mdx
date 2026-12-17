@@ -37,7 +37,7 @@ Build all m · n pairs, sort them by sum, and take the first k.
 items takes about `N log₂ N` steps, and here `N` is `m · n`. That's more than making the pairs or copying the first
 `k`: **O(m · n · log(m · n))**.
 
-**Space.** Every pair: **O(m · n)**.
+**Space.** Each of the `m` numbers is paired with each of the `n` numbers, and every pair is stored: **O(m · n)**.
 
 **What it wastes:** building and ordering pairs far beyond the first k.
 </Complexity>
@@ -49,7 +49,8 @@ Start a min-heap with (nums1[i] + nums2[0], i, 0) for the first min(k, m) values
 <Complexity time="O(k log k)" space="O(k)">
 **Time.** k pops and at most k pushes, on a heap of at most k items: **O(k log k)**.
 
-**Space.** The heap and the answer: **O(k)**.
+**Space.** The heap starts with at most `k` pairs, and each pop adds at most one back, so it doesn't grow. The
+answer holds `k` more: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

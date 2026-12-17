@@ -38,7 +38,8 @@ For each starting position, add up the next `k` values.
 × k` additions, which is at most `n × k`: **O(n · k)**. It's worst when `k` is about half of `n`, where it's about
 `n²/4`.
 
-**Space.** **O(1)**.
+**Space.** It keeps `best`, `total` and the two indices. `total` starts again for each window, so nothing grows:
+**O(1)**.
 
 **What it wastes:** each window repeats `k − 1` of the additions the previous one already did.
 </Complexity>
@@ -53,7 +54,8 @@ on the left, and keep the best total.
 subtraction and one comparison, because the rest of the sum is reused. That's about `k + 3(n − k)` steps, never
 more than `3n`: **O(n)**, whatever `k` is.
 
-**Space.** **O(1)**.
+**Space.** The window isn't copied. Its sum is one number, `total`, and the number leaving is read from the list
+itself. With `best`, that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

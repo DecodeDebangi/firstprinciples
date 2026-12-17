@@ -44,7 +44,7 @@ For each node in A, walk all of B and ask whether this is the very same node.
 **Time.** For each of the `m` nodes in A, the inner loop can walk all `n` nodes of B: up to `m · n` comparisons,
 **O(m · n)**. With two lists of 10,000 nodes that's 100 million checks.
 
-**Space.** Just the two pointers `a` and `b`: **O(1)**.
+**Space.** It compares nodes where they are, so it keeps just the two pointers `a` and `b`: **O(1)**.
 
 **What it wastes:** it walks the whole of B again for every node of A, even though B never changes.
 </Complexity>
@@ -57,7 +57,7 @@ where the lists meet.
 <Complexity time="O(m + n)" space="O(m)">
 **Time.** One pass over A to fill the set, one pass over B to check it, each step O(1) on average: **O(m + n)**.
 
-**Space.** The set holds every node of A: **O(m)**.
+**Space.** `seen` gets one entry for each of the `m` nodes of A. B is only walked, so it adds nothing: **O(m)**.
 
 **What it wastes:** memory for all of A, when the only thing that matters is *where* the shared part starts.
 </Complexity>
@@ -75,7 +75,8 @@ reach `none` at the same moment instead, and `a = b` ends the loop there too.
 <Complexity time="O(m + n)" space="O(1)">
 **Time.** Each pointer walks at most both lists once: at most `m + n + 2` steps each, **O(m + n)**.
 
-**Space.** Two pointers and nothing else: **O(1)**.
+**Space.** Switching to the other list when one ends takes no counting and no set. The two pointers `a` and `b` are
+all it keeps: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

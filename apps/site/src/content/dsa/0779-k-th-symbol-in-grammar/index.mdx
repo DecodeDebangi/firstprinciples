@@ -40,7 +40,8 @@ Start from `"0"` and apply the rule `n - 1` times, then read symbol `k`.
 **Time.** Each row is twice as long as the one before, so row `n` has `2^(n − 1)` symbols. Building every row up to
 it writes `1 + 2 + 4 + … + 2^(n − 1)` symbols, which is just under `2^n`. So it's **O(2^n)**.
 
-**Space.** The row itself: **O(2^n)**.
+**Space.** Each row is twice as long as the one before: 1, 2, 4 and so on. Row `n` has `2^(n − 1)` symbols, and
+it's written out in full: **O(2^n)**.
 
 **What it wastes:** it builds 2^(n - 1) symbols to read one.
 </Complexity>

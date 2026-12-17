@@ -37,7 +37,8 @@ Insert every word into a trie that counts the words passing through each node, t
 prefix takes at most `p` more steps, one per letter, and then the answer is a single number. The building is the
 bigger part: **O(total letters)**.
 
-**Space.** The trie: **O(total letters)**.
+**Space.** Each letter of each word adds at most one node, each with a count. So the trie has at most as many nodes
+as there are letters, plus the root: **O(total letters)**.
 
 **What it wastes:** building a structure for a single question.
 </Complexity>
@@ -50,7 +51,7 @@ For each word, compare its first letters with the prefix, stopping at the first 
 **Time.** Each of the `n` words is compared with the prefix letter by letter. That stops after at most `p` letters,
 the length of the prefix, however long the word is. So there are at most `n × p` comparisons: **O(n · p)**.
 
-**Space.** A counter: **O(1)**.
+**Space.** It compares the words where they are, so the only thing stored is the number `count`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

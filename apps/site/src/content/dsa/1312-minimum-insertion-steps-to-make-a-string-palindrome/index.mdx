@@ -40,7 +40,8 @@ keep the cheaper.
 <Complexity time="O(2ⁿ)" space="O(n)">
 **Time.** When the ends keep differing, each call makes two, and the range shrinks by one each time: **O(2ⁿ)**.
 
-**Space.** At most n calls are open at once: **O(n)**.
+**Space.** Each call moves at least one end inwards, so a chain of waiting calls can't be longer than the string.
+With `n` letters, that's at most `n` calls: **O(n)**.
 
 **What it wastes:** matching the left end then the right reaches the same range as the other order. Only about n² / 2
 ranges exist, but each is worked out many times.

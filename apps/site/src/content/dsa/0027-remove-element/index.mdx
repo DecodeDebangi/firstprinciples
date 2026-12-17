@@ -39,7 +39,7 @@ Collect every value that isn't `val` in a separate list, then copy that list bac
 the kept values back, at most `n` of them. The passes run one after another, so that's at most `2n` steps:
 **O(n)**.
 
-**Space.** The second list can hold all `n` values: **O(n)**.
+**Space.** `kept` is a second list. If `val` never appears, all `n` values are copied into it: **O(n)**.
 
 **What it wastes:** a whole second array, which the problem forbids. The keepers could be written straight into the
 front of `nums` while reading.
@@ -54,7 +54,8 @@ front of `nums` while reading.
 **Time.** The read pointer visits each of the `n` values once. Each visit makes one comparison with `val` and at
 most one write, which is O(1) work. So it's `n` visits × O(1) = **O(n)**.
 
-**Space.** Two indices: **O(1)**.
+**Space.** The kept values are written over the front of the same list. Only the two indices `r` and `w` are extra:
+**O(1)**.
 
 **What it wastes:** nothing in Big-O, but it copies almost every kept value one place to the left, even when only one
 value at the very start had to go.

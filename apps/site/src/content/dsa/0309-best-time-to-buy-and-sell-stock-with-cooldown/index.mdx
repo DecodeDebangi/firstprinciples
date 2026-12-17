@@ -41,7 +41,8 @@ each, decide everything that can happen today.
 **Time.** Day `j` tries every earlier day as the day to buy, which is `j` tries. Over all the days that's `1 + 2 +
 … + (n − 1) = n(n − 1)/2` tries, each with O(1) work. Dropping the half and the smaller part leaves **O(n²)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `f` keeps the best profit for each of the `n` days, because a later day may look back at any of them:
+**O(n)**.
 
 **What it wastes:** each sell day recomputes the best "profit before minus buy price", which only grows by one
 candidate per day.
@@ -57,7 +58,8 @@ comes from `rest`, a sale is always followed by a rest day.
 **Time.** The loop runs once for each of the `n − 1` days after the first. Each day updates three numbers with an
 addition, a subtraction and a few comparisons, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** Today depends only on yesterday, so it keeps `hold`, `sold` and `rest`, plus `prevSold` for a moment.
+That's the same for any `n`: **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

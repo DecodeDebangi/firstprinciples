@@ -37,7 +37,7 @@ For each position `i`, loop over `nums[0..i]` and add them up.
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Position `i` takes `i + 1` additions, so all `n` positions take 1 + 2 + … + n = n(n + 1) / 2: **O(n²)**.
 
-**Space.** Apart from the answer itself, just `total`: **O(1)**.
+**Space.** Apart from the answer itself there's only `total`, and it starts again from 0 for each `i`: **O(1)**.
 
 **What it wastes:** answer[i] re-adds exactly the values that answer[i − 1] already added up.
 </Complexity>

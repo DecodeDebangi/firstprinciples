@@ -58,7 +58,8 @@ read twice, once in each direction.
 border inwards, so no cell is ever read twice. The grid has `m` rows of `n` cells, so there are `m · n` pushes of
 O(1) work: **O(m · n)**.
 
-**Space.** Four numbers besides the answer: **O(1)** extra space.
+**Space.** The four borders `top`, `bottom`, `left` and `right` are just four numbers, whatever the size of the
+grid. Not counting the answer, that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

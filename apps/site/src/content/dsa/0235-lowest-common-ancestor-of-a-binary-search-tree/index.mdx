@@ -42,7 +42,8 @@ first node that hears from both sides is the answer.
 them. Each makes a few comparisons, which is O(1). It can't tell which side to skip, so when `p` and `q` are deep
 it visits nearly everything: **O(n)**.
 
-**Space.** The recursion along one path: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**.
 
 **What it wastes:** it searches subtrees that the values already rule out.
 </Complexity>
@@ -58,7 +59,8 @@ one of them), so the node is the answer.
 never goes back up to try the other side. So there's at most one call per level, and the tree has `h` levels:
 **O(h)**.
 
-**Space.** One waiting call per level: **O(h)**.
+**Space.** Each call makes one inner call, one level down, and waits for its answer. So there's one waiting call
+per level on the way to the split: **O(h)**.
 
 **What it wastes:** memory. Each call returns its child's answer unchanged and does nothing after it, so there's nothing
 to come back for.
@@ -75,7 +77,8 @@ trees](/concepts/binary-search-trees/) read shows more uses of the order.
 **Time.** Each round compares values at one node and then moves down one level. It never goes back up. So there's
 at most one round for each of the tree's `h` levels, with O(1) work in each: **O(h)**.
 
-**Space.** One pointer: **O(1)**.
+**Space.** Moving down just replaces the pointer `node`, so nothing is left waiting. With `lo` and `hi`, that's
+three variables: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

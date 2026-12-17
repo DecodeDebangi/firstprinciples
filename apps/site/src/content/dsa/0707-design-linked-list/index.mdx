@@ -46,7 +46,7 @@ deleting anywhere except the end shifts every value after that spot. Watch the v
 **Time.** `get` is **O(1)**: jump straight to the position. But adding at position `index` shifts the
 `n − index` values after it one place right, and deleting shifts them left: **O(n)** at the front.
 
-**Space.** One array slot per value: **O(n)**.
+**Space.** The array has one slot for each value in the list. With `n` values that's `n` slots: **O(n)**.
 
 **What it wastes:** every insert or delete near the front moves almost every value, just to open or close a gap.
 </Complexity>

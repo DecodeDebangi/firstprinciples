@@ -40,7 +40,8 @@ every k² gives the answer: it's [Coin Change](/dsa/coin-change/) with the squar
 **Time.** Each call branches into up to √n calls, and the chain of 1s can go n deep, so the tree has up to about
 **(√n)ⁿ** nodes. Already at n = 12 it makes 104 calls, and at n = 20 it makes 1,701.
 
-**Space.** The deepest chain subtracts 1 each time: **O(n)**.
+**Space.** The deepest chain subtracts 1 every time: `n`, `n − 1`, down to 0. That's `n + 1` calls waiting at once:
+**O(n)**.
 
 **What it wastes:** only n + 1 different amounts exist, but each is solved again every time it's reached.
 </Complexity>
@@ -54,7 +55,7 @@ of `dp[a − k²] + 1` over every square k² ≤ a.
 **Time.** For amount `a`, the inner loop tries 1, 4, 9 and so on up to `a`. There are about `√a` squares that
 small, and `√a` is never more than `√n`. That's `n` amounts × at most `√n` squares, each O(1): **O(n√n)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `dp` has one slot for each number from 0 to `n`. That's `n + 1` slots: **O(n)**.
 
 **What it wastes:** for big n, a number-theory fact (every number is a sum of at most four squares, and which counts
 are possible can be tested directly) gives an O(√n) answer. It's a nice aside, but the table is what interviews

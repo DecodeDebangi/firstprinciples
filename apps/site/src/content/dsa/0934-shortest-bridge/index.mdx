@@ -42,7 +42,8 @@ distance minus 1. Try every pair and keep the smallest.
 <Complexity time="O(n⁴)" space="O(n²)">
 **Time.** Each island can hold about n² / 2 cells, so there can be about n⁴ / 4 pairs: **O(n⁴)**.
 
-**Space.** The two lists of cells: **O(n²)**.
+**Space.** `A` and `B` list the cells of the two islands, and together they can't have more than the grid's `n × n`
+cells: **O(n²)**.
 
 **Why the smallest gap is enough.** If the closest pair's straight route ran through another land cell, that cell
 would make an even closer pair. So the closest pair's route is all water.
@@ -60,7 +61,8 @@ land that isn't A, it belongs to the other island, and the current number of fli
 **Time.** The flood visits each cell of A once, and each cell enters the queue at most once and checks four
 neighbours: **O(n²)**.
 
-**Space.** The seen marks and the queue: **O(n²)**.
+**Space.** Each of the `n × n` cells joins `seen` and the queue at most once. That's at most `2n²` entries:
+**O(n²)**.
 
 **What it wastes:** nothing more to cut: every cell may need looking at once.
 </Complexity>

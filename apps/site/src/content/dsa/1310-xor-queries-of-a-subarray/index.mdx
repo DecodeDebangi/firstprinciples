@@ -39,7 +39,8 @@ For each query, start at 0 and XOR every number from `l` to `r`.
 <Complexity time="O(n · q)" space="O(1)">
 **Time.** A query can cover all n numbers, and there are q queries: **O(n · q)**.
 
-**Space.** One running value: **O(1)** beyond the answers.
+**Space.** For each query it keeps one running value, `x`, which starts again at 0. Beyond the answers, that's
+**O(1)**.
 
 **What it wastes:** overlapping queries XOR the same numbers again and again.
 </Complexity>
@@ -53,7 +54,8 @@ Build `pre`, where `pre[0] = 0` and `pre[i + 1] = pre[i] xor arr[i]`. Then each 
 of two stored values, however long its range is. The two loops run one after the other, so they add up: **O(n +
 q)**.
 
-**Space.** The prefix array: **O(n)**.
+**Space.** `pre` has one running XOR per number, plus the 0 at the start: `n + 1` numbers, reused by every query.
+Beyond the answers, that's **O(n)**.
 
 **What it wastes:** nothing.
 </Complexity>

@@ -36,7 +36,7 @@ whole run of pairs.
 **Time.** Each number is paired with every number after it. The first has `n − 1` after it, the next `n − 2`, and
 so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` sums. Dropping the half and the smaller part leaves **O(n²)**.
 
-**Space.** A counter: **O(1)**.
+**Space.** Pairs are counted and not stored, so it needs only `count` and the two indices: **O(1)**.
 </Complexity>
 
 ## Approach 2: Sort, then two pointers (optimal)
@@ -49,7 +49,8 @@ otherwise move `hi`.
 round moves one of them one place inwards, so that's at most `n − 1` rounds. The sort is the bigger part: **O(n log
 n)**.
 
-**Space.** Sorting in place: **O(1)**.
+**Space.** The list is sorted in place, and the walk needs `lo`, `hi` and `count`. That's **O(1)** (some library
+sorts use a little more inside).
 </Complexity>
 
 ## Comparing the approaches

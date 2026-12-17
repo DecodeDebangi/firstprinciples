@@ -43,7 +43,8 @@ larger. It's 0 when every multiplier is used.
 multipliers the number of calls doubles `m` times: `1 + 2 + 4 + … + 2^m`, which is just under `2 × 2^m`. Dropping
 the 2 gives **O(2^m)**.
 
-**Space.** m calls open at once: **O(m)**.
+**Space.** Each call uses one multiplier and waits for the rest. With `m` multipliers, at most `m + 1` calls wait
+at once: **O(m)**.
 
 **What it wastes:** left-then-right and right-then-left reach the same (i, left), and each is solved again. There are
 only about m² / 2 different states.

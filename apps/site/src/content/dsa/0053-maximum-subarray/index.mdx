@@ -38,7 +38,8 @@ addition.
 **Time.** `n(n + 1)/2` (start, end) pairs: **O(n²)**. Without the running total, summing each subarray from
 scratch would be O(n³).
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps `best`, `total` and the two indices. `total` starts again for each `i`, so nothing grows:
+**O(1)**.
 
 **What it wastes:** for each new start it re-adds the same numbers, even though the best run ending at each
 position can be carried forward.
@@ -57,7 +58,8 @@ Restarting when the running sum turns negative is the running-balance pattern fr
 and two comparisons, because `cur` already holds the best sum ending just before. That's `n − 1` rounds × O(1) =
 **O(n)**.
 
-**Space.** Two numbers, `cur` and `best`: **O(1)**.
+**Space.** Of everything before it, a number needs only the best sum ending just before. So it keeps two numbers,
+`cur` and `best`: **O(1)**.
 
 This is the simplest example of dynamic programming: each answer (`cur` here) is built from the one before it,
 and the greedy choice to drop a negative prefix is always safe.

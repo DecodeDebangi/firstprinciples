@@ -40,7 +40,8 @@ appears in order. The first that does gives the answer.
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** Up to m + 1 front parts, each checked with a scan of all n letters of `s`: **O(n · m)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** It compares the strings where they are and keeps only `keep` and `j`, which starts again for each try:
+**O(1)**.
 
 **What it wastes:** every scan matches the same letters as the one before it. The scan for the full `t` already shows
 how far it gets.
@@ -57,7 +58,8 @@ Taking each match as early as possible is safe: it leaves the most of `s` for th
 **Time.** The loop reads each of the `n` letters of `s` once, with one comparison each. `j` only moves forward, so
 it passes each of the `m` letters of `t` at most once. Reading both strings once each gives **O(n + m)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It reads both strings where they are. The position in `s` and the number matched, `j`, are all it keeps:
+**O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

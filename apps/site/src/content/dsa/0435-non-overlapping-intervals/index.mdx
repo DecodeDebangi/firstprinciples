@@ -41,7 +41,8 @@ intervals ending with interval `i`: one more than the best `keep[j]` among earli
 n(n − 1)/2` looks, each O(1). Sorting first adds only about `n log₂ n`, which is smaller. Dropping the half and the
 smaller parts leaves **O(n²)**.
 
-**Space.** The `keep` table: **O(n)**.
+**Space.** `keep` has one number for each of the `n` intervals, because a later one may look back at any of them:
+**O(n)**.
 
 **What it wastes:** it considers every possible previous interval, but one choice is always safe: keep the interval
 that ends first.
@@ -57,7 +58,8 @@ number removed.
 once and compares its start with one number, `free`, so it adds `n` steps of O(1) work. The sort is the bigger
 part: **O(n log n)**.
 
-**Space.** Two numbers besides the sort: **O(1)**.
+**Space.** Besides the sort, it keeps the count `kept` and the last end, `free`. Two numbers for any `n` is
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

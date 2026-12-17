@@ -41,7 +41,8 @@ comparing values after taking them mod 10⁹ + 7 would pick the wrong number.
 <Complexity time="O(k log n)" space="O(n)">
 **Time.** One pop and one push per operation: **O(k log n)**, and the exact values grow to thousands of digits.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap always holds `n` pairs, one per number. That's **O(n)** entries, but the numbers themselves get
+longer with every multiplication.
 
 **What it wastes:** after the first few rounds, the order never changes again, yet it replays every one of the k
 turns.
@@ -62,7 +63,8 @@ and 5 operations left. Each number gets one more, and the first two (3 and the 4
 **Time.** Each number is popped only until it passes `big`, at most log of M (the largest value) times, each pop
 O(log n). The sort is O(n log n) and the fast powers O(n log k): **O(n log n · log M + n log k)**.
 
-**Space.** The heap and the order: **O(n)**.
+**Space.** The heap holds one pair for each of the `n` numbers, and `order` holds the same `n` pairs sorted. That's
+`2n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

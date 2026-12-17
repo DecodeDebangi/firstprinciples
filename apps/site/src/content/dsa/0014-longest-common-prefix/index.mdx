@@ -57,7 +57,8 @@ character there. The first column that fails ends the prefix; if none fails, the
 **Time.** Columns `0` to `m` are each checked in all `n` words, then it stops: **O(n · m)**. No approach can do better,
 since every character of the answer has to be checked in every word.
 
-**Space.** Two indices: **O(1)**, besides the answer.
+**Space.** It compares the letters where they are, so it needs only a position `i` and the word it's looking at.
+Besides the answer, that's **O(1)**.
 </Complexity>
 
 Another way: sort the words alphabetically, then compare only the first and the last. Every word in between shares at

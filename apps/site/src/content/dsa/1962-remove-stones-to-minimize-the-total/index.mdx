@@ -36,7 +36,7 @@ For each of the k moves, look through every pile for the largest and halve it.
 **Time.** Each move looks through all `n` piles to find the largest, then changes it in O(1). There are `k` moves,
 so that's `k × n` checks. Adding up the piles at the end takes `n` more steps, which is smaller: **O(k · n)**.
 
-**Space.** In place: **O(1)**.
+**Space.** Each pile is made smaller in the list itself, and only the position `i` is stored: **O(1)**.
 
 **What it wastes:** rescanning every pile when only one changed.
 </Complexity>
@@ -48,7 +48,8 @@ Build a max-heap of the piles. For each move, pop the largest, remove half of it
 <Complexity time="O(n + k log n)" space="O(n)">
 **Time.** Building the heap is O(n); each move is O(log n): **O(n + k log n)**.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap holds all `n` piles. Each round takes one out and puts one back, so it stays that size:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

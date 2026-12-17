@@ -40,7 +40,7 @@ Keep `pre[k]`, the total of the first k values. A range sum is `pre[r + 1] − p
 `i`, which is all the totals after it. Changing the first number corrects all `n` of them, so an update costs up to
 `n` steps: **O(n)**.
 
-**Space.** The prefix list: **O(n)**.
+**Space.** `pre` has one running total per number, plus the 0 at the start. That's `n + 1` numbers: **O(n)**.
 
 **What it wastes:** work on every set. Each total covers everything before it, so one change spreads to all later totals.
 </Complexity>
@@ -52,7 +52,8 @@ Build a tree where each node holds the total of a stretch of positions: the root
 <Complexity time="O(log n) per operation" space="O(n)">
 **Time.** The tree is about log₂ n levels tall, and both operations touch at most a few nodes per level: **O(log n)** each. Building it is O(n).
 
-**Space.** About 2n nodes: **O(n)**.
+**Space.** The tree has `n` leaves, one per number, and each node above joins two nodes into one, which takes `n −
+1` more. That's `2n − 1` nodes: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

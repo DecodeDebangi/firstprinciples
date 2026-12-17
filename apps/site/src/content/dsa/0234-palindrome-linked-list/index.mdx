@@ -40,7 +40,8 @@ same distance from the end) and compare the two values.
 **Time.** Reaching the mirror of the i-th node takes `n − 1 − i` steps, for each of the n / 2 nodes in the first
 half. That adds up to about `3n² / 8` steps: **O(n²)**.
 
-**Space.** A few pointers and counters: **O(1)**.
+**Space.** It walks to each matching node again instead of remembering it. That takes `left`, `right`, `i` and the
+length `n`: **O(1)**.
 
 **What it wastes:** it walks the same long stretch from the head for every single comparison.
 </Complexity>
@@ -54,7 +55,7 @@ and they step towards each other, comparing as they go.
 **Time.** Copying the values takes one step for each of the `n` nodes. Then `i` and `j` move towards each other
 from the two ends and meet after at most `n / 2` comparisons. That's about `1.5n` steps: **O(n)**.
 
-**Space.** The array holds all n values: **O(n)**.
+**Space.** `vals` holds a copy of all `n` values, so they can be read from both ends: **O(n)**.
 
 **What it wastes:** a full copy of the list, just to be able to read it backwards.
 </Complexity>
@@ -78,7 +79,8 @@ is harmless. In the animation, the arc shows the middle node pointing to `none` 
 **Time.** Finding the middle takes about n / 2 rounds, reversing the second half n / 2 steps, comparing n / 2
 steps: **O(n)** in total.
 
-**Space.** A handful of pointers, and no copy: **O(1)**.
+**Space.** The second half is reversed by turning its own links round, so no copy is made. It keeps a handful of
+pointers for any length: **O(1)**.
 </Complexity>
 
 This approach changes the list. If the caller still needs it afterwards, reverse the second half again before

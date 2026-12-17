@@ -38,7 +38,8 @@ Only by one more fixed number. Fix two with nested loops, and the last two come 
 fixed (`a < b < c < d`), each group of four is tried once instead of 24 times, about `n⁴/24`. Dropping the 24 gives
 **O(n⁴)**.
 
-**Space.** Only the answer set: **O(1)** besides the output.
+**Space.** The four loops need just four indices. The only thing that grows is the set of answers, so besides the
+output it's **O(1)**.
 </Complexity>
 
 ## Approach 2: Sort, fix two, two pointers (optimal)
@@ -51,7 +52,8 @@ exactly as in 3Sum.
 apart and every round brings them at least 1 closer, so at most `n` rounds. Multiplied, that's about `n³/2`. The
 sort's `n log n` is much smaller, so the total is **O(n³)**.
 
-**Space.** Sorting in place: **O(1)** besides the output.
+**Space.** The list is sorted in place, and the search needs `i`, `j`, `lo`, `hi` and `s`. Besides the output
+that's **O(1)** (some library sorts use a little more inside).
 </Complexity>
 
 ## Comparing the approaches

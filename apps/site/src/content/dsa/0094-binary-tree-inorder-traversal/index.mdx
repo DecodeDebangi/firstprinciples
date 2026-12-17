@@ -51,7 +51,8 @@ Go left from the current node as far as possible, pushing every node on the way.
 through it, and popped once, when its turn comes. That's `n` pushes and `n` pops over the whole run: `2n` steps, or
 **O(n)**.
 
-**Space.** The stack holds about one path's worth of nodes: **O(h)**.
+**Space.** The stack holds only the nodes whose left side is still being read, at most one per level. With `h`
+levels, that's **O(h)** beyond the output.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ For each word, run the backtracking search from Word Search over the whole board
 ways to go on after the first step, because it can't turn back. That's about `3^L` tries per start. Doing that for
 every cell and every word gives **O(words · cells · 3^L)**.
 
-**Space.** The recursion: **O(L)**.
+**Space.** Each call matches one more letter of the word, so at most `L` calls wait at once. Used cells are marked
+on the board itself: **O(L)** besides the answer.
 
 **What it wastes:** repeated walks. Words with the same beginning trace the same cells again and again.
 </Complexity>
@@ -49,7 +50,8 @@ Build a trie of the words. From each cell, run a backtracking search that moves 
 <Complexity time="O(cells · 3^L)" space="O(total letters)">
 **Time.** One search of the board, however many words; paths stop as soon as they leave the trie: **O(cells · 3^L)** in the worst case, usually far less.
 
-**Space.** The trie: **O(total letters)**, plus the recursion.
+**Space.** The trie has at most one node for each letter of each word. The recursion goes only as deep as the
+longest word, which is never more than that: **O(total letters)**.
 </Complexity>
 
 ## Comparing the approaches

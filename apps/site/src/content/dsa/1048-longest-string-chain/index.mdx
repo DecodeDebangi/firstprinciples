@@ -43,7 +43,8 @@ Sort by length. `dp[i]` is the longest chain ending at word `i`: 1 + the best `d
 **Time.** Every pair of words is compared, each in O(L) for words of length up to L: **O(n² · L)**. With 1,000 words of
 up to 16 letters, that's about 16 million steps.
 
-**Space.** The dp array: **O(n)**, plus the sort.
+**Space.** `dp` has one number for each of the `n` words, because a later word may look back at any of them:
+**O(n)**, plus the sort.
 
 **What it wastes:** most pairs can't possibly match: only words exactly one letter shorter, and only L particular ones,
 can be predecessors.
@@ -57,7 +58,8 @@ removing one letter; any of them in the map can be extended by one. Store the be
 <Complexity time="O(n · L²)" space="O(n · L)">
 **Time.** Each word makes L shorter strings of length L − 1 and looks each up: **O(n · L²)**, plus the sort.
 
-**Space.** The map holds every word: **O(n · L)**.
+**Space.** `best` stores every word in full as a key. `n` words with up to `L` letters each make at most `n · L`
+letters: **O(n · L)**.
 
 **What it wastes:** nothing for these limits; L is small (at most 16), so L² beats n.
 </Complexity>

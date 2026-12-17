@@ -40,7 +40,8 @@ Add 1 to a counter for each unit the booking covers, and keep the highest counte
 takes one map update and one comparison, which is O(1) on average. So the cost depends on how long the booking is:
 **O(end - start)** per call.
 
-**Space.** A counter for every unit ever used.
+**Space.** `count` has one entry for every single unit of time ever booked. A booking of 1,000 units adds up to
+1,000 entries, so it's **O(range of times)**.
 </Complexity>
 
 ## Approach 2: Sweep line (optimal)
@@ -51,7 +52,8 @@ running total; its highest value is the most bookings at once.
 <Complexity time="O(n) per call" space="O(n)">
 **Time.** Inserting two points is O(log n); the walk visits up to 2n points: **O(n) per call**.
 
-**Space.** Up to 2n points: **O(n)**.
+**Space.** Each booking adds at most two entries to `delta`, its start and its end, however long it is. After `n`
+bookings that's at most `2n`: **O(n)**.
 </Complexity>
 
 A segment tree over the times can answer in O(log n) per call, at the cost of much more code.

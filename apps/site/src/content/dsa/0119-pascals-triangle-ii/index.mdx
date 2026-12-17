@@ -39,7 +39,8 @@ Build rows 0 to `k`, each from the one before.
 **Time.** Row `r` needs `r − 1` additions, because its two ends are always 1. For rows 1 to `k` that's `0 + 1 + … +
 (k − 1) = k(k − 1)/2` additions. Dropping the half and the smaller part leaves **O(k²)**.
 
-**Space.** All rows are kept: **O(k²)**.
+**Space.** `rows` keeps every row, and row `r` has `r + 1` numbers. That's `1 + 2 + … + (k + 1)`, about `k²/2`
+numbers: **O(k²)**.
 
 **What it wastes:** every row but the last is thrown away in the end.
 </Complexity>
@@ -53,7 +54,8 @@ Going right to left matters: `row[i - 1]` hasn't been updated yet, so it still h
 **Time.** Round `r` updates `r` entries, with one addition each. Over `k` rounds that's `1 + 2 + … + k = k(k +
 1)/2` additions. Using one row saves memory, not work. Dropping the half and the smaller part leaves **O(k²)**.
 
-**Space.** One row: **O(k)**.
+**Space.** Each new row is written over the last one, right to left, so there's just one list of `k + 1` numbers:
+**O(k)**.
 
 **What it wastes:** it still builds every row on the way.
 </Complexity>
@@ -67,7 +69,8 @@ Entry `i` of row `k` is the number of ways to choose `i` items from `k`. Consecu
 **Time.** The loop runs once for each of the `k` entries after the first. Each is worked out from the one before it
 with one multiplication and one division, so no other rows are needed. That's `k` rounds × O(1) = **O(k)**.
 
-**Space.** The answer: **O(k)**.
+**Space.** `row` is the answer, `k + 1` numbers, and each one is worked out from the one before it. Nothing else is
+stored: **O(k)**.
 
 **What it wastes:** nothing. The products can get large; use 64-bit numbers.
 </Complexity>

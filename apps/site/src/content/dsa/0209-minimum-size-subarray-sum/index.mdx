@@ -38,7 +38,8 @@ starting there; keep the best.
 is never reached, it runs to the end: `n` steps, then `n − 1`, and so on, which adds up to `n(n + 1)/2`. Dropping
 the half leaves **O(n²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `best`, `total` and the two indices. `total` is reused for every start, so nothing grows with
+`n`: **O(1)**.
 
 **What it wastes:** moving the start one place right re-adds almost the same values. A window can just drop its first
 value instead.
@@ -54,7 +55,8 @@ value and move the left end on, and repeat while the total still reaches the tar
 value each time. `left` also only moves forward, subtracting one value each time, so it moves at most `n` times
 over the whole run. That's at most `2n` steps: **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** The window isn't copied, only its two ends, its `total` and the `best` length are kept. Four numbers for
+any `n` is **O(1)**.
 </Complexity>
 
 A middle way uses [prefix sums](/concepts/prefix-sums/) and binary search: for each end, find the latest start whose

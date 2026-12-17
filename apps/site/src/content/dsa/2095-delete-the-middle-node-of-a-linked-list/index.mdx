@@ -39,7 +39,8 @@ Count `n`, then walk `floor(n / 2) - 1` steps from the head and unlink `prev.nex
 **Time.** The first walk visits all `n` nodes to count them. The second stops just before the middle, after about
 `n / 2` steps. They run one after another, so that's about `1.5n` steps, and dropping the 1.5 gives **O(n)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps the length `n` and the pointer `prev`. The middle node is unlinked from the list itself:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Slow and fast, one node behind (optimal)
@@ -51,7 +52,8 @@ more. Then `slow.next` is the middle: set `slow.next ← slow.next.next`.
 **Time.** `fast` moves 2 nodes per round, so it reaches the end after about `n / 2` rounds. Each round makes three
 `next` steps in all, so that's about `1.5n` steps. Unlinking the middle node is one more: **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It keeps only the two pointers `slow` and `fast`. The middle node is unlinked from the list itself:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,8 @@ For each node, measure the best path going down its left side and its right side
 it, the next has `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` visits. Dropping the half and the
 smaller part leaves **O(n²)** in the worst case.
 
-**Space.** The recursion: **O(h)**.
+**Space.** The walk over the nodes waits on at most one call per level, and so does each call of `down`. That's at
+most `2h`: **O(h)**.
 
 **What it wastes:** subtrees are measured again for every ancestor above them.
 </Complexity>
@@ -51,7 +52,8 @@ One bottom-up walk. Each call gets the best gain from each child (0 if that side
 gets both sides' answers from its inner calls, so it only does a few additions and comparisons: O(1). That's `2n +
 1` calls: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**. `best` is one shared number.
 </Complexity>
 
 ## Comparing the approaches

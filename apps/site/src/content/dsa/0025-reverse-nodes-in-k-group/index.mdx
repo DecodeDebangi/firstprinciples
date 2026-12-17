@@ -39,7 +39,8 @@ Copy the values, reverse each full block of `k`, and write them back. Simple, bu
 **Time.** Reading the `n` values takes `n` steps. The blocks don't overlap, so all the reversals together move each
 value at most once, whatever `k` is. Writing the values back takes `n` more. That's at most `3n` steps: **O(n)**.
 
-**Space.** The array: **O(n)**. It also breaks the "move the nodes" rule.
+**Space.** `vals` holds a copy of all `n` values: **O(n)**. Writing values back also breaks the "move the nodes"
+rule.
 </Complexity>
 
 ## Approach 2: Reverse each group in place (optimal)

@@ -43,7 +43,7 @@ Keep all `[key, value]` pairs in one list and search it each time.
 pair in turn. With `n` pairs stored, a missing key costs all `n` comparisons. Every call starts with that search:
 **O(n)** per call.
 
-**Space.** One pair per key: **O(n)**.
+**Space.** `pairs` holds one key and its value for each of the `n` keys stored. That's `2n` values: **O(n)**.
 </Complexity>
 
 ## Approach 2: Buckets with chaining (optimal)
@@ -55,7 +55,8 @@ bucket are *chained* in its list. Real hash maps also grow `B` when the buckets 
 **Time.** One bucket's list, about n / B pairs: **O(1)** on average when B grows with n. Worst case, all keys in one
 bucket: O(n).
 
-**Space.** The pairs plus the bucket array: **O(n + B)**.
+**Space.** The `B` buckets exist from the start, even when empty. Each of the `n` pairs then sits in one bucket, so
+the total is **O(n + B)**.
 </Complexity>
 
 ## Comparing the approaches

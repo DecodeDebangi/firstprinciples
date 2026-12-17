@@ -40,7 +40,8 @@ For `l` from 0 to k, add the first `l` cards and the last `k - l`.
 `l` cards from the left and `k − l` from the right, so always `k` additions. That's `(k + 1) × k = k² + k`, and
 keeping the fastest-growing part gives **O(k²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `best`, `total` and the loop indices. `total` starts again for each split, so nothing grows:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Swap one card at a time (optimal)
@@ -56,7 +57,8 @@ is the total minus the smallest such window.
 subtraction, one addition and one comparison. That's about `k + 3k = 4k` steps, however many cards there are:
 **O(k)**.
 
-**Space.** **O(1)**.
+**Space.** Moving one card changes the single number `total`, and `best` remembers the highest. The cards
+themselves aren't copied: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

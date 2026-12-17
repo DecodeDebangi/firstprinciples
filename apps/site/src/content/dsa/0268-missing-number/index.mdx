@@ -36,7 +36,7 @@ Add every value to a [hash set](/concepts/how-hash-maps-work/), then try 0, 1, 2
 most `n + 1` lookups. Each step is O(1) on average, and the loops run one after the other, so that's at most about
 `2n` steps: **O(n)**.
 
-**Space.** The set: **O(n)**.
+**Space.** All `n` numbers are different, so each one gets its own entry in `seen`: `n` entries, **O(n)**.
 
 **What it wastes:** it stores every value just to find one absence. A single number that summarises the list can be
 compared with a single number that summarises the full range.
@@ -50,7 +50,7 @@ The numbers 0 to `n` add up to `n(n + 1) / 2`. Subtract the list's total, and th
 **Time.** The expected total comes from a formula, so it's O(1). Adding up the real total visits each of the `n`
 numbers once, with one addition each. The subtraction at the end is one more step: **O(n)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** The numbers are added up and not stored. `expected` and `actual` are two numbers for any `n`: **O(1)**.
 
 **What it wastes:** nothing in time or space, but `n(n + 1) / 2` grows fast. With fixed-size integers and a large `n`, it
 can [overflow](/concepts/numbers-and-remainders/). XOR never produces anything bigger than its inputs.
@@ -66,7 +66,8 @@ remains.
 **Time.** The loop visits each of the `n` numbers once. Each visit does two XORs, one with the position and one
 with the value, which is O(1). That's `2n` XORs, and dropping the 2 gives **O(n)**.
 
-**Space.** One number: **O(1)**, with no risk of overflow.
+**Space.** Everything is XORed into the one number `acc`: **O(1)**. It never gets longer than the numbers
+themselves, so there's no risk of overflow.
 </Complexity>
 
 ## Comparing the approaches

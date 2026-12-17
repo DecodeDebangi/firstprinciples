@@ -39,7 +39,7 @@ Each +1 scans for the smallest value and raises it.
 **Time.** Each of the `k` increments looks through all `n` numbers to find the smallest. That's `k × n`
 comparisons. Multiplying the `n` numbers at the end takes `n` more steps, which is smaller: **O(k·n)**.
 
-**Space.** **O(1)**.
+**Space.** The smallest number is raised in the list itself, and only its index `i` is stored: **O(1)**.
 </Complexity>
 
 ## Approach 2: Min-heap (optimal)
@@ -52,7 +52,8 @@ each multiplication.
 those moves along one path of the heap: about `2 log₂ n` steps. Multiplying the numbers at the end takes `n` more.
 Added up, that's **O(n + k log n)**.
 
-**Space.** The heap: **O(n)**.
+**Space.** The heap holds all `n` numbers. Each round takes one out and puts one back, so it stays that size:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches

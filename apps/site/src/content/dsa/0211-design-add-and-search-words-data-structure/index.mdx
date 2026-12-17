@@ -43,7 +43,8 @@ Keep the words in a list. Compare the pattern with each word of the same length,
 **Time.** `addWord` just appends: **O(1)**. Every search may compare against all `N` words, up to `L` letters each:
 **O(N · L)**.
 
-**Space.** The stored words: **O(N · L)**.
+**Space.** Every word is stored in full. `N` words with up to `L` letters each make at most `N · L` letters: **O(N
+· L)**.
 
 **What it wastes:** words that differ in their first letter are each rejected separately. A trie rejects them all at
 once, since they live in a branch the search never enters.

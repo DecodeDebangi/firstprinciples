@@ -38,7 +38,7 @@ Flip a negative power to a positive one with 1/x, then multiply 1 by x, n times.
 **Time.** The loop runs `n` times, and each round does one multiplication, which is O(1). That's `n`
 multiplications: **O(n)**. `n` can be about two billion, so even one quick step per round adds up to a long wait.
 
-**Space.** **O(1)**.
+**Space.** The same `result` is multiplied again each round, so it's one number for any power: **O(1)**.
 
 **What it wastes:** it computes x², x³, x⁴, … one by one, though x⁸ is just x⁴ squared.
 </Complexity>

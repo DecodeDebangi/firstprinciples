@@ -41,7 +41,8 @@ front.
 **Time.** Up to n prefixes, each checked in up to n/2 comparisons: **O(n²)**. A string like `baaa...a` checks almost
 every prefix.
 
-**Space.** Building the answer: **O(n)**.
+**Space.** The answer is the whole string with at most `n` letters put in front, so it has up to `2n` letters:
+**O(n)**.
 
 **What it wastes:** each check starts over, ignoring what the previous check learned.
 </Complexity>
@@ -56,7 +57,8 @@ position `i`. The last entry is the length of the longest palindromic start (the
 **Time.** Building the table over 2n + 1 letters is O(n): `k` goes up by at most 1 per letter, and every fall back
 lowers it, so there are at most as many fall backs as increases.
 
-**Space.** `t` and the table: **O(n)**.
+**Space.** `t` is the string, a `#` and the string reversed: `2n + 1` characters. The table `lps` has one number
+for each of them, so it's about `4n` in all: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

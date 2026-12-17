@@ -42,7 +42,8 @@ Insert appends to a list. `search` and `startsWith` look through every word.
 **Time.** Insert is O(1). Each search or startsWith may compare against all `N` words, each comparison up to `L`
 letters: **O(N · L)**.
 
-**Space.** All the letters: **O(N · L)**.
+**Space.** Every word is stored in full. `N` words with up to `L` letters each make at most `N · L` letters: **O(N
+· L)**.
 
 **What it wastes:** every query re-reads words that obviously can't match: once the first letter differs, the whole
 word is irrelevant. Grouping words by their letters, one level at a time, skips them all at once.

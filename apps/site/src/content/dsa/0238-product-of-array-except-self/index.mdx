@@ -38,7 +38,8 @@ For each position, multiply all the other numbers from scratch.
 **Time.** For each of the `n` positions, the inner loop walks the whole list and multiplies the `n − 1` other
 values. That's `n × (n − 1) = n² − n` multiplications. Keeping the fastest-growing part gives **O(n²)**.
 
-**Space.** Nothing beyond the answer: **O(1) extra**.
+**Space.** Apart from the answer list, it keeps one running product `p`, which starts again for each `i`: **O(1)
+extra**.
 
 **What it wastes:** neighbouring positions share almost all their factors, but each product starts again from 1.
 </Complexity>
@@ -52,7 +53,8 @@ everything after `i`, from right to left. Then `out[i] = left[i] × right[i]`. T
 **Time.** Filling `left` takes `n − 1` multiplications, filling `right` takes `n − 1` more, and combining them
 takes `n`. The loops run one after another, so their costs add up: about `3n`, which is **O(n)**.
 
-**Space.** The `left` and `right` tables: **O(n)** beyond the answer.
+**Space.** `left` and `right` hold `n` products each, which is `2n` numbers besides the answer. Dropping the 2
+leaves **O(n)**.
 
 **What it wastes:** `left` could be written straight into the answer, and `right` is only ever read once per position.
 </Complexity>

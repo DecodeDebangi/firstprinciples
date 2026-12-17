@@ -36,7 +36,8 @@ Sort the products so matches come out in alphabetical order. For each prefix of 
 <Complexity time="O(n log n + L · n · L)" space="O(n)">
 **Time.** Sorting is O(n log n) comparisons. Then each of the L typed prefixes checks all n products, comparing up to L letters: **O(L · n · L)**.
 
-**Space.** The sorted list: **O(n)**.
+**Space.** The sorted list holds a reference to each of the `n` products, and `picks` holds at most `n` more.
+That's `2n`: **O(n)**.
 
 **What it wastes:** checking products far away from the prefix in sorted order, which can't match.
 </Complexity>
@@ -48,7 +49,8 @@ Sort the products. For each prefix, binary search for the first position whose p
 <Complexity time="O(n log n + L · log n · L)" space="O(n)">
 **Time.** After sorting, each prefix costs a binary search of log n comparisons of up to L letters, plus three checks: **O(L · log n · L)**.
 
-**Space.** The sorted list: **O(n)**.
+**Space.** The sorted list holds a reference to each of the `n` products. `picks` never has more than 3, so beyond
+the answer it's **O(n)**.
 </Complexity>
 
 ## Approach 3: A trie whose nodes keep their top three

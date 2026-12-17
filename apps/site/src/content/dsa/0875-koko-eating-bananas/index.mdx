@@ -40,7 +40,8 @@ Test each speed in turn and stop at the first that's fast enough.
 <Complexity time="O(n · m)" space="O(1)">
 **Time.** Up to `m` speeds, each tested in O(n): **O(n · m)**. Piles can hold a billion bananas.
 
-**Space.** **O(1)**.
+**Space.** It keeps the speed `k`, and each check adds the hours up in one running total. Nothing grows with the
+number of piles: **O(1)**.
 
 **What it wastes:** a "too slow" answer at speed `k` also means every slower speed is too slow, and a "fast enough"
 means every faster speed works. Testing one speed at a time ignores that.
@@ -54,7 +55,8 @@ if not, it's faster.
 <Complexity time="O(n log m)" space="O(1)">
 **Time.** About `log₂ m` tests, each O(n): **O(n log m)**. For a billion bananas, around 30 tests.
 
-**Space.** **O(1)**.
+**Space.** It keeps `lo`, `hi` and `k`, and each check adds the hours up in one running total. The speeds are never
+listed: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

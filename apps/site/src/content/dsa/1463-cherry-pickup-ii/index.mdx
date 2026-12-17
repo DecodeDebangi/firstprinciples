@@ -58,7 +58,8 @@ table they can step to. The answer is row 0's entry for columns 0 and `n - 1`.
 filled once each. Each robot has 3 moves, so a cell compares at most `3 × 3 = 9` results. Nine is a fixed number,
 so the total is `9 · m · n²`: **O(m · n²)**.
 
-**Space.** Only the table for the row below is needed: **O(n²)**.
+**Space.** A table has one slot for each pair of columns `a` and `b`, `n × n` of them. Only `next` and `cur` are
+kept at a time, so it's `2n²`: **O(n²)**.
 
 **What it wastes:** nothing more to cut: every reachable pair of columns in every row matters.
 </Complexity>

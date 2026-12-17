@@ -56,7 +56,8 @@ down. Check the right (or bottom) edge first, because at a corner it's the only 
 **Time.** The loop runs exactly `m · n` times, once per cell. Each round reads one cell, checks at most two edges
 and takes one step, which is O(1) work. So the total is `m · n` × O(1) = **O(m · n)**.
 
-**Space.** Three variables (not counting the result): **O(1)**.
+**Space.** It stores where it is (`r` and `c`) and which way it's going (`up`). Not counting the result, three
+variables do for any grid: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

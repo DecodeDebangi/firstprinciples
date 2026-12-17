@@ -42,7 +42,8 @@ before it; sort their speeds and take the fastest k − 1, plus `p`.
 **Time.** For each of the `n` engineers, the code sorts the speeds of everyone before them. That's up to `n`
 speeds, so one sort takes up to about `n log₂ n` steps. Doing it `n` times gives `n × n log₂ n`: **O(n² log n)**.
 
-**Space.** The sorted copies: **O(n)**.
+**Space.** The sorted engineers are `n` entries, and `others` holds up to `n − 1` speeds, built again for each `p`.
+That's at most `2n`: **O(n)**.
 
 **What it wastes:** each step re-sorts the same engineers plus one new one.
 </Complexity>
@@ -57,7 +58,8 @@ Keep the best.
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** One sort, then one push and at most one pop per engineer: **O(n log n)**.
 
-**Space.** The sorted order and the heap: **O(n)**.
+**Space.** The sorted order has `n` entries. The heap never holds more than `k + 1` speeds, and `k` is at most `n`,
+so it's **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

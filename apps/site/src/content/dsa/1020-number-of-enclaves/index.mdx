@@ -45,7 +45,8 @@ For each land cell, explore every land cell connected to it and check whether an
 <Complexity time="O((rows × cols)²)" space="O(rows × cols)">
 **Time.** Each of up to rows × cols land cells may explore the whole grid: **O((rows × cols)²)**.
 
-**Space.** The search's queue and seen set: **O(rows × cols)**.
+**Space.** One region can cover the whole grid, so a search can mark and queue every cell, `rows × cols` of them.
+Its marks are thrown away before the next search: **O(rows × cols)**.
 
 **What it wastes:** cells of the same region explore the same region again and again.
 </Complexity>

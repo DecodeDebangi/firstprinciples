@@ -44,7 +44,7 @@ A plain array with the front at index 0. `deQueue` removes index 0 and shifts ev
 **Time.** Removing the front item leaves a gap, so every other item shifts one place left. With `k` items in the
 queue that's `k − 1` moves: **O(k)** per dequeue. The other operations touch one end only, so they're O(1).
 
-**Space.** **O(k)**.
+**Space.** `enQueue` refuses new values once `items` has `k` of them, so the list never grows past `k`: **O(k)**.
 </Complexity>
 
 ## Approach 2: Ring buffer with head and count (optimal)
@@ -56,7 +56,8 @@ item goes in `(head + count) mod k`. `deQueue` does `head ← (head + 1) mod k` 
 **Time.** There are no loops. Each call works out one index with an addition and a remainder, then reads or writes
 at most one slot. Nothing is ever shifted, so the size of the queue doesn't matter: **O(1)** per call.
 
-**Space.** **O(k)**.
+**Space.** `buf` has `k` slots from the start, and they're reused as the queue goes round. With `head` and `count`,
+that's **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

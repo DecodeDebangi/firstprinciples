@@ -38,7 +38,8 @@ that brings the sum closer.
 the order is fixed (`i < j < k`), each group of three is tried once instead of six times, about `n³/6`. Each takes
 O(1) work, and dropping the 6 gives **O(n³)**.
 
-**Space.** Only the answer set: **O(1)** besides the output.
+**Space.** The three loops need just `i`, `j` and `k`. The only thing that grows is the set of answers, so besides
+the output it's **O(1)**.
 </Complexity>
 
 ## Approach 2: Sort, fix one, two pointers (optimal)
@@ -51,7 +52,8 @@ move `lo` right; above 0, move `hi` left; at 0, record the triple and move `lo` 
 most `n` rounds. With up to `n` values of `i`, that's `n × n = n²`. Sorting first adds `n log n`, which is smaller,
 so the total is **O(n²)**.
 
-**Space.** Sorting in place: **O(1)** besides the output.
+**Space.** The list is sorted in place, and the search needs `i`, `lo`, `hi` and `s`. Besides the output that's
+**O(1)** (some library sorts use a little more inside).
 </Complexity>
 
 ## Comparing the approaches

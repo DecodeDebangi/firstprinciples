@@ -39,7 +39,7 @@ Count each value in a map, then keep the values whose count is above `n / 3`.
 map, and there can't be more entries than numbers, so that's at most `n` again. Together at most `2n` steps:
 **O(n)**.
 
-**Space.** The map can hold up to n different values: **O(n)**.
+**Space.** The map has one entry per different value. If no value repeats, that's `n` entries: **O(n)**.
 
 **What it wastes:** memory for values that can't possibly qualify.
 </Complexity>
@@ -56,7 +56,8 @@ copies can't be cancelled completely, so it ends as a candidate. Then count the 
 candidates are counted, and each count reads the whole list: at most `2n` more. That's `3n` steps, and dropping the
 3 gives **O(n)**.
 
-**Space.** Four variables: **O(1)**.
+**Space.** Two candidates and their two counts make four variables. They're reused for every number, so a longer
+list needs no more: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -37,7 +37,7 @@ Go through the nodes in pre-order (parents before children) and insert each kept
 the new tree and goes down one level per step, so it takes at most `h` steps, where `h` is the tree's height.
 That's at most `n × h`: **O(n · h)**. On a chain `h` equals `n`, so it's O(n²).
 
-**Space.** The new tree: **O(n)**.
+**Space.** `fresh` is a new tree with a new node for every value kept, up to `n` of them: **O(n)**.
 
 **What it wastes:** building a whole new tree, one walk per value, when the old nodes could simply be relinked.
 </Complexity>
@@ -49,7 +49,8 @@ If a node is below `low`, return the trimmed right subtree in its place; above `
 <Complexity time="O(n)" space="O(h)">
 **Time.** Each node is looked at once at most, and dropped subtrees aren't looked at at all: **O(n)**.
 
-**Space.** The recursion: **O(h)**.
+**Space.** The tree is cut down where it is, with no new nodes. Only the calls on the current path are waiting, at
+most one per level: **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

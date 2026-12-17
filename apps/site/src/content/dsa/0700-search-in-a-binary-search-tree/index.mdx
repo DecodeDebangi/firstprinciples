@@ -40,7 +40,8 @@ Search the way you would in any binary tree: the node, then all of its left subt
 isn't in the tree, all `n` nodes and the `n + 1` empty spots below them are visited. That's `2n + 1` calls of O(1)
 work: **O(n)**.
 
-**Space.** The recursion goes as deep as the tree: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, at most one per level:
+**O(h)**.
 
 **What it wastes:** it searches subtrees the order already rules out, like everything right of 10 when looking for 7.
 </Complexity>
@@ -53,7 +54,7 @@ Start at the root. Smaller: go left. Bigger: go right. Stop when you find it or 
 **Time.** One node per level: **O(h)**, the tree's height. That's O(log n) when the tree is balanced, and O(n) when it
 has become a chain (see [Balanced trees](/concepts/balanced-trees/)).
 
-**Space.** A single pointer, no recursion: **O(1)**.
+**Space.** It walks down with a loop, so no calls are waiting. The single pointer `node` is all it keeps: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

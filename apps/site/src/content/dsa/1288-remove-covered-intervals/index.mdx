@@ -40,7 +40,7 @@ For each interval, look for another that contains it.
 **Time.** Each of the `n` intervals is compared with the other `n − 1` to see whether one covers it. That's `n(n −
 1)` comparisons, each O(1). Dropping the smaller part leaves **O(n²)**.
 
-**Space.** A counter: **O(1)**.
+**Space.** It compares the intervals where they are and keeps only `kept` and the flag `covered`: **O(1)**.
 
 **What it wastes:** without an order, every check starts from scratch.
 </Complexity>
@@ -55,7 +55,8 @@ far. An interval that ends beyond `maxEnd` is kept and extends it; anything else
 and compares its end with one number, `maxEnd`, so it adds `n` steps of O(1) work. The sort is the bigger part:
 **O(n log n)**.
 
-**Space.** Sorting in place: **O(1)** extra.
+**Space.** The list is sorted in place, and the walk keeps only `kept` and `maxEnd`. That's **O(1)** extra, though
+some library sorts use more inside.
 </Complexity>
 
 ## Comparing the approaches

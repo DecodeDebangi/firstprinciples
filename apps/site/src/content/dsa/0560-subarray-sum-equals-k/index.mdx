@@ -40,7 +40,8 @@ addition instead of being added up from scratch. Count every total that equals `
 **Time.** There are `n` starts, and start `i` has `n − i` ends: `n + (n − 1) + … + 1 = n(n + 1) / 2` subarrays, one
 addition each. **O(n²)**. Adding each one up from scratch would be O(n³).
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps `count`, `total` and the two indices. `total` is reused for every start, so nothing grows with
+`n`: **O(1)**.
 
 **What it wastes:** every start recomputes totals the earlier starts already passed through. The total of `i..j` is
 just "total up to `j`" minus "total before `i`", and those can be remembered.

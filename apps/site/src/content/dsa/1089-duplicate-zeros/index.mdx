@@ -38,7 +38,7 @@ list from the back without overwriting anything you still need.
 positions, so there can be about `n / 2` such shifts. If the list is all zeros, they add up to about `n²/4` moves,
 and dropping the 4 gives **O(n²)**.
 
-**Space.** In place: **O(1)**.
+**Space.** The shifting happens inside the array, so the only extras are the indices `i` and `k`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Count zeros, then write from the back (optimal)
@@ -51,7 +51,8 @@ Walk backwards: write `arr[i]` at `j` when `j` is inside the list, and if it's a
 per round, with at most two writes each time. The passes run one after another, so that's at most about `3n` steps:
 **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It writes from the back of the same array, so nothing is overwritten too early. Only `zeros`, `i` and
+`j` are extra: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

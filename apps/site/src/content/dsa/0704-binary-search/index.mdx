@@ -41,7 +41,7 @@ ignores the one property this problem gives us.
 <Complexity time="O(n)" space="O(1)">
 **Time.** In the worst case (the target is last or missing) it checks all `n` numbers: **O(n)**.
 
-**Space.** One loop variable: **O(1)**.
+**Space.** It reads the list where it is, so the loop variable `i` is the only thing stored: **O(1)**.
 
 **What it wastes:** after seeing `nums[0] = 3 < 63`, it still checks 8, 15, 21… one at a time, even though the
 sorted order already says the target must be further right. Each check rules out a single number.
@@ -68,7 +68,8 @@ After `k` halvings the window holds `n / 2ᵏ` elements. It's down to 1 when `n 
 To see how small that is: for 1,000,000 numbers a linear scan may need 1,000,000 checks, while binary search
 needs at most **20**, since 2²⁰ ≈ 1,000,000. Doubling the input adds just *one* more check.
 
-**Space.** Three integers (`lo`, `hi`, `mid`) whatever the size of `n`: **O(1)**.
+**Space.** The half it drops is never copied; only `lo` and `hi` move. With `mid`, that's three integers whatever
+the size of `n`: **O(1)**.
 </Complexity>
 
 ## Approach 3: Binary search, recursive

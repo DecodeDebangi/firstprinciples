@@ -37,7 +37,8 @@ Keep a set of the numbers taken out. A pop counts up from 1 until it finds one t
 is one set lookup, O(1) on average. In the worst case it passes every number taken so far: **O(taken)**. `addBack`
 is one set removal, so it's O(1).
 
-**Space.** The taken set: **O(taken)**.
+**Space.** The set is infinite, so it stores what's missing instead. `removed` has one entry for each number taken
+out and not added back: **O(taken)**.
 
 **What it wastes:** re-counting the same long run of taken numbers on every pop.
 </Complexity>
@@ -51,7 +52,8 @@ Keep next, below which numbers may have been taken, and a min-heap (with a set t
 path of the heap, about `log₂ m` steps, and the set steps are O(1) on average. Each call does at most one heap
 operation: **O(log m)**.
 
-**Space.** The heap and its set: **O(m)**.
+**Space.** Only numbers that were added back are stored, once in the heap and once in `inHeap`. With `m` of them,
+that's `2m`: **O(m)**. Everything from `next` up needs no storage.
 </Complexity>
 
 ## Comparing the approaches

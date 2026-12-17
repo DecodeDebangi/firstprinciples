@@ -43,7 +43,8 @@ path longer than the best found so far.
 **Time.** The number of simple paths can grow exponentially with the number of words, and the search may walk many long
 ones before finding the short ones.
 
-**Space.** The current path and recursion: **O(n)** besides the answer.
+**Space.** A path never uses a word twice, so `path` has at most `n` words, and one call waits for each of them.
+Besides the answer, that's `2n`: **O(n)**.
 
 **What it wastes:** it can wander far down long paths before it knows how short the best one is.
 </Complexity>
@@ -59,7 +60,8 @@ each walk, reversed, is a shortest sequence.
 **Time.** With n words of length L, finding neighbours by comparing pairs costs **O(n² · L)** (trying all 26 letters at
 each position is the usual alternative). Walking back costs only the total size of the answer.
 
-**Space.** The parent links: up to **O(n²)**.
+**Space.** `parents` links each word to every word one letter away in the layer before it. In the worst case that's
+a good share of all `n · n` pairs of words: **O(n²)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -39,7 +39,8 @@ few pieces as possible. If it's at most `k`, the limit is achievable.
 latest. So there can be up to `sum − max` tries. Each try walks all `n` numbers to count the parts. Multiplied,
 that's at most `n × sum` steps: **O(n·sum)**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It keeps `cap`, and each check needs just `parts` and `sum`. The parts are counted, not stored, so it's
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Binary search on the limit (optimal)
@@ -52,7 +53,8 @@ including `mid`; otherwise the upper half.
 halves that range, so there are about `log₂(sum)` checks. Each one walks all `n` numbers to count the parts.
 Multiply the two: **O(n log(sum))**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It keeps `lo`, `hi` and `mid`, and each check needs just `parts` and `sum`. The parts are counted, not
+stored: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

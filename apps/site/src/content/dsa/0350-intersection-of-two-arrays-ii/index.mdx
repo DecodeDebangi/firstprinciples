@@ -38,7 +38,8 @@ copy, gives exactly that.
 round moves `i`, `j` or both forward, so there are at most `2n` rounds. The sorts are the bigger part: **O(n log
 n)**.
 
-**Space.** Sorting in place: **O(1)** besides the output.
+**Space.** Both lists are sorted in place, and the walk needs only `i` and `j`. Besides the output, that's **O(1)**
+(some library sorts use a little more inside).
 </Complexity>
 
 ## Approach 2: Count the first list, spend the counts (optimal time)
@@ -50,7 +51,8 @@ Count `nums1` in a map. For each `y` in `nums2`, if its count is above 0, add `y
 one update, for each of the `n` numbers in the second list. Each is O(1) on average, and the two parts add: **O(m +
 n)**.
 
-**Space.** The map: **O(m)**.
+**Space.** The map has one entry for each different value of `nums1`, at most `m` entries. `nums2` is only read, so
+it's **O(m)**.
 </Complexity>
 
 ## Comparing the approaches

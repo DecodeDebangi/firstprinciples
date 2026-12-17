@@ -36,7 +36,8 @@ Start with time 0 at `k` and ∞ elsewhere. Go over every link and improve the f
 <Complexity time="O(V × E)" space="O(V)">
 **Time.** Each round checks all E links, and up to V − 1 rounds may be needed when the links are listed in an unlucky order: **O(V × E)**.
 
-**Space.** Just the times: **O(V)**.
+**Space.** `dist` keeps one time for each of the `V` nodes, and the links are read from the input where they are:
+**O(V)**.
 
 **What it wastes:** every round rechecks every link, including links from nodes whose time hasn't changed since the last round.
 </Complexity>

@@ -36,7 +36,7 @@ Which side of your guess the pick is on. Guessing the middle makes that rule out
 **Time.** The loop guesses 1, 2, 3 and so on, and stops at the right number. If the number is `n`, it makes all `n`
 guesses: **O(n)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** It tries the numbers in order and keeps only the current guess `g`: **O(1)**.
 </Complexity>
 
 ## Approach 2: Guess the middle (optimal)
@@ -48,7 +48,8 @@ Keep the range `lo..hi` that must contain the pick. Guess its middle; move `hi` 
 only one is left when `2ᵏ = n`, so it takes about `log₂ n` guesses: **O(log n)**. For `n` = 1,000 that's at most 10
 guesses.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps `lo`, `hi`, `mid` and the reply `r`. A bigger `n` means a few more guesses, not more variables:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

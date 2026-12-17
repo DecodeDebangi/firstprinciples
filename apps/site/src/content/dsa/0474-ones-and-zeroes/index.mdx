@@ -42,7 +42,8 @@ fits, take it and spend its digits. Keep the better.
 calls can double `k` times: `1 + 2 + 4 + … + 2ᵏ`, which is just under `2 × 2ᵏ`. Dropping the 2 gives up to
 **O(2ᵏ)** calls.
 
-**Space.** One call per string on the deepest chain: **O(k)**.
+**Space.** Each call decides one string, take or skip, and waits for the rest. With `k` strings, at most `k + 1`
+calls wait at once: **O(k)**.
 
 **What it wastes:** different choices often leave the same budget at the same string, and each is worked out again.
 </Complexity>

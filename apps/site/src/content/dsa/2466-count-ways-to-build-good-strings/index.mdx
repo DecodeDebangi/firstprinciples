@@ -43,7 +43,8 @@ length matters, and the count for each length comes from two shorter lengths, li
 **Time.** Two calls per length, and each length is reached by many different orders of blocks: exponential in high
 when the blocks are short.
 
-**Space.** The call chain grows by at least one per call: **O(high)**.
+**Space.** Each call adds at least one character and waits, and it stops once the length passes `high`. So at most
+about `high` calls wait at once: **O(high)**.
 
 **What it wastes:** ways(len) depends only on len, yet it's worked out again for every way of reaching it.
 </Complexity>

@@ -36,7 +36,7 @@ Read the whole tree in order into a list, then return the item at position k −
 **Time.** The in-order walk reads all `n` values into the list, one step each, even when `k` is 1. Picking out item
 `k − 1` is one more step. That's `n + 1` steps: **O(n)**.
 
-**Space.** The list of every value: **O(n)**.
+**Space.** `vals` holds all `n` values, even though only one of them is needed: **O(n)**.
 
 **What it wastes:** everything after the kth value is read and stored for nothing.
 </Complexity>
@@ -48,7 +48,8 @@ Walk in order with a stack (left as far as possible, pop, then go right), counti
 <Complexity time="O(h + k)" space="O(h)">
 **Time.** Reaching the smallest value takes up to `h` steps, then each of the `k` pops costs O(1) on average: **O(h + k)**.
 
-**Space.** The stack holds one path: **O(h)**.
+**Space.** The stack holds only the nodes whose left side is still being read, at most one per level. With `h`
+levels, that's **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

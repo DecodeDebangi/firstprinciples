@@ -53,7 +53,8 @@ to keep the **smallest** distances, the heap keeps the **largest** of them on to
 <Complexity time="O(n log k)" space="O(k)">
 **Time.** One push and at most one pop per point, on a heap of at most k + 1: **O(n log k)**.
 
-**Space.** The heap holds at most k + 1 points: **O(k)**.
+**Space.** As soon as the heap has more than `k` points, the farthest is removed. So it never holds more than `k +
+1`: **O(k)**.
 
 **What it wastes:** when k is close to n, the heap saves little over sorting. Quickselect (partitioning by
 distance and keeping only the side with the boundary) is O(n) on average but O(n²) at worst.

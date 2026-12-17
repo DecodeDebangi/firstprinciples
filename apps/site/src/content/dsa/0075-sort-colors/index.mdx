@@ -38,7 +38,8 @@ Count the 0s, 1s and 2s in one pass, then write that many of each back in order.
 inside a loop, but the three counts add up to `n`, so it writes exactly `n` values in total. That's `2n` steps:
 **O(n)**.
 
-**Space.** Three counters: **O(1)**.
+**Space.** There are only three colours, so `count` always has 3 slots. The colours are then written over the same
+list: **O(1)**.
 
 **What it wastes:** a second pass, and it only works because the values are small integers; it rewrites values
 instead of moving them, which matters if the items carry other data.
@@ -54,7 +55,8 @@ moves, because the value that comes back hasn't been checked yet).
 **Time.** Every step either moves `mid` right or `hi` left, and the loop ends when they cross: at most `n` steps,
 **O(n)**, in a single pass.
 
-**Space.** Three pointers: **O(1)**.
+**Space.** All the swaps happen inside the list. The three pointers `lo`, `mid` and `hi` are the only extras:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

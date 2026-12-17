@@ -40,7 +40,8 @@ For each start, multiply rightwards and keep the largest product seen.
 on: `n(n + 1)/2` rounds. Each adds one number to the running product and compares once, which is O(1). Dropping the
 half and the smaller part leaves **O(n²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `best`, the running product `p` and the two indices. `p` starts again for each `i`, so nothing
+grows: **O(1)**.
 
 **What it wastes:** every start multiplies the same numbers again.
 </Complexity>
@@ -55,7 +56,8 @@ Keep `hi` and `lo`, the largest and smallest products of a subarray ending at th
 **Time.** The loop visits each of the `n − 1` numbers after the first once. Each visit does two multiplications, at
 most one swap and a few comparisons, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** Three numbers: **O(1)**.
+**Space.** It keeps the best and worst products ending here, `hi` and `lo`, and the `best` overall. Three numbers
+for any `n` is **O(1)**.
 
 **What it wastes:** nothing.
 </Complexity>

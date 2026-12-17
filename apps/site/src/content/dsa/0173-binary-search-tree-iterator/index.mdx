@@ -38,7 +38,7 @@ In the constructor, read the tree in order into a list. `next()` returns the nex
 **Time.** The constructor walks the whole tree and stores its `n` values, so it takes **O(n)** once. After that, `next`
 reads one list position and `hasNext` makes one comparison, with no loops: **O(1)** per call.
 
-**Space.** Every value is stored: **O(n)**.
+**Space.** `vals` holds all `n` values from the start, even if `next` is called only once: **O(n)**.
 
 **What it wastes:** memory. Most of the list sits unused until much later, and if only a few values are asked for, most
 of the work is wasted too.
@@ -55,7 +55,8 @@ between values.
 **Time.** One `next()` can push several nodes, but each node is pushed once and popped once over all the calls, so `n`
 calls cost O(n) in total: **O(1)** each on average.
 
-**Space.** The stack holds at most one node per level: **O(h)**.
+**Space.** The stack holds only the nodes whose left side is being read, at most one per level. With `h` levels,
+that's **O(h)** instead of all `n` nodes.
 </Complexity>
 
 ## Comparing the approaches

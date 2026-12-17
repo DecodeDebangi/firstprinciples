@@ -40,7 +40,7 @@ Compare every pair, keep the smallest difference and the pairs that have it, the
 with O(1) work. The numbers are all different, so fewer than `n` pairs can share the smallest gap, and sorting
 those costs at most O(n log n). The pairs are the bigger part: **O(n²)**.
 
-**Space.** **O(1)** beyond the answer.
+**Space.** Beyond the answer list `pairs`, it keeps only `best`, `d` and the two indices: **O(1)**.
 
 **What it wastes:** most pairs aren't neighbours in sorted order, so they can't be the closest.
 </Complexity>

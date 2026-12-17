@@ -38,7 +38,8 @@ Walk once to count `n`, then walk `floor(n / 2)` steps from the head.
 **Time.** The first walk visits all `n` nodes to count them. The second stops at the middle, after `n / 2` steps.
 They run one after another, so that's `n + n/2 = 1.5n` steps, and dropping the 1.5 gives **O(n)**.
 
-**Space.** A counter and a pointer: **O(1)**.
+**Space.** It keeps the count `n` and the pointer `curr`, which walks the list twice. That's the same for any
+length: **O(1)**.
 </Complexity>
 
 ## Approach 2: Slow and fast pointers (optimal)
@@ -50,7 +51,7 @@ last node; `slow` is the middle.
 **Time.** `fast` moves 2 nodes per round, so it reaches the end of `n` nodes after about `n / 2` rounds. Each round
 makes three `next` steps in all, so that's about `1.5n` steps. Dropping the 1.5 gives **O(n)**.
 
-**Space.** Two pointers: **O(1)**.
+**Space.** It keeps only where the two pointers are, `slow` and `fast`, for a list of any length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

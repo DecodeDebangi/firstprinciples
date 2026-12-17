@@ -41,7 +41,7 @@ repeat `k` times.
 **Time.** Each round moves about `n` values, and there are `k` rounds: **O(n · k)**. With `n` and `k` both around
 100,000, that's 10 billion moves.
 
-**Space.** One saved value: **O(1)**.
+**Space.** Everything shifts inside the same list. Only `last` is saved, so it isn't overwritten: **O(1)**.
 
 **What it wastes:** every value is moved `k` times, one place at a time, when it could jump straight to where it ends
 up.
@@ -56,7 +56,7 @@ array back.
 **Time.** The first pass writes each of the `n` values into its new place in the extra array, found directly by
 index. The second copies all `n` back. The passes run one after another, so that's `2n` writes: **O(n)**.
 
-**Space.** The second array: **O(n)**.
+**Space.** `out` is a second array with a slot for each of the `n` numbers: **O(n)**.
 
 **What it wastes:** a full copy of the array. The problem asks you to do it in place.
 </Complexity>
@@ -70,7 +70,8 @@ swaps from both ends inwards (see [Rewriting an array in place](/concepts/rewrit
 <Complexity time="O(n)" space="O(1)">
 **Time.** The three reversals swap about `n / 2 + k / 2 + (n − k) / 2 = n` pairs: **O(n)**.
 
-**Space.** Two indices for swapping: **O(1)**.
+**Space.** Each reversal swaps numbers inside the list, using one index from each end. The three reversals run one
+after another and reuse them: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

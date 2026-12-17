@@ -35,7 +35,7 @@ moving inwards until they meet.
 move towards each other, so together they take at most `n` steps, each changing one link. That's about `2n` steps:
 **O(n)**.
 
-**Space.** The array: **O(n)**.
+**Space.** `nodes` holds a reference to each of the `n` nodes, so it can jump to either end: **O(n)**.
 
 **What it wastes:** the array exists only to walk the back half backwards. Reversing the back half's links does the
 same job with no extra memory.
@@ -57,7 +57,8 @@ Three steps, each one a pattern from the linked list reads:
 second half takes about `n / 2`, and weaving the halves together takes about `n / 2`. That's about `1.5n` rounds of
 O(1) work: **O(n)**.
 
-**Space.** A handful of pointers: **O(1)**.
+**Space.** Finding the middle, reversing and joining all work by relinking the nodes themselves. Each needs only
+two or three pointers, so it's **O(1)**.
 
 **What it wastes:** nothing. It's three passes instead of two, but no memory beyond pointers.
 </Complexity>

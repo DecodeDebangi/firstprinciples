@@ -39,7 +39,8 @@ dummy. Walk there and unlink the next node.
 **Time.** The counting pass visits all `L` nodes, and the second walk takes `L − n` steps: under `2L` steps in
 total, **O(L)**.
 
-**Space.** A counter and a pointer or two: **O(1)**.
+**Space.** It keeps the `length`, a walking pointer and one dummy node. A longer list adds steps, not variables:
+**O(1)**.
 
 **What it wastes:** it walks the front of the list twice: once to count, then again to reach the spot.
 </Complexity>
@@ -56,7 +57,7 @@ one node earlier, where it can do the rewiring.
 <Complexity time="O(L)" space="O(1)">
 **Time.** `fast` walks from the dummy to `none`, `L + 1` steps, and `slow` follows: **O(L)**, in a single pass.
 
-**Space.** Two pointers and the dummy: **O(1)**.
+**Space.** It keeps the two pointers `fast` and `slow` and one dummy node, for a list of any length: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

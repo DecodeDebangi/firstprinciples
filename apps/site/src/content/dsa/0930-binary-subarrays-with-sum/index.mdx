@@ -41,7 +41,8 @@ From each start, add numbers to the right and count each end where the sum equal
 first start, `n − 1` for the next, and so on. That's `n(n + 1)/2` additions and comparisons. Dropping the half
 leaves **O(n²)**.
 
-**Space.** **O(1)**.
+**Space.** It keeps `count`, `sum` and the two indices. `sum` is reused for every start, so nothing grows with `n`:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Prefix sums in a map
@@ -54,7 +55,8 @@ each position, runs ending here with sum `goal` match earlier totals of `sum - g
 update, all O(1) on average. One lookup counts every matching start at once, so there's no inner loop: `n` × O(1) =
 **O(n)**.
 
-**Space.** Up to n + 1 different totals: **O(n)**.
+**Space.** `seen` has one entry per different running total. With `n` zeros and ones the total can be anything from
+0 to `n`, so that's up to `n + 1` entries: **O(n)**.
 </Complexity>
 
 ## Approach 3: At most goal minus at most goal - 1 (optimal)
@@ -67,7 +69,8 @@ to `right` works, so add `right - left + 1`. The answer is `atMost(goal) - atMos
 call, because neither goes back. That's at most `2n` moves of O(1) work. `atMost` is called twice, so `4n` at most:
 **O(n)**.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** Each call of `atMost` keeps `left`, `right`, `sum` and `count`. The second call starts after the first
+has finished, so it's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

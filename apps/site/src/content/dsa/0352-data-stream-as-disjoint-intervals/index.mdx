@@ -39,7 +39,7 @@ Insert each number into a sorted list. For each `getIntervals`, walk the list an
 <Complexity time="O(n) per call" space="O(n)">
 **Time.** Inserting shifts up to n values, and every report walks all n: **O(n)** per call.
 
-**Space.** The list: **O(n)**.
+**Space.** `values` keeps every different number added. After `n` of them that's `n` entries: **O(n)**.
 
 **What it wastes:** each report rebuilds every interval, though one new number changes at most two.
 </Complexity>
@@ -54,7 +54,8 @@ the roots' `[lo, hi]` sorted by `lo`.
 **Time.** An add is at most two unions with path compression: nearly **O(1)**. A report sorts the k roots:
 **O(k log k)**, where k is the number of intervals, often far fewer than n.
 
-**Space.** The maps: **O(n)**.
+**Space.** `parent`, `lo` and `hi` get one entry each for every different number added. That's `3n` entries:
+**O(n)**.
 </Complexity>
 
 A balanced search tree of intervals keyed by start (a sorted map) is the other common answer: an add finds its

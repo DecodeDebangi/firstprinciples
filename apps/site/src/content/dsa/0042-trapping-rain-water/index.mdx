@@ -40,7 +40,8 @@ For each bar, scan left for the tallest bar and scan right for the tallest bar, 
 **Time.** For each of the `n` bars, the two maximums are found by reading `h[0..i]` and `h[i..n − 1]`, which
 together cover the whole row: about `n` reads. That's `n` bars × `n` reads = `n²`: **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** For each bar it finds `leftMax` and `rightMax` again and then forgets them. With `water` and `i`, that's
+the same few numbers for any `n`: **O(1)**.
 
 **What it wastes:** the tallest bar to the left of `i` and of `i + 1` differ by at most one bar, yet each is found
 from scratch.
@@ -58,7 +59,8 @@ problem.
 <Complexity time="O(n)" space="O(n)">
 **Time.** Each bar is pushed once and popped at most once, and each pop fills one layer in O(1): **O(n)**.
 
-**Space.** If heights only fall, every bar waits on the stack: **O(n)**.
+**Space.** The stack holds one index for each bar still waiting for a taller one. If the heights only fall, nothing
+is ever popped and all `n` bars end up there: **O(n)**.
 
 **What it wastes:** the stack itself. Only the two tallest walls matter, not every bar in between.
 </Complexity>
@@ -75,7 +77,8 @@ idea as [Container With Most Water](/dsa/container-with-most-water/): the lower 
 inwards, so the gap shrinks by 1 every time. That's `n − 1` rounds, each with one comparison and a few sums:
 **O(n)**.
 
-**Space.** Four numbers: **O(1)**.
+**Space.** The two pointers, `leftMax`, `rightMax` and `water` replace the stack. Five numbers for any `n` is
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

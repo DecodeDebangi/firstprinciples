@@ -37,7 +37,8 @@ pair up, so sort each list on its own and binary search.
 **Time.** For each of the `m` people, the code checks every one of the `n` flowers with two comparisons. That's `n
 × m` checks: **O(n·m)**.
 
-**Space.** Nothing beyond the answers: **O(1)**.
+**Space.** For each person it counts the open flowers from 0 again. Beyond the answers that's one counter:
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Sorted starts and ends (optimal)
@@ -48,7 +49,8 @@ is the answer.
 <Complexity time="O((n + m) log n)" space="O(n)">
 **Time.** Sorting is O(n log n); each person costs O(log n): **O((n + m) log n)**.
 
-**Space.** The two sorted lists: **O(n)**.
+**Space.** `starts` and `ends` hold `n` days each, which is `2n` numbers. The searches add only a few indices, so
+beyond the answers it's **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

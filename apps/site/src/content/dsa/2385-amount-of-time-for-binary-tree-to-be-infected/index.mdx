@@ -38,7 +38,8 @@ side to try, so the first node it meets costs 1 visit, the second costs 2, and t
 for every node takes `1 + 2 + … + n = n(n + 1)/2` visits. Comparing the paths adds no more than that, so it's
 **O(n²)**.
 
-**Space.** Two paths at a time: **O(h)**.
+**Space.** It keeps two paths at a time, `sp` and `xp`, and each has at most one node per level. That's at most
+`2h` nodes, and the search for a path goes no deeper: **O(h)**.
 
 **What it wastes:** every node's path is searched for from scratch.
 </Complexity>
@@ -52,7 +53,8 @@ Record every node's parent, then search breadth-first from the start over left, 
 only once, and a node in a ring checks at most 3 neighbours: two children and a parent. That's at most `n + 3n =
 4n` steps, each O(1) on average: **O(n)**.
 
-**Space.** The parent map, the seen set and the queue: **O(n)**.
+**Space.** `parent` has one entry for each of the `n` nodes, and `seen` at most one each. A ring never holds a node
+twice, so it's at most about `3n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

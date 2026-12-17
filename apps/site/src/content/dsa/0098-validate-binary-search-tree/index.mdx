@@ -40,7 +40,8 @@ every value. In the example it fails straight away at the root, because `9` is i
 <Complexity time="O(n · h)" space="O(h)">
 **Time.** Every value is re-read once for each of its ancestors: up to `n · h` reads, **O(n²)** for a chain.
 
-**Space.** Recursion depth: **O(h)**.
+**Space.** Only the calls on the path from the root to the current node are waiting, and reading a subtree goes no
+deeper than the tree. With `h` levels, that's **O(h)**.
 
 **What it wastes:** the same values are checked again at every level above them.
 </Complexity>
@@ -55,7 +56,8 @@ order and check that each value beats the one before it. The `#` labels show the
 them: at most `2n + 1` calls. Each compares a value with `prev` once at most, which is O(1). So it's **O(n)**, and
 less when a wrong value stops it early.
 
-**Space.** Recursion depth: **O(h)**, plus one variable for the previous value.
+**Space.** The waiting calls are the ones on the path from the root to the current node, at most one per level:
+**O(h)**. `prev` adds just one shared variable.
 </Complexity>
 
 ## Approach 3: Pass down allowed ranges (optimal)
@@ -70,7 +72,8 @@ Handing each child the range it must fit in is the "pass information down" shape
 most `2n + 1` calls. Each makes at most two comparisons, against `lo` and `hi`, which is O(1). So it's **O(n)**,
 stopping at the first node outside its range.
 
-**Space.** Recursion depth: **O(h)**.
+**Space.** Each waiting call keeps its own `lo` and `hi`, two numbers. There's at most one waiting call per level,
+so `h` levels take **O(h)**.
 </Complexity>
 
 ## Comparing the approaches

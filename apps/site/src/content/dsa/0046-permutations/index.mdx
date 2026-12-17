@@ -35,7 +35,8 @@ arrangement of k numbers has k + 1 gaps, so the count multiplies by 1, then 2, t
 <Complexity time="O(n · n!)" space="O(n · n!)">
 **Time.** The final step builds n! arrangements of n items each, and the earlier steps are smaller: **O(n · n!)**.
 
-**Space.** The output itself: **O(n · n!)**.
+**Space.** `perms` ends up with all `n!` orderings, each a list of `n` numbers. That's the output itself: **O(n ·
+n!)**.
 </Complexity>
 
 ## Approach 2: Backtracking with a used list

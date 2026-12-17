@@ -41,7 +41,8 @@ on `j`, worth `f[i] + prices[j] - prices[i] - fee`. Try every `i`.
 **Time.** Day `j` tries every earlier day as the day to buy, which is `j` tries. Over all the days that's `1 + 2 +
 … + (n − 1) = n(n − 1)/2` tries, each with O(1) work. Dropping the half and the smaller part leaves **O(n²)**.
 
-**Space.** The table: **O(n)**.
+**Space.** `f` keeps the best profit for each of the `n` days, because a later day may look back at any of them:
+**O(n)**.
 
 **What it wastes:** for each sell day it only needs the best `f[i] - prices[i]` so far, which could be kept as one running number.
 </Complexity>
@@ -55,7 +56,8 @@ selling gives `hold + price - fee`, buying gives `cash - price`. Keep the better
 **Time.** The loop runs once for each of the `n − 1` days after the first. Each day updates two numbers with a few
 additions and comparisons, which is O(1). That's `n − 1` rounds × O(1) = **O(n)**.
 
-**Space.** Two numbers: **O(1)**.
+**Space.** Today depends only on yesterday, so it keeps `cash` and `hold` and updates them. Two numbers for any `n`
+is **O(1)**.
 
 **What it wastes:** nothing. `hold` is exactly that running best of `f[i] - prices[i]`.
 </Complexity>

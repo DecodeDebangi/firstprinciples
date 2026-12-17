@@ -42,7 +42,8 @@ used, the route is done; if you're stuck with tickets left, hand the last ticket
 **Time.** Each dead end is explored and then undone; with many tickets between the same airports the number of tries
 grows **exponentially** in the worst case.
 
-**Space.** The route, the used marks and up to E calls: **O(E)**.
+**Space.** Each of the `E` tickets is listed once and has one used mark. A route uses each ticket at most once, so
+it has at most `E + 1` airports and as many waiting calls: **O(E)**.
 
 **What it wastes:** it throws away work that was right, just in the wrong order.
 </Complexity>
@@ -58,7 +59,8 @@ comes out back to front: reverse it.
 each ticket is used once and never undone, so there are `E` calls to `visit` beyond the first. Reversing the route
 takes about `E` more. The sort is the biggest part: **O(E log E)**.
 
-**Space.** The ticket lists, the route and up to E calls: **O(E)**.
+**Space.** Each of the `E` tickets is listed once. Each is used once too, so the route has at most `E + 1` airports
+and at most that many calls wait: **O(E)**.
 
 **What it wastes:** nothing more to cut: the tickets have to be sorted to know which is smallest.
 </Complexity>

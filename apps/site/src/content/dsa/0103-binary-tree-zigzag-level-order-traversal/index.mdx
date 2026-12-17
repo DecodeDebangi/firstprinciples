@@ -35,7 +35,8 @@ Collect each level left to right, then reverse the odd-numbered ones before addi
 moves each of its values once, and every value is in only one level, so all the reversals together take at most `n`
 steps. That's at most `3n`: **O(n)**.
 
-**Space.** The queue and the current level: **O(w)**.
+**Space.** The queue holds the rest of one level and the children found so far, at most two levels' worth. `level`
+holds one more. With `w` nodes in the widest level, that's at most `3w`: **O(w)**.
 
 **What it wastes:** a second pass over half the levels to reverse them.
 </Complexity>
@@ -49,7 +50,8 @@ Make each level an array of its size. The k-th node taken goes to slot k on left
 one subtraction and written straight there, so nothing needs reversing. That's a fixed amount of work for each of
 `n` nodes: **O(n)**.
 
-**Space.** The queue and the current level: **O(w)**.
+**Space.** The queue holds the rest of one level and the children found so far, at most two levels' worth. `level`
+has one slot per node of its level. With `w` nodes in the widest level, that's at most `3w`: **O(w)**.
 </Complexity>
 
 ## Comparing the approaches

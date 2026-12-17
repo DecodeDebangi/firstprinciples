@@ -39,7 +39,8 @@ For each start, add the k numbers and compare with `k × threshold`.
 **Time.** There are `n − k + 1` windows, and each is added up from scratch with `k` additions. That's `(n − k + 1)
 × k` additions, which is at most `n × k`: **O(n·k)**.
 
-**Space.** A sum and a count: **O(1)**.
+**Space.** It keeps one `sum`, which starts again for each window, and one `count`. With the two indices, that's
+**O(1)**.
 </Complexity>
 
 ## Approach 2: Slide a running sum (optimal)
@@ -52,7 +53,8 @@ Add up the first window once. Then for each new right end, add `arr[right]` and 
 subtraction and one comparison, because the rest of the sum is reused. That's never more than about `3n` steps:
 **O(n)**, whatever `k` is.
 
-**Space.** **O(1)**.
+**Space.** The window isn't copied. Its `sum` is one number, and the value leaving is read from the list itself.
+With `count`, that's **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -45,7 +45,8 @@ subsequences](/concepts/lis-patterns/).
 **Time.** Sorting is O(n log n); then each envelope checks every earlier one: **O(n²)**. With up to 100,000 envelopes
 that's too slow.
 
-**Space.** The dp array: **O(n)**.
+**Space.** `dp` has one number for each of the `n` envelopes, because a later one may look back at any of them:
+**O(n)**.
 
 **What it wastes:** it looks at every earlier envelope, when all that matters is the lowest height that ends a chain
 of each length.
@@ -62,7 +63,8 @@ The length of `tails` is the answer.
 `tails`, which has at most `n` entries, so about `log₂ n` looks: `n log₂ n` again. That's about `2 · n log₂ n`, and
 dropping the 2 gives **O(n log n)**.
 
-**Space.** `tails` and the sorted list: **O(n)**.
+**Space.** The sorted list has `n` envelopes. `tails` gets at most one entry for each of them, so together that's
+at most `2n`: **O(n)**.
 
 **What it wastes:** nothing for the count. It doesn't say which envelopes form the chain; keep indexes beside `tails` if
 you need them.

@@ -41,7 +41,8 @@ longest path bending there has left + right edges. Keep the best.
 **Time.** Measuring a node's two heights walks its whole subtree. In a balanced tree that adds up to O(n log n), but
 in a chain the root walks n − 1 nodes, its child n − 2, and so on: **O(n²)**.
 
-**Space.** The height recursion goes as deep as the tree: **O(h)**.
+**Space.** The walk over the nodes waits on at most one call per level, and so does each call of `height`. That's
+at most `2h`: **O(h)**.
 
 **What it wastes:** a node deep down is measured again by every one of its ancestors, though its height never changes.
 </Complexity>

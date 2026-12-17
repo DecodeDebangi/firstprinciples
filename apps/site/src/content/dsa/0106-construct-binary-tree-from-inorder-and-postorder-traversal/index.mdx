@@ -36,7 +36,8 @@ Take the next root, then scan the other list's current range to find where it sp
 **Time.** Each scan can run across its whole range. On a tree that leans one way the ranges shrink by one each time:
 n + (n − 1) + … + 1, **O(n²)**.
 
-**Space.** The new tree and the recursion: **O(n)**.
+**Space.** The new tree has `n` nodes. In a chain-shaped tree up to `n` calls are also waiting at once. That's
+about `2n`: **O(n)**.
 
 **What it wastes:** the same list is searched again and again for values whose positions never change.
 </Complexity>

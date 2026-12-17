@@ -35,7 +35,8 @@ ends, then join with one space between.
 **Time.** Splitting reads each character once, reversing the list is O(number of words), and joining writes each
 character once: **O(n)**.
 
-**Space.** The list of words and the new string: **O(n)**.
+**Space.** The words taken out of the string hold at most `n` letters, and the joined answer is at most `n` more.
+That's `2n`: **O(n)**.
 
 **What it wastes:** a second copy of all the text. If the string is a list of characters you're allowed to change
 (as in C++, or LeetCode's follow-up), the words can be reordered where they are.

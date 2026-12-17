@@ -37,7 +37,8 @@ Keep every letter received. After each new one, compare each word with the strea
 its letters. Over all the words, that's as many comparisons as they have letters in total: **O(total length of words)**
 for every letter that arrives.
 
-**Space.** The stream: **O(letters received)**.
+**Space.** `stream` keeps every letter it has ever been given, and one more arrives with each query: **O(letters
+received)**.
 
 **What it wastes:** comparing words that can't match, like every word whose last letter isn't the newest one.
 </Complexity>

@@ -49,7 +49,8 @@ While `curr.next` has the same value as `curr`, set `curr.next ← curr.next.nex
 **Time.** Each round makes one comparison and then either unlinks the next node or moves past it. Either way one
 more node is finished and never looked at again as "next", so there are at most `n − 1` rounds: **O(n)**.
 
-**Space.** One pointer: **O(1)**.
+**Space.** Repeats are unlinked from the list itself, using the single pointer `curr`. That's the same for any `n`:
+**O(1)**.
 </Complexity>
 
 ## Comparing the approaches

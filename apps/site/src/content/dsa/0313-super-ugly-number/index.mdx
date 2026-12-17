@@ -40,7 +40,7 @@ at the `n`th.
 **Time.** Every number up to the answer is tested, and the answer grows much faster than n (with primes 3, 5, 7 the
 12th is 49 and the 24th is 245). The work depends on the size of the answer, not on n.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It tests one number at a time and keeps only `count`, `x` and its working copy `y`: **O(1)**.
 
 **What it wastes:** almost every number tested is rejected.
 </Complexity>
@@ -56,7 +56,8 @@ made in two ways (like 10 = 2 × 5 = 5 × 2) is added once.
 once to find the smallest candidate and once to move pointers. That's about `n × 2k` steps, and dropping the 2
 gives **O(n · k)**.
 
-**Space.** The list and the pointers: **O(n + k)**.
+**Space.** `ugly` grows to `n` numbers, and `idx` has one position for each of the `k` primes. Together that's
+**O(n + k)**.
 
 **What it wastes:** with many primes, finding the smallest of k candidates each time adds up; a min-heap of candidates
 makes it O(n log k).

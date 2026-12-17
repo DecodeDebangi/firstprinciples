@@ -37,7 +37,8 @@ spaces.
 **Time.** Follow one letter. It's read once when the text is split, moved once when its word is reversed, and
 copied once when the words are joined. That's at most 3 steps for each of `n` characters: **O(n)**.
 
-**Space.** The list of words and the new strings: **O(n)**.
+**Space.** The split words hold about `n` letters, and so does the joined answer. That's about `2n` letters:
+**O(n)**.
 </Complexity>
 
 ## Approach 2: Two pointers inside each word

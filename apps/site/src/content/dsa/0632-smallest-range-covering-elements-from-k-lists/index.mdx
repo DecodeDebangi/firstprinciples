@@ -37,7 +37,7 @@ Merge all the numbers into one sorted list, each tagged with its list. Slide a w
 forward `N` times and `lo` at most `N` times, because neither goes back, so that part is at most `2N` steps. The
 sort is the bigger part: **O(N log N)**.
 
-**Space.** The merged list: **O(N)**.
+**Space.** `all` holds every number from every list, `N` in total, each with its list: **O(N)**.
 
 **What it wastes:** sorting everything up front, when the lists are already sorted.
 </Complexity>
@@ -49,7 +49,8 @@ Start a min-heap with each list's first value, and note the largest. Repeatedly:
 <Complexity time="O(N log k)" space="O(k)">
 **Time.** Each of the N values enters the heap at most once, at O(log k): **O(N log k)**.
 
-**Space.** One value per list: **O(k)**.
+**Space.** When a number is popped, the next one from its own list takes its place. So the heap holds exactly one
+number for each of the `k` lists: **O(k)**.
 </Complexity>
 
 ## Comparing the approaches

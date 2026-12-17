@@ -38,7 +38,8 @@ starts.
 **Time.** For each of the `n` intervals, the inner loop looks at all `n` intervals to find the best start. That's
 `n × n = n²` checks, each with at most three comparisons: **O(n²)**.
 
-**Space.** Nothing beyond the answer: **O(1)**.
+**Space.** For each interval it keeps the index `best`, which starts again at −1 for the next one. Beyond the
+answer, that's **O(1)**.
 </Complexity>
 
 ## Approach 2: Sort the starts, binary search each end (optimal)
@@ -51,7 +52,8 @@ end and record that index.
 search, which halves the list each step and so takes about `log₂ n` steps: `n log₂ n` more. Together that's `2n
 log₂ n`, and dropping the 2 gives **O(n log n)**.
 
-**Space.** The sorted list: **O(n)**.
+**Space.** `starts` has one pair, a start and its index, for each of the `n` intervals. The searches add only a few
+indices, so it's **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

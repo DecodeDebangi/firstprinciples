@@ -39,7 +39,8 @@ For each `v` from 1 to `n`, scan the whole array for it.
 **Time.** The loop tries each value from 1 to `n`. To find out whether `v` is in the list, it scans up to all `n`
 positions. That's `n` values × up to `n` reads = `n²` steps: **O(n²)**.
 
-**Space.** Nothing extra besides the answer: **O(1)**.
+**Space.** For each `v` it searches the list again and remembers nothing from the last search. Besides the answer,
+that's just `v`: **O(1)**.
 
 **What it wastes:** it reads the whole array again for every single value.
 </Complexity>
@@ -52,7 +53,7 @@ One pass puts every value in a set; then each `v` from 1 to `n` is one lookup.
 **Time.** Building the set adds each of the `n` numbers once. Then each value from 1 to `n` is looked up once. Both
 operations are O(1) on average, so that's `2n` steps: **O(n)**.
 
-**Space.** The set holds up to `n` values: **O(n)**.
+**Space.** If no number repeats, all `n` of them go into `seen`. That's up to `n` entries: **O(n)**.
 
 **What it wastes:** memory for a set, when the array itself has a slot for every possible value.
 </Complexity>

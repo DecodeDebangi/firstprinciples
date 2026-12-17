@@ -37,7 +37,8 @@ Track when each room frees up. For each meeting, scan for the lowest room that's
 rooms, at most twice: once for a free room, and once for the first to free up. That's at most `2 · m · n` checks.
 Either part can be the bigger one, so both stay: **O(m log m + m · n)**.
 
-**Space.** One end time per room: **O(n)**.
+**Space.** `endAt` has one time per room and `count` has one number per room. That's `2n` for `n` rooms: **O(n)**
+beyond the sort.
 
 **What it wastes:** checking every room when only the best free one, or the first to free up, matters.
 </Complexity>
@@ -51,7 +52,8 @@ Free rooms sit in a min-heap by number; busy rooms in a min-heap of (end time, r
 busy heap, and that room comes out at most once, so there are only a few heap operations per meeting. The heaps
 hold `n` rooms at most, so each takes about `log₂ n` steps. Added up, that's **O(m log m + m log n)**.
 
-**Space.** The two heaps: **O(n)**.
+**Space.** Every room is in exactly one of the heaps, `free` or `busy`, so together they hold `n` entries. `count`
+has `n` more: **O(n)** beyond the sort.
 </Complexity>
 
 ## Comparing the approaches

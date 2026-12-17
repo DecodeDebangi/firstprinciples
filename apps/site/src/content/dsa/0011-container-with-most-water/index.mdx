@@ -39,7 +39,7 @@ Measure every pair of lines and keep the largest.
 on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` pairs, each with O(1) work. Dropping the half and the smaller part
 leaves **O(n²)**.
 
-**Space.** A couple of numbers: **O(1)**.
+**Space.** It measures one pair at a time and keeps only `best`, `area` and the two indices: **O(1)**.
 
 **What it wastes:** it keeps measuring containers built on a short line that has already been beaten.
 </Complexity>
@@ -53,7 +53,8 @@ sits on the shorter line inward. Repeat until they meet.
 **Time.** The pointers start `n − 1` places apart. Each round works out one area and moves exactly one pointer one
 place inwards, so the gap shrinks by 1 every time. It reaches 0 after `n − 1` rounds of O(1) work: **O(n)**.
 
-**Space.** Two pointers and the best area: **O(1)**.
+**Space.** The two pointers `lo` and `hi` and the numbers `area` and `best` are all it stores, for any number of
+lines: **O(1)**.
 
 **Why it's safe:** dropping the shorter line only rules out containers that are narrower *and* no taller than the
 one just measured, so none of them could be the answer.

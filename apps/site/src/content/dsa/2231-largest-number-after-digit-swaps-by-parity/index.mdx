@@ -40,7 +40,7 @@ For each position from the left, scan the rest for the largest digit of the same
 **Time.** With `d` digits, the first position looks at the `d − 1` digits after it, the next at `d − 2`, and so on:
 `(d − 1) + (d − 2) + … + 1 = d(d − 1)/2` looks, each O(1). Dropping the half and the smaller part leaves **O(d²)**.
 
-**Space.** The digits: **O(d)**.
+**Space.** `d` is a list of the number's digits, and the swaps happen inside it. With `d` digits, that's **O(d)**.
 </Complexity>
 
 ## Approach 2: Two max-heaps, one per parity (optimal)
@@ -51,7 +51,8 @@ matches each position's parity.
 <Complexity time="O(d log d)" space="O(d)">
 **Time.** d pushes and d pops: **O(d log d)**. (Counting digits 0–9 instead gets this to O(d).)
 
-**Space.** The heaps: **O(d)**.
+**Space.** Every digit goes into one of the two heaps, so together they hold `d` digits. The list of digits is `d`
+more: **O(d)**.
 </Complexity>
 
 ## Comparing the approaches

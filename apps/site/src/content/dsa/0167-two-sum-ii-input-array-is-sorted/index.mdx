@@ -40,7 +40,7 @@ Try every pair, exactly as in unsorted Two Sum.
 after it, the next `n − 2`, and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2`. Dropping the half and the smaller
 part leaves **O(n²)**.
 
-**Space.** Two loop indices: **O(1)**.
+**Space.** It reads the list where it is and stores only the two loop indices `i` and `j`: **O(1)**.
 
 **What it wastes:** it never uses the sorting.
 </Complexity>
@@ -55,7 +55,8 @@ so binary-search for it.
 halves what's left, so one search takes about `log₂ n` looks. Multiply the two: `n × log₂ n`, which is **O(n log
 n)**.
 
-**Space.** A few indices: **O(1)**.
+**Space.** It keeps `i` and `need`, plus `lo`, `hi` and `mid` for the search. Every search reuses the same
+variables, so it's **O(1)**.
 
 **What it wastes:** each search starts from scratch and learns nothing from the search before it.
 </Complexity>
@@ -68,7 +69,8 @@ Each comparison rules out one number for good, and the shelf of candidates shrin
 <Complexity time="O(n)" space="O(1)">
 **Time.** Every step moves `lo` or `hi` one place inward, so at most `n − 1` steps: **O(n)**.
 
-**Space.** Two indices: **O(1)**, which is what the problem asks for.
+**Space.** The two indices `lo` and `hi` and the sum `s` are all it stores, for any `n`: **O(1)**, which is what
+the problem asks for.
 </Complexity>
 
 ## Comparing the approaches

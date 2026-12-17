@@ -54,7 +54,8 @@ Once the nodes run out, `curr` is `none`, and the remaining parts are recorded a
 along the part, but the parts don't overlap, so all those walks together cover at most `n` nodes. That's `2n + k`
 steps: **O(n + k)**.
 
-**Space.** A few pointers and counters: **O(1)** besides the answer.
+**Space.** The list is cut into pieces where it is, so no nodes are copied. Besides the answer it keeps `curr`,
+`nxt` and a few counts: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

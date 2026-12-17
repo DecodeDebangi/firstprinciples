@@ -37,7 +37,7 @@ Run the walk from Lexicographical Numbers and stop after k numbers.
 digits, but a digit has to be added before it can be dropped, so over the whole run there are never more drops than
 adds. That's at most about `2k` steps: **O(k)**. `k` can be close to `n`, up to a billion.
 
-**Space.** Only cur: **O(1)**.
+**Space.** It walks from number to number and keeps only the current one, `cur`. No list is built: **O(1)**.
 
 **What it wastes:** visiting every number before the k-th, when whole blocks of them could be skipped at once.
 </Complexity>
@@ -49,7 +49,8 @@ Start at 1, with k − 1 more steps to take. Count the numbers starting with cur
 <Complexity time="O(D²)" space="O(1)">
 **Time.** At most D levels, with up to 10 moves sideways on each, and every count takes D steps: about **O(D²)** with a constant of 10, about a thousand steps for a billion.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps `cur` and `k`, and each count uses `total`, `lo` and `hi`. Whole groups are counted without
+being listed: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

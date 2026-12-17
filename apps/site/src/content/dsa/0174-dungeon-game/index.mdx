@@ -50,7 +50,8 @@ to the right, subtracts the room's value, and rounds up to at least 1. The last 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
 **Time.** Each call makes two, and a route is m + n − 1 rooms long: up to **O(2^(m+n))** calls.
 
-**Space.** The call chain follows one route: **O(m + n)**.
+**Space.** Each call moves one step right or down, so a chain of waiting calls is one route through the grid. The
+longest has `m + n − 1` rooms: **O(m + n)**.
 
 **What it wastes:** there are only m · n rooms, but each is reached by many routes and worked out every time.
 </Complexity>

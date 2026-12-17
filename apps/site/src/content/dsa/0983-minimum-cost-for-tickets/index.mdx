@@ -42,7 +42,8 @@ skip past the travel days it covers, and price the rest the same way. When none 
 **Time.** Each call tries three passes, and a chain of 1-day passes goes through all n travel days: up to
 **O(3ⁿ)** calls.
 
-**Space.** The deepest chain is one call per travel day: **O(n)**.
+**Space.** Each pass covers at least one travel day, and the call waits for the rest. With `n` travel days, at most
+`n + 1` calls wait at once: **O(n)**.
 
 **What it wastes:** there are only n + 1 places to start from, but each is priced again every time a different mix of
 passes leads there.

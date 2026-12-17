@@ -44,7 +44,8 @@ smaller result of the two choices at every stone.
 **Time.** Each stone goes into pile A or pile B, so each call makes two more. With `n` stones the number of calls
 doubles `n` times: `1 + 2 + 4 + … + 2ⁿ`, which is just under `2 × 2ⁿ`. Dropping the 2 gives **O(2ⁿ)**.
 
-**Space.** The recursion is one call deep per stone: **O(n)**.
+**Space.** Each call puts one stone in a pile and waits for the rest. With `n` stones, at most `n + 1` calls wait
+at once: **O(n)**.
 
 **What it wastes:** different splits often reach the same difference after the same stones, and each is followed
 through to the end separately.
@@ -60,7 +61,8 @@ whether some stones weigh exactly `s`, and each stone is added going **down** fr
 **Time.** Each stone runs over up to `total / 2` weights: **O(n · total)**. With up to 30 stones of up to 100 that's at
 most 30 × 1,500 steps.
 
-**Space.** One row of `total / 2 + 1` cells: **O(total)**.
+**Space.** `can` has one value for each sum from 0 to half the total, and the same row is reused for every stone.
+Dropping the half leaves **O(total)**.
 
 **What it wastes:** nothing that matters for these limits.
 </Complexity>

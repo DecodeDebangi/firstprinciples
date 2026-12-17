@@ -40,7 +40,8 @@ faster one starts a new count of 1, a tie adds 1, a slower one is ignored.
 **Time.** The number of routes can grow with the factorial of the number of places (and already doubles with each
 "diamond" of two equal roads): **O(V!)** in the worst case.
 
-**Space.** One call per place on the current route: **O(V)**.
+**Space.** A route never visits a place twice, so at most `V` calls wait at once, and `seen` holds the same places.
+That's at most `2V`: **O(V)**.
 
 **What it wastes:** routes that share a start walk it again and again.
 </Complexity>

@@ -35,7 +35,8 @@ For each node, write its whole subtree out as text, including the empty children
 <Complexity time="O(n²)" space="O(n²)">
 **Time.** Each node writes out its whole subtree. On a chain the texts are n, n − 1, …, 1 nodes long: **O(n²)**.
 
-**Space.** All those texts kept in the count map: **O(n²)**.
+**Space.** On a chain the subtrees have `n`, `n − 1`, down to 1 nodes, and each is stored as its own text. That
+adds up to `n(n + 1)/2` nodes written out: **O(n²)**.
 
 **What it wastes:** writing out the same parts again. A node's text repeats its children's texts in full.
 </Complexity>
@@ -49,7 +50,8 @@ Walk bottom-up. Each node's key is (left child's id, value, right child's id); l
 always three numbers, however big the subtree is, so making it and looking it up is O(1) on average. That's `2n +
 1` calls: **O(n)**.
 
-**Space.** The table and the counts: **O(n)**.
+**Space.** Each node's key is just three small parts, not a whole text. `ids` and `seen` get at most one entry per
+node each, so at most `2n`: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

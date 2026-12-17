@@ -42,7 +42,8 @@ best first piece. The cuts are the pieces minus one.
 **Time.** In a string like `"aaaa"` every prefix is a palindrome, so every way to cut it is tried: 2ⁿ⁻¹ of them, each
 with palindrome checks of up to n letters.
 
-**Space.** At most n calls are open: **O(n)**.
+**Space.** Each call cuts off at least one letter and waits for the rest. `s` has `n` letters, so at most `n + 1`
+calls wait at once: **O(n)**.
 
 **What it wastes:** parts(i) depends only on i, and it's worked out once for every way of reaching i. The palindrome
 checks repeat too.
@@ -59,7 +60,8 @@ piece: `parts[i] = min(parts[i], 1 + parts[j + 1])`.
 and reads an answer that's already in the table, so it's O(1). Dropping the half and the smaller part leaves
 **O(n²)**.
 
-**Space.** The palindrome table: **O(n²)**, plus O(n) for `parts`.
+**Space.** `pal` has one true/false value for each start and end, `n × n` of them. `parts` adds only `n + 1`
+numbers, so the table decides: **O(n²)**.
 
 **What it wastes:** the palindrome table can be dropped by growing palindromes outwards from each centre, which keeps
 O(n²) time with O(n) space.

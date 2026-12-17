@@ -36,7 +36,8 @@ For each query, look at every number at most m and keep the largest x xor a.
 **Time.** Each of the `q` queries goes through all `n` numbers, with one or two comparisons and at most one XOR per
 number, which is O(1). That's `q × n` checks: **O(n · q)**.
 
-**Space.** Nothing beyond the answers: **O(1)** extra.
+**Space.** For each query it keeps one number, `best`, and reads `nums` where it is. Beyond the answers, that's
+**O(1)** extra.
 
 **What it wastes:** rechecking all the numbers for every query.
 </Complexity>
@@ -48,7 +49,8 @@ Sort the numbers, and order the queries by m. For each query, insert the numbers
 <Complexity time="O((n + q) · B) after sorting" space="O(n · B)">
 **Time.** Sorting is O(n log n + q log q). Each number is inserted once and each query walks once, B steps each: **O((n + q) · B)**.
 
-**Space.** The trie: **O(n · B)**.
+**Space.** Each number adds at most one node per bit, so `n` numbers of `B` bits add at most `n · B` nodes. The
+sorted order of the queries is one index per answer: **O(n · B)** beyond the answers.
 </Complexity>
 
 ## Comparing the approaches

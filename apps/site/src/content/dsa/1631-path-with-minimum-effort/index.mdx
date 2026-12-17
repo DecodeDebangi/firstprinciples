@@ -36,7 +36,8 @@ For a guess L, flood out from the start using only steps that change height by a
 <Complexity time="O(m × n × log H)" space="O(m × n)">
 **Time.** Each guess floods the grid once, O(m × n), and binary search over answers up to H needs O(log H) guesses: **O(m × n × log H)**.
 
-**Space.** The seen table and the flood's stack: **O(m × n)**.
+**Space.** `seen` has one slot for each of the `m × n` cells, and each cell joins the stack at most once. Every
+check starts with fresh ones: **O(m × n)**.
 
 **What it wastes:** each guess floods the whole grid again from scratch, forgetting what the last flood found.
 </Complexity>
@@ -48,7 +49,8 @@ Keep the best effort found so far for each cell and a min-heap of (effort, cell)
 <Complexity time="O(m × n × log(m × n))" space="O(m × n)">
 **Time.** Each of the m × n cells has up to 4 neighbours, so there are O(m × n) pushes and pops, each O(log(m × n)): **O(m × n × log(m × n))**.
 
-**Space.** The best table and the heap: **O(m × n)**.
+**Space.** `best` has one slot for each of the `m × n` cells. A cell is pushed at most once per neighbour, so the
+heap has at most 4 entries per cell. Dropping the fixed numbers leaves **O(m × n)**.
 </Complexity>
 
 ## Comparing the approaches

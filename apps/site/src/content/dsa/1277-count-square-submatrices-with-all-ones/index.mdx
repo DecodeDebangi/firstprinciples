@@ -39,7 +39,8 @@ those new cells, and stop at the first 0 or the edge. Every size that works is o
 **Time.** For each of the m · n corners, growing to size k checks about 2 + 4 + … + 2k, roughly k² cells, where k is
 at most min(m, n): **O(m · n · k²)**.
 
-**Space.** A few counters: **O(1)**.
+**Space.** It checks the squares where they are in the grid and keeps only `count`, `k` and the loop indices:
+**O(1)**.
 
 **What it wastes:** neighbouring corners re-check the same cells. The square at one corner already says a lot about the
 squares next to it.

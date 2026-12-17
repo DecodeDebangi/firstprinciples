@@ -38,7 +38,8 @@ Store the array, and on each call loop from `l` to `r` adding values.
 <Complexity time="O(n) per query" space="O(1)">
 **Time.** The constructor is O(1). Each call adds up to `n` values: **O(n)** per query, **O(n · q)** for `q` queries.
 
-**Space.** Only a reference to the array: **O(1)** extra.
+**Space.** It keeps a reference to the list it was given, not a copy. Each query then adds just one `total`:
+**O(1)** extra.
 
 **What it wastes:** every call re-adds values that earlier calls already added, even though the array never changes.
 </Complexity>
@@ -53,7 +54,8 @@ values. Then `sumRange(l, r)` is everything up to `r` minus everything before `l
 **Time.** The constructor makes one pass: **O(n)**, once. Each call is one subtraction: **O(1)**. For `q` queries,
 **O(n + q)**.
 
-**Space.** The prefix array has `n + 1` slots: **O(n)**.
+**Space.** The running totals take one slot per number, plus the 0 at the start: `n + 1` slots, built once and
+reused by every query. That's **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

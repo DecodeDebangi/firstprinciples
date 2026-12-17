@@ -37,7 +37,7 @@ then read from the copy and write into the grid.
 **Time.** The grid has `n` rows of `n` cells, so `n · n = n²` cells. Copying it writes each cell once, and the two
 loops write each cell once more. That's `2n²` writes, and dropping the 2 gives **O(n²)**.
 
-**Space.** The copy is a second `n × n` grid: **O(n²)**.
+**Space.** `old` is a full copy of the grid: `n` rows of `n` values, which is `n × n` cells. That's **O(n²)**.
 
 **What it wastes:** a whole second grid, which the problem forbids. Swaps exchange two values without losing either,
 so the right sequence of swaps needs no copy.
@@ -55,7 +55,8 @@ place](/concepts/rewriting-arrays-in-place/)).
 `n / 2` swaps each: `n² / 2`. Together about `n²`: **O(n²)**. No algorithm can do better, since every value has to
 move.
 
-**Space.** A few indices: **O(1)**.
+**Space.** Every swap happens inside the grid, holding one value at a time. Apart from that there are only the
+indices `r`, `c`, `lo` and `hi`: **O(1)**.
 </Complexity>
 
 There's a third way: walk the grid in rings from the outside in, and move four values at a time around each ring

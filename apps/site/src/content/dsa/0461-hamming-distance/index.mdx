@@ -34,7 +34,7 @@ Compare `x & 1` with `y & 1`, count a difference, then shift both right. Stop wh
 **Time.** One loop per bit up to the larger number's highest 1. With 32-bit numbers that's at most 32 loops: **O(b)**
 for `b` bits, which is O(1) for a fixed size.
 
-**Space.** A few numbers: **O(1)**.
+**Space.** It keeps `count` and the two numbers it was given, which are shifted down each round: **O(1)**.
 
 **What it wastes:** a separate comparison for every place, including all the places that match. XOR compares every
 place at once.
@@ -49,7 +49,7 @@ place at once.
 **Time.** One XOR, then one loop per difference, at most 32: **O(1)** for fixed-size numbers, and never more loops
 than approach 1.
 
-**Space.** **O(1)**.
+**Space.** The differences all fit in the one number `z`. With `count`, that's two numbers for any input: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

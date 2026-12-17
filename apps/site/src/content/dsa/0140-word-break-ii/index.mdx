@@ -35,7 +35,8 @@ For each dictionary word that s starts with, list every way to cut the rest, and
 <Complexity time="exponential" space="O(n) plus the output">
 **Time.** The same rest of s is worked out again for every way of reaching it: on strings like "aaaa…b" that's **exponential**, even with no sentences at all.
 
-**Space.** The recursion: **O(n)**, plus the sentences.
+**Space.** Each waiting call has taken at least one letter, so at most `n` calls wait at once: **O(n)**, plus the
+sentences it returns. The word set is extra, as big as the dictionary.
 
 **What it wastes:** repeating identical work for positions reached in different ways.
 </Complexity>
@@ -47,7 +48,8 @@ build(i) returns the sentences for s[i..end]. It walks a trie of the dictionary 
 <Complexity time="O(n · L + output)" space="O(n + output)">
 **Time.** Each of the n positions is worked out once, with a trie walk of up to L letters; writing the sentences costs their total length: **O(n · L + output)**.
 
-**Space.** The memo holds the sentences for each position.
+**Space.** `memo` has one entry for each of the `n` positions, holding the sentences from there on. If "output"
+counts the letters of all those sentences, that's **O(n + output)**. The trie is extra, as big as the dictionary.
 </Complexity>
 
 ## Comparing the approaches

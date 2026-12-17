@@ -36,7 +36,7 @@ Compare every cell with the target.
 **Time.** The grid has `m` rows of `n` cells. If the target is missing, the two loops compare it with every cell
 before giving up. That's `m × n` comparisons: **O(m · n)**.
 
-**Space.** **O(1)**.
+**Space.** It looks at one value at a time and keeps nothing but its place in the grid: **O(1)**.
 
 **What it wastes:** all of the ordering. Each comparison could rule out half the grid.
 </Complexity>
@@ -52,7 +52,8 @@ left, so it takes about `log₂(m · n)` rounds to get down to one number. Findi
 and one remainder, so each round is O(1): **O(log(m · n))**. That's the same as `O(log m + log n)`, because the log
 of a product is the sum of the logs.
 
-**Space.** **O(1)**: the list is never built, only its positions are converted.
+**Space.** The long list is never built: each `mid` is turned into a row and a column when it's needed. That leaves
+`lo`, `hi`, `mid` and `v`: **O(1)**.
 </Complexity>
 
 Two searches also work: binary search the first column for the right row, then binary search inside that row. Same

@@ -40,7 +40,8 @@ gives for free. Then scan everything after `j` for a value strictly between the 
 <Complexity time="O(n²)" space="O(1)">
 **Time.** Each `j` can scan all the values after it: about `n²/2` checks when there's no pattern, **O(n²)**.
 
-**Space.** A few variables: **O(1)**.
+**Space.** It keeps `low`, the smallest value so far, and the two indices `j` and `k`. Nothing else is remembered:
+**O(1)**.
 
 **What it wastes:** the values to the right are scanned again for every `j`, even though the question asked of them
 barely changes.

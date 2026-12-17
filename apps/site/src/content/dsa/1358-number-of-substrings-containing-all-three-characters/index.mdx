@@ -39,7 +39,7 @@ From each start, extend right, tracking the letters seen, and count each end onc
 **Time.** For each of the `n` starts, the inner loop walks to the end: `n` steps for the first start, `n − 1` for
 the next, and so on. That's `n(n + 1)/2` steps, each with one O(1) set insert. Dropping the half leaves **O(n²)**.
 
-**Space.** A set of at most 3 letters: **O(1)**.
+**Space.** The string has only the letters a, b and c, so `seen` never holds more than 3 of them: **O(1)**.
 </Complexity>
 
 ## Approach 2: Shrink while all three are in (optimal)
@@ -53,7 +53,8 @@ Move `right` along the string, counting letters in the window `left..right`. Whi
 moves at most `n` times over the whole run. Each move updates one count and checks three, which is O(1). That's at
 most `2n` moves: **O(n)**.
 
-**Space.** Three counters: **O(1)**.
+**Space.** `count` always has three entries, one each for a, b and c. With `left` and `total`, that's the same five
+numbers for any `n`: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -48,7 +48,8 @@ At a node, count the nodes on the all-left path and on the all-right path. If th
 <Complexity time="O(log² n)" space="O(log n)">
 **Time.** Only one node per level gets split, so there are about log n splits. Each one walks two paths of length about log n: **O(log² n)**.
 
-**Space.** The recursion depth: **O(log n)**.
+**Space.** A complete tree has about `log₂ n` levels, and only the calls on one path are waiting. So at most about
+`log₂ n` calls wait: **O(log n)**.
 </Complexity>
 
 ## Comparing the approaches

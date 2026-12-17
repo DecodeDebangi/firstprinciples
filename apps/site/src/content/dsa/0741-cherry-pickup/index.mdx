@@ -50,7 +50,8 @@ right/down paths that avoid the thorns. List every such path, try every pair, co
 **Time.** An n × n grid has up to C(2n − 2, n − 1) right/down paths, which grows like 4ⁿ. Pairs grow like 16ⁿ, and
 each takes O(n) to count: **O(16ⁿ · n)**.
 
-**Space.** Storing every path: **O(4ⁿ · n)**.
+**Space.** A path makes `2n − 2` moves, each right or down, so there are fewer than `2^(2n) = 4ⁿ` paths. Each is
+stored with about `2n` cells: **O(4ⁿ · n)**.
 
 **What it wastes:** pairs that agree on how they start are counted from scratch each time. What matters for the rest of
 the trip is only where the two walkers are now.
@@ -67,7 +68,8 @@ Swapping the walkers gives the same trip, so only `r1 ≤ r2` is kept.
 <Complexity time="O(n³)" space="O(n²)">
 **Time.** 2n − 1 moves, up to n² pairs of rows per move, 4 earlier states each: **O(n³)**.
 
-**Space.** Only the previous move's table is needed: **O(n²)**.
+**Space.** A table has one slot for each pair of rows `(r1, r2)`, `n × n` of them. Only `dp` and `new` are kept at
+a time, so it's `2n²`: **O(n²)**.
 
 **What it wastes:** nothing at LeetCode's limit of n = 50, about 250,000 states.
 </Complexity>

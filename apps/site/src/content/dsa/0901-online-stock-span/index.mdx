@@ -39,7 +39,8 @@ Store every price. For each call, walk back from today while prices are no highe
 **Time.** If prices only rise, call `k` walks back over all `k` prices: `1 + 2 + … + n = n(n + 1)/2` reads for `n`
 calls, **O(n²)**, or O(n) for a single call.
 
-**Space.** Every price is stored: **O(n)**.
+**Space.** `prices` keeps every price it's ever given, because a later call may look back over all of them. After
+`n` calls that's `n` prices: **O(n)**.
 
 **What it wastes:** a run of low prices is walked over again by every later day that's higher than all of them.
 </Complexity>
@@ -57,7 +58,8 @@ positions instead of pairs.
 `n` pushes and `n` pops in total: **O(n)** for all of them, O(1) per call on average (amortised). A single call can
 still take O(n) when it pops everything.
 
-**Space.** If prices only fall, nothing is ever popped: **O(n)**.
+**Space.** Each call pushes one pair. If prices only fall, nothing is ever popped, so after `n` calls there are `n`
+pairs: **O(n)**.
 </Complexity>
 
 ## Comparing the approaches

@@ -40,7 +40,7 @@ Two nested loops test every `i < j`.
 and so on: `(n − 1) + (n − 2) + … + 1 = n(n − 1)/2` checks. Dropping the half and the smaller part leaves
 **O(n²)**.
 
-**Space.** One counter: **O(1)**.
+**Space.** Pairs are counted and not stored, so it needs only `count` and the two indices: **O(1)**.
 </Complexity>
 
 ## Approach 2: Count while merge sorting (optimal)
@@ -55,7 +55,9 @@ each half keeps.
 <Complexity time="O(n log n)" space="O(n)">
 **Time.** log n levels of splitting; each level does an O(n) count and an O(n) merge: **O(n log n)**.
 
-**Space.** The merge buffer: **O(n)**, plus O(log n) for the recursion.
+**Space.** Merging needs a temporary list, and the biggest merge covers all `n` numbers. The recursion halves the
+list each time, so at most about `log₂ n` calls wait at once. That's `n + log n`, and the list is the bigger part:
+**O(n)**.
 </Complexity>
 
 ## Comparing the approaches
