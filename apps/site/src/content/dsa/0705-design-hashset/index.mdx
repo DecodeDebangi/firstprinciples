@@ -51,7 +51,9 @@ Make `B` buckets, each a short list. Every operation goes to `buckets[key mod B]
 chained in its list.
 
 <Complexity time="O(1) average" space="O(n + B)">
-**Time.** One bucket: **O(1)** on average when B grows with n; O(n) if every key collides.
+**Time.** Each operation finds its bucket with one `mod`, O(1), then scans that bucket. With n keys spread evenly
+over B buckets, a bucket holds about n/B keys, so a scan costs O(n/B): **O(1) average** as long as B grows along
+with n. If every key lands in the same bucket, a scan is O(n).
 
 **Space.** The `B` buckets exist from the start, even when they're empty, and each of the `n` keys sits in one of
 them. That's `B + n`: **O(n + B)**.

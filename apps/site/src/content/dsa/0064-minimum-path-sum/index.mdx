@@ -37,8 +37,10 @@ This is [Unique Paths](/dsa/unique-paths/) with costs: instead of adding the two
 the left. The top row and left column have only one neighbour.
 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
-**Time.** Each call makes up to two more, and cells are re-solved along every route through them: exponential, about
-**O(2^(m+n))**.
+**Time.** Each call makes up to two calls, one for the cell above and one for the cell to the left, and each step
+moves one row up or one column left. So a chain of calls is at most (m − 1) + (n − 1) long, and with at most two
+branches per call there are fewer than 2^(m+n) calls: **O(2^(m+n))**. Nothing is remembered, so a cell in the
+middle is solved again once for every route that leads back to it from the bottom-right corner.
 
 **Space.** Each call moves one step up or left, so the waiting calls on the [call stack](/concepts/recursion/) form
 one path. The longest has `m + n − 1` cells: **O(m + n)**.

@@ -38,8 +38,10 @@ never come back. Every collection is then built in exactly one way.
 one more of it and stay on `i`. It's 1 when nothing is left and 0 when the coin values run out.
 
 <Complexity time="O(2^amount)" space="O(n + amount)">
-**Time.** Every call can branch twice, and a chain of calls can be as long as the amount (all 1s) plus the number of
-coin values: exponential, about **O(2^amount)** in the worst case.
+**Time.** Each call makes at most two calls: skip coin i, which moves `i` on, or use it, which lowers `left` by at
+least 1. So a chain of calls has at most n + amount steps, and with two branches per call there are at most 2^(n +
+amount) calls. The amount is usually far bigger than the n coin values, so that's about **O(2^amount)**. With coins
+1 and 2 nearly every call does branch.
 
 **Space.** Each call either moves to the next of the `n` coins or takes at least 1 off the amount. So the deepest
 chain has about `n + amount` calls: **O(n + amount)**.

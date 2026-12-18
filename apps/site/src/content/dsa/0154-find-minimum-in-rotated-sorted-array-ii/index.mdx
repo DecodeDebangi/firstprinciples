@@ -45,7 +45,10 @@ If `nums[mid] > nums[hi]`, the minimum is right of `mid`: `lo = mid + 1`. If sma
 If equal, `hi -= 1`.
 
 <Complexity time="O(log n) usually" space="O(1)">
-**Time.** Usually **O(log n)**; when most values are equal the tie step runs often, up to O(n).
+**Time.** Each step either drops half of `lo..hi` (when `nums[mid]` differs from `nums[hi]`) or, on a tie, drops
+just one item with `hi −= 1`. With few repeated values, ties are rare and it takes about log₂ n steps: **O(log n)
+usually**. When most values are equal, like 1, 1, 1, 0, 1, 1, ties can happen on almost every step and each removes
+one item: up to n steps, O(n).
 
 **Space.** It keeps the three indices `lo`, `hi` and `mid`. Copies may add more rounds, but never more variables:
 **O(1)**.

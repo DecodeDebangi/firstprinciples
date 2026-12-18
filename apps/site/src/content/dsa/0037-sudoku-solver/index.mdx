@@ -55,8 +55,11 @@ Before each placement, count the allowed digits for every blank and fill the one
 return false at once. Keeping the used digits of each row, column and box in sets makes each check O(1).
 
 <Complexity time="O(9^b)" space="O(b)">
-**Time.** The worst case is still exponential, **O(9^b)**, but forced moves come first, so the search tree is usually
-tiny. Each call also rescans the blanks, O(b · 9).
+**Time.** With b blanks, each call fills one and then calls again, so a chain of calls is at most b long, and each
+blank allows at most 9 digits: at most 9 branches per call, **O(9^b)** in the worst case. Picking the blank with
+the fewest options makes forced blanks (one digit allowed) cost no branching at all, and a blank with no digits
+allowed ends a wrong branch at once, so real puzzles search a tiny tree. Finding the best blank also means scanning
+the blanks, O(b · 9) work per call.
 
 **Space.** Each call fills one blank and waits while the rest are tried. Choosing a better blank doesn't change the
 depth: with `b` blanks it's at most `b` waiting calls, **O(b)**.

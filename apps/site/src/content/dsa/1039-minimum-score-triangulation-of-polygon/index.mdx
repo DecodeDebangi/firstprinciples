@@ -41,8 +41,9 @@ two corners there's no triangle: 0. Otherwise try each `k` between them:
 `best(i, k) + v[i] · v[k] · v[j] + best(k, j)`, and keep the smallest.
 
 <Complexity time="exponential" space="O(n)">
-**Time.** Each call tries up to n corners and makes two calls for each, so the number of calls grows exponentially with
-n.
+**Time.** `best(i, j)` tries every corner `k` between i and j and makes two calls, `best(i, k)` and `best(k, j)`.
+Measured by the gap j − i, those cover every smaller gap twice, so C(g) = 1 + 2 × (C(1) + … + C(g − 1)), which
+simplifies to C(g) = 3 × C(g − 1): the calls triple with every extra corner. The time is **exponential**, about 3ⁿ.
 
 **Space.** Each call works on a range at least one corner smaller than the one before it. So at most about `n`
 calls wait at once: **O(n)**.

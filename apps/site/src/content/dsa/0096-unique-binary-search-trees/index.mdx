@@ -33,7 +33,10 @@ Only the shapes of the two sides. The values below the root form the left subtre
 For each root r, count the shapes of r − 1 values and of n − r values by calling the same function, multiply, and add up over all roots.
 
 <Complexity time="O(3ⁿ) about" space="O(n)">
-**Time.** Each call makes calls for every smaller size, again and again: the number of calls roughly triples with each extra value, **exponential**.
+**Time.** The call for n makes 2n calls: `numTrees(r − 1)` and `numTrees(n − r)` for every root r. Together those
+ask for every size from 0 to n − 1, twice each. So C(n) = 1 + 2 × (C(0) + C(1) + … + C(n − 1)), and taking away
+the same line for n − 1 leaves C(n) = 3 × C(n − 1). The calls triple with each extra value: 5, 15, 45, 135 for n =
+2 to 5. That's about **O(3ⁿ)**.
 
 **Space.** Each call waits for a smaller one: `n`, then `n − 1`, down to 1. Only one such chain is waiting at any
 moment, at most `n` calls deep: **O(n)**.

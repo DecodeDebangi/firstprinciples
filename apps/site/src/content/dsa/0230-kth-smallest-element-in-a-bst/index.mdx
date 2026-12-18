@@ -46,7 +46,10 @@ Read the whole tree in order into a list, then return the item at position k −
 Walk in order with a stack (left as far as possible, pop, then go right), counting down `k` at each pop. Return the value that brings it to 0.
 
 <Complexity time="O(h + k)" space="O(h)">
-**Time.** Reaching the smallest value takes up to `h` steps, then each of the `k` pops costs O(1) on average: **O(h + k)**.
+**Time.** The first inner loop walks down the left edge to the smallest value: up to h pushes. After that, every
+pop is followed by a walk down the left side of the popped node's right subtree, and each node is pushed and popped
+at most once. Stopping at the k-th pop means only k nodes were popped, and the nodes pushed but not yet popped lie
+on one path from the root, at most h of them: **O(h + k)**.
 
 **Space.** The stack holds only the nodes whose left side is still being read, at most one per level. With `h`
 levels, that's **O(h)**.

@@ -54,7 +54,10 @@ Seed a min-heap with each denominator's smallest fraction, `arr[0] / arr[j]`. Po
 kth smallest. This is the same idea as merging sorted lists.
 
 <Complexity time="O(n + k log n)" space="O(n)">
-**Time.** Seeding is O(n); each of the k − 1 pops does at most one push, O(log n) each: **O(n + k log n)**.
+**Time.** Seeding puts one fraction per row into the heap, and building it from n items at once is O(n). Each of
+the k − 1 pops pushes at most one fraction from the same row, so the heap never holds more than n. A heap is a tree
+filled row by row, so that's about log₂ n rows, and each push or pop swaps along one path: O(log n). Total **O(n +
+k log n)**.
 
 **Space.** When a fraction is popped, the next one from the same row takes its place. There are `n − 1` rows with
 at most one fraction each: **O(n)**.

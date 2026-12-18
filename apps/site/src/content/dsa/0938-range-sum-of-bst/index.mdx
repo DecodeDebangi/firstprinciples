@@ -48,7 +48,9 @@ calls: **O(n)**.
 If the node is below `low`, only go right; above `high`, only go left; in range, add it and go both ways.
 
 <Complexity time="O(h + m)" space="O(h)">
-**Time.** Only the paths down to the range's edges and the `m` nodes inside it are visited: **O(h + m)**.
+**Time.** A node outside the range sends the search into only one child. A node inside it is added up and both
+children are searched. So the nodes visited are the m nodes in the range, plus out-of-range nodes that all lie on
+the two paths from the root toward `low` and toward `high`. Each path is at most h long: **O(h + m)**.
 
 **Space.** Skipping subtrees saves time, but the path to a node can still be as long as the tree is high. One
 waiting call per level is **O(h)**.

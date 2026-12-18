@@ -53,7 +53,10 @@ its bucket, keeping only the bucket's min and max. Numbers in one bucket are clo
 gap runs from one non-empty bucket's max to the next non-empty bucket's min.
 
 <Complexity time="O(n)" space="O(n)">
-**Time.** One pass to fill the buckets and one over them; there are at most about n buckets: **O(n)**.
+**Time.** Finding the smallest and largest value is one pass, O(n). The bucket width is about (hi − lo)/(n − 1), so
+there are about (hi − lo)/width + 1 = n buckets; rounding the width down can at most double that, so making them is
+O(n). Placing each number takes one division, O(1), so filling them is O(n). The last pass visits each of the at
+most 2n buckets once. Total: **O(n)**.
 
 **Space.** There are at most about `n` buckets, and each keeps two numbers: its smallest and its biggest value.
 That's about `2n` numbers: **O(n)**.

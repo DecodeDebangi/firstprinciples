@@ -47,7 +47,10 @@ items takes about `N log₂ N` steps, and here `N` is `m · n`. That's more than
 Start a min-heap with (nums1[i] + nums2[0], i, 0) for the first min(k, m) values of nums1. Then k times: pop the smallest, add the pair to the answer, and push the pair to its right (same i, next j).
 
 <Complexity time="O(k log k)" space="O(k)">
-**Time.** k pops and at most k pushes, on a heap of at most k items: **O(k log k)**.
+**Time.** The heap starts with at most k pairs, one per row of `nums1`. Then each of the k pops pushes at most one
+pair, the next in the same row, so the heap never holds more than k pairs. A heap is a tree filled row by row, so
+that's about log₂ k rows, and each push or pop swaps along one path: O(log k). At most 3k heap steps: **O(k log
+k)**.
 
 **Space.** The heap starts with at most `k` pairs, and each pop adds at most one back, so it doesn't grow. The
 answer holds `k` more: **O(k)**.

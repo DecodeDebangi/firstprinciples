@@ -49,7 +49,10 @@ Put the odd digits in one max-heap and the even digits in another. Walk the posi
 matches each position's parity.
 
 <Complexity time="O(d log d)" space="O(d)">
-**Time.** d pushes and d pops: **O(d log d)**. (Counting digits 0–9 instead gets this to O(d).)
+**Time.** Each of the d digits is pushed into the heap for its parity, then popped once as the digits are written
+back. A heap is a tree filled row by row, so at most d digits make about log₂ d rows, and a push or pop swaps along
+one path: O(log d). 2d steps: **O(d log d)**. Since digits only go from 0 to 9, counting them instead would get
+this to O(d).
 
 **Space.** Every digit goes into one of the two heaps, so together they hold `d` digits. The list of digits is `d`
 more: **O(d)**.

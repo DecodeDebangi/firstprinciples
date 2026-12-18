@@ -52,8 +52,10 @@ To add a number, compare it with the smaller half's top to pick its half. Then, 
 apart (the smaller half may hold one extra), move one top across.
 
 <Complexity time="O(log n) per add, O(1) per median" space="O(n)">
-**Time.** An add is one push plus at most one pop and one push to rebalance, each **O(log n)**. The median reads
-one or two tops: **O(1)**.
+**Time.** Each heap holds about half the numbers. A heap is a tree filled row by row, so n numbers make about log₂
+n rows, and a push or pop swaps one item along a single path: O(log n). An add is one push, then at most one pop
+and one push to move a number across and keep the sizes within one: three such steps, **O(log n) per add**. The
+median only reads one or two tops: **O(1) per median**.
 
 **Space.** Every number is in exactly one of the two heaps, so together they hold all `n`: **O(n)**.
 

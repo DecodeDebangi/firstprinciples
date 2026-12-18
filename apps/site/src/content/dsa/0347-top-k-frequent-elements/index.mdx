@@ -52,9 +52,10 @@ pop the least frequent: it can't be in the answer, because `k` others appear at 
 A heap of size k is the "top k" pattern from [Heaps in practice](/concepts/heaps-in-practice/).
 
 <Complexity time="O(n log k)" space="O(n)">
-**Time.** Counting is O(n). Each of the `m` distinct values is pushed (and maybe popped) on a heap of at most
-`k + 1` items: O(m log k). Together **O(n + m log k)**, which is at most O(n log k). When `k` is small, that's
-close to linear.
+**Time.** Counting walks the list once: O(n). That leaves m distinct values, and each is pushed once and maybe
+popped once. The heap never holds more than k + 1 items. A heap is a tree filled row by row, so that's about log₂ k
+rows, and a push or pop swaps one item along a single path from top to bottom: O(log k). So the heap work is O(m
+log k). Since m is at most n, n + m log k is at most n + n log k: **O(n log k)**, nearly linear when k is small.
 
 **Space.** If every value is different, the map has `n` entries. The heap holds at most `k + 1` pairs, and `k` is
 never more than `n`, so the map decides: **O(n)**.

@@ -39,8 +39,9 @@ Sort the marks and add 0 and `n` at the ends: `c`. `cost(a, b)` is the cheapest 
 `c[a]` and `c[b]`: 0 if there are none, otherwise `c[b] - c[a]` plus the smallest `cost(a, k) + cost(k, b)`.
 
 <Complexity time="exponential" space="O(k)">
-**Time.** Every mark can be the first cut, then every mark in each half, and so on: the number of calls grows
-exponentially with k.
+**Time.** `cost(a, b)` tries every mark between a and b and makes two calls for each, `cost(a, k)` and `cost(k,
+b)`. Measured by the gap b − a, those cover every smaller gap twice, so C(g) = 1 + 2 × (C(1) + … + C(g − 1)) = 3 ×
+C(g − 1): the calls triple with every extra cut. With k cuts that's about 3ᵏ calls: **exponential** in k.
 
 **Space.** Each call works on a range with at least one cut fewer than the one before it. With `k` cuts, at most
 about `k` calls wait at once: **O(k)**.

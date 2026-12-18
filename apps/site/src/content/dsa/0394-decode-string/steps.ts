@@ -47,7 +47,7 @@ const innermost: Approach<Input> = {
       s = s.slice(0, m.index) + rep + s.slice(m.index + m[0].length);
       t.op(s.length);
     }
-    t.step({ title: "Answer", line: 5, array: [...s], vars: { answer: s }, done: "found", message: `"${s}". Each expansion rebuilds the whole text, so deep nesting costs O(depth × output).` });
+    t.step({ title: "Answer", line: 5, array: [...s], vars: { answer: s }, done: "found", message: `"${s}". Each expansion rebuilds the whole text, once per group: O(groups × output).` });
   },
 };
 
@@ -134,7 +134,7 @@ const twoStacks: Approach<Input> = {
       }
     });
     t.step({ title: "Answer", line: 15, array: [...s], tones: Object.fromEntries([...s].map((_, j) => [j, "visited" as const])), stack: [], stackTitle: title, vars: { answer: q(cur) }, done: "found",
-      message: `The stack is empty, so no group is left open: cur is the answer, ${q(cur)}. One pass over s; the work is the length of the output.` });
+      message: `The stack is empty, so no group is left open: cur is the answer, ${q(cur)}. One pass over s; each ] copies its group's text once.` });
   },
 };
 

@@ -47,7 +47,9 @@ Sort all starts and all ends. For day t, count starts `≤ t` and ends `< t` wit
 is the answer.
 
 <Complexity time="O((n + m) log n)" space="O(n)">
-**Time.** Sorting is O(n log n); each person costs O(log n): **O((n + m) log n)**.
+**Time.** Sorting the n starts and the n ends costs O(n log n). For each of the m people, "how many starts are at
+most t" and "how many ends are before t" are each one binary search over n sorted numbers, about log₂ n steps:
+O(log n) per person, O(m log n) for all. Together **O((n + m) log n)**.
 
 **Space.** `starts` and `ends` hold `n` days each, which is `2n` numbers. The searches add only a few indices, so
 beyond the answers it's **O(n)**.

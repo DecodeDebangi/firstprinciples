@@ -7,11 +7,11 @@ added: 2026-12-05
 summary: "A lock has wheels of digits 0 to 9 and starts at all zeros. Each move turns one wheel one step, some combinations jam the lock, and you want the fewest moves to reach a target. Breadth-first search over combinations, from one end and from both ends at once."
 insight: "Each combination is a node and each single turn is an edge, so the fewest moves is a shortest path: breadth-first search, skipping the dead ends. Searching from the target too, and growing the smaller side, meets in the middle after visiting far fewer combinations."
 reads: [bfs-over-states, graphs]
-best: { time: "O(10ʷ × w)", space: "O(10ʷ)" }
+best: { time: "O(10ʷ × w²)", space: "O(10ʷ)" }
 brief: "Turn one wheel one step at a time, never landing on a dead end, to get from 0000 to the target. Return the fewest turns, or -1."
 tabs:
-  - { id: bfs, name: "BFS from the start", time: "O(10ʷ × w)", space: "O(10ʷ)" }
-  - { id: both, name: "BFS from both ends", time: "O(10ʷ × w)", space: "O(10ʷ)" }
+  - { id: bfs, name: "BFS from the start", time: "O(10ʷ × w²)", space: "O(10ʷ)" }
+  - { id: both, name: "BFS from both ends", time: "O(10ʷ × w²)", space: "O(10ʷ)" }
 ---
 import { Quiz } from "@firstprinciples/ui";
 import Complexity from "../../../components/Complexity.astro";
@@ -32,8 +32,11 @@ Each combination is a node, joined to the 2 × w combinations one turn away (w w
 
 Start from all zeros (unless it's a dead end). Keep the current ring of combinations; the next ring is every combination one turn from it that isn't a dead end or seen before. Count the rings until the target appears.
 
-<Complexity time="O(10ʷ × w)" space="O(10ʷ)">
-**Time.** Each of the 10ʷ combinations is visited at most once and has 2 × w neighbours, each built in O(w): **O(10ʷ × w²)**, usually written O(10ʷ × w).
+<Complexity time="O(10ʷ × w²)" space="O(10ʷ)">
+**Time.** There are 10ʷ combinations, and `seen` lets each into a level at most once. Each has 2 × w neighbours:
+every one of the w wheels turned up or down. Building a neighbour copies w digits, and checking it against `dead`
+and `seen` hashes those w digits, so each neighbour costs O(w) and each combination 2w × O(w) = O(w²). Over all
+combinations: **O(10ʷ × w²)**. With the usual 4 wheels that's at most 10,000 combinations with 8 neighbours each.
 
 **Space.** With `w` wheels of 10 digits there are `10 × 10 × … × 10 = 10ʷ` combinations. `seen` can end up holding
 all of them: **O(10ʷ)**.
@@ -44,8 +47,11 @@ all of them: **O(10ʷ)**.
 
 Keep two sets, one growing from the start and one from the target, and always grow the smaller by one ring. As soon as a new combination is in the other set, the two searches have met: the answer is the number of rings grown in all.
 
-<Complexity time="O(10ʷ × w)" space="O(10ʷ)">
-**Time.** The worst case is the same as one-sided search, **O(10ʷ × w)**. But each side only goes about half the depth, so in practice it visits far fewer combinations.
+<Complexity time="O(10ʷ × w²)" space="O(10ʷ)">
+**Time.** Each combination still joins `seen` at most once and still has 2w neighbours costing O(w) each, so the
+worst case is the same as searching from one side: **O(10ʷ × w²)**. The gain is in the usual case. If the target is
+d turns away, one-sided search grows rings all the way out to depth d. Two sides each stop near depth d/2, and
+since rings get wider with depth, two rings of depth d/2 hold far fewer combinations than one of depth d.
 
 **Space.** With `w` wheels of 10 digits there are `10ʷ` combinations, and each joins `seen` at most once. Meeting
 in the middle usually stores far fewer, but the worst case is still **O(10ʷ)**.
@@ -55,8 +61,8 @@ in the middle usually stores far fewer, but the worst case is still **O(10ʷ)**.
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Breadth-first from the start, one ring of turns at a time | O(10ʷ × w) | O(10ʷ) | One-sided search |
-| Breadth-first from both ends at once | O(10ʷ × w) | O(10ʷ) | Meet in the middle |
+| Breadth-first from the start, one ring of turns at a time | O(10ʷ × w²) | O(10ʷ) | One-sided search |
+| Breadth-first from both ends at once | O(10ʷ × w²) | O(10ʷ) | Meet in the middle |
 
 Both have the same worst case, so there's no growth chart. The difference is how much of the lock gets explored: on the example, the one-sided search visits 71 of the 100 combinations and the two-sided one only 20.
 

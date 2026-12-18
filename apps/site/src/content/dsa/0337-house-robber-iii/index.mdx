@@ -33,7 +33,10 @@ Two things: the child's best if it's robbed, and if it isn't. One number can't t
 At each node, compare robbing it (its value plus the best from its grandchildren) with skipping it (the best from its children).
 
 <Complexity time="O(2^n)" space="O(h)">
-**Time.** Grandchildren are asked both by their grandparent and by their parent, and the repeats multiply down the tree: exponential on a long chain.
+**Time.** `rob` calls itself on both children (to skip the node) and on up to four grandchildren (to take it). On a
+chain, where each node has one child, the call for a node makes one call for its child and one for its grandchild,
+so C(n) = C(n − 1) + C(n − 2) + 1: the Fibonacci rule, about 1.6ⁿ calls, within **O(2ⁿ)**. A balanced tree is far
+kinder, because it is only about log n levels deep, but a chain is a valid input.
 
 **Space.** Every call goes at least one level down, and only the calls on the current path are waiting. That's at
 most one per level: **O(h)**.

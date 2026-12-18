@@ -39,8 +39,10 @@ the stairs in [Climbing Stairs](/dsa/climbing-stairs/), except some steps are bl
 the rest, then take two digits (if they make 26 or less) and count the rest. Reaching the end is one complete way.
 
 <Complexity time="O(1.6ⁿ)" space="O(n)">
-**Time.** On a string like "1111…" both choices always work, so each call makes two more and the count grows like the
-Fibonacci numbers: **O(1.6ⁿ)**.
+**Time.** On a string like "1111…", both the one-digit and the two-digit choice always work, so the call for i
+makes calls for i + 1 and i + 2. The number of calls then follows C(i) = C(i + 1) + C(i + 2) + 1, the Fibonacci
+rule, which grows by about 1.618 per extra digit (the x with x² = x + 1): **O(1.6ⁿ)**. Thirty 1s already make
+3,524,577 calls.
 
 **Space.** The deepest chain takes one digit per call and waits for the rest, so at most `n + 1` calls wait at
 once: **O(n)**.

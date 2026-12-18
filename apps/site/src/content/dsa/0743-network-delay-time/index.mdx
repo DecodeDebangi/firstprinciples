@@ -47,7 +47,10 @@ Start with time 0 at `k` and ∞ elsewhere. Go over every link and improve the f
 Keep a min-heap of (time, node), starting with (0, k). Pop the smallest: if it's out of date, skip it; otherwise its time is final, so try each of its links and push any neighbour whose time improves.
 
 <Complexity time="O(E log V)" space="O(V + E)">
-**Time.** Each link is tried once, when its node is finished, and may push one heap entry at O(log E) = O(log V): **O(E log V)**.
+**Time.** Each node is finished once, and then each of its links is tried once: E tries in all, each pushing at
+most one entry. So the heap sees at most E pushes and E pops. A heap is a tree filled row by row, so E entries make
+about log₂ E rows, and a push or pop swaps along one path: O(log E). E is at most V², so log E is at most 2 log V,
+which makes O(log E) the same as O(log V). Total **O(E log V)**.
 
 **Space.** The lists of links and up to E heap entries: **O(V + E)**.
 </Complexity>

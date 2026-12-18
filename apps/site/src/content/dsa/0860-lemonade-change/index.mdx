@@ -39,7 +39,9 @@ Serve customers in order. A $5 needs no change; a $10 needs a $5. For a $20, fir
 everyone after can still be served; if not, back up and try a $10 and a $5.
 
 <Complexity time="O(2^n)" space="O(n)">
-**Time.** Each $20 can split the search in two, so n customers can mean up to **O(2^n)** branches.
+**Time.** Only a $20 bill can make two calls: try three $5s first and, if that fails, one $10 and one $5. Every
+other bill makes at most one call. Each call moves on to the next customer, so chains are n long, and with at most
+two branches per call there are at most 2ⁿ calls, each O(1): **O(2ⁿ)**.
 
 **Space.** Each call serves one customer and waits for the rest. With `n` customers, at most `n + 1` calls wait at
 once: **O(n)**.

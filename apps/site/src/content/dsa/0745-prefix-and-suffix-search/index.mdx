@@ -46,7 +46,9 @@ For each query, look at the words from the last one back, and return the first t
 For each word w at index i, and each of its endings e (including the empty one), insert the key e + "#" + w, writing i on every node along the way. Later words overwrite, so each node holds the largest index. A query walks suff + "#" + pref and returns the index there.
 
 <Complexity time="O(L) per query" space="O(n · L²)">
-**Time.** Building inserts L + 1 keys of up to 2L + 1 letters per word: O(L²). Each query is one walk: **O(L)**.
+**Time.** Building: a word of length L gives L + 1 keys, one per suffix, each made of the suffix, a `#` and the
+whole word, so up to 2L + 1 letters. Inserting a key walks one trie node per letter, so a word costs O(L²) to add.
+A query walks `suff + "#" + pref`, one node per letter, which is at most 2L + 1 letters: **O(L) per query**.
 
 **Space.** A word of `L` letters gives `L + 1` keys, one for each ending, and each key has up to about `2L`
 letters. That's about `2L²` per word, so `n` words take **O(n · L²)**.

@@ -47,7 +47,10 @@ That's `2n`: **O(n)**.
 Sort the products. For each prefix, binary search for the first position whose product is ≥ the prefix. The products starting with the prefix begin there, so check at most the next three.
 
 <Complexity time="O(n log n + L · log n · L)" space="O(n)">
-**Time.** After sorting, each prefix costs a binary search of log n comparisons of up to L letters, plus three checks: **O(L · log n · L)**.
+**Time.** Sorting the n products takes O(n log n) comparisons. Then for each of the L prefixes, binary search makes
+about log₂ n comparisons, each reading up to L letters: O(L · log n) per prefix. Checking the next three products
+adds up to 3L letters. Over L prefixes that's L × (L log n + 3L) = O(L · log n · L). Together **O(n log n + L · log
+n · L)**.
 
 **Space.** The sorted list holds a reference to each of the `n` products. `picks` never has more than 3, so beyond
 the answer it's **O(n)**.
@@ -60,7 +63,9 @@ it. Because the products arrive sorted, each list fills with the smallest ones. 
 to that child and read its list.
 
 <Complexity time="O(n log n + total letters)" space="O(total letters)">
-**Time.** Sorting, then one step per stored letter to build. After that, each typed letter is **O(1)**.
+**Time.** Sorting is O(n log n) comparisons. Building walks every letter of every product once, and at each node
+may add the product to a list of at most three, O(1): O(total letters). After that, a typed letter moves one step
+down the trie and reads a ready-made list of three, O(1) per letter. Together **O(n log n + total letters)**.
 
 **Space.** One node per stored letter, each holding up to three products: **O(total letters)**.
 

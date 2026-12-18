@@ -35,7 +35,9 @@ Only the last three numbers. Anything older is never read again.
 `trib(n) = trib(n - 1) + trib(n - 2) + trib(n - 3)`, with the first three as base cases.
 
 <Complexity time="O(1.84ⁿ)" space="O(n)">
-**Time.** Three calls per call: the tree grows by a factor of about 1.84 each time n goes up by one: **O(1.84ⁿ)**.
+**Time.** Each call makes three calls, for n − 1, n − 2 and n − 3, so the number of calls follows C(n) = C(n − 1) +
+C(n − 2) + C(n − 3) + 1. That kind of sequence grows by the number x with x³ = x² + x + 1, which is about 1.84:
+**O(1.84ⁿ)**. It isn't 3ⁿ, because the n − 2 and n − 3 branches reach the bottom sooner.
 
 **Space.** The deepest chain of waiting calls goes `n`, `n − 1`, down to 2. That's about `n` calls at once:
 **O(n)**, even though far more are made in all.

@@ -38,8 +38,11 @@ or it takes one more letter (move on in `s` and stay on the `*`).
 `match(i, j + 1)`, then `match(i + 1, j)`. A letter or `?` that fits moves both on; anything else fails.
 
 <Complexity time="O(2^(n+m))" space="O(n + m)">
-**Time.** Every `*` splits the search, and with several stars the ways to share `s` between them multiply: exponential
-in the worst case.
+**Time.** At a `*` a call makes two calls: one where the star takes nothing (`j` moves on) and one where it takes a
+letter (`i` moves on). Every other call makes at most one. Each call moves `i` or `j` forward by one, so a chain of
+calls is at most n + m long. With at most two branches per call that's at most 2^(n+m) calls, each O(1):
+**O(2^(n+m))**. Several stars make it real: `*a*a*a*b` against `aaaa…a` tries every way of sharing the a's between
+the stars before failing on the missing b.
 
 **Space.** Each call moves one step in `s` or the pattern: **O(n + m)** open at once.
 

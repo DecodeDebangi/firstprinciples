@@ -53,8 +53,9 @@ grows to k + 1, pop its smallest, which can't be in the top k any more. The heap
 the k kept: the kth largest so far. This is the first pattern in [Heaps in practice](/concepts/heaps-in-practice/).
 
 <Complexity time="O(n log k)" space="O(k)">
-**Time.** Each of the n numbers is one push and at most one pop, on a heap of at most k + 1 items: O(log k) each,
-**O(n log k)** in all.
+**Time.** Each of the n numbers is pushed once, and whenever the heap passes k items the smallest is popped, so it
+never holds more than k + 1. A heap is a tree filled row by row, so that's about log₂ k rows, and a push or pop
+swaps one item along a single path: O(log k). At most 2n heap steps: **O(n log k)**.
 
 **Space.** As soon as the heap has more than `k` numbers, the smallest is removed. So it never holds more than `k +
 1`: **O(k)**.

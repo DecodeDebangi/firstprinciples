@@ -40,8 +40,11 @@ Depth-first search from the start word through unused neighbours, recording path
 path longer than the best found so far.
 
 <Complexity time="exponential" space="O(n)">
-**Time.** The number of simple paths can grow exponentially with the number of words, and the search may walk many long
-ones before finding the short ones.
+**Time.** The search tries every path from `begin` that uses each word at most once, and only cuts a path once it
+is longer than the best found so far. If each word has two neighbours that lead on, the number of paths doubles
+with every step: up to 2ᵈ paths of d steps. So with N words the number of paths can grow **exponentially** in N,
+and since nothing is cut until the first full path is found, the search can walk many long ones before it reaches
+the short ones.
 
 **Space.** A path never uses a word twice, so `path` has at most `n` words, and one call waits for each of them.
 Besides the answer, that's `2n`: **O(n)**.

@@ -37,8 +37,9 @@ A 1-step, leaving `n - 1` stairs, or a 2-step, leaving `n - 2`. Those two groups
 Apply the formula directly, with 1 way for one stair and 2 ways for two stairs.
 
 <Complexity time="O(1.6ⁿ)" space="O(n)">
-**Time.** Each call makes two more; the count grows like the Fibonacci numbers, about 1.6 times for each extra stair:
-**O(1.6ⁿ)**.
+**Time.** The call for n makes two calls, for n − 1 and n − 2. So the number of calls follows C(n) = C(n − 1) +
+C(n − 2) + 1, the same rule as the Fibonacci numbers. Those grow by about 1.618 at each step (the number x with x²
+= x + 1), so the calls do too: **O(1.6ⁿ)**. For n = 30 that's already 1,664,079 calls.
 
 **Space.** The deepest chain of waiting calls goes `n`, `n − 1`, `n − 2` and so on down to 2. That's about `n`
 calls at once: **O(n)**, even though far more are made in all.

@@ -48,7 +48,10 @@ Push each `(value, index)` into a min-heap and pop whenever it holds more than k
 their indexes and read the numbers.
 
 <Complexity time="O(n log k)" space="O(k)">
-**Time.** O(log k) per number, plus O(k log k) for the final sort: **O(n log k)**.
+**Time.** Each of the n numbers is pushed into a heap that keeps only the k largest, popping the smallest when it
+passes k, so it holds at most k + 1. A heap is a tree filled row by row, so that's about log₂ k rows, and each push
+or pop swaps along one path: O(log k). That's O(n log k). Sorting the k winners back into their original order is
+O(k log k), no more. Total **O(n log k)**.
 
 **Space.** As soon as the heap has more than `k` pairs, the smallest is removed. So it never holds more than `k +
 1`: **O(k)**.

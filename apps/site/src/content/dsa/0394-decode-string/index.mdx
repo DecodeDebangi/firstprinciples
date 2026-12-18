@@ -7,11 +7,11 @@ added: 2026-12-06
 summary: "Expand groups like 3[ab] into ababab, even when they're nested. Goes from expanding the innermost group over and over to one pass with stacks that remember each open group."
 insight: "On [, save the repeat count and the text built so far; on ], repeat the group's text and glue it after what was saved. The stacks hold one entry per open group."
 reads: [stack-patterns, recursion]
-best: { time: "O(output)", space: "O(output)" }
+best: { time: "O(depth × output)", space: "O(output)" }
 brief: "In s, k[text] means text written k times, and groups can be nested. Return the fully expanded string."
 tabs:
-  - { id: inner, name: "Innermost first", time: "O(depth × output)", space: "O(output)" }
-  - { id: stack, name: "Two stacks", time: "O(output)", space: "O(output)" }
+  - { id: inner, name: "Innermost first", time: "O(groups × output)", space: "O(output)" }
+  - { id: stack, name: "Two stacks", time: "O(depth × output)", space: "O(output)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -33,9 +33,11 @@ save them then, on stacks, since groups close in the reverse order they open.
 
 ## Approach 1: Expand the innermost group, repeat
 
-<Complexity time="O(depth × output)" space="O(output)">
-**Time.** Each expansion rebuilds the text; with nested groups the long text is rebuilt once per level:
-**O(depth × output)**.
+<Complexity time="O(groups × output)" space="O(output)">
+**Time.** Each round finds one innermost group and rewrites the whole text, which costs about the text's length,
+and the text never gets longer than the input plus the output. One round removes one group, so with g groups there
+are g rounds: **O(groups × output)**. Nesting makes it worse in practice, because the inner groups make the text
+long before the outer ones are reached.
 
 **Space.** It keeps one text, which grows with each replacement until it's the final answer. So its size is the
 length of the output: **O(output)**.
@@ -46,9 +48,12 @@ length of the output: **O(output)**.
 Walk `s` with `cur` (the current group's text) and `k` (the number being read). A digit extends `k`; `[` pushes `k`
 and `cur` and resets both; `]` pops them and sets `cur` to the saved text plus `cur` repeated; a letter is appended.
 
-<Complexity time="O(output)" space="O(output)">
-**Time.** Every output character is written a constant number of times per closing bracket it passes; in practice
-proportional to the output: **O(output)**.
+<Complexity time="O(depth × output)" space="O(output)">
+**Time.** Treat `cur` as a growable string, so adding letters to it costs only the letters added. Then a closing
+bracket costs the length of the text it copies: its group, written out k times. Each output letter is copied once
+for every group around it, so the total is at most **O(depth × output)**. When every count is at least 2, the inner
+copies are at most half the outer ones, so the total stays under 2 × output: linear in practice. Counts of 1, like
+`1[1[1[a]]]`, copy the same letter once per level.
 
 **Space.** `cur` and the texts waiting on the stack are all pieces of the final answer, so together they can't be
 much longer than it. `counts` has one number per open bracket. That's **O(output)**.
@@ -58,8 +63,8 @@ much longer than it. `counts` has one number per open bracket. That's **O(output
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
-| Innermost first | O(depth × output) | O(output) | Rewrite the text repeatedly |
-| Two stacks | **O(output)** | O(output) | Save state on [, finish on ] |
+| Innermost first | O(groups × output) | O(output) | Rewrite the text repeatedly |
+| Two stacks | **O(depth × output)** | O(output) | Save state on [, finish on ] |
 
 <GrowthChart client:visible series={growth} />
 

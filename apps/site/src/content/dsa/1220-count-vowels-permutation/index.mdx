@@ -43,8 +43,9 @@ a small set of states updated once per step, the [state-machine DP](/concepts/st
 Start from each vowel and add every allowed letter until the word has `n` letters, counting the finished words.
 
 <Complexity time="O(2ⁿ) or so" space="O(n)">
-**Time.** One call per word prefix. Each letter allows 2 choices on average, so the number of words (and calls)
-roughly doubles with every extra letter.
+**Time.** There is one call for every prefix built, and the full words alone number 5, 10, 19, 35, 68 for n = 1
+to 5. The rules allow 1 + 2 + 4 + 2 + 1 = 10 next letters across the five vowels, 2 on average, and the count
+grows by about 1.91 for each extra letter: about 1.9ⁿ, which is **O(2ⁿ) or so**.
 
 **Space.** Each call adds one letter and waits, so at most `n` calls wait at once. If they share one word, adding a
 letter and taking it off again, that's **O(n)**.

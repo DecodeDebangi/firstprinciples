@@ -47,7 +47,10 @@ adds. That's at most about `2k` steps: **O(k)**. `k` can be close to `n`, up to 
 Start at 1, with k − 1 more steps to take. Count the numbers starting with cur. If they're no more than the steps left, skip them all: move to cur + 1. Otherwise the answer is inside: move to cur × 10, using one step for cur itself.
 
 <Complexity time="O(D²)" space="O(1)">
-**Time.** At most D levels, with up to 10 moves sideways on each, and every count takes D steps: about **O(D²)** with a constant of 10, about a thousand steps for a billion.
+**Time.** D is the number of digits in n, about log₁₀ n. Each loop step either moves to the next sibling (`cur +
+1`) or goes one level deeper (`cur × 10`). It goes deeper at most D times, and on each level moves sideways at most
+9 times, so there are at most about 10 × D steps. Each calls `count`, whose loop multiplies by 10 until it passes
+n: at most D rounds. So about 10 × D × D steps: **O(D²)**, about a thousand steps for a billion.
 
 **Space.** It keeps `cur` and `k`, and each count uses `total`, `lo` and `hi`. Whole groups are counted without
 being listed: **O(1)**.

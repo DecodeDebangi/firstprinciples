@@ -54,7 +54,10 @@ Union the two positions of every pair. Then gather the positions by their root: 
 group's letters and write them back into its positions from left to right.
 
 <Complexity time="O(n log n + P)" space="O(n)">
-**Time.** P unions, nearly O(1) each, and sorting the letters of every group, **O(n log n)** in all.
+**Time.** With path compression, each of the P unions is nearly O(1) on average: O(P). Then one `find` per position
+puts the n positions into groups, O(n). Sorting a group of g letters costs O(g log g), and the groups split the n
+positions between them, so all the sorts together cost at most O(n log n), the worst being one big group. Total:
+**O(n log n + P)**.
 
 **Space.** Union-find keeps a parent and a size for each of the `n` positions, and `groups` holds each position
 once. That's about `3n`: **O(n)**.

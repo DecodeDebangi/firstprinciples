@@ -33,7 +33,9 @@ At the first value that's too big for it. A left subtree ends at the first value
 Pre-order puts every node before anything below it, so inserting the values in the given order into an empty BST rebuilds the same tree.
 
 <Complexity time="O(n²)" space="O(h)">
-**Time.** Each insert walks down from the root; an increasing list makes a chain: **O(n²)** in the worst case.
+**Time.** Inserting the i-th value walks from the root down to where it belongs, one step per level, and the tree
+has i − 1 nodes so far. In an increasing list like 1, 2, 3, … every new value is the largest, so the tree is a
+chain and each insert walks all of it: 0 + 1 + … + (n − 1) = n(n − 1)/2 steps, **O(n²)** in the worst case.
 
 **Space.** Besides the tree itself, each insert waits on one call per level as it walks down. A tree with `h`
 levels needs **O(h)**.

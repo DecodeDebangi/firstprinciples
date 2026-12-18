@@ -33,7 +33,10 @@ Only whether a run of cuts can land there. If it can, every listed word starting
 For each word, try every first piece that is a listed word, then split the rest the same way, backing up when a choice leads nowhere. Count the pieces so a word doesn't count as made of itself.
 
 <Complexity time="exponential" space="O(total letters)">
-**Time.** The same tail of a word can be split again and again from different first cuts: for words like a, aa, aaa, …, the number of tries grows **exponentially** with the length.
+**Time.** Checking one word of length L tries every first piece, then every next piece, and so on. Take the word
+"aaa…ab" when the list also holds a, aa, aaa, …: every way of cutting the a's into words is tried, and each fails
+at the b. L − 1 gaps, each cut or not, gives up to 2^(L−1) tries for that one word, so the time grows
+**exponentially** with the length of the words.
 
 **Space.** `dict` stores every word, which is all the letters of the input. The recursion takes at least one letter
 per call, so it's at most one word deep. The set is the bigger part: **O(total letters)**.

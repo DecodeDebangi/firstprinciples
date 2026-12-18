@@ -48,7 +48,10 @@ extra.
 Sort the distinct values and give each a rank from 1. Walk from the right. For each number, its answer is how many seen values have a smaller rank: a prefix total in the Fenwick tree. Then add 1 at its own rank.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting is O(n log n), then each number does one prefix and one add of O(log n): **O(n log n)**.
+**Time.** Sorting the distinct values is O(n log n), and finding a number's rank in them by binary search is O(log
+n). A Fenwick tree of m positions answers by jumping: `prefix` strips the lowest set bit of the position at each
+step, and `add` adds it, so each takes at most about log₂ m steps, one per bit. The loop does one of each per
+number: n × O(log m), and m is at most n. Altogether **O(n log n)**.
 
 **Space.** `vals` has at most `n` different values, and `tree` has one slot for each of them. That's at most `2n`
 numbers beyond the answer: **O(n)**.

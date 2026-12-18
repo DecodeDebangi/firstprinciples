@@ -62,8 +62,10 @@ number is the heaviest stone).
 "Repeatedly take the best remaining" is one of four heap patterns in [Heaps in practice](/concepts/heaps-in-practice/).
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** `heapify` is O(n). Each of the at most `n − 1` rounds does two pops and at most one push, each
-O(log n): **O(n log n)** overall.
+**Time.** `heapify` builds the heap from the n stones at once in O(n). Each round smashes two stones and leaves at
+most one, so the count drops by at least one: at most n − 1 rounds. Each round is two pops and at most one push. A
+heap is a tree filled row by row, so n stones make about log₂ n rows, and each step swaps along one path: O(log n).
+Total O(n) + (n − 1) × 3 × O(log n) = **O(n log n)**.
 
 **Space.** The heap holds up to `n` stones: **O(n)** (or O(1) extra if you negate the input list in place).
 </Complexity>

@@ -33,8 +33,9 @@ Let `best(i)` be the most you can take from houses `i` to the end. House `i` is 
 or robbed, giving its money plus `best(i + 2)` (the next house must be skipped). Try both and keep the bigger.
 
 <Complexity time="O(1.6ⁿ)" space="O(n)">
-**Time.** Each call makes two more, one for i + 1 and one for i + 2, so the number of calls grows like the Fibonacci
-numbers: roughly **1.6ⁿ**. At n = 40 that's hundreds of millions of calls.
+**Time.** Each call makes two calls, `best(i + 1)` and `best(i + 2)`, so the number of calls follows C(i) =
+C(i + 1) + C(i + 2) + 1, the Fibonacci rule. That grows by about 1.618 for each extra house (the x with x² =
+x + 1): **O(1.6ⁿ)**. At n = 40 that's about 536 million calls.
 
 **Space.** The deepest chain skips one house per call: `best(0)`, `best(1)`, up to `best(n)`. That's about `n`
 calls waiting at once: **O(n)**.

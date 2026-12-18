@@ -48,7 +48,10 @@ n` comparisons × `D` steps = **O(n log n · D)**.
 Start at 1. After writing cur, go to its first child (cur × 10) if that's ≤ n. Otherwise move to the next sibling (cur + 1), first backing up (cur ÷ 10) while cur ends in 9 or cur + 1 would pass n.
 
 <Complexity time="O(n)" space="O(1) extra">
-**Time.** Each move is a constant amount of work spread over the n numbers written: **O(n)**.
+**Time.** The loop runs n times and writes one number each time. Going down (`cur × 10`) or to the next sibling
+(`cur + 1`) is one step. Backing up divides `cur` by 10 and can take a few steps in a row, but each one removes a
+digit that an earlier step down added, and there are at most n steps down. So all the backing up together is at
+most n steps, and the whole walk is **O(n)**.
 
 **Space.** The next number is worked out from `cur` alone, so nothing else has to be remembered. Besides the
 answer, that's one variable: **O(1)**.

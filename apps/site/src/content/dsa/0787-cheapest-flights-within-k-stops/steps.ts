@@ -157,7 +157,7 @@ const rounds: Approach<Input> = {
     }
     const ans = cost[dst] === Infinity ? -1 : cost[dst];
     t.step({ title: "Done", line: 10, array: [], graphs: G.draw(tones(cost, { [dst]: ans < 0 ? "miss" : "found" }), notes(cost)), ...table(), vars: { answer: ans }, done: ans < 0 ? "notfound" : "found",
-      message: ans < 0 ? `${dst} can't be reached within ${k + 1} flights: return -1.` : `After ${k + 1} rounds, the cheapest fare to ${dst} is ${ans}: return it. Each round checks every flight once: O(k × E).` });
+      message: ans < 0 ? `${dst} can't be reached within ${k + 1} flights: return -1.` : `After ${k + 1} rounds, the cheapest fare to ${dst} is ${ans}: return it. Each round copies the fares and checks every flight once: O(k × (V + E)).` });
   },
 };
 

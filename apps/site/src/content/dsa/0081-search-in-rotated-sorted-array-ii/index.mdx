@@ -46,8 +46,10 @@ If `nums[mid]` is the target, done. If `nums[lo]`, `nums[mid]` and `nums[hi]` ar
 Otherwise one half is in order: if the target lies within it, search there; else search the other half.
 
 <Complexity time="O(log n) usually" space="O(1)">
-**Time.** Usually **O(log n)**. A list that's mostly one repeated value can force the shrink step every time:
-O(n) in the worst case, no better than a scan.
+**Time.** When the shrink step doesn't run, every loop step drops half of `lo..hi`, like plain binary search: about
+log₂ n steps, **O(log n) usually**. The shrink step runs only when `nums[lo]`, `nums[mid]` and `nums[hi]` are all
+equal, and it removes just two items. On a list that is all 1s apart from one other value, it can run on almost
+every step, about n/2 times: O(n) in the worst case, no better than a scan.
 
 **Space.** It keeps the three indices `lo`, `hi` and `mid`. Copies may add more rounds, but never more variables:
 **O(1)**.

@@ -67,7 +67,7 @@ known, count each row's entries within the limit.
 | Situation | Use | Time |
 |---|---|---|
 | One start, non-negative edges | Dijkstra's algorithm | O(E log V) |
-| One start, a limit on the number of edges | Bellman-Ford, one round per edge allowed | O(k × E) |
+| One start, a limit on the number of edges | Bellman-Ford, one round per edge allowed | O(k × (V + E)) |
 | One start, negative edges (or detect a negative cycle) | Bellman-Ford, V − 1 rounds (plus one to check) | O(V × E) |
 | Every pair, small or dense graph | Floyd-Warshall | O(V³) |
 | Every pair, large sparse graph, non-negative edges | Dijkstra from every node | O(V × E log V) |

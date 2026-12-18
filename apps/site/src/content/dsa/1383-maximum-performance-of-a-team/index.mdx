@@ -56,7 +56,10 @@ efficiency so far, so `total × efficiency` is a valid team score (or an underes
 Keep the best.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** One sort, then one push and at most one pop per engineer: **O(n log n)**.
+**Time.** Sorting the n engineers by efficiency is O(n log n). Then each is pushed once into a heap of speeds and
+popped at most once when it passes k, so the heap holds at most k + 1. A heap is a tree filled row by row, so
+that's about log₂ k rows, and each push or pop swaps along one path: O(log k). That's O(n log k), no more than O(n
+log n) since k is at most n. Total **O(n log n)**.
 
 **Space.** The sorted order has `n` entries. The heap never holds more than `k + 1` speeds, and `k` is at most `n`,
 so it's **O(n)**.

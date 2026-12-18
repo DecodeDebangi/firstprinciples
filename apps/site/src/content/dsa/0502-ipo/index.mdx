@@ -46,7 +46,11 @@ project. There are at most `k` rounds, one for each project chosen. That's `k ×
 Sort projects by the capital they need. Before each round, move every project now affordable into a max-heap of profits. Pop the top and add it to your capital; if the heap is empty, stop.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting, then each project is pushed and popped at most once: **O(n log n + k log n)**.
+**Time.** Sorting the n projects by cost is O(n log n). The pointer `i` only moves forward, so each project is
+pushed at most once over the whole run: at most n pushes. A pop needs something pushed earlier, and the loop stops
+when the heap is empty, so there are at most n pops too, however big k is. The heap holds at most n profits. A heap
+is a tree filled row by row, so that's about log₂ n rows, and a push or pop swaps along one path: O(log n). In all,
+O(n log n) plus 2n steps of O(log n): **O(n log n)**.
 
 **Space.** `order` has one entry for each of the `n` projects, and the heap can hold all of their profits. That's
 at most `2n`: **O(n)**.

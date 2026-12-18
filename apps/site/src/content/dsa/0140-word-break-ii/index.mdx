@@ -33,7 +33,10 @@ No. The sentences for the rest of s from that position are the same either way, 
 For each dictionary word that s starts with, list every way to cut the rest, and put the word in front of each. Nothing is remembered.
 
 <Complexity time="exponential" space="O(n) plus the output">
-**Time.** The same rest of s is worked out again for every way of reaching it: on strings like "aaaa…b" that's **exponential**, even with no sentences at all.
+**Time.** `build(i)` runs once for every way of reaching position i, and nothing is remembered. On "aaaa…b" with
+the words a, aa, aaa, …, every way of cutting the a's is reached: n − 1 gaps, each cut or not, is up to 2ⁿ⁻¹ calls.
+The b at the end means every list comes back empty, so all that work makes no sentences at all: the time is
+**exponential** even when the answer is empty.
 
 **Space.** Each waiting call has taken at least one letter, so at most `n` calls wait at once: **O(n)**, plus the
 sentences it returns. The word set is extra, as big as the dictionary.

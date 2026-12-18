@@ -39,7 +39,10 @@ Find the first empty cell, column by column, and try every piece that covers it 
 1; a cell no piece can cover is a dead end.
 
 <Complexity time="O(2ⁿ) or so" space="O(n)">
-**Time.** One call per partial tiling, and the number of tilings itself more than doubles with each column.
+**Time.** The search makes at least one call for every finished tiling, and the number of tilings of a 2 × n board
+is 1, 2, 5, 11, 24, 53, … for n = 1 to 6, following a(n) = 2 × a(n − 1) + a(n − 3). That grows by about 2.2 for
+each extra column, so the time is exponential, about 2.2ⁿ: **O(2ⁿ) or so**. Every call also searches for the first
+empty cell and tries each piece shape.
 
 **Space.** One board of `2 × n` cells is shared by every call. Each call covers at least two cells, so at most
 about `n` calls wait at once: **O(n)**.

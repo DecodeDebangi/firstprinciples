@@ -40,7 +40,10 @@ stretch into `i + 1..k − 1` and `k..j`: the [interval DP](/concepts/interval-d
 `turns(i + 1, k − 1) + turns(k, j)`: the stroke counted for `s[k]` simply starts at `i`. Keep the smallest.
 
 <Complexity time="exponential" space="O(n)">
-**Time.** Every matching letter adds two more calls, and those calls branch again: exponential when letters repeat.
+**Time.** `turns(i, j)` makes one call for printing `s[i]` alone, then two calls for every later `k` with the same
+letter. On a string of one repeated letter every `k` matches, and those calls cover every shorter range, twice: the
+calls triple with each extra letter, 18, 54, 162 for 3, 4 and 5 letters. Fewer repeats mean fewer splits, but
+repeated letters make the time **exponential**.
 
 **Space.** Each call is on a shorter stretch, so the chain is at most about n deep: **O(n)**.
 

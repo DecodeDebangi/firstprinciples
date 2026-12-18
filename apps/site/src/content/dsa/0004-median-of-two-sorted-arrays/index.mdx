@@ -58,7 +58,10 @@ only two checks matter:
 Search over the shorter array, so `j` always lands inside `b`.
 
 <Complexity time="O(log min(m, n))" space="O(1)">
-**Time.** Each try halves the range of `i`, which runs over the shorter array: **O(log min(m, n))**.
+**Time.** `a` is the shorter array, so the cut `i` has only min(m, n) + 1 places to go. Each loop step compares
+four values in O(1), then moves `lo` past `i` or `hi` below it, so the range `lo..hi` at least halves. Halving
+min(m, n) + 1 down to nothing takes about log₂ min(m, n) steps: **O(log min(m, n))**. Searching the shorter array
+also keeps `j` inside the longer one.
 
 **Space.** It keeps the search range `lo` and `hi`, the cuts `i` and `j`, and the four values next to them. That's
 the same handful for lists of any length: **O(1)**.

@@ -39,8 +39,10 @@ best first piece. The cuts are the pieces minus one.
 `1 + parts(j + 1)`, and keep the smallest. The answer is `parts(0) - 1`.
 
 <Complexity time="O(2ⁿ · n)" space="O(n)">
-**Time.** In a string like `"aaaa"` every prefix is a palindrome, so every way to cut it is tried: 2ⁿ⁻¹ of them, each
-with palindrome checks of up to n letters.
+**Time.** In a string like "aaaa…" every piece `s[i..j]` is a palindrome, so the call for i makes a call for every
+later position. Then C(i) = 1 + C(i + 1) + … + C(n), which doubles with each extra letter: about 2ⁿ calls, one for
+each way of cutting the string (n − 1 gaps, each cut or not, is 2ⁿ⁻¹ ways). Each of those calls also came from a
+palindrome check of up to n letters, so the time is **O(2ⁿ · n)**.
 
 **Space.** Each call cuts off at least one letter and waits for the rest. `s` has `n` letters, so at most `n + 1`
 calls wait at once: **O(n)**.

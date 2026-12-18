@@ -50,7 +50,10 @@ For each row, binary search for the first 0: that's the count. Push `(count, ind
 than k, pop the top (the strongest of them). At the end, pop everything and reverse.
 
 <Complexity time="O(m log n + m log k)" space="O(k)">
-**Time.** O(log n) per search and O(log k) per heap step: **O(m log n + m log k)**.
+**Time.** Each row has its soldiers first, so a binary search finds its soldier count in about log₂ n steps: O(m
+log n) for m rows. Each row is then pushed into a heap that keeps only k rows, popping when it passes k. A heap is
+a tree filled row by row, so k + 1 items make about log₂ k rows, and a push or pop swaps along one path: O(log k),
+so O(m log k) in all. Total **O(m log n + m log k)**.
 
 **Space.** As soon as the heap has more than `k` rows, the strongest is removed. So it never holds more than `k +
 1`: **O(k)**.

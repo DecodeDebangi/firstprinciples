@@ -45,7 +45,10 @@ From each cell, walk every way possible through unused neighbours until the path
 From each cell, call dfs(r, c, 0): if this cell matches word[i], mark it, try its four neighbours for word[i + 1], and unmark it afterwards. Any mismatch, edge or already-used cell ends that direction at once.
 
 <Complexity time="O(cells · 3^L)" space="O(L)">
-**Time.** The worst case is still exponential (a board of all the same letter), but each wrong letter cuts off everything that would have followed: on most boards, far fewer steps.
+**Time.** A search can start from any of the cells. Each step moves to a neighbour, and after the first step one of
+the four neighbours is the cell it came from (marked `#`), so at most 3 lead on. A word of L letters needs at most
+L steps, so each start explores at most 4 · 3^(L−1) paths: **O(cells · 3^L)**. That's only reached on boards like
+all "a" with the word "aaa…b". A letter that doesn't match ends a path at once, so most boards are far cheaper.
 
 **Space.** Each call matches one more letter, so at most `L + 1` calls wait at once. Used cells are marked on the
 board itself, not in a set: **O(L)**.

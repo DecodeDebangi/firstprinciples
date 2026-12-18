@@ -37,8 +37,10 @@ Walk every route from 0 that never repeats a place. Each time one reaches `n - 1
 faster one starts a new count of 1, a tie adds 1, a slower one is ignored.
 
 <Complexity time="O(V!)" space="O(V)">
-**Time.** The number of routes can grow with the factorial of the number of places (and already doubles with each
-"diamond" of two equal roads): **O(V!)** in the worst case.
+**Time.** `walk` tries every route from place 0 that never visits a place twice. When every place has a road to
+every other, the first step has V − 1 choices, the next V − 2, and so on, so the number of routes is on the order
+of (V − 2)!: **O(V!)**. Sparse maps blow up too: a row of d diamonds (two equal roads side by side between stops)
+has 2ᵈ shortest routes, all walked one by one.
 
 **Space.** A route never visits a place twice, so at most `V` calls wait at once, and `seen` holds the same places.
 That's at most `2V`: **O(V)**.
@@ -59,7 +61,10 @@ for each road `u – v` taking `w`:
 The answer is `ways[n - 1]`.
 
 <Complexity time="O(E log V)" space="O(V + E)">
-**Time.** Each road is looked at from both ends, and each heap step costs O(log E), which is O(log V): **O(E log V)**.
+**Time.** Each place is finished once, and then each of its roads is looked at. Roads go both ways, so each is
+looked at at most twice, and each look may push one entry: at most 2E entries. A heap is a tree filled row by row,
+so that's about log₂(2E) rows, and a push or pop swaps along one path: O(log E). E is at most V², so log E is at
+most 2 log V. Updating the counts is O(1) per look. Total **O(E log V)**.
 
 **Space.** The neighbour lists, the heap and the two arrays: **O(V + E)**.
 

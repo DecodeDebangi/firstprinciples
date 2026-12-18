@@ -47,7 +47,10 @@ sort is the bigger part: **O(N log N)**.
 Start a min-heap with each list's first value, and note the largest. Repeatedly: the range [smallest, largest] is a candidate; pop the smallest and push the next value from its list, updating the largest. Stop when the popped value was the last of its list.
 
 <Complexity time="O(N log k)" space="O(k)">
-**Time.** Each of the N values enters the heap at most once, at O(log k): **O(N log k)**.
+**Time.** The heap holds one value from each of the k lists. A heap is a tree filled row by row, so k items make
+about log₂ k rows, and a push or pop swaps one item along one path: O(log k). Each step pops the smallest and
+pushes the next value from its list, so every one of the N values is pushed at most once and popped at most once:
+**O(N log k)**.
 
 **Space.** When a number is popped, the next one from its own list takes its place. So the heap holds exactly one
 number for each of the `k` lists: **O(k)**.

@@ -41,8 +41,11 @@ too. If the next pattern character is followed by `*`, first try skipping the pa
 letter and stay. Otherwise the characters must fit and both move on.
 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
-**Time.** Each star can branch into "skip" and "take one more", so patterns like `a*a*a*…` against `aaaa…b` try
-exponentially many splits: up to **O(2^(m+n))**.
+**Time.** Every call moves forward: matching a letter moves `i` on, and skipping `x*` moves `j` on by two. So a
+chain of calls is at most m + n long, where m and n are the two lengths. Only a star makes two calls (use it zero
+times, or take one more letter); everything else makes at most one. With at most two branches per call and chains
+at most m + n deep, there are at most 2^(m+n) calls, each O(1): **O(2^(m+n))**. Patterns like `a*a*a*a*c` against
+`aaaa…a` get close to that, because every way of sharing the a's between the stars is tried before each one fails.
 
 **Space.** Every call moves along the text or the pattern: **O(m + n)** deep.
 

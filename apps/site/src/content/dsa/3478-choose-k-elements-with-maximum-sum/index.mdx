@@ -54,7 +54,10 @@ current total, since equal values don't count as smaller. Then push the group's 
 them to the total, and pop the smallest whenever the heap holds more than k.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort, then one push and at most one pop per index: **O(n log n)**.
+**Time.** Sorting the n indexes by value is O(n log n). Walking them in order, each value is pushed once into a
+heap that keeps the k largest and popped at most once when it passes k, so it holds at most k + 1. A heap is a tree
+filled row by row, so that's about log₂ k rows, and each push or pop swaps along one path: O(log k). That's O(n log
+k), no more than O(n log n). Total **O(n log n)**.
 
 **Space.** `order` and `answer` have `n` entries each. The heap never holds more than `k + 1` values, and `k` is at
 most `n`, so in all it's at most about `3n`: **O(n)**.

@@ -47,7 +47,10 @@ each round: **O(n)**.
 Keep a left heap and a right heap, and two pointers lo and hi to the next workers in from each end. Before each session, top each heap up to c workers without the pointers crossing. Hire the cheaper top (the left on a tie) and add its cost.
 
 <Complexity time="O((k + c) log c)" space="O(c)">
-**Time.** Each worker enters a heap at most once and each hire is one pop: **O((k + c) log c)**.
+**Time.** Each heap holds at most c workers, the candidates from one end. A heap is a tree filled row by row, so
+that's about log₂ c rows, and a push or pop swaps along one path: O(log c). Filling the two heaps at the start is
+2c pushes. Each of the k hires is one pop and at most one push of the next worker from that side. At most 2c + 2k
+heap steps: **O((k + c) log c)**.
 
 **Space.** Each heap is filled only up to `c` candidates, from its own end. Two heaps make at most `2c` entries:
 **O(c)**.

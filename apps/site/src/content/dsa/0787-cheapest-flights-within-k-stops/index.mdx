@@ -7,11 +7,11 @@ added: 2026-12-05
 summary: "Find the cheapest fare from one city to another using at most k stops on the way. Goes from trying every route that fits, to k + 1 rounds of Bellman-Ford, each allowing one more flight."
 insight: "The cheapest route overall may have too many stops, so plain Dijkstra can give a fare that isn't allowed. Instead, find the cheapest fare to every city using at most 1 flight, then at most 2, and so on: each round extends the last round's fares by one flight, judged from a copy so a round never adds two."
 reads: [bellman-ford-and-floyd-warshall, dijkstra]
-best: { time: "O(k × E)", space: "O(V)" }
+best: { time: "O(k × (V + E))", space: "O(V)" }
 brief: "One-way flights with prices. Return the cheapest way from src to dst with at most k stops, or -1."
 tabs:
   - { id: dfs, name: "Every route", time: "exponential in k", space: "O(k)" }
-  - { id: rounds, name: "k + 1 rounds", time: "O(k × E)", space: "O(V)" }
+  - { id: rounds, name: "k + 1 rounds", time: "O(k × (V + E))", space: "O(V)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -45,8 +45,11 @@ Depth-first search from `src`, taking any flight while flights remain, and keep 
 
 Keep the cheapest fare to each city, starting with 0 at `src`. For each of k + 1 rounds: copy the fares into `next`, then for every flight (u, v, p), improve `next[v]` with `cost[u] + p`. Judging from `cost`, not `next`, keeps every round to one more flight.
 
-<Complexity time="O(k × E)" space="O(V)">
-**Time.** k + 1 rounds, each checking all E flights and copying V fares: **O(k × (V + E))**, usually written **O(k × E)**.
+<Complexity time="O(k × (V + E))" space="O(V)">
+**Time.** There are k + 1 rounds, one for each flight a route may use (k stops means k + 1 flights). Each round
+first copies the V fares into `next`, O(V), so it reads only last round's fares and can't chain two flights in one
+round. Then it checks each of the E flights once, O(1) each. One round is O(V + E), and k + 1 rounds give **O(k ×
+(V + E))**.
 
 **Space.** `cost` and `next` have one fare for each of the `V` cities. Each round replaces the old pair, so it
 stays at `2V`: **O(V)**.
@@ -57,7 +60,7 @@ stays at `2V`: **O(V)**.
 | Approach | Time | Space | Idea |
 |---|---|---|---|
 | Try every route with at most k stops | exponential in k | O(k) | Every route |
-| k + 1 rounds of cheaper fares (Bellman-Ford) | **O(k × E)** | O(V) | One flight per round |
+| k + 1 rounds of cheaper fares (Bellman-Ford) | **O(k × (V + E))** | O(V) | One flight per round |
 
 <GrowthChart client:visible series={growth} caption="Operations when every city flies to every later city and k allows all of them." />
 

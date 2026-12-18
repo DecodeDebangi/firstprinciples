@@ -56,7 +56,10 @@ For each query, push every trimmed number into a max-heap and pop whenever it ho
 k smallest, the top, is the answer.
 
 <Complexity time="O(q · n log k · L)" space="O(k)">
-**Time.** n pushes on a heap of size k per query, each comparison up to L digits: **O(q · n log k · L)**.
+**Time.** For each of the q queries, every one of the n trimmed numbers is pushed into a heap that keeps the k
+smallest, popping when it passes k, so it holds at most k + 1. A heap is a tree filled row by row, so that's about
+log₂ k rows, and a push or pop makes O(log k) comparisons along one path. Each comparison reads up to L digits. So
+n × log k × L per query: **O(q · n log k · L)**.
 
 **Space.** As soon as the heap has more than `k` entries, the largest is removed, so it never holds more than `k +
 1`. If entries read their digits from `nums`, that's **O(k)** beyond the answers.

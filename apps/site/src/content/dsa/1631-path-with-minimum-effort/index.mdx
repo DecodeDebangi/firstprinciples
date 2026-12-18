@@ -47,7 +47,9 @@ check starts with fresh ones: **O(m × n)**.
 Keep the best effort found so far for each cell and a min-heap of (effort, cell), starting with (0, top-left). Pop the smallest; when it's the corner, return it. Otherwise, for each neighbour, the effort through this cell is max(effort, climb); push it if it beats the neighbour's best.
 
 <Complexity time="O(m × n × log(m × n))" space="O(m × n)">
-**Time.** Each of the m × n cells has up to 4 neighbours, so there are O(m × n) pushes and pops, each O(log(m × n)): **O(m × n × log(m × n))**.
+**Time.** There are m × n cells with up to 4 neighbours each, so at most 4mn pushes and as many pops. A heap is a
+tree filled row by row, so at most 4mn entries make about log₂(4mn) rows, and a push or pop swaps along one path:
+O(log(m × n)). Total **O(m × n × log(m × n))**.
 
 **Space.** `best` has one slot for each of the `m × n` cells. A cell is pushed at most once per neighbour, so the
 heap has at most 4 entries per cell. Dropping the fixed numbers leaves **O(m × n)**.

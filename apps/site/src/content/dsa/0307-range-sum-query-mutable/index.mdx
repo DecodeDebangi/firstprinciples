@@ -50,7 +50,11 @@ Keep `pre[k]`, the total of the first k values. A range sum is `pre[r + 1] − p
 Build a tree where each node holds the total of a stretch of positions: the root covers everything, each child half its parent's stretch. For a sum, use the total of every node that fits completely inside the range and skip nodes outside it. For a set, fix the leaf and every total on the way back up.
 
 <Complexity time="O(log n) per operation" space="O(n)">
-**Time.** The tree is about log₂ n levels tall, and both operations touch at most a few nodes per level: **O(log n)** each. Building it is O(n).
+**Time.** A node covers `nums[lo..hi]` and its two children split that range in half, so the tree is about log₂ n
+levels deep. `update` follows one path from the root to a leaf and fixes one sum per level: O(log n). `sumRange`
+only goes on into nodes that straddle an edge of `l..r`. On each level at most two nodes do that, one per edge, and
+each looks at two children, so it visits at most about 4 nodes per level: **O(log n) per operation**. Building
+makes each of the 2n − 1 nodes once: O(n).
 
 **Space.** The tree has `n` leaves, one per number, and each node above joins two nodes into one, which takes `n −
 1` more. That's `2n − 1` nodes: **O(n)**.

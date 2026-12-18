@@ -35,8 +35,10 @@ n below is the length of `s`, k the number of words and L the length of the long
 recurses on what's left. Reaching the end of `s` means success.
 
 <Complexity time="O(2ⁿ) worst case" space="O(n)">
-**Time.** When many words overlap, like `a`, `aa` and `aaa` on `"aaaa…ab"`, each position branches several ways and
-the same endings are re-checked exponentially often: up to **O(2ⁿ)** calls.
+**Time.** A call at position i makes one call for every word that matches there. Take the words a, aa, aaa, … and
+`s` = "aaaa…ab": every word that fits matches, so the call at i reaches every later position, and the calls double
+with each letter, one for each way of cutting the a's (2ⁿ⁻¹ ways for n − 1 gaps). The b at the end makes every one
+of them fail, so all are tried: **O(2ⁿ)** calls in the worst case.
 
 **Space.** Each call matches a word of at least one letter and waits for the rest. `s` has `n` letters, so at most
 `n + 1` calls wait at once: **O(n)**.

@@ -48,7 +48,11 @@ on the board itself: **O(L)** besides the answer.
 Build a trie of the words. From each cell, run a backtracking search that moves through the trie in step with the board: step to the trie child for the cell's letter, or stop if there isn't one. When a node ends a word, record it and remove the mark so it's reported once.
 
 <Complexity time="O(cells · 3^L)" space="O(total letters)">
-**Time.** One search of the board, however many words; paths stop as soon as they leave the trie: **O(cells · 3^L)** in the worst case, usually far less.
+**Time.** Building the trie walks every letter of every word once. Then each cell starts one search. Each step
+moves to a neighbour, and after the first step one neighbour is the cell it came from, so at most 3 lead on. A path
+stops as soon as it leaves the trie, so it is never longer than L, the longest word: each start makes at most about
+4 · 3^(L−1) calls. That's **O(cells · 3^L)**, however many words there are, and most paths leave the trie after a
+letter or two.
 
 **Space.** The trie has at most one node for each letter of each word. The recursion goes only as deep as the
 longest word, which is never more than that: **O(total letters)**.

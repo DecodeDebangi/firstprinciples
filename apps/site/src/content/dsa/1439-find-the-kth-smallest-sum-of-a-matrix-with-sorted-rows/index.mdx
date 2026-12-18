@@ -70,7 +70,10 @@ the new k smallest. This is the [Find K Pairs with Smallest Sums](/dsa/find-k-pa
 per row.
 
 <Complexity time="O(m · k log k)" space="O(k)">
-**Time.** Per row, k pops and at most k pushes on a heap of at most k: **O(m · k log k)**.
+**Time.** For each of the m rows, the heap starts with k sums, and building it from k items at once is O(k). Then
+there are up to k pops, each pushing at most one sum, so the heap never holds more than k. A heap is a tree filled
+row by row, so that's about log₂ k rows, and a push or pop swaps along one path: O(log k). Per row O(k log k), over
+m rows **O(m · k log k)**.
 
 **Space.** The heap starts with at most `k` entries, and each pop adds at most one back. `sums` and `next` hold at
 most `k` each, so it's about `3k`: **O(k)**.

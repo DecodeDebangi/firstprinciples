@@ -48,7 +48,10 @@ log² n)**.
 Walk forward. Push every climb into a min-heap (it gets a ladder for now). If the heap holds more climbs than ladders, pop the smallest and pay for it in bricks. Stop when the bricks go negative.
 
 <Complexity time="O(n log L)" space="O(L)">
-**Time.** Each climb is pushed and popped at most once, on a heap of at most L + 1: **O(n log L)**.
+**Time.** Each upward climb, at most n − 1 of them, is pushed once into a heap of climbs given ladders. When the
+heap holds more than L, the smallest climb is popped and paid for with bricks, so it never holds more than L + 1. A
+heap is a tree filled row by row, so that's about log₂ L rows, and each push or pop swaps along one path: O(log L).
+At most 2n steps: **O(n log L)**.
 
 **Space.** The heap holds the climbs that have a ladder. As soon as there are more than `L`, the smallest is
 removed, so it never holds more than `L + 1`: **O(L)**.

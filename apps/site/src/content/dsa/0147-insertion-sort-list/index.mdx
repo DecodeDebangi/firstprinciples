@@ -37,7 +37,9 @@ For each node, walk `prev` from the dummy while `prev.next.val ≤ curr.val`, th
 `prev.next`.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Inserting the k-th node can walk k nodes: **O(n²)**. Even sorted input walks the whole list every time.
+**Time.** Inserting the k-th node walks `prev` from the front past every sorted node that is no bigger than it: up
+to k − 1 steps. Adding 0 + 1 + … + (n − 1) gives n(n − 1)/2 steps: **O(n²)**. Already sorted input is the worst
+case here, because each new node is the largest so far and the walk goes all the way to the end.
 
 **Space.** Nodes are relinked into place, not copied. It keeps `curr`, `next`, `prev` and one dummy node: **O(1)**.
 </Complexity>
@@ -47,7 +49,11 @@ For each node, walk `prev` from the dummy while `prev.next.val ≤ curr.val`, th
 Keep a pointer to the sorted list's last node. If the next node is at least as big, link it on the end without a walk.
 
 <Complexity time="O(n²)" space="O(1)">
-**Time.** Still **O(n²)** in the worst case (reverse-sorted input), but **O(n)** when the input is already sorted.
+**Time.** Checking the tail is O(1), and a node at least as big as the tail is linked on with no walk. So sorted
+input takes n steps: O(n). A walk happens only for a node smaller than the tail, and it passes the sorted nodes
+smaller than it. With input like 9, 1, 2, 3, …, 8, every node is smaller than the tail 9 but belongs just before
+it, so the walks pass 1 + 2 + … + (n − 2) nodes: still **O(n²)** in the worst case. (Reverse-sorted input is fast:
+each node is the smallest so far and goes straight to the front.)
 
 **Space.** Nodes are relinked into place, not copied. Remembering the last node adds one pointer, `tail`, so it's
 still **O(1)**.

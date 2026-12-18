@@ -54,8 +54,10 @@ Go through the trips in pick-up order. Keep the people on board in a min-heap ke
 pick-up, pop everyone whose drop-off is at or before it. Then add the new people and check the seats.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** The sort is O(n log n); each trip is pushed and popped once, O(log n) each: **O(n log n)**, however long
-the road.
+**Time.** Sorting the n trips by start is O(n log n). Each trip is pushed once into the heap of drop-offs and
+popped once when its drop-off passes. A heap is a tree filled row by row, so at most n trips make about log₂ n
+rows, and each push or pop swaps along one path: O(log n), 2n steps in all. Total **O(n log n)**, however long the
+road is.
 
 **Space.** The heap holds one entry for each trip still on board. If the trips all overlap, that's all `n` of them:
 **O(n)**.

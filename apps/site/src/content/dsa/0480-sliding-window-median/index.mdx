@@ -46,7 +46,10 @@ beyond the answer.
 Add each new value to the low half if it's no bigger than low's top, otherwise to the high half. Mark the leaving value as gone and take 1 off its half's live count. Rebalance so low holds ceil(k / 2) live values, pop gone values off both tops, and read the median from the tops.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Each value is pushed, moved and popped a few times at O(log n) each: **O(n log n)**.
+**Time.** Each value is pushed into one heap, may be moved to the other a few times while rebalancing, and is
+popped for good once it reaches a top after leaving the window (lazy removal): a constant number of heap steps per
+value. Old values can wait in the heaps, so together they may hold up to n. A heap is a tree filled row by row, so
+that's about log₂ n rows, and a push or pop swaps along one path: O(log n). Total **O(n log n)**.
 
 **Space.** A number that leaves the window is only marked, and it stays in its heap until it reaches the top. So
 the heaps can grow to hold nearly all `n` numbers: **O(n)**.

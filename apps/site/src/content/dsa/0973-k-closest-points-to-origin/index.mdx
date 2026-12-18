@@ -51,7 +51,9 @@ k + 1, pop the top, the farthest of them. It's the [top-k pattern](/concepts/hea
 to keep the **smallest** distances, the heap keeps the **largest** of them on top, ready to drop.
 
 <Complexity time="O(n log k)" space="O(k)">
-**Time.** One push and at most one pop per point, on a heap of at most k + 1: **O(n log k)**.
+**Time.** Each point is pushed once, and whenever the heap passes k points the farthest is popped, so it holds at
+most k + 1. A heap is a tree filled row by row, so that's about log₂ k rows, and a push or pop swaps along one
+path: O(log k). At most 2n steps: **O(n log k)**.
 
 **Space.** As soon as the heap has more than `k` points, the farthest is removed. So it never holds more than `k +
 1`: **O(k)**.

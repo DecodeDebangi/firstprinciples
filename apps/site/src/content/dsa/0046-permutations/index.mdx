@@ -50,7 +50,10 @@ Only the leaves are answers here.
 If the input repeats a value, this builds the same permutation more than once. [Backtracking with rules](/concepts/backtracking-with-rules/) shows how to skip repeats before they're built.
 
 <Complexity time="O(n · n!)" space="O(n) extra">
-**Time.** There are n! leaves and fewer than e · n! calls in total, and each leaf copies n items: **O(n · n!)**.
+**Time.** The call tree has one level per placed number: n calls on level 1, n × (n − 1) on level 2, and so on down
+to n! leaves on level n. Adding the levels gives n! × (1 + 1/1! + 1/2! + … + 1/n!), and that sum stays below e ≈
+2.72, so there are fewer than e · n! calls. Each call loops over n indexes, and each leaf copies n numbers: **O(n ·
+n!)**.
 
 **Space.** Beyond the output: `path`, `used` and the call stack, each n long: **O(n)**.
 </Complexity>

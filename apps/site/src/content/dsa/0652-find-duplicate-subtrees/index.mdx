@@ -33,7 +33,10 @@ Give each subtree a short name built from its children's names and its value. Eq
 For each node, write its whole subtree out as text, including the empty children, and count how often each text appears. Report a node when its text appears the second time.
 
 <Complexity time="O(n²)" space="O(n²)">
-**Time.** Each node writes out its whole subtree. On a chain the texts are n, n − 1, …, 1 nodes long: **O(n²)**.
+**Time.** Writing out a subtree visits every node in it, so node x costs the size of its subtree, and storing that
+text in `count` hashes all of it again. On a chain the subtrees are n, n − 1, …, 1 nodes, so the texts total n(n +
+1)/2 node values: **O(n²)**. A balanced tree only writes each node once per ancestor, about log n times, but a
+chain is a valid input.
 
 **Space.** On a chain the subtrees have `n`, `n − 1`, down to 1 nodes, and each is stored as its own text. That
 adds up to `n(n + 1)/2` nodes written out: **O(n²)**.

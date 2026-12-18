@@ -46,7 +46,9 @@ so that's `k × n` checks. Adding up the piles at the end takes `n` more steps, 
 Build a max-heap of the piles. For each move, pop the largest, remove half of it, and push the rest back. Add up the heap at the end.
 
 <Complexity time="O(n + k log n)" space="O(n)">
-**Time.** Building the heap is O(n); each move is O(log n): **O(n + k log n)**.
+**Time.** Building the heap from the n piles at once is O(n). Each of the k moves pops the biggest pile and pushes
+back what's left, so the heap stays at n piles. A heap is a tree filled row by row, so that's about log₂ n rows,
+and each pop or push swaps along one path: O(log n). Total **O(n + k log n)**.
 
 **Space.** The heap holds all `n` piles. Each round takes one out and puts one back, so it stays that size:
 **O(n)**.

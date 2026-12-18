@@ -33,7 +33,10 @@ The longest same-value arm going straight down from it. The parent can extend it
 For each node, measure how far its value continues down each side, and add the two.
 
 <Complexity time="O(n²)" space="O(h)">
-**Time.** Arms are re-measured from every node above them: **O(n²)** for a chain of equal values.
+**Time.** For each node x, `arm` walks down from both children as long as the values equal `x.val`. In a chain of n
+equal values, the node at depth d walks the n − d − 1 nodes below it, so the total is (n − 1) + (n − 2) + … + 0 =
+n(n − 1)/2: **O(n²)**. On a balanced tree each node is walked once per ancestor, only about log n times, so it's
+much faster.
 
 **Space.** The walk over the nodes waits on at most one call per level, and so does each call of `arm`. That's at
 most `2h`: **O(h)**.

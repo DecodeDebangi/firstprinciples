@@ -47,7 +47,10 @@ Start with chance 1 at `start` and 0 elsewhere. Sweep every edge in both directi
 Keep a max-heap of (chance, node), starting with (1, start). Pop the likeliest. If it's `end`, return its chance. If it's out of date, skip it. Otherwise push each neighbour whose chance improves through it.
 
 <Complexity time="O(E log V)" space="O(V + E)">
-**Time.** Each edge is tried at most twice, once from each end, and may push one entry at O(log V): **O(E log V)**.
+**Time.** Each node is finished once, and then each of its edges is tried. Edges go both ways, so each edge is
+tried at most twice, once from each end, and each try pushes at most one entry: at most 2E entries. A heap is a
+tree filled row by row, so that's about log₂(2E) rows, and a push or pop swaps along one path: O(log E). E is at
+most V², so log E is at most 2 log V: **O(E log V)**.
 
 **Space.** Each of the `E` edges appears in two neighbour lists, and it can push at most one heap entry from each
 end. `best` adds `V` more: **O(V + E)**.

@@ -40,7 +40,10 @@ Look for any two accounts that share an email; merge the second into the first a
 an email.
 
 <Complexity time="O(n³ · k)" space="O(E)">
-**Time.** Each merge rescans the pairs, comparing up to k emails per account: up to **O(n³ · k)**.
+**Time.** Each pass checks every pair of accounts, about n²/2 pairs. A pass that merges nothing is the last; any
+other pass deletes at least one account, so there are at most n passes. Checking whether two accounts share an
+email takes about k lookups, k being the emails in an account, with one account's emails in a set. Multiply: n
+passes × n² pairs × k = **O(n³ · k)**. Merged accounts get bigger, so k here is the size they grow to.
 
 **Space.** The emails are only moved from one account to another, never duplicated. So it holds the `E` emails it
 started with: **O(E)**.

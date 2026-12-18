@@ -57,7 +57,9 @@ arrival, pop from `taken` every chair whose owner left by now and push it back i
 `free`'s top.
 
 <Complexity time="O(n log n)" space="O(n)">
-**Time.** Sorting the friends is O(n log n), and each friend causes at most one push and one pop on each heap, O(log n) each:
+**Time.** Sorting the n friends by arrival is O(n log n). The heap of free chairs and the heap of leaving times
+each hold at most n items. A heap is a tree filled row by row, so that's about log₂ n rows, and a push or pop swaps
+one item along one path: O(log n). Each friend causes at most one push and one pop on each heap, 4n steps. Total
 **O(n log n)**.
 
 **Space.** Every chair from 0 to `n − 1` is in exactly one of the heaps, `free` or `taken`. So together they hold

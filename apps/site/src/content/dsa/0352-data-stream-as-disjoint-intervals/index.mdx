@@ -51,8 +51,10 @@ own group, then join it with `v − 1`'s group and `v + 1`'s group if they exist
 the roots' `[lo, hi]` sorted by `lo`.
 
 <Complexity time="O(α(n)) add, O(k log k) report" space="O(n)">
-**Time.** An add is at most two unions with path compression: nearly **O(1)**. A report sorts the k roots:
-**O(k log k)**, where k is the number of intervals, often far fewer than n.
+**Time.** `addNum` does at most two joins, each with two `find`s. With path compression a find is nearly O(1) on
+average, written O(α(n)), so an add is **O(α(n))**. If the current roots are kept in their own set (a new value
+adds one, each join removes one), a report reads the k roots and sorts them by `lo`: **O(k log k)**. Here k is the
+number of separate runs, often far fewer than n.
 
 **Space.** `parent`, `lo` and `hi` get one entry each for every different number added. That's `3n` entries:
 **O(n)**.

@@ -35,8 +35,10 @@ The last move into `(r, c)` came from above or from the left, so `paths(r, c) = 
 the top row and left column have one route each.
 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
-**Time.** Each call makes two more until it reaches an edge, and the same cells are recounted along every route through
-them: the number of calls grows exponentially, about **O(2^(m+n))**.
+**Time.** Each call either stops at an edge or makes two calls, one for the cell above and one for the cell to the
+left, and each step moves one row up or one column left. So a chain of calls is at most (m − 1) + (n − 1) long, and
+with two branches per call there are fewer than 2^(m+n) calls: **O(2^(m+n))**. Nothing is remembered, so every
+route is counted one call at a time: a 10 × 10 grid makes 97,239 calls to count its 48,620 routes.
 
 **Space.** The [call stack](/concepts/recursion/) is at most `m + n` calls deep: **O(m + n)**.
 

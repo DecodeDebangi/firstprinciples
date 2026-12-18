@@ -52,8 +52,10 @@ upwards: push it, recurse with `start = i + 1`, pop it. With `need` numbers stil
 `n − need + 1`, or there wouldn't be enough bigger numbers left.
 
 <Complexity time="O(k · C(n, k))" space="O(k)">
-**Time.** Every branch ends in a combination, and copying each costs k, so **O(k · C(n, k))**, where C(n, k) is the
-number of combinations.
+**Time.** The `need` limit only makes a call if there is still room to finish, so every branch ends in a
+combination: no dead ends. The C(n, k) combinations are the leaves, and each sits at the end of a chain of k calls,
+so there are at most k · C(n, k) calls in all. Each call does O(1) work per loop step, and each leaf copies k
+numbers: **O(k · C(n, k))**.
 
 **Space.** The path and the recursion are k deep: **O(k)** besides the answer.
 </Complexity>

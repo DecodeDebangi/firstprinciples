@@ -39,7 +39,11 @@ Run part I's heap: pop the smallest `(value, index)`, multiply, push back, `k` t
 comparing values after taking them mod 10⁹ + 7 would pick the wrong number.
 
 <Complexity time="O(k log n)" space="O(n)">
-**Time.** One pop and one push per operation: **O(k log n)**, and the exact values grow to thousands of digits.
+**Time.** Each operation pops the smallest and pushes it back multiplied, on a heap that stays at n items. A heap
+is a tree filled row by row, so that's about log₂ n rows, and a pop or push swaps along one path: O(log n). So k
+operations take **O(k log n)**, counting each comparison as one step. In fact the values grow to thousands of
+digits, so comparing and multiplying them gets slower too, and k can be a billion: replaying every operation is far
+too slow.
 
 **Space.** The heap always holds `n` pairs, one per number. That's **O(n)** entries, but the numbers themselves get
 longer with every multiplication.

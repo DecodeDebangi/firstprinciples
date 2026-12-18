@@ -40,8 +40,11 @@ length matters, and the count for each length comes from two shorter lengths, li
 `ways(len + zero)` and `ways(len + one)`. Past `high` nothing is good any more: 0.
 
 <Complexity time="O(2^high) or so" space="O(high)">
-**Time.** Two calls per length, and each length is reached by many different orders of blocks: exponential in high
-when the blocks are short.
+**Time.** Each call makes two calls, one adding `zero` more letters and one adding `one` more, and stops once the
+length passes `high`. With blocks of length 1, each call adds one letter, so chains are high + 1 long and the calls
+double with every extra unit of `high`: 4,095, 8,191, 16,383 calls for high = 10, 11, 12. That's **O(2^high) or
+so**. Longer blocks make chains shorter, so the count grows more slowly (about 1.6 per unit with blocks of 1 and
+2), but still exponentially.
 
 **Space.** Each call adds at least one character and waits, and it stops once the length passes `high`. So at most
 about `high` calls wait at once: **O(high)**.

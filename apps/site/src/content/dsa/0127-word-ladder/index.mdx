@@ -7,11 +7,11 @@ added: 2026-12-05
 summary: "Turn one word into another by changing one letter at a time, where every word along the way must be in a given list. Find the length of the shortest such sequence. Goes from breadth-first search that compares each word against the whole list to generating every one-letter change and looking it up in a set."
 insight: "Words are nodes and one-letter changes are edges, so the shortest sequence is a shortest path: breadth-first search. Finding a word's neighbours by trying every letter in every position, and checking a set, beats comparing it with every word in the list."
 reads: [bfs-over-states, graphs]
-best: { time: "O(N × L × 26)", space: "O(N × L)" }
+best: { time: "O(N × 26 × L²)", space: "O(N × L)" }
 brief: "Change one letter at a time, using only words from the list, to turn the start word into the end word. Return how many words the shortest chain has, or 0 if there is none."
 tabs:
   - { id: compare, name: "Compare every word", time: "O(N² × L)", space: "O(N × L)" }
-  - { id: letters, name: "Change each letter", time: "O(N × L × 26)", space: "O(N × L)" }
+  - { id: letters, name: "Change each letter", time: "O(N × 26 × L²)", space: "O(N × L)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -45,8 +45,11 @@ Search breadth-first from the start word. For each word taken from the queue, co
 
 Put the list in a set. For each word taken from the queue, change each position to each letter a to z and look the result up; queue the ones that are in the set and unseen.
 
-<Complexity time="O(N × L × 26)" space="O(N × L)">
-**Time.** Each of the N words generates 26 × L candidates, and each lookup hashes a word of length L: **O(N × 26 × L²)**, usually written **O(N × L × 26)** treating the lookup as O(L).
+<Complexity time="O(N × 26 × L²)" space="O(N × L)">
+**Time.** `seen` lets each word into the queue at most once, so at most N words are taken off it. For each one, the
+loops try 26 letters in each of its L places: 26 × L candidates. Building a candidate copies L letters, and looking
+it up in `dict` hashes all L letters again, so each candidate costs O(L). Multiply them: N × 26 × L × L = **O(N ×
+26 × L²)**.
 
 **Space.** `dict` holds `N` words of `L` letters each. The queue and `seen` hold at most those same words again, so
 that's about `3 · N × L` letters: **O(N × L)**.
@@ -57,7 +60,7 @@ that's about `3 · N × L` letters: **O(N × L)**.
 | Approach | Time | Space | Idea |
 |---|---|---|---|
 | Breadth-first, comparing against every word | O(N² × L) | O(N × L) | Compare with the whole list |
-| Breadth-first, changing one letter at a time | **O(N × L × 26)** | O(N × L) | Generate, then look up |
+| Breadth-first, changing one letter at a time | **O(N × 26 × L²)** | O(N × L) | Generate, then look up |
 
 <GrowthChart client:visible series={growth} caption="Operations on n four-letter words in a chain. Comparing grows with n², generating with n." />
 

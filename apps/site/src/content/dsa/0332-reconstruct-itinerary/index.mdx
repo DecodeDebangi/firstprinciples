@@ -39,8 +39,11 @@ Sort every airport's destinations. From the current airport, try its unused tick
 used, the route is done; if you're stuck with tickets left, hand the last ticket back and try the next one.
 
 <Complexity time="exponential" space="O(E)">
-**Time.** Each dead end is explored and then undone; with many tickets between the same airports the number of tries
-grows **exponentially** in the worst case.
+**Time.** Each call tries every unused ticket out of the current airport, and a full route uses all E tickets, so a
+chain of calls is up to E long. A wrong choice is often only found out at the end of a chain, after many tickets,
+and is then undone. With several tickets between the same airports, the search can try them in many orders at every
+level, and those choices multiply down the chain: the number of tries grows **exponentially** with E in the worst
+case.
 
 **Space.** Each of the `E` tickets is listed once and has one used mark. A route uses each ticket at most once, so
 it has at most `E + 1` airports and as many waiting calls: **O(E)**.

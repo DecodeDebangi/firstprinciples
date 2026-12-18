@@ -39,7 +39,10 @@ Add a 1 at each end: `v`. `best(l, r)` is the most coins from bursting every bal
 each `k` in between as the last one: `best(l, k) + v[l] × v[k] × v[r] + best(k, r)`, and keep the largest.
 
 <Complexity time="exponential" space="O(n)">
-**Time.** Each range tries every balloon as last, each splitting into two ranges: the calls grow exponentially.
+**Time.** Measure a range by its gap g = r − l. A range tries every k inside it and makes two calls for each,
+`best(l, k)` and `best(k, r)`, which together cover every smaller gap from 1 to g − 1, twice each. So C(g) = 1 + 2
+× (C(1) + … + C(g − 1)), and taking away the same line for g − 1 leaves C(g) = 3 × C(g − 1): the calls triple with
+every extra balloon, 3, 9, 27, 81, … The time is **exponential**, about 3ⁿ.
 
 **Space.** Each call works on a range at least one balloon smaller than the one before it. So at most about `n`
 calls wait at once: **O(n)**.

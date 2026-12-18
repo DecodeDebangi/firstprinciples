@@ -38,8 +38,10 @@ the next letter of `s` has to come from `a[i]` or `b[j]`.
 the next letter of `s`, try taking it; if that fails and `b[j]` matches, try that. Using everything means success.
 
 <Complexity time="O(2^(m+n))" space="O(m + n)">
-**Time.** When both words offer the same letter, it tries both: up to **O(2^(m+n))** calls on strings like
-"aaaa…".
+**Time.** Each call makes at most two calls, one taking the next letter from `a` and one from `b`, and each moves
+`i` or `j` forward by one. So a chain of calls is at most m + n long, and with two branches per call there are at
+most 2^(m+n) calls, each O(1): **O(2^(m+n))**. When `a` and `b` are both "aaaa…" and `s` fails only at its last
+letter, both branches match at nearly every step and the search really does try all those ways of interleaving.
 
 **Space.** Each call uses up one letter, of `a` or of `b`, and waits for the rest. There are `m + n` letters, so at
 most `m + n + 1` calls wait at once: **O(m + n)**.

@@ -34,7 +34,10 @@ Only on the cell itself: it's 1 plus the longest path from its best bigger neigh
 From each cell, try every bigger neighbour recursively and keep the longest. Nothing is remembered between calls.
 
 <Complexity time="exponential" space="O(m × n)">
-**Time.** Every increasing path is walked again from every cell before it. A grid that rises to the right and down has a number of paths that grows exponentially with its size: **exponential** time.
+**Time.** From each cell, `longest` follows every rising neighbour and remembers nothing, so it walks every
+increasing path that starts there, one call per step. In a grid that rises by one to the right and down, like 1 2 3
+/ 2 3 4 / 3 4 5, every route from the top-left corner that only goes right or down is increasing. An n × n grid has
+C(2n − 2, n − 1) such routes, which grows by nearly 4 for each extra row and column: **exponential** time.
 
 **Space.** The call stack is as deep as the longest path: **O(m × n)**.
 

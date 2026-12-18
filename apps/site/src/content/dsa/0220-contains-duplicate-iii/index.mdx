@@ -54,7 +54,9 @@ and remove the value that just fell out of the window. That lookup is the in-ord
 trees](/concepts/binary-search-trees/), and a [balanced tree](/concepts/balanced-trees/) keeps it O(log k).
 
 <Complexity time="O(n log k)" space="O(k)">
-**Time.** A lookup, an insert and a removal per value, each O(log k): **O(n log k)**.
+**Time.** The window holds at most k values in a sorted structure that stays balanced, like a balanced search tree,
+so its height is about log₂ k. Finding the nearest value, inserting and removing each walk one path from the root:
+O(log k). Doing those three for each of the n values gives **O(n log k)**.
 
 **Space.** Each number is removed `k` steps after it was added, so `window` never holds more than `k + 1` values:
 **O(k)**.
