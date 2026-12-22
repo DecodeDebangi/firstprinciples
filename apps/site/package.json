@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && node scripts/verify-sql.mjs && astro build",
+    "verify:sql": "node scripts/verify-sql.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

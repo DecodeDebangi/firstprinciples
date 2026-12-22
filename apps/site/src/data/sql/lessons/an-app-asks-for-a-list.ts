@@ -101,7 +101,7 @@ export const lesson: SqlLessonData = {
       "SELECT name, kitchen\nFROM dishes;",
       "SELECT price, name\nFROM dishes;",
       "SELECT *\nFROM dishes;",
-      "SELECT nme\nFROM dishes;",
+      { sql: "SELECT nme\nFROM dishes;", fails: true },
     ],
   },
   quiz: [

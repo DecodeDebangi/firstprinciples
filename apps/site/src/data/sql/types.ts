@@ -45,5 +45,9 @@ export interface SqlLessonData {
   steps: SqlStep[];
   quiz: SqlQuizQuestion[];
   /** The playground: which table the live panel shows, a line of guidance and queries to try. */
-  tryIt?: { table: string; say: string; queries: string[] };
+  tryIt?: { table: string; say: string; queries: TryIdea[] };
 }
+
+/** A query to try. `fails: true` marks a mistake shown on purpose; scripts/verify-sql.mjs checks it really errors. */
+export type TryIdea = string | { sql: string; fails: true };
+export const ideaSql = (q: TryIdea) => (typeof q === "string" ? q : q.sql);

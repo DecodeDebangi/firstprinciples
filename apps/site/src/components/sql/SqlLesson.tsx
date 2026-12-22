@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Cell, SqlLessonData, SqlResult, SqlStep } from "../../data/sql/types";
+import { ideaSql, type Cell, type SqlLessonData, type SqlResult, type SqlStep } from "../../data/sql/types";
 import Playground from "./Playground.tsx";
 import "./sql.css";
 
@@ -183,7 +183,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
               <div className="sq-panel__top">
                 <h2 className="sq-label">The query</h2>
                 {s.wire && <span className={`sq-wire sq-wire--${s.wire}`} key={`${k}-${s.wire}`}>{s.wire === "to-db" ? "app → database" : "database → app"}</span>}
-                <button type="button" className="sq-try" onClick={() => setPlay(s.query ?? lesson.tryIt?.queries[0] ?? "SELECT *\nFROM dishes;")}
+                <button type="button" className="sq-try" onClick={() => setPlay(s.query ?? (lesson.tryIt?.queries[0] && ideaSql(lesson.tryIt.queries[0])) ?? "SELECT *\nFROM dishes;")}
                   title="Edit this query and run it on real Postgres in your browser">✎ Try it</button>
               </div>
               {s.query
@@ -212,7 +212,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
         </div>
 
         <aside className={folded && !done && asking === null ? "sq-card sq-card--folded" : "sq-card"}>
-          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} tryIt={() => setPlay(lesson.tryIt?.queries[0] ?? "SELECT *\nFROM dishes;")} /> : q ? (
+          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} tryIt={() => setPlay((lesson.tryIt?.queries[0] && ideaSql(lesson.tryIt.queries[0])) ?? "SELECT *\nFROM dishes;")} /> : q ? (
             <div className="sq-quiz">
               <p className="sq-label">Predict · before step {asking! + 1}</p>
               <h2 className="sq-quiz__q">{q.q}</h2>

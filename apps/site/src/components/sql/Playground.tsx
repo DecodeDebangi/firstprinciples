@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Cell, SqlLessonData } from "../../data/sql/types";
+import { ideaSql, type Cell, type SqlLessonData } from "../../data/sql/types";
 import { engine, resetData, run, tableNow, type RunOutcome } from "../../lib/sqlEngine";
 
 const show = (v: Cell) => (v === null ? "NULL" : String(v));
@@ -118,7 +118,7 @@ export default function Playground({ lesson, start, exit }: { lesson: SqlLessonD
           <>
             <p className="sq-label">Ideas</p>
             <div className="sq-ideas">
-              {lesson.tryIt.queries.map((q) => (
+              {lesson.tryIt.queries.map(ideaSql).map((q) => (
                 <button type="button" key={q} onClick={() => { setText(q); go(q); }} disabled={state !== "ready"}><code>{q.replace(/\s*\n\s*/g, " ")}</code></button>
               ))}
             </div>

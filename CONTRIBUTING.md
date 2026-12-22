@@ -145,6 +145,26 @@ glossary-marked, so a term like "LRU cache" must be explained on the page or in 
 options shouldn't introduce unexplained terms either. It appears automatically on its map card ("1 read"), in each lesson's "In this topic" list, and as background reading on every problem that
 practises its topic. Test any algorithm it animates against a reference, and check every quiz answer.
 
+## Adding a SQL lesson
+The SQL course lives at `/sql/`. Its outline is `apps/site/src/data/sql/course.ts`; a lesson marked `ready(...)` there
+gets a page at `/sql/<slug>/`, and the rest show as "soon".
+
+1. Tables come from `data/sql/world.ts`, the course's one example world (a tiffin delivery app). Add a table there
+   if a lesson needs one. The in-browser Postgres is seeded from the same rows, so never copy a table into a lesson
+   and edit it.
+2. Write the lesson in `data/sql/lessons/<slug>.ts`, copying `an-app-asks-for-a-list.ts`. Each step has a `title`, a
+   `say` with the real values, the `table` drawn, and optionally `query`, `pick` (columns asked for), `read` (the row
+   being read now), `done` (rows already read), `result`, `app` (the phone screen) and `ask` (a predict question,
+   asked before the step). Compute results from the table in code instead of typing them.
+3. `tryIt` gives the playground's table, a line of guidance and ideas to run. Mark a mistake shown on purpose
+   `{ sql, fails: true }`.
+4. Everything is in our own words and our own example data. Don't copy another course's lessons, examples or
+   step titles.
+
+`npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres: each step's table
+and result must match what the query returns, every idea must run (or fail, if marked), and every question needs a
+valid answer. A mismatch fails the build.
+
 ## The front door
 There is no landing page: `/` (`pages/index.astro`) goes straight into a lesson. Every problem page saves its slug as
 `firstprinciples:last`, so returning readers land where they left off; new readers start at the first problem of the
