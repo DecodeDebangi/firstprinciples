@@ -11,20 +11,21 @@ export interface SqlLessonProps {
 
 const show = (v: Cell) => (v === null ? "NULL" : String(v));
 
-function Grid({ cols, rows, pick, read, done, fresh, label }: {
-  cols: string[]; rows: Cell[][]; pick?: number[]; read?: number; done?: number[]; fresh?: number; label: string;
+function Grid({ cols, rows, pick, test, read, done, skip, fresh, label }: {
+  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; fresh?: number; label: string;
 }) {
+  const colClass = (j: number) => [pick?.includes(j) ? "is-pick" : "", test?.includes(j) ? "is-test" : ""].join(" ").trim();
   return (
     <div className="sq-grid-wrap">
       <table className="sq-grid" aria-label={label}>
         <thead>
-          <tr>{cols.map((c, j) => <th key={c} scope="col" className={pick?.includes(j) ? "is-pick" : ""}>{c}</th>)}</tr>
+          <tr>{cols.map((c, j) => <th key={c} scope="col" className={colClass(j) || undefined}>{c}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className={[i === read ? "is-read" : "", done?.includes(i) ? "is-done" : "", i === fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
+            <tr key={i} className={[i === read ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", i === fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
               {r.map((v, j) => (
-                <td key={j} className={[pick?.includes(j) ? "is-pick" : "", typeof v === "number" ? "is-num" : ""].join(" ").trim() || undefined}>{show(v)}</td>
+                <td key={j} className={[colClass(j), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : ""].join(" ").trim() || undefined}>{show(v)}</td>
               ))}
             </tr>
           ))}
@@ -34,12 +35,30 @@ function Grid({ cols, rows, pick, read, done, fresh, label }: {
   );
 }
 
+/** The decision on the row being read, under the table. */
+function Check({ step }: { step: SqlStep }) {
+  const c = step.check;
+  if (!c || step.read === undefined) return null;
+  const tone = c.pass === true ? "yes" : c.pass === false ? "no" : "unknown";
+  const verdict = c.verdict ?? (c.pass === true ? "kept" : c.pass === false ? "left out" : "unknown, so left out");
+  return (
+    <p className={`sq-check sq-check--${tone}`} key={`${step.read}-${c.text}`}>
+      <span className="sq-check__row">Row {step.read + 1}</span>
+      <span className="sq-check__text">{c.text}</span>
+      <span className={c.verdict ? "sq-check__verdict sq-check__verdict--value" : "sq-check__verdict"}>{verdict}</span>
+    </p>
+  );
+}
+
 function Phone({ step }: { step: SqlStep }) {
   const a = step.app;
   return (
     <div className="sq-phone" aria-label={`The app screen: ${a.title}`}>
       <div className="sq-phone__bar"><span>9:41</span><span aria-hidden="true">▮▮▮</span></div>
       <div className="sq-phone__title">{a.title}</div>
+      {a.chips && a.chips.length > 0 && (
+        <div className="sq-chips" aria-label="Filters on">{a.chips.map((c) => <span key={c} className="sq-chip">{c}</span>)}</div>
+      )}
       <div className="sq-phone__body">
         {a.state === "empty" && <p className="sq-phone__note">Nothing to show yet.</p>}
         {a.state === "waiting" && (
@@ -54,6 +73,7 @@ function Phone({ step }: { step: SqlStep }) {
           </div>
         ))}
         {a.state === "table" && a.table && <MiniTable r={a.table} />}
+        {a.note && <p className="sq-phone__note">{a.note}</p>}
       </div>
     </div>
   );
@@ -196,7 +216,8 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                 <h2 className="sq-label">Database · table <code>{s.table.name}</code></h2>
                 <span className="sq-count">{s.table.rows.length} rows</span>
               </div>
-              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} read={s.read} done={s.done} />
+              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} />
+              <Check step={s} />
             </section>
 
             <section className="sq-panel">

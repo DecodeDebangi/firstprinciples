@@ -4,6 +4,13 @@
  */
 import type { SqlLessonData } from "./types";
 import { lesson as appAsks } from "./lessons/an-app-asks-for-a-list";
+import { lesson as whereRows } from "./lessons/where-keep-some-rows";
+import { lesson as andOrNot } from "./lessons/and-or-and-not";
+import { lesson as nulls } from "./lessons/null-the-missing-value";
+import { lesson as orderBy } from "./lessons/order-by-and-limit";
+import { lesson as distinct } from "./lessons/distinct";
+import { lesson as caseWhen } from "./lessons/case";
+import { lesson as likeIn } from "./lessons/like-and-in";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -13,8 +20,7 @@ const ready = (data: SqlLessonData): SqlLessonRef => ({ slug: data.slug, title: 
 
 export const chapters: SqlChapter[] = [
   { n: 1, title: "Reading one table", blurb: "How a screen gets its rows, and how to pick, filter and sort them.", lessons: [
-    ready(appAsks), soon("WHERE: keep some rows"), soon("AND, OR and NOT"), soon("NULL: the missing value"),
-    soon("ORDER BY and LIMIT"), soon("DISTINCT"), soon("CASE"), soon("LIKE and IN"),
+    ready(appAsks), ready(whereRows), ready(andOrNot), ready(nulls), ready(orderBy), ready(distinct), ready(caseWhen), ready(likeIn),
   ] },
   { n: 2, title: "Combining tables", blurb: "Why data is split across tables, and every way to put it back together.", lessons: [
     soon("Keys: how tables point at each other"), soon("INNER JOIN, row by row"), soon("LEFT JOIN and the missing rows"),

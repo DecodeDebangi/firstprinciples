@@ -10,6 +10,10 @@ export interface SqlResult { cols: string[]; rows: Cell[][]; /** Index of the ro
 export interface AppScreen {
   title: string;
   state: "empty" | "waiting" | "list" | "table";
+  /** Filters the screen has switched on, drawn as chips under the title ("Veg", "₹110 or less"). */
+  chips?: string[];
+  /** A line under the list, e.g. when the result came back empty. */
+  note?: string;
   /** For "list": one card per row. */
   items?: { name: string; sub: string }[];
   /** For "table": the rows the screen received. */
@@ -30,6 +34,14 @@ export interface SqlStep {
   read?: number;
   /** Rows already read. */
   done?: number[];
+  /** Rows already read and left out (a subset of `done`): they grey out. */
+  skip?: number[];
+  /** Columns the query looks at to decide (WHERE tests, ORDER BY keys, CASE conditions): outlined, not tinted. */
+  test?: number[];
+  /** The decision on the row being read: `pass` is true (kept), false (left out) or null (unknown, also left out). */
+  check?: { text: string; pass: boolean | null; /** Replaces "kept" / "left out", e.g. the value CASE picked. */ verdict?: string };
+  /** The result is still being built (rows gathered before sorting, say): verify only checks its rows are in the final result. */
+  building?: boolean;
   result?: SqlResult;
   app: AppScreen;
   /** Asked before this step is shown. */

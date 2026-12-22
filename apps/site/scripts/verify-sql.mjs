@@ -6,8 +6,9 @@
  * For each lesson, on a fresh database seeded from data/sql/world.ts:
  *   - steps run in order (a query runs again only when it changes, so an UPDATE shown over several steps runs once);
  *   - the table a step draws must match that table in the database at that moment;
- *   - a step's result must match the query's real result: exactly, or for a step that is still reading rows
- *     (`read` set), the first rows of it;
+ *   - a step's result must match the query's real result: in order when the query has ORDER BY, otherwise as a set
+ *     of rows (Postgres promises no order without it); a step still building its result (`read` or `building`
+ *     set) must hold only rows of the final result;
  *   - picked columns, the row being read and rows already read must exist; predict questions and the quiz need a
  *     valid answer and no repeated options;
  *   - every "Try it" idea must run, except ones marked `fails: true`, which must error.
@@ -28,6 +29,12 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Postgres returns numeric as a string ("12.50"); compare every cell as text, keeping NULL apart.
 const norm = (rows) => rows.map((r) => r.map((v) => (v === null || v === undefined ? null : String(v))));
 const oneLine = (q) => q.replace(/\s*\n\s*/g, " ");
+const sorted = (rows) => rows.map((r) => JSON.stringify(r)).sort();
+/** Every row of `part` is in `whole`, counting repeats. */
+function within(part, whole) {
+  const left = sorted(whole);
+  return sorted(part).every((r) => { const i = left.indexOf(r); if (i < 0) return false; left.splice(i, 1); return true; });
+}
 
 let problems = 0;
 let checks = 0;
@@ -78,9 +85,12 @@ for (const { slug, data: lesson } of readyLessons) {
       else if (!same(s.result.cols, real.cols)) fail(at, `result columns are [${s.result.cols}], Postgres returns [${real.cols}]`);
       else {
         const want = norm(s.result.rows);
-        const got = norm(s.read !== undefined ? real.rows.slice(0, want.length) : real.rows);
-        if (!same(want, got)) {
-          fail(at, `result rows differ from Postgres${s.read !== undefined ? " (first rows, while reading)" : ""}`);
+        const got = norm(real.rows);
+        const building = s.read !== undefined || s.building;
+        const ordered = /\border\s+by\b/i.test(s.query);
+        const match = building ? within(want, got) : ordered ? same(want, got) : same(sorted(want), sorted(got));
+        if (!match) {
+          fail(at, `result rows differ from Postgres${building ? " (rows so far must all be in the final result)" : ordered ? "" : " (compared as a set: no ORDER BY)"}`);
           console.error(`      lesson:   ${JSON.stringify(want)}\n      postgres: ${JSON.stringify(got)}`);
         } else ok();
       }
@@ -92,6 +102,9 @@ for (const { slug, data: lesson } of readyLessons) {
     if (s.read !== undefined && !(s.read >= 0 && s.read < n)) fail(at, `reading row ${s.read}, but the table has ${n} rows`);
     for (const r of s.done ?? []) if (!(r >= 0 && r < n)) fail(at, `done row ${r} doesn't exist`);
     if (s.read !== undefined && s.done?.includes(s.read)) fail(at, `row ${s.read} is being read and already done`);
+    for (const r of s.skip ?? []) if (!s.done?.includes(r)) fail(at, `left-out row ${r} isn't in done`);
+    for (const c of s.test ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `tested column ${c} doesn't exist`);
+    if (s.check && s.read === undefined) fail(at, "has a check but no row being read");
     if (s.ask) checkQuestion(`${at} predict`, s.ask, fail);
   }
 

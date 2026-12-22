@@ -17,7 +17,21 @@ export const dishes: SqlTable = {
   ],
 };
 
-export const world: SqlTable[] = [dishes];
+/** referred_by is the id of the customer who invited them, or NULL for someone who joined on their own. */
+export const customers: SqlTable = {
+  name: "customers",
+  cols: ["id", "name", "area", "referred_by"],
+  rows: [
+    [1, "Asha", "Koramangala", null],
+    [2, "Rohan", "Indiranagar", 1],
+    [3, "Meera", "Koramangala", null],
+    [4, "Kabir", "HSR Layout", 2],
+    [5, "Zoya", "Indiranagar", 1],
+    [6, "Dev", "HSR Layout", null],
+  ],
+};
+
+export const world: SqlTable[] = [dishes, customers];
 
 /** A column's Postgres type, from the values in it (NULLs ignored). */
 function typeOf(values: Cell[]): string {
