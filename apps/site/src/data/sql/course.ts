@@ -1,0 +1,51 @@
+/**
+ * The SQL course outline. A lesson with `ready: true` has a data file in ./lessons/ and a page at /sql/<slug>/;
+ * the rest show on the course page as "Soon".
+ */
+import type { SqlLessonData } from "./types";
+import { lesson as appAsks } from "./lessons/an-app-asks-for-a-list";
+
+export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
+export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
+
+const soon = (title: string): SqlLessonRef => ({ slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), title });
+const ready = (data: SqlLessonData): SqlLessonRef => ({ slug: data.slug, title: data.title, data });
+
+export const chapters: SqlChapter[] = [
+  { n: 1, title: "Reading one table", blurb: "How a screen gets its rows, and how to pick, filter and sort them.", lessons: [
+    ready(appAsks), soon("WHERE: keep some rows"), soon("AND, OR and NOT"), soon("NULL: the missing value"),
+    soon("ORDER BY and LIMIT"), soon("DISTINCT"), soon("CASE"), soon("LIKE and IN"),
+  ] },
+  { n: 2, title: "Combining tables", blurb: "Why data is split across tables, and every way to put it back together.", lessons: [
+    soon("Keys: how tables point at each other"), soon("INNER JOIN, row by row"), soon("LEFT JOIN and the missing rows"),
+    soon("Filtering in ON vs WHERE"), soon("Self join"), soon("EXISTS and NOT EXISTS"),
+  ] },
+  { n: 3, title: "Summaries", blurb: "Counting, adding and grouping, and the traps that double your totals.", lessons: [
+    soon("COUNT, SUM, AVG, MIN, MAX"), soon("GROUP BY as buckets"), soon("HAVING vs WHERE"), soon("COUNT(*) vs COUNT(column)"),
+    soon("Join fan-out"), soon("Dates and time zones"), soon("The order a query really runs in"),
+  ] },
+  { n: 4, title: "Building bigger queries", blurb: "Queries inside queries, named steps, trees and set operations.", lessons: [
+    soon("Subqueries"), soon("Correlated subqueries"), soon("CTEs"), soon("Recursive CTEs"), soon("UNION, INTERSECT and EXCEPT"), soon("Views"),
+  ] },
+  { n: 5, title: "Window functions", blurb: "Rankings, running totals and looking at the row before.", lessons: [
+    soon("Windows vs GROUP BY"), soon("PARTITION BY"), soon("ROW_NUMBER, RANK, DENSE_RANK"), soon("Top N per group"),
+    soon("Running totals"), soon("LAG and LEAD"),
+  ] },
+  { n: 6, title: "Changing data", blurb: "Inserting, updating and deleting safely.", lessons: [
+    soon("INSERT, UPDATE, DELETE"), soon("Constraints"), soon("Foreign keys and ON DELETE"), soon("Upsert"), soon("Transactions"),
+  ] },
+  { n: 7, title: "Speed", blurb: "What an index is, and how to read the database's plan.", lessons: [
+    soon("Full scan vs index"), soon("Inside a B-tree"), soon("Composite indexes"), soon("What indexes cost on writes"), soon("Reading EXPLAIN"),
+  ] },
+  { n: 8, title: "SQL inside an app", blurb: "The mistakes that show up only in real apps.", lessons: [
+    soon("SQL injection and parameters"), soon("N+1 queries"), soon("Offset vs keyset pagination"),
+    soon("Two people, one row: locks"), soon("Changing a schema without downtime"),
+  ] },
+  { n: 9, title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
+    soon("Normalisation in plain words"), soon("One-to-many and many-to-many"), soon("Picking keys"), soon("Picking types"), soon("When to denormalise"),
+  ] },
+];
+
+/** Every lesson in order, numbered across the course. */
+export const allLessons = chapters.flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c })));
+export const readyLessons = allLessons.filter((l) => l.data);

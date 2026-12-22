@@ -29,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 // Which rail button lights up: the map, practice, or (everything else that teaches) the lesson.
 const path = Astro.url.pathname;
-const section = path.startsWith("/topics") ? "map" : path.startsWith("/practice") ? "practice"
+const section = path.startsWith("/topics") ? "map" : path.startsWith("/practice") ? "practice" : path.startsWith("/sql") ? "sql"
   : path === "/" || path.startsWith("/dsa/") || path.startsWith("/concepts/") ? "learn" : "";
 const here = (s: string) => (section === s ? "page" : undefined);
 ---
@@ -92,6 +92,10 @@ const here = (s: string) => (section === s ? "page" : undefined);
         <a class="rail__btn" href="/practice/" aria-current={here("practice")} title="Practice: questions from everything you've done">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></svg>
           <span class="rail__label">Practice</span>
+        </a>
+        <a class="rail__btn" href="/sql/" aria-current={here("sql")} title="SQL: a free course, step by step">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" /><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13" /><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" /></svg>
+          <span class="rail__label">SQL</span>
         </a>
         <Search />
         <span class="rail__gap" aria-hidden="true"></span>

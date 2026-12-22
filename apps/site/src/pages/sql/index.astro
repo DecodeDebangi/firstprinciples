@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { allLessons, chapters, readyLessons } from "../../data/sql/course";
+
+const first = readyLessons[0];
+---
+<Base title="SQL, step by step" description="A free SQL course: watch each query run on a real table, see the rows it returns and the app screen that shows them. No sign-up." wide>
+  <header class="sh">
+    <p class="sh__kicker">Free course · no sign-up</p>
+    <h1>SQL, step by step</h1>
+    <p class="sh__lede">
+      Watch every query run on a small table, one row at a time: what the database reads, the rows it sends back,
+      and the app screen that shows them. Every lesson uses the same tiffin delivery app, so you learn the data once.
+    </p>
+    <a class="sh__start" href={`/sql/${first.slug}/`}>Start with “{first.title}” →</a>
+    <p class="sh__count">{allLessons.length} lessons in {chapters.length} chapters · {readyLessons.length} live, more added often</p>
+  </header>
+
+  <ol class="chs">
+    {chapters.map((c) => (
+      <li class="ch">
+        <div class="ch__top"><span class="ch__n">{c.n}</span><h2>{c.title}</h2></div>
+        <p class="ch__blurb">{c.blurb}</p>
+        <ol class="ch__list">
+          {c.lessons.map((l) => (
+            <li>{l.data ? <a href={`/sql/${l.slug}/`}>{l.title}</a> : <span class="ch__soon">{l.title}<em>soon</em></span>}</li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .sh { max-width: 760px; margin: 8px 0 28px; }
+  .sh__kicker { margin: 0; font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .sh h1 { margin: 6px 0 10px; font-size: 38px; line-height: 1.1; letter-spacing: -.02em; }
+  .sh__lede { margin: 0 0 18px; font-size: 17px; line-height: 1.55; color: var(--text-2); }
+  .sh__start { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .sh__start:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .sh__count { margin: 12px 0 0; font: 13px var(--font-mono); color: var(--muted); }
+  .chs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .ch { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 16px 18px; }
+  .ch__top { display: flex; align-items: center; gap: 10px; }
+  .ch__n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font: 700 14px var(--font-mono); }
+  .ch h2 { margin: 0; font-size: 18px; }
+  .ch__blurb { margin: 8px 0 10px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .ch__list { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; }
+  .ch__list a { font-weight: 600; }
+  .ch__soon { color: var(--muted); }
+  .ch__soon em { margin-left: 8px; font: normal 500 11px var(--font-mono); color: var(--muted); opacity: .8; }
+  @media (max-width: 560px) { .sh h1 { font-size: 30px; } }
+</style>

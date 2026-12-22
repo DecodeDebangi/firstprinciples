@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import SqlNav from "../../components/sql/SqlNav.astro";
+import SqlLesson from "../../components/sql/SqlLesson.tsx";
+import { allLessons, readyLessons } from "../../data/sql/course";
+
+export function getStaticPaths() {
+  return readyLessons.map((l) => ({ params: { slug: l.slug } }));
+}
+
+const { slug } = Astro.params;
+const i = allLessons.findIndex((l) => l.slug === slug);
+const l = allLessons[i];
+const lesson = l.data!;
+const after = allLessons[i + 1];
+const next = after ? { title: after.title, href: after.data ? `/sql/${after.slug}/` : undefined } : undefined;
+---
+<Base title={`${lesson.title} · SQL`} description={lesson.brief} bleed>
+  <div class="fs">
+    <SqlNav current={slug!} />
+    <SqlLesson client:load lesson={lesson} chapter={`Chapter ${l.chapter.n}: ${l.chapter.title}`} next={next} />
+  </div>
+</Base>

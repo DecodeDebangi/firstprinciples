@@ -1,0 +1,259 @@
+import { useCallback, useEffect, useState } from "react";
+import type { Cell, SqlLessonData, SqlResult, SqlStep } from "../../data/sql/types";
+import "./sql.css";
+
+export interface SqlLessonProps {
+  lesson: SqlLessonData;
+  chapter: string;
+  next?: { title: string; href?: string };
+}
+
+const show = (v: Cell) => (v === null ? "NULL" : String(v));
+
+function Grid({ cols, rows, pick, read, done, fresh, label }: {
+  cols: string[]; rows: Cell[][]; pick?: number[]; read?: number; done?: number[]; fresh?: number; label: string;
+}) {
+  return (
+    <div className="sq-grid-wrap">
+      <table className="sq-grid" aria-label={label}>
+        <thead>
+          <tr>{cols.map((c, j) => <th key={c} scope="col" className={pick?.includes(j) ? "is-pick" : ""}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className={[i === read ? "is-read" : "", done?.includes(i) ? "is-done" : "", i === fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
+              {r.map((v, j) => (
+                <td key={j} className={[pick?.includes(j) ? "is-pick" : "", typeof v === "number" ? "is-num" : ""].join(" ").trim() || undefined}>{show(v)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Phone({ step }: { step: SqlStep }) {
+  const a = step.app;
+  return (
+    <div className="sq-phone" aria-label={`The app screen: ${a.title}`}>
+      <div className="sq-phone__bar"><span>9:41</span><span aria-hidden="true">▮▮▮</span></div>
+      <div className="sq-phone__title">{a.title}</div>
+      <div className="sq-phone__body">
+        {a.state === "empty" && <p className="sq-phone__note">Nothing to show yet.</p>}
+        {a.state === "waiting" && (
+          <>
+            {[0, 1, 2].map((k) => <div key={k} className="sq-skel" aria-hidden="true"><span /><span /></div>)}
+            <p className="sq-phone__note">Waiting for the database…</p>
+          </>
+        )}
+        {a.state === "list" && a.items?.map((it, k) => (
+          <div key={k} className="sq-item" style={{ animationDelay: `${k * 70}ms` }}>
+            <span className="sq-item__name">{it.name}</span><span className="sq-item__sub">{it.sub}</span>
+          </div>
+        ))}
+        {a.state === "table" && a.table && <MiniTable r={a.table} />}
+      </div>
+    </div>
+  );
+}
+
+function MiniTable({ r }: { r: SqlResult }) {
+  return (
+    <table className="sq-mini">
+      <thead><tr>{r.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+      <tbody>{r.rows.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{show(v)}</td>)}</tr>)}</tbody>
+    </table>
+  );
+}
+
+function Quiz({ lesson, again, next }: { lesson: SqlLessonData; again: () => void; next?: SqlLessonProps["next"] }) {
+  const qs = lesson.quiz;
+  const [k, setK] = useState(0);
+  const [picked, setPicked] = useState<(number | null)[]>(() => qs.map(() => null));
+  const right = picked.filter((p, i) => p === qs[i].answer).length;
+  const q = qs[k];
+  const mine = picked[k];
+  if (!q) {
+    return (
+      <div className="sq-end">
+        <p className="sq-label">Check yourself · done</p>
+        <h2 className="sq-end__title">{right} of {qs.length} right</h2>
+        {next && (next.href
+          ? <a className="sq-next" href={next.href}><span className="sq-label">Next lesson</span>{next.title} →</a>
+          : <div className="sq-next is-soon"><span className="sq-label">Next lesson · soon</span>{next.title}</div>)}
+        <button type="button" className="sq-ghost" onClick={again}>Watch again</button>
+      </div>
+    );
+  }
+  return (
+    <div className="sq-quiz" aria-label="Check yourself">
+      <p className="sq-label">Check yourself · {k + 1} of {qs.length}</p>
+      <h2 className="sq-quiz__q">{q.q}</h2>
+      <div className="sq-opts">
+        {q.options.map((o, i) => (
+          <button type="button" key={i} disabled={mine !== null} onClick={() => setPicked(picked.map((p, j) => (j === k ? i : p)))}
+            className={mine === null ? "" : i === q.answer ? "is-right" : i === mine ? "is-wrong" : "is-dim"}>{o}</button>
+        ))}
+      </div>
+      {mine !== null && (
+        <>
+          <p className="sq-say">{mine === q.answer ? "Right. " : "Not quite. "}{q.why}</p>
+          <button type="button" className="sq-primary" onClick={() => setK(k + 1)}>{k + 1 < qs.length ? "Next question" : "Finish"}</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
+  const steps = lesson.steps;
+  const end = steps.length;
+  const [k, setK] = useState(0);
+  // A step with `ask` is asked before it's shown: `asking` holds that step while the stage still shows the one before.
+  const [asking, setAsking] = useState<number | null>(null);
+  const [answer, setAnswer] = useState<number | null>(null);
+  const [answered, setAnswered] = useState<Set<number>>(() => new Set());
+
+  const go = useCallback((to: number) => {
+    const t = Math.max(0, Math.min(end, to));
+    setAnswer(null);
+    if (t === k + 1 && t < end && steps[t].ask && !answered.has(t)) { setAsking(t); return; }
+    setAsking(null);
+    setK(t);
+  }, [k, end, steps, answered]);
+
+  // Phones: the pinned step card can fold down to its title and Back / Next. Remembered per browser.
+  const FOLD_KEY = "firstprinciples:sql-card-folded";
+  const [folded, setFolded] = useState(false);
+  useEffect(() => { try { setFolded(localStorage.getItem(FOLD_KEY) === "1"); } catch {} }, []);
+  const fold = (v: boolean) => { setFolded(v); try { localStorage.setItem(FOLD_KEY, v ? "1" : "0"); } catch {} };
+
+  // ?step=N (1-based) opens a step directly; the URL follows along so a step can be shared.
+  useEffect(() => {
+    const n = Number(new URLSearchParams(location.search).get("step"));
+    if (n >= 1 && n <= end) setK(n - 1);
+  }, [end]);
+  useEffect(() => {
+    const u = new URL(location.href);
+    if (k === 0) u.searchParams.delete("step"); else u.searchParams.set("step", String(Math.min(k, end - 1) + 1));
+    history.replaceState(null, "", u);
+  }, [k, end]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (el.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); if (asking === null) go(k + 1); }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (asking !== null) { setAsking(null); setAnswer(null); } else go(k - 1);
+      }
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [go, k, asking]);
+
+  const done = k === end;
+  const s = steps[Math.min(k, end - 1)];
+  const q = asking !== null ? steps[asking].ask! : null;
+
+  return (
+    <div className="sq">
+      <header className="sq-head">
+        <p className="sq-label">SQL · {chapter}</p>
+        <h1>{lesson.title}</h1>
+        <p className="sq-brief">{lesson.brief}</p>
+      </header>
+
+      <div className="sq-body">
+        <div className="sq-stage">
+          <section className="sq-panel sq-panel--app">
+            <h2 className="sq-label">The app</h2>
+            <Phone step={s} />
+          </section>
+
+          <div className="sq-col">
+            <section className="sq-panel">
+              <div className="sq-panel__top">
+                <h2 className="sq-label">The query</h2>
+                {s.wire && <span className={`sq-wire sq-wire--${s.wire}`} key={`${k}-${s.wire}`}>{s.wire === "to-db" ? "app → database" : "database → app"}</span>}
+              </div>
+              {s.query
+                ? <pre className="sq-query" key={s.query}><code>{s.query}</code></pre>
+                : <p className="sq-empty">No query sent yet.</p>}
+            </section>
+
+            <section className="sq-panel">
+              <div className="sq-panel__top">
+                <h2 className="sq-label">Database · table <code>{s.table.name}</code></h2>
+                <span className="sq-count">{s.table.rows.length} rows</span>
+              </div>
+              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} read={s.read} done={s.done} />
+            </section>
+
+            <section className="sq-panel">
+              <div className="sq-panel__top">
+                <h2 className="sq-label">Result</h2>
+                {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
+              </div>
+              {s.result
+                ? <Grid label="Result" cols={s.result.cols} rows={s.result.rows} fresh={s.result.fresh} />
+                : <p className="sq-empty">Nothing yet.</p>}
+            </section>
+          </div>
+        </div>
+
+        <aside className={folded && !done && asking === null ? "sq-card sq-card--folded" : "sq-card"}>
+          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} /> : q ? (
+            <div className="sq-quiz">
+              <p className="sq-label">Predict · before step {asking! + 1}</p>
+              <h2 className="sq-quiz__q">{q.q}</h2>
+              <div className="sq-opts">
+                {q.options.map((o, i) => (
+                  <button type="button" key={i} disabled={answer !== null} onClick={() => { setAnswer(i); setAnswered(new Set(answered).add(asking!)); }}
+                    className={answer === null ? "" : i === q.answer ? "is-right" : i === answer ? "is-wrong" : "is-dim"}>{o}</button>
+                ))}
+              </div>
+              {answer !== null && (
+                <button type="button" className="sq-primary" onClick={() => { setK(asking!); setAsking(null); setAnswer(null); }}>
+                  {answer === q.answer ? "Right. Show me" : "Show me"}
+                </button>
+              )}
+              <button type="button" className="sq-ghost" onClick={() => { setK(asking!); setAsking(null); setAnswer(null); }}>Skip</button>
+            </div>
+          ) : (
+            <>
+              <div className="sq-cardtop">
+                <div>
+                  <p className="sq-label">Step {k + 1} of {end}</p>
+                  <h2 className="sq-step">{s.title}</h2>
+                </div>
+                <button type="button" className="sq-fold" aria-expanded={!folded} aria-controls="sq-say" onClick={() => fold(!folded)}>
+                  {folded ? "Show" : "Hide"}
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={folded ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} /></svg>
+                </button>
+              </div>
+              {/* Folded, the words are hidden from sight but still announced. */}
+              <p className="sq-say" id="sq-say" aria-live="polite">{s.say}</p>
+              <div className="sq-nav">
+                <button type="button" className="sq-ghost" onClick={() => go(k - 1)} disabled={k === 0}>← Back</button>
+                <button type="button" className="sq-primary" onClick={() => go(k + 1)}>{k + 1 === end ? "Check yourself →" : "Next →"}</button>
+              </div>
+            </>
+          )}
+          <ol className="sq-strip" aria-label="Steps">
+            {steps.map((st, i) => (
+              <li key={i}>
+                <button type="button" onClick={() => { setAsking(null); setAnswer(null); setK(i); }} title={`${i + 1}. ${st.title}`}
+                  aria-label={`Step ${i + 1}: ${st.title}`} aria-current={i === k && !done ? "step" : undefined}
+                  className={i < k || done ? "is-seen" : ""} />
+              </li>
+            ))}
+          </ol>
+          <p className="sq-keys">← → to step</p>
+        </aside>
+      </div>
+    </div>
+  );
+}
