@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Cell, SqlLessonData, SqlResult, SqlStep } from "../../data/sql/types";
+import Playground from "./Playground.tsx";
 import "./sql.css";
 
 export interface SqlLessonProps {
@@ -67,7 +68,7 @@ function MiniTable({ r }: { r: SqlResult }) {
   );
 }
 
-function Quiz({ lesson, again, next }: { lesson: SqlLessonData; again: () => void; next?: SqlLessonProps["next"] }) {
+function Quiz({ lesson, again, next, tryIt }: { lesson: SqlLessonData; again: () => void; next?: SqlLessonProps["next"]; tryIt: () => void }) {
   const qs = lesson.quiz;
   const [k, setK] = useState(0);
   const [picked, setPicked] = useState<(number | null)[]>(() => qs.map(() => null));
@@ -82,6 +83,7 @@ function Quiz({ lesson, again, next }: { lesson: SqlLessonData; again: () => voi
         {next && (next.href
           ? <a className="sq-next" href={next.href}><span className="sq-label">Next lesson</span>{next.title} →</a>
           : <div className="sq-next is-soon"><span className="sq-label">Next lesson · soon</span>{next.title}</div>)}
+        <button type="button" className="sq-primary" onClick={tryIt}>Try it yourself: run real SQL</button>
         <button type="button" className="sq-ghost" onClick={again}>Watch again</button>
       </div>
     );
@@ -114,6 +116,8 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
   const [asking, setAsking] = useState<number | null>(null);
   const [answer, setAnswer] = useState<number | null>(null);
   const [answered, setAnswered] = useState<Set<number>>(() => new Set());
+  // The playground's starting query while it's open, else null.
+  const [play, setPlay] = useState<string | null>(null);
 
   const go = useCallback((to: number) => {
     const t = Math.max(0, Math.min(end, to));
@@ -143,7 +147,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (el.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (play !== null || el.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowRight") { e.preventDefault(); if (asking === null) go(k + 1); }
       if (e.key === "ArrowLeft") {
         e.preventDefault();
@@ -152,7 +156,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [go, k, asking]);
+  }, [go, k, asking, play]);
 
   const done = k === end;
   const s = steps[Math.min(k, end - 1)];
@@ -166,6 +170,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
         <p className="sq-brief">{lesson.brief}</p>
       </header>
 
+      {play !== null ? <Playground lesson={lesson} start={play} exit={() => setPlay(null)} /> : (
       <div className="sq-body">
         <div className="sq-stage">
           <section className="sq-panel sq-panel--app">
@@ -178,6 +183,8 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
               <div className="sq-panel__top">
                 <h2 className="sq-label">The query</h2>
                 {s.wire && <span className={`sq-wire sq-wire--${s.wire}`} key={`${k}-${s.wire}`}>{s.wire === "to-db" ? "app → database" : "database → app"}</span>}
+                <button type="button" className="sq-try" onClick={() => setPlay(s.query ?? lesson.tryIt?.queries[0] ?? "SELECT *\nFROM dishes;")}
+                  title="Edit this query and run it on real Postgres in your browser">✎ Try it</button>
               </div>
               {s.query
                 ? <pre className="sq-query" key={s.query}><code>{s.query}</code></pre>
@@ -205,7 +212,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
         </div>
 
         <aside className={folded && !done && asking === null ? "sq-card sq-card--folded" : "sq-card"}>
-          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} /> : q ? (
+          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} tryIt={() => setPlay(lesson.tryIt?.queries[0] ?? "SELECT *\nFROM dishes;")} /> : q ? (
             <div className="sq-quiz">
               <p className="sq-label">Predict · before step {asking! + 1}</p>
               <h2 className="sq-quiz__q">{q.q}</h2>
@@ -254,6 +261,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
           <p className="sq-keys">← → to step</p>
         </aside>
       </div>
+      )}
     </div>
   );
 }

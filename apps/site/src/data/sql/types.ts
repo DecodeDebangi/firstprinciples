@@ -44,4 +44,6 @@ export interface SqlLessonData {
   brief: string;
   steps: SqlStep[];
   quiz: SqlQuizQuestion[];
+  /** The playground: which table the live panel shows, a line of guidance and queries to try. */
+  tryIt?: { table: string; say: string; queries: string[] };
 }

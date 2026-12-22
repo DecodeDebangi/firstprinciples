@@ -2,19 +2,8 @@
  * Lesson 1: what happens between opening a screen and seeing a list. Results are computed from the table here, so
  * the rows on screen always match what the query would return.
  */
-import type { Cell, SqlLessonData, SqlResult, SqlStep, SqlTable } from "../types";
-
-const dishes: SqlTable = {
-  name: "dishes",
-  cols: ["id", "name", "kitchen", "price", "veg"],
-  rows: [
-    [1, "Rajma chawal", "Maa's Kitchen", 120, true],
-    [2, "Chicken curry rice", "Spice Box", 180, false],
-    [3, "Paneer paratha", "Maa's Kitchen", 90, true],
-    [4, "Egg bhurji roti", "Spice Box", 110, false],
-    [5, "Dal khichdi", "Green Bowl", 100, true],
-  ],
-};
+import type { Cell, SqlLessonData, SqlResult, SqlStep } from "../types";
+import { dishes } from "../world";
 
 const MENU = "Today's menu";
 const listQuery = "SELECT name, price\nFROM dishes;";
@@ -105,6 +94,16 @@ export const lesson: SqlLessonData = {
       app: { title: "Kitchen admin", state: "table", table: everything },
     },
   ],
+  tryIt: {
+    table: "dishes",
+    say: "This is real Postgres, running in your browser on the same dishes table. Change the query and press Run. Nothing you do is saved, and Reset brings the original rows back.",
+    queries: [
+      "SELECT name, kitchen\nFROM dishes;",
+      "SELECT price, name\nFROM dishes;",
+      "SELECT *\nFROM dishes;",
+      "SELECT nme\nFROM dishes;",
+    ],
+  },
   quiz: [
     {
       q: "Where does the menu screen get its dishes from?",

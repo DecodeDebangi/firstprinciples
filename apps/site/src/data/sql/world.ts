@@ -1,0 +1,40 @@
+/**
+ * The course's one example world: a tiffin delivery app. Lessons draw these tables, and the in-browser Postgres
+ * (lib/sqlEngine.ts) is seeded from the same rows, so what a lesson shows and what a reader's query returns can't
+ * drift apart. Add tables here as lessons need them.
+ */
+import type { Cell, SqlTable } from "./types";
+
+export const dishes: SqlTable = {
+  name: "dishes",
+  cols: ["id", "name", "kitchen", "price", "veg"],
+  rows: [
+    [1, "Rajma chawal", "Maa's Kitchen", 120, true],
+    [2, "Chicken curry rice", "Spice Box", 180, false],
+    [3, "Paneer paratha", "Maa's Kitchen", 90, true],
+    [4, "Egg bhurji roti", "Spice Box", 110, false],
+    [5, "Dal khichdi", "Green Bowl", 100, true],
+  ],
+};
+
+export const world: SqlTable[] = [dishes];
+
+/** A column's Postgres type, from the values in it (NULLs ignored). */
+function typeOf(values: Cell[]): string {
+  const vs = values.filter((v) => v !== null);
+  if (vs.every((v) => typeof v === "boolean")) return "boolean";
+  if (vs.every((v) => typeof v === "number" && Number.isInteger(v))) return "integer";
+  if (vs.every((v) => typeof v === "number")) return "numeric";
+  return "text";
+}
+
+const literal = (v: Cell) => v === null ? "NULL" : typeof v === "string" ? `'${v.replaceAll("'", "''")}'` : String(v);
+
+/** CREATE TABLE + INSERT for every table in the world. A first column called id becomes the primary key. */
+export function seedSql(tables: SqlTable[] = world): string {
+  return tables.map((t) => {
+    const cols = t.cols.map((c, j) => `  ${c} ${typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}`);
+    const rows = t.rows.map((r) => `  (${r.map(literal).join(", ")})`);
+    return `CREATE TABLE ${t.name} (\n${cols.join(",\n")}\n);\nINSERT INTO ${t.name} (${t.cols.join(", ")}) VALUES\n${rows.join(",\n")};`;
+  }).join("\n\n");
+}

@@ -15,5 +15,6 @@ export default defineConfig({
   redirects: { "/problems": "/topics/", "/concepts": "/topics/" },
   integrations: [react(), mdx(), sitemap({ filter: (page) => !page.endsWith("/404/") && !page.includes("/studio/") && !/\/topics\/[^/]+\/$/.test(page) })],
   // resvg ships a native binary; load it from node_modules instead of bundling it.
-  vite: { ssr: { external: ["@resvg/resvg-js"] } },
+  // PGlite (the SQL course's in-browser Postgres) loads its WebAssembly by URL, which Vite's pre-bundling breaks.
+  vite: { ssr: { external: ["@resvg/resvg-js"] }, optimizeDeps: { exclude: ["@electric-sql/pglite"] } },
 });
