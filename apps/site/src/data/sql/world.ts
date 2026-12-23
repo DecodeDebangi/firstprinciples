@@ -41,18 +41,23 @@ export const riders: SqlTable = {
   ],
 };
 
-/** Each order points at a customer, a dish and a rider. rider_id is NULL while the order waits for a rider. */
+/**
+ * Each order points at a customer, a dish and a rider; rider_id is NULL while the order waits for a rider. qty is
+ * how many plates. placed_at is a moment in time, stored and shown in UTC (+00); India is UTC+5:30, so order 4, at
+ * 18:45 UTC on the 21st, was placed at 00:15 on the 22nd in India.
+ */
 export const orders: SqlTable = {
   name: "orders",
-  cols: ["id", "customer_id", "dish_id", "rider_id"],
+  cols: ["id", "customer_id", "dish_id", "rider_id", "qty", "placed_at"],
   refs: { customer_id: "customers", dish_id: "dishes", rider_id: "riders" },
+  types: { placed_at: "timestamptz" },
   rows: [
-    [1, 1, 1, 1],
-    [2, 2, 2, 2],
-    [3, 1, 5, 1],
-    [4, 4, 3, null],
-    [5, 5, 4, 2],
-    [6, 2, 1, null],
+    [1, 1, 1, 1, 2, "2026-12-21 06:40:00+00"],
+    [2, 2, 2, 2, 1, "2026-12-21 07:05:00+00"],
+    [3, 1, 5, 1, 1, "2026-12-21 14:30:00+00"],
+    [4, 4, 3, null, 3, "2026-12-21 18:45:00+00"],
+    [5, 5, 4, 2, 1, "2026-12-22 06:50:00+00"],
+    [6, 2, 1, null, 2, "2026-12-22 07:20:00+00"],
   ],
 };
 
@@ -72,8 +77,9 @@ const literal = (v: Cell) => v === null ? "NULL" : typeof v === "string" ? `'${v
 
 /** CREATE TABLE + INSERT for every table in the world. A first column called id becomes the primary key; `refs` become foreign keys. */
 export function seedSql(tables: SqlTable[] = world): string {
-  return tables.map((t) => {
-    const cols = t.cols.map((c, j) => `  ${c} ${typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}${t.refs?.[c] ? ` REFERENCES ${t.refs[c]} (id)` : ""}`);
+  // Times are shown in UTC unless a reader changes it with SET TimeZone (Reset runs this again).
+  return "SET TimeZone = 'UTC';\n\n" + tables.map((t) => {
+    const cols = t.cols.map((c, j) => `  ${c} ${t.types?.[c] ?? typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}${t.refs?.[c] ? ` REFERENCES ${t.refs[c]} (id)` : ""}`);
     const rows = t.rows.map((r) => `  (${r.map(literal).join(", ")})`);
     return `CREATE TABLE ${t.name} (\n${cols.join(",\n")}\n);\nINSERT INTO ${t.name} (${t.cols.join(", ")}) VALUES\n${rows.join(",\n")};`;
   }).join("\n\n");

@@ -8,6 +8,8 @@ export interface SqlTable {
   rows: Cell[][];
   /** Foreign keys: a column whose values must be an id in another table, e.g. { customer_id: "customers" }. */
   refs?: Record<string, string>;
+  /** Postgres types for columns that can't be told from their values, e.g. { placed_at: "timestamptz" }. */
+  types?: Record<string, string>;
 }
 
 /** A second table on the stage, for joins: the rows that match the row being read light up. */
@@ -19,6 +21,8 @@ export interface JoinView {
   test?: number[];
   /** Rows matching the row being read. */
   match?: number[];
+  /** Columns to draw (indexes), when some don't matter here; all by default. */
+  show?: number[];
 }
 
 export interface SqlResult { cols: string[]; rows: Cell[][]; /** First row added on this step: it and every row after it slide in. */ fresh?: number }
@@ -49,6 +53,8 @@ export interface SqlStep {
   as?: string;
   /** The joined table, drawn under the main one. */
   join?: JoinView;
+  /** Columns of the main table to draw (indexes), when some don't matter here; all by default. */
+  show?: number[];
   /** Columns the query asks for (index into table.cols). */
   pick?: number[];
   /** Row the database is reading right now. */
@@ -63,6 +69,13 @@ export interface SqlStep {
   check?: { text: string; pass: boolean | null; /** Replaces "kept" / "left out", e.g. the value CASE picked. */ verdict?: string };
   /** The result is still being built (rows gathered before sorting, say): verify only checks its rows are in the final result. */
   building?: boolean;
+  /**
+   * The result is a picture of work in progress that no query returns on its own (running totals, buckets being
+   * filled, a clause half-way through a query). It's labelled "so far", and verify doesn't compare it.
+   */
+  draft?: boolean;
+  /** Lines of the query to highlight (0-based), e.g. the clause running now. */
+  lines?: number[];
   result?: SqlResult;
   app: AppScreen;
   /** Asked before this step is shown. */

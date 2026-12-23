@@ -18,7 +18,11 @@
  */
 import { fileURLToPath } from "node:url";
 import { runnerImport } from "vite";
-import { PGlite } from "@electric-sql/pglite";
+import { PGlite, types } from "@electric-sql/pglite";
+
+// Dates and times as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
+const asText = (v) => v;
+const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText } };
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const load = async (p) => (await runnerImport(here(p), { configFile: false, logLevel: "error" })).module;
@@ -45,7 +49,7 @@ for (const { slug, data: lesson } of readyLessons) {
   const ok = () => { checks++; };
   console.log(`${slug}`);
 
-  const db = await PGlite.create();
+  const db = await PGlite.create(pgOptions);
   await db.exec(seedSql());
   const tableNow = async (name) => {
     const [r] = await db.exec(`SELECT * FROM ${name} ORDER BY 1;`, { rowMode: "array" });
@@ -82,7 +86,10 @@ for (const { slug, data: lesson } of readyLessons) {
       }
     }
 
-    if (s.result) {
+    if (s.result && s.draft) {
+      // Work in progress drawn by the lesson; nothing to compare it with.
+      if (!s.query) fail(at, "shows a result but has no query");
+    } else if (s.result) {
       if (!s.query) fail(at, "shows a result but has no query");
       else if (!real) fail(at, "shows a result, but its query returns no rows");
       else if (!same(s.result.cols, real.cols)) fail(at, `result columns are [${s.result.cols}], Postgres returns [${real.cols}]`);
@@ -108,14 +115,21 @@ for (const { slug, data: lesson } of readyLessons) {
     for (const r of s.skip ?? []) if (!s.done?.includes(r)) fail(at, `left-out row ${r} isn't in done`);
     for (const c of s.test ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `tested column ${c} doesn't exist`);
     if (s.check && s.read === undefined) fail(at, "has a check but no row being read");
+    const queryLines = (s.query ?? "").split("\n").length;
+    for (const l of s.lines ?? []) if (!(l >= 0 && l < queryLines)) fail(at, `highlighted line ${l} isn't in the query`);
+    for (const c of s.show ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `shown column ${c} doesn't exist`);
+    for (const c of [...(s.pick ?? []), ...(s.test ?? [])]) if (s.show && !s.show.includes(c)) fail(at, `column ${s.table.cols[c]} is highlighted but not shown`);
     if (s.join) {
       const j = s.join.table;
+      for (const c of s.join.show ?? []) if (!(c >= 0 && c < j.cols.length)) fail(at, `shown column ${c} isn't in ${j.name}`);
+      for (const c of [...(s.join.pick ?? []), ...(s.join.test ?? [])]) if (s.join.show && !s.join.show.includes(c)) fail(at, `column ${j.cols[c]} of ${j.name} is highlighted but not shown`);
       for (const r of s.join.match ?? []) if (!(r >= 0 && r < j.rows.length)) fail(at, `matching row ${r} isn't in ${j.name}`);
       for (const c of [...(s.join.pick ?? []), ...(s.join.test ?? [])]) if (!(c >= 0 && c < j.cols.length)) fail(at, `column ${c} isn't in ${j.name}`);
     }
     if (s.as && !new RegExp(`\\bAS\\s+${s.as}\\b`, "i").test(s.query ?? "")) fail(at, `the table is labelled "${s.as}" but the query has no AS ${s.as}`);
     if (s.join?.as && !new RegExp(`\\bAS\\s+${s.join.as}\\b`, "i").test(s.query ?? "")) fail(at, `the joined table is labelled "${s.join.as}" but the query has no AS ${s.join.as}`);
     if (s.ask) checkQuestion(`${at} predict`, s.ask, fail);
+    if (s.ask && i === 0) fail(at, "has a predict question, but the first step is never asked (questions come before a step)");
   }
 
   for (const [i, q] of lesson.quiz.entries()) checkQuestion(`quiz ${i + 1}`, q, fail);
@@ -124,7 +138,7 @@ for (const { slug, data: lesson } of readyLessons) {
   // Try it: each idea on the seeded data, rolled back afterwards so ideas don't affect each other.
   if (lesson.tryIt) {
     await db.close();
-    const fresh = await PGlite.create();
+    const fresh = await PGlite.create(pgOptions);
     await fresh.exec(seedSql());
     if (!world.some((t) => t.name === lesson.tryIt.table)) fail("try it", `table ${lesson.tryIt.table} isn't in world.ts`);
     for (const idea of lesson.tryIt.queries) {

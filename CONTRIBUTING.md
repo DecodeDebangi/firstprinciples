@@ -151,13 +151,18 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
 
 1. Tables come from `data/sql/world.ts`, the course's one example world (a tiffin delivery app). Add a table there
    if a lesson needs one. The in-browser Postgres is seeded from the same rows, so never copy a table into a lesson
-   and edit it. `refs: { customer_id: "customers" }` makes a real foreign key; list tables after the ones they point at.
+   and edit it. `refs: { customer_id: "customers" }` makes a real foreign key; list tables after the ones they point at. `types`
+   sets a type the values can't show (`placed_at: "timestamptz"`); dates are compared as Postgres's own text, in UTC.
+   Add new columns at the end, so earlier lessons that index columns by position keep working.
 2. Write the lesson in `data/sql/lessons/<slug>.ts`, copying `an-app-asks-for-a-list.ts`. Each step has a `title`, a
    `say` with the real values, the `table` drawn, and optionally `query`, `pick` (columns asked for), `read` (the row
    being read now), `done` (rows already read), `skip` (read rows that were left out), `test` (columns the query
    looks at to decide), `check` (the decision on the row being read: `pass` true, false or null for unknown),
    `building` (a result still being gathered, e.g. before a sort), `as` and `join` (a second table for joins, with
-   its own `as`, `pick`, `test` and the `match`ing rows; join lessons show the result under the phone), `result`, `app` (the phone screen, with optional
+   its own `as`, `pick`, `test` and the `match`ing rows; join lessons show the result under the phone), `show`
+   (which columns to draw, on a step or a join), `lines` (query lines to highlight, e.g. the clause running now),
+   `draft` (a work-in-progress result no single query returns, such as running totals; shown as "so far" and not
+   compared), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
    table in code instead of typing them: `lessons/build.ts` has `scan` (one step per row, for WHERE, DISTINCT,
    CASE), `where` (a filtered result for summary steps), `list` (a phone list from a result) and `choose` (a

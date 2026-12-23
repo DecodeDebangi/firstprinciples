@@ -1,11 +1,11 @@
 /** Lesson 14: EXISTS asks "is there any matching row?"; NOT EXISTS, and why NOT IN breaks on NULL. */
 import type { Cell, SqlLessonData } from "../types";
 import { customers, orders, riders } from "../world";
-import { and, choose, every, list, matches, scan, where } from "./build";
+import { ORDER_KEYS, and, choose, every, list, matches, scan, where } from "./build";
 
 const SCREEN = "Customers";
 const existsQuery = "SELECT name\nFROM customers\nWHERE EXISTS (\n  SELECT 1\n  FROM orders\n  WHERE orders.customer_id = customers.id\n);";
-const join = { table: orders, pick: [0], test: [1] };
+const join = { table: orders, show: ORDER_KEYS, pick: [0], test: [1] };
 
 const scanned = scan({
   table: customers, query: existsQuery, pick: [1], test: [0], cols: ["name"], join,
@@ -95,7 +95,7 @@ export const lesson: SqlLessonData = {
       test: [0],
       done: every(riders.rows.length),
       skip: every(riders.rows.length),
-      join: { table: orders, pick: [3], test: [3] },
+      join: { table: orders, show: ORDER_KEYS, pick: [3], test: [3] },
       result: empty,
       app: { title: "Idle riders", state: "list", items: [], note: "No riders found." },
       ask: { q: `${idleName} (rider ${idleId}) hasn't delivered anything. How many riders does this NOT IN query return?`, ...choose(["0", "1", "3"], "0") },
@@ -110,7 +110,7 @@ export const lesson: SqlLessonData = {
       test: [0],
       done: every(riders.rows.length),
       skip: idleResult.skip,
-      join: { table: orders, pick: [3], test: [3] },
+      join: { table: orders, show: ORDER_KEYS, pick: [3], test: [3] },
       result: idleResult.result,
       app: list("Idle riders", idleResult.result, (r) => String(r[0]), () => "No deliveries yet"),
     },

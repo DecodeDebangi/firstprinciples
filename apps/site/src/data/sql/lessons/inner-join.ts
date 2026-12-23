@@ -1,7 +1,7 @@
 /** Lesson 10: JOIN pairs each order with the customer it points at, one order at a time. */
 import type { Cell, SqlLessonData } from "../types";
 import { customers, dishes, orders } from "../world";
-import { and, choose, every, list, matches, scan } from "./build";
+import { ORDER_KEYS, and, choose, every, list, matches, scan } from "./build";
 
 const SCREEN = "Today's orders";
 const query = "SELECT orders.id, customers.name\nFROM orders\nJOIN customers\n  ON customers.id = orders.customer_id;";
@@ -9,7 +9,7 @@ const join = { table: customers, pick: [1], test: [0] };
 const seen = new Set<Cell>();
 
 const scanned = scan({
-  table: orders, query, pick: [0], test: [1], cols: ["id", "name"], join,
+  table: orders, show: ORDER_KEYS, query, pick: [0], test: [1], cols: ["id", "name"], join,
   decide: (r) => {
     const m = matches(customers, "id", r[1]);
     const name = customers.rows[m[0]][1];
@@ -46,6 +46,7 @@ export const lesson: SqlLessonData = {
       query,
       wire: "to-db",
       table: orders,
+      show: ORDER_KEYS,
       pick: [0],
       test: [1],
       join,
@@ -58,6 +59,7 @@ export const lesson: SqlLessonData = {
       query,
       wire: "to-app",
       table: orders,
+      show: ORDER_KEYS,
       pick: [0],
       test: [1],
       done: every(orders.rows.length),
@@ -72,6 +74,7 @@ export const lesson: SqlLessonData = {
       query: "SELECT o.id, c.name, d.name AS dish\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nJOIN dishes AS d ON d.id = o.dish_id;",
       wire: "to-app",
       table: orders,
+      show: ORDER_KEYS,
       as: "o",
       pick: [0],
       test: [1, 2],

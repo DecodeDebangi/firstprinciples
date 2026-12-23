@@ -1,14 +1,14 @@
 /** Lesson 12: with LEFT JOIN, a test in WHERE drops unmatched rows; the same test in ON keeps them. */
 import type { Cell, SqlLessonData } from "../types";
 import { customers, dishes, orders } from "../world";
-import { and, choose, every, list, matches, scan } from "./build";
+import { ORDER_KEYS, and, choose, every, list, matches, scan } from "./build";
 
 const SCREEN = "Rajma chawal fans";
 const DISH = 1;
 const dishName = dishes.rows[matches(dishes, "id", DISH)[0]][1];
 const cols = ["name", "id", "dish_id"];
 const base = "SELECT customers.name, orders.id, orders.dish_id\nFROM customers\nLEFT JOIN orders\n  ON orders.customer_id = customers.id";
-const join = { table: orders, pick: [0, 2], test: [1, 2] };
+const join = { table: orders, show: ORDER_KEYS, pick: [0, 2], test: [1, 2] };
 const all = every(customers.rows.length);
 
 // The plain LEFT JOIN, then WHERE on its rows.

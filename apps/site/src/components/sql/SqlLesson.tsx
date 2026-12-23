@@ -9,23 +9,24 @@ export interface SqlLessonProps {
   next?: { title: string; href?: string };
 }
 
-const show = (v: Cell) => (v === null ? "NULL" : String(v));
+const text = (v: Cell) => (v === null ? "NULL" : String(v));
 
-function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, label }: {
-  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; match?: number[]; fresh?: number; label: string;
+function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, show, label }: {
+  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; match?: number[]; fresh?: number; show?: number[]; label: string;
 }) {
+  const shown = show ?? cols.map((_, j) => j);
   const colClass = (j: number) => [pick?.includes(j) ? "is-pick" : "", test?.includes(j) ? "is-test" : ""].join(" ").trim();
   return (
     <div className="sq-grid-wrap">
       <table className="sq-grid" aria-label={label}>
         <thead>
-          <tr>{cols.map((c, j) => <th key={c} scope="col" className={colClass(j) || undefined}>{c}</th>)}</tr>
+          <tr>{shown.map((j) => <th key={cols[j]} scope="col" className={colClass(j) || undefined}>{cols[j]}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
             <tr key={i} className={[i === read || match?.includes(i) ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", fresh !== undefined && i >= fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
-              {r.map((v, j) => (
-                <td key={j} className={[colClass(j), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : ""].join(" ").trim() || undefined}>{show(v)}</td>
+              {shown.map((j) => r[j]).map((v, k) => (
+                <td key={k} className={[colClass(shown[k]), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : ""].join(" ").trim() || undefined}>{text(v)}</td>
               ))}
             </tr>
           ))}
@@ -83,7 +84,7 @@ function MiniTable({ r }: { r: SqlResult }) {
   return (
     <table className="sq-mini">
       <thead><tr>{r.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-      <tbody>{r.rows.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{show(v)}</td>)}</tr>)}</tbody>
+      <tbody>{r.rows.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{text(v)}</td>)}</tr>)}</tbody>
     </table>
   );
 }
@@ -187,7 +188,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
   const resultPanel = (where: string) => (
     <section className={`sq-panel ${where}`.trim()}>
       <div className="sq-panel__top">
-        <h2 className="sq-label">Result</h2>
+        <h2 className="sq-label">Result{s.draft && s.result ? " · so far" : ""}</h2>
         {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
       </div>
       {s.result
@@ -224,7 +225,9 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                   title="Edit this query and run it on real Postgres in your browser">✎ Try it</button>
               </div>
               {s.query
-                ? <pre className="sq-query" key={s.query}><code>{s.query}</code></pre>
+                ? <pre className={s.lines ? "sq-query has-lines" : "sq-query"} key={s.query}><code>{s.lines
+                    ? s.query.split("\n").map((l, i) => <span key={i} className={s.lines!.includes(i) ? "sq-line is-hl" : "sq-line"}>{l}{"\n"}</span>)
+                    : s.query}</code></pre>
                 : <p className="sq-empty">No query sent yet.</p>}
             </section>
 
@@ -233,7 +236,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                 <h2 className="sq-label">Database · table <code>{s.table.name}</code>{s.as && <> as <code>{s.as}</code></>}</h2>
                 <span className="sq-count">{s.table.rows.length} rows</span>
               </div>
-              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} />
+              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} show={s.show} />
               <Check step={s} />
             </section>
 
@@ -243,7 +246,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                   <h2 className="sq-label">Joined · table <code>{s.join.table.name}</code>{s.join.as && <> as <code>{s.join.as}</code></>}</h2>
                   <span className="sq-count">{s.join.match ? `${s.join.match.length} matching` : `${s.join.table.rows.length} rows`}</span>
                 </div>
-                <Grid label={`Joined table ${s.join.table.name}`} cols={s.join.table.cols} rows={s.join.table.rows} pick={s.join.pick} test={s.join.test} match={s.join.match} />
+                <Grid label={`Joined table ${s.join.table.name}`} cols={s.join.table.cols} rows={s.join.table.rows} pick={s.join.pick} test={s.join.test} match={s.join.match} show={s.join.show} />
               </section>
             )}
 

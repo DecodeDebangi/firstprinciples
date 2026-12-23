@@ -1,11 +1,11 @@
 /** Lesson 11: LEFT JOIN keeps every row of the left table, filling NULLs where nothing matches. */
 import type { Cell, SqlLessonData } from "../types";
 import { customers, orders, riders } from "../world";
-import { and, choose, every, list, matches, scan } from "./build";
+import { ORDER_KEYS, and, choose, every, list, matches, scan } from "./build";
 
 const SCREEN = "Customers";
 const query = "SELECT customers.name, orders.id\nFROM customers\nLEFT JOIN orders\n  ON orders.customer_id = customers.id;";
-const join = { table: orders, pick: [0], test: [1] };
+const join = { table: orders, show: ORDER_KEYS, pick: [0], test: [1] };
 
 const scanned = scan({
   table: customers, query, pick: [1], test: [0], cols: ["name", "id"], join,
@@ -86,6 +86,7 @@ export const lesson: SqlLessonData = {
       query: "SELECT orders.id, riders.name\nFROM orders\nLEFT JOIN riders\n  ON riders.id = orders.rider_id;",
       wire: "to-app",
       table: orders,
+      show: ORDER_KEYS,
       pick: [0],
       test: [3],
       done: every(orders.rows.length),

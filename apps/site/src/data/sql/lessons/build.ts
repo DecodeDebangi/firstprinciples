@@ -5,6 +5,8 @@
 import type { AppScreen, Cell, JoinView, SqlResult, SqlStep, SqlTable } from "../types";
 
 export const rupees = (v: Cell) => `₹${v}`;
+/** orders columns that matter before chapter 3's qty and placed_at: id, customer_id, dish_id, rider_id. */
+export const ORDER_KEYS = [0, 1, 2, 3];
 export const every = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 /**
@@ -38,6 +40,8 @@ export function scan(o: {
   as?: string;
   /** The joined table; each step lights the rows `decide` matched. */
   join?: Omit<JoinView, "match">;
+  /** Columns of the main table to draw. */
+  show?: number[];
   say: (row: Cell[], i: number, c: RowCheck, kept: number) => string;
   app: AppScreen;
 }): { steps: SqlStep[]; result: SqlResult; skip: number[] } {
@@ -55,6 +59,7 @@ export function scan(o: {
       query: o.query,
       table: o.table,
       as: o.as,
+      show: o.show,
       join: o.join && { ...o.join, match: c.match ?? [] },
       pick: o.pick,
       test: o.test,

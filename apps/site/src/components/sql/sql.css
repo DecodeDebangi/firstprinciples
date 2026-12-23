@@ -15,6 +15,9 @@
 
 /* The query, and which way it's travelling. */
 .sq-query { margin: 0; padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); font: 600 15px/1.5 var(--font-mono); color: var(--code-ink); white-space: pre-wrap; animation: sq-in .35s ease both; }
+.sq-query.has-lines { animation: none; }
+.sq-line { display: block; margin: 0 -12px; padding: 0 12px; opacity: .45; transition: opacity .25s, background .25s; }
+.sq-line.is-hl { opacity: 1; background: var(--tone-compare-bg); box-shadow: inset 3px 0 0 var(--tone-compare-border); }
 .sq-wire { font: 600 12px var(--font-mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--tone-active-border); background: var(--tone-active-bg); color: var(--text); animation: sq-pulse 1.4s ease-in-out 2; }
 .sq-wire--to-app { border-color: var(--tone-found-border); background: var(--tone-found-bg); }
 

@@ -1,7 +1,7 @@
 /** Lesson 9: primary keys name a row; foreign keys point at one in another table. */
 import type { SqlLessonData } from "../types";
 import { customers, dishes, orders } from "../world";
-import { and, choose, every, list, matches, rupees, where } from "./build";
+import { ORDER_KEYS, and, choose, every, list, matches, rupees, where } from "./build";
 
 const first = orders.rows[0];
 const asha = customers.rows[matches(customers, "id", first[1])[0]];
@@ -22,6 +22,7 @@ export const lesson: SqlLessonData = {
       title: "An order is just numbers",
       say: `When ${asha[1]} orders ${rajma[1]}, the app saves one row in orders. It doesn't copy the customer's name or the dish's price in: it saves customer_id ${first[1]} and dish_id ${first[2]}, numbers that point at rows in other tables.`,
       table: orders,
+      show: ORDER_KEYS,
       test: [1, 2],
       app: { title: "Your orders", state: "empty" },
     },
@@ -44,6 +45,7 @@ export const lesson: SqlLessonData = {
       query: `SELECT id, dish_id\nFROM orders\nWHERE customer_id = ${asha[0]};`,
       wire: "to-app",
       table: orders,
+      show: ORDER_KEYS,
       test: [1],
       pick: [0, 2],
       done: every(orders.rows.length),
@@ -71,6 +73,7 @@ export const lesson: SqlLessonData = {
       query: "SELECT id, rider_id\nFROM orders\nWHERE rider_id IS NULL;",
       wire: "to-app",
       table: orders,
+      show: ORDER_KEYS,
       test: [3],
       pick: [0, 3],
       done: every(orders.rows.length),

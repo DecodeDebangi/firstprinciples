@@ -17,6 +17,13 @@ import { lesson as leftJoin } from "./lessons/left-join";
 import { lesson as onVsWhere } from "./lessons/on-vs-where";
 import { lesson as selfJoin } from "./lessons/self-join";
 import { lesson as exists } from "./lessons/exists-and-not-exists";
+import { lesson as aggregates } from "./lessons/aggregates";
+import { lesson as groupBy } from "./lessons/group-by";
+import { lesson as having } from "./lessons/having-vs-where";
+import { lesson as countStar } from "./lessons/count-star-vs-column";
+import { lesson as fanOut } from "./lessons/join-fan-out";
+import { lesson as dates } from "./lessons/dates-and-time-zones";
+import { lesson as queryOrder } from "./lessons/query-order";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -32,8 +39,7 @@ export const chapters: SqlChapter[] = [
     ready(keys), ready(innerJoin), ready(leftJoin), ready(onVsWhere), ready(selfJoin), ready(exists),
   ] },
   { n: 3, title: "Summaries", blurb: "Counting, adding and grouping, and the traps that double your totals.", lessons: [
-    soon("COUNT, SUM, AVG, MIN, MAX"), soon("GROUP BY as buckets"), soon("HAVING vs WHERE"), soon("COUNT(*) vs COUNT(column)"),
-    soon("Join fan-out"), soon("Dates and time zones"), soon("The order a query really runs in"),
+    ready(aggregates), ready(groupBy), ready(having), ready(countStar), ready(fanOut), ready(dates), ready(queryOrder),
   ] },
   { n: 4, title: "Building bigger queries", blurb: "Queries inside queries, named steps, trees and set operations.", lessons: [
     soon("Subqueries"), soon("Correlated subqueries"), soon("CTEs"), soon("Recursive CTEs"), soon("UNION, INTERSECT and EXCEPT"), soon("Views"),
