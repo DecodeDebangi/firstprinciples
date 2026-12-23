@@ -48,6 +48,15 @@
 .sq-check--unknown { border-style: dashed; border-color: var(--tone-compare-border); }
 .sq-check--unknown .sq-check__verdict { border-color: var(--tone-compare-border); background: var(--tone-compare-bg); }
 
+/* Join lessons: the result sits under the phone on wide screens, in the main column otherwise. */
+.sq-result--side { display: none; }
+@media (min-width: 1101px) {
+  .sq-result--side { display: flex; }
+  .sq-result--main { display: none; }
+  .sq-result--side .sq-grid { font-size: 12.5px; }
+  .sq-result--side .sq-grid th, .sq-result--side .sq-grid td { padding: 5px 6px; }
+}
+
 /* The phone. */
 .sq-panel--app { align-items: center; }
 .sq-panel--app .sq-label { align-self: flex-start; }

@@ -83,7 +83,7 @@ export const lesson: SqlLessonData = {
       "SELECT name, price\nFROM dishes\nWHERE price < 110;",
       "SELECT name\nFROM dishes\nWHERE veg = true;",
       "SELECT *\nFROM dishes\nWHERE kitchen = 'Maa''s Kitchen';",
-      { sql: "SELECT name\nFROM dishes\nWHERE kitchen = \"Spice Box\";", fails: true },
+      { sql: "SELECT name\nFROM dishes\nWHERE kitchen = \"Spice Box\";", fails: true, because: "does not exist" },
     ],
   },
   quiz: [

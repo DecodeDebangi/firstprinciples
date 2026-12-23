@@ -151,24 +151,26 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
 
 1. Tables come from `data/sql/world.ts`, the course's one example world (a tiffin delivery app). Add a table there
    if a lesson needs one. The in-browser Postgres is seeded from the same rows, so never copy a table into a lesson
-   and edit it.
+   and edit it. `refs: { customer_id: "customers" }` makes a real foreign key; list tables after the ones they point at.
 2. Write the lesson in `data/sql/lessons/<slug>.ts`, copying `an-app-asks-for-a-list.ts`. Each step has a `title`, a
    `say` with the real values, the `table` drawn, and optionally `query`, `pick` (columns asked for), `read` (the row
    being read now), `done` (rows already read), `skip` (read rows that were left out), `test` (columns the query
    looks at to decide), `check` (the decision on the row being read: `pass` true, false or null for unknown),
-   `building` (a result still being gathered, e.g. before a sort), `result`, `app` (the phone screen, with optional
+   `building` (a result still being gathered, e.g. before a sort), `as` and `join` (a second table for joins, with
+   its own `as`, `pick`, `test` and the `match`ing rows; join lessons show the result under the phone), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
    table in code instead of typing them: `lessons/build.ts` has `scan` (one step per row, for WHERE, DISTINCT,
    CASE), `where` (a filtered result for summary steps), `list` (a phone list from a result) and `choose` (a
    predict question whose answer is looked up by text).
 3. `tryIt` gives the playground's table, a line of guidance and ideas to run. Mark a mistake shown on purpose
-   `{ sql, fails: true }`.
+   `{ sql, fails: true, because: "foreign key" }`, where `because` is part of the error it should give. Readers click
+   ideas in order on one database, so an idea mustn't depend on the ones before it not having run.
 4. Everything is in our own words and our own example data. Don't copy another course's lessons, examples or
    step titles.
 
 `npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres: each step's table
 and result must match what the query returns (in order only when the query has ORDER BY, since Postgres promises no
-order without it; rows of a result still being built must all be in the final one), every idea must run (or fail, if marked), and every question needs a
+order without it; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, and every question needs a
 valid answer. A mismatch fails the build.
 
 ## The front door

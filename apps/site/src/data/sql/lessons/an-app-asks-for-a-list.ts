@@ -101,7 +101,7 @@ export const lesson: SqlLessonData = {
       "SELECT name, kitchen\nFROM dishes;",
       "SELECT price, name\nFROM dishes;",
       "SELECT *\nFROM dishes;",
-      { sql: "SELECT nme\nFROM dishes;", fails: true },
+      { sql: "SELECT nme\nFROM dishes;", fails: true, because: "does not exist" },
     ],
   },
   quiz: [

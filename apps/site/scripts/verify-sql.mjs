@@ -11,7 +11,8 @@
  *     set) must hold only rows of the final result;
  *   - picked columns, the row being read and rows already read must exist; predict questions and the quiz need a
  *     valid answer and no repeated options;
- *   - every "Try it" idea must run, except ones marked `fails: true`, which must error.
+ *   - every "Try it" idea must run, except ones marked `fails: true`, which must error: each on its own, and again
+ *     all in order on one database, as a reader clicking through them would.
  *
  * Usage: npm run verify:sql (from apps/site). TypeScript is loaded through Vite, as the site build does.
  */
@@ -69,14 +70,16 @@ for (const { slug, data: lesson } of readyLessons) {
       }
     }
 
-    // The table on screen is the table in the database right now.
-    try {
-      const t = await tableNow(s.table.name);
-      if (!same(t.cols, s.table.cols)) fail(at, `table ${s.table.name} columns are [${s.table.cols}], the database has [${t.cols}]`);
-      else if (!same(norm(t.rows), norm(s.table.rows))) fail(at, `table ${s.table.name} rows differ from the database's (did the lesson copy and edit them?)`);
-      else ok();
-    } catch (e) {
-      fail(at, `table ${s.table.name} isn't in the database: ${e.message}`);
+    // The tables on screen are the tables in the database right now.
+    for (const shown of [s.table, s.join?.table].filter(Boolean)) {
+      try {
+        const t = await tableNow(shown.name);
+        if (!same(t.cols, shown.cols)) fail(at, `table ${shown.name} columns are [${shown.cols}], the database has [${t.cols}]`);
+        else if (!same(norm(t.rows), norm(shown.rows))) fail(at, `table ${shown.name} rows differ from the database's (did the lesson copy and edit them?)`);
+        else ok();
+      } catch (e) {
+        fail(at, `table ${shown.name} isn't in the database: ${e.message}`);
+      }
     }
 
     if (s.result) {
@@ -105,6 +108,13 @@ for (const { slug, data: lesson } of readyLessons) {
     for (const r of s.skip ?? []) if (!s.done?.includes(r)) fail(at, `left-out row ${r} isn't in done`);
     for (const c of s.test ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `tested column ${c} doesn't exist`);
     if (s.check && s.read === undefined) fail(at, "has a check but no row being read");
+    if (s.join) {
+      const j = s.join.table;
+      for (const r of s.join.match ?? []) if (!(r >= 0 && r < j.rows.length)) fail(at, `matching row ${r} isn't in ${j.name}`);
+      for (const c of [...(s.join.pick ?? []), ...(s.join.test ?? [])]) if (!(c >= 0 && c < j.cols.length)) fail(at, `column ${c} isn't in ${j.name}`);
+    }
+    if (s.as && !new RegExp(`\\bAS\\s+${s.as}\\b`, "i").test(s.query ?? "")) fail(at, `the table is labelled "${s.as}" but the query has no AS ${s.as}`);
+    if (s.join?.as && !new RegExp(`\\bAS\\s+${s.join.as}\\b`, "i").test(s.query ?? "")) fail(at, `the joined table is labelled "${s.join.as}" but the query has no AS ${s.join.as}`);
     if (s.ask) checkQuestion(`${at} predict`, s.ask, fail);
   }
 
@@ -119,19 +129,37 @@ for (const { slug, data: lesson } of readyLessons) {
     if (!world.some((t) => t.name === lesson.tryIt.table)) fail("try it", `table ${lesson.tryIt.table} isn't in world.ts`);
     for (const idea of lesson.tryIt.queries) {
       const sql = typeof idea === "string" ? idea : idea.sql;
-      const shouldFail = typeof idea !== "string" && idea.fails;
       await fresh.exec("BEGIN;");
       let err = null;
       try { await fresh.exec(sql); } catch (e) { err = e; }
       await fresh.exec("ROLLBACK;");
-      if (err && !shouldFail) fail("try it", `"${oneLine(sql)}" fails: ${err.message}`);
-      else if (!err && shouldFail) fail("try it", `"${oneLine(sql)}" is marked fails: true but runs fine`);
+      const problem = ideaProblem(idea, err);
+      if (problem) fail("try it", `"${oneLine(sql)}" ${problem}`);
+      else ok();
+    }
+    // Readers often click the ideas in order on one database, so each must still behave as marked after the ones
+    // before it (an INSERT reusing an id the previous idea added would fail for the wrong reason).
+    await fresh.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}`);
+    for (const [k, idea] of lesson.tryIt.queries.entries()) {
+      const sql = typeof idea === "string" ? idea : idea.sql;
+      let err = null;
+      try { await fresh.exec(sql); } catch (e) { err = e; }
+      const problem = ideaProblem(idea, err);
+      if (problem) fail("try it, in order", `idea ${k + 1} "${oneLine(sql)}", after the ideas before it, ${problem}`);
       else ok();
     }
     await fresh.close();
   } else {
     await db.close();
   }
+}
+
+/** What's wrong with how an idea ran, or null. A `fails` idea must fail with an error containing `because`. */
+function ideaProblem(idea, err) {
+  if (typeof idea === "string") return err ? `fails: ${err.message}` : null;
+  if (!err) return "is marked fails: true but runs fine";
+  if (!err.message.includes(idea.because)) return `fails for another reason: "${err.message}" (expected "${idea.because}")`;
+  return null;
 }
 
 function checkQuestion(where, q, fail) {

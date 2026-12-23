@@ -2,9 +2,26 @@
 
 export type Cell = string | number | boolean | null;
 
-export interface SqlTable { name: string; cols: string[]; rows: Cell[][] }
+export interface SqlTable {
+  name: string;
+  cols: string[];
+  rows: Cell[][];
+  /** Foreign keys: a column whose values must be an id in another table, e.g. { customer_id: "customers" }. */
+  refs?: Record<string, string>;
+}
 
-export interface SqlResult { cols: string[]; rows: Cell[][]; /** Index of the row added on this step, which slides in. */ fresh?: number }
+/** A second table on the stage, for joins: the rows that match the row being read light up. */
+export interface JoinView {
+  table: SqlTable;
+  /** The name the query gives this copy of the table (AS), shown in the panel title. */
+  as?: string;
+  pick?: number[];
+  test?: number[];
+  /** Rows matching the row being read. */
+  match?: number[];
+}
+
+export interface SqlResult { cols: string[]; rows: Cell[][]; /** First row added on this step: it and every row after it slide in. */ fresh?: number }
 
 /** What the phone screen shows. */
 export interface AppScreen {
@@ -28,6 +45,10 @@ export interface SqlStep {
   /** Which way the query or the result is travelling on this step. */
   wire?: "to-db" | "to-app";
   table: SqlTable;
+  /** The name the query gives the main table (AS), shown in the panel title. */
+  as?: string;
+  /** The joined table, drawn under the main one. */
+  join?: JoinView;
   /** Columns the query asks for (index into table.cols). */
   pick?: number[];
   /** Row the database is reading right now. */
@@ -60,6 +81,9 @@ export interface SqlLessonData {
   tryIt?: { table: string; say: string; queries: TryIdea[] };
 }
 
-/** A query to try. `fails: true` marks a mistake shown on purpose; scripts/verify-sql.mjs checks it really errors. */
-export type TryIdea = string | { sql: string; fails: true };
+/**
+ * A query to try. `fails: true` marks a mistake shown on purpose, and `because` is a piece of the error it should
+ * give ("foreign key"); scripts/verify-sql.mjs checks it fails for that reason.
+ */
+export type TryIdea = string | { sql: string; fails: true; because: string };
 export const ideaSql = (q: TryIdea) => (typeof q === "string" ? q : q.sql);

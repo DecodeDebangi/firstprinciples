@@ -11,6 +11,12 @@ import { lesson as orderBy } from "./lessons/order-by-and-limit";
 import { lesson as distinct } from "./lessons/distinct";
 import { lesson as caseWhen } from "./lessons/case";
 import { lesson as likeIn } from "./lessons/like-and-in";
+import { lesson as keys } from "./lessons/keys";
+import { lesson as innerJoin } from "./lessons/inner-join";
+import { lesson as leftJoin } from "./lessons/left-join";
+import { lesson as onVsWhere } from "./lessons/on-vs-where";
+import { lesson as selfJoin } from "./lessons/self-join";
+import { lesson as exists } from "./lessons/exists-and-not-exists";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -23,8 +29,7 @@ export const chapters: SqlChapter[] = [
     ready(appAsks), ready(whereRows), ready(andOrNot), ready(nulls), ready(orderBy), ready(distinct), ready(caseWhen), ready(likeIn),
   ] },
   { n: 2, title: "Combining tables", blurb: "Why data is split across tables, and every way to put it back together.", lessons: [
-    soon("Keys: how tables point at each other"), soon("INNER JOIN, row by row"), soon("LEFT JOIN and the missing rows"),
-    soon("Filtering in ON vs WHERE"), soon("Self join"), soon("EXISTS and NOT EXISTS"),
+    ready(keys), ready(innerJoin), ready(leftJoin), ready(onVsWhere), ready(selfJoin), ready(exists),
   ] },
   { n: 3, title: "Summaries", blurb: "Counting, adding and grouping, and the traps that double your totals.", lessons: [
     soon("COUNT, SUM, AVG, MIN, MAX"), soon("GROUP BY as buckets"), soon("HAVING vs WHERE"), soon("COUNT(*) vs COUNT(column)"),

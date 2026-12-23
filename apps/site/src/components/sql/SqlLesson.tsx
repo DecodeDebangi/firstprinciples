@@ -11,8 +11,8 @@ export interface SqlLessonProps {
 
 const show = (v: Cell) => (v === null ? "NULL" : String(v));
 
-function Grid({ cols, rows, pick, test, read, done, skip, fresh, label }: {
-  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; fresh?: number; label: string;
+function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, label }: {
+  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; match?: number[]; fresh?: number; label: string;
 }) {
   const colClass = (j: number) => [pick?.includes(j) ? "is-pick" : "", test?.includes(j) ? "is-test" : ""].join(" ").trim();
   return (
@@ -23,7 +23,7 @@ function Grid({ cols, rows, pick, test, read, done, skip, fresh, label }: {
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className={[i === read ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", i === fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
+            <tr key={i} className={[i === read || match?.includes(i) ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", fresh !== undefined && i >= fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
               {r.map((v, j) => (
                 <td key={j} className={[colClass(j), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : ""].join(" ").trim() || undefined}>{show(v)}</td>
               ))}
@@ -182,6 +182,20 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
   const s = steps[Math.min(k, end - 1)];
   const q = asking !== null ? steps[asking].ask! : null;
 
+  // Join lessons draw a second table, so on wide screens the result moves under the phone to stay in view.
+  const joins = steps.some((st) => st.join);
+  const resultPanel = (where: string) => (
+    <section className={`sq-panel ${where}`.trim()}>
+      <div className="sq-panel__top">
+        <h2 className="sq-label">Result</h2>
+        {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
+      </div>
+      {s.result
+        ? <Grid label="Result" cols={s.result.cols} rows={s.result.rows} fresh={s.result.fresh} />
+        : <p className="sq-empty">Nothing yet.</p>}
+    </section>
+  );
+
   return (
     <div className="sq">
       <header className="sq-head">
@@ -193,10 +207,13 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
       {play !== null ? <Playground lesson={lesson} start={play} exit={() => setPlay(null)} /> : (
       <div className="sq-body">
         <div className="sq-stage">
-          <section className="sq-panel sq-panel--app">
-            <h2 className="sq-label">The app</h2>
-            <Phone step={s} />
-          </section>
+          <div className="sq-col">
+            <section className="sq-panel sq-panel--app">
+              <h2 className="sq-label">The app</h2>
+              <Phone step={s} />
+            </section>
+            {joins && resultPanel("sq-result--side")}
+          </div>
 
           <div className="sq-col">
             <section className="sq-panel">
@@ -213,22 +230,24 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
 
             <section className="sq-panel">
               <div className="sq-panel__top">
-                <h2 className="sq-label">Database · table <code>{s.table.name}</code></h2>
+                <h2 className="sq-label">Database · table <code>{s.table.name}</code>{s.as && <> as <code>{s.as}</code></>}</h2>
                 <span className="sq-count">{s.table.rows.length} rows</span>
               </div>
               <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} />
               <Check step={s} />
             </section>
 
-            <section className="sq-panel">
-              <div className="sq-panel__top">
-                <h2 className="sq-label">Result</h2>
-                {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
-              </div>
-              {s.result
-                ? <Grid label="Result" cols={s.result.cols} rows={s.result.rows} fresh={s.result.fresh} />
-                : <p className="sq-empty">Nothing yet.</p>}
-            </section>
+            {s.join && (
+              <section className="sq-panel">
+                <div className="sq-panel__top">
+                  <h2 className="sq-label">Joined · table <code>{s.join.table.name}</code>{s.join.as && <> as <code>{s.join.as}</code></>}</h2>
+                  <span className="sq-count">{s.join.match ? `${s.join.match.length} matching` : `${s.join.table.rows.length} rows`}</span>
+                </div>
+                <Grid label={`Joined table ${s.join.table.name}`} cols={s.join.table.cols} rows={s.join.table.rows} pick={s.join.pick} test={s.join.test} match={s.join.match} />
+              </section>
+            )}
+
+            {resultPanel(joins ? "sq-result--main" : "")}
           </div>
         </div>
 

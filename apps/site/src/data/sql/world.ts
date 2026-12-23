@@ -31,7 +31,33 @@ export const customers: SqlTable = {
   ],
 };
 
-export const world: SqlTable[] = [dishes, customers];
+export const riders: SqlTable = {
+  name: "riders",
+  cols: ["id", "name"],
+  rows: [
+    [1, "Imran"],
+    [2, "Sunita"],
+    [3, "Joseph"],
+  ],
+};
+
+/** Each order points at a customer, a dish and a rider. rider_id is NULL while the order waits for a rider. */
+export const orders: SqlTable = {
+  name: "orders",
+  cols: ["id", "customer_id", "dish_id", "rider_id"],
+  refs: { customer_id: "customers", dish_id: "dishes", rider_id: "riders" },
+  rows: [
+    [1, 1, 1, 1],
+    [2, 2, 2, 2],
+    [3, 1, 5, 1],
+    [4, 4, 3, null],
+    [5, 5, 4, 2],
+    [6, 2, 1, null],
+  ],
+};
+
+/** In creation order: a table comes after every table its keys point at. */
+export const world: SqlTable[] = [dishes, customers, riders, orders];
 
 /** A column's Postgres type, from the values in it (NULLs ignored). */
 function typeOf(values: Cell[]): string {
@@ -44,10 +70,10 @@ function typeOf(values: Cell[]): string {
 
 const literal = (v: Cell) => v === null ? "NULL" : typeof v === "string" ? `'${v.replaceAll("'", "''")}'` : String(v);
 
-/** CREATE TABLE + INSERT for every table in the world. A first column called id becomes the primary key. */
+/** CREATE TABLE + INSERT for every table in the world. A first column called id becomes the primary key; `refs` become foreign keys. */
 export function seedSql(tables: SqlTable[] = world): string {
   return tables.map((t) => {
-    const cols = t.cols.map((c, j) => `  ${c} ${typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}`);
+    const cols = t.cols.map((c, j) => `  ${c} ${typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}${t.refs?.[c] ? ` REFERENCES ${t.refs[c]} (id)` : ""}`);
     const rows = t.rows.map((r) => `  (${r.map(literal).join(", ")})`);
     return `CREATE TABLE ${t.name} (\n${cols.join(",\n")}\n);\nINSERT INTO ${t.name} (${t.cols.join(", ")}) VALUES\n${rows.join(",\n")};`;
   }).join("\n\n");
