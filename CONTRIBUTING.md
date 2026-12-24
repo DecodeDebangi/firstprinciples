@@ -162,6 +162,9 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    its own `as`, `pick`, `test` and the `match`ing rows; join lessons and long queries show the result under the phone), `show`
    (which columns to draw, on a step or a join), `lit` (rows of the main table to light together, e.g. one round of
    a recursive query), `lines` (query lines to highlight, e.g. the clause running now),
+   `error` (the exact Postgres error a query should fail with, shown in place of the result; the phone has an `"error"`
+   state), `before` (draw the table as it was before the step's query, e.g. while an UPDATE or DELETE reads its rows),
+   `changed` (cells a write changes, as `[row, column]`) and `gone` (rows a DELETE removes, drawn with `before`),
    `draft` (a work-in-progress result no single query returns, such as running totals; shown as "so far" and not
    compared), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
@@ -175,8 +178,9 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
 4. Everything is in our own words and our own example data. Don't copy another course's lessons, examples or
    step titles.
 
-`npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres: each step's table
-and result must match what the query returns (in order only when the query itself has ORDER BY outside any
+`npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres, running the steps' queries in order on one
+database: each step's table must match the database at that step (or, with `before` or `error`, as it was just before
+the query), an `error` step must fail with exactly that message, and the result must match what the query returns (in order only when the query itself has ORDER BY outside any
 brackets, since Postgres promises no order without it and an ORDER BY inside OVER (...) only orders the window; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, every question needs a
 valid answer, and no step's query line may pass 54 characters (longer ones wrap in the query panel). A mismatch fails
 the build.

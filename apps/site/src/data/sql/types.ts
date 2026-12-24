@@ -30,7 +30,8 @@ export interface SqlResult { cols: string[]; rows: Cell[][]; /** First row added
 /** What the phone screen shows. */
 export interface AppScreen {
   title: string;
-  state: "empty" | "waiting" | "list" | "table";
+  /** "error": the app was told the change failed; `note` says what the user sees. */
+  state: "empty" | "waiting" | "list" | "table" | "error";
   /** Filters the screen has switched on, drawn as chips under the title ("Veg", "₹110 or less"). */
   chips?: string[];
   /** A line under the list, e.g. when the result came back empty. */
@@ -79,6 +80,20 @@ export interface SqlStep {
   /** Lines of the query to highlight (0-based), e.g. the clause running now. */
   lines?: number[];
   result?: SqlResult;
+  /**
+   * The query fails with exactly this Postgres error (verify checks it), shown in place of the result. A failed
+   * statement changes nothing, so the tables are compared as they were before it.
+   */
+  error?: string;
+  /**
+   * The table is drawn as it was before this step's query ran, e.g. while an UPDATE or DELETE is still reading its
+   * rows (`changed` and `gone` show what it is about to do). verify compares it with that snapshot.
+   */
+  before?: boolean;
+  /** Cells of the main table this step changes, as [row, column]: highlighted. */
+  changed?: [number, number][];
+  /** Rows of the main table this step deletes: struck out (draw them with `before`). */
+  gone?: number[];
   app: AppScreen;
   /** Asked before this step is shown. */
   ask?: { q: string; options: string[]; answer: number };

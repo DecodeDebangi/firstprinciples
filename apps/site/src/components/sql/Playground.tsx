@@ -31,7 +31,7 @@ export default function Playground({ lesson, start, exit }: { lesson: SqlLessonD
   const [text, setText] = useState(start);
   const [state, setState] = useState<"loading" | "ready" | "running" | "failed">("loading");
   const [out, setOut] = useState<RunOutcome | null>(null);
-  const [live, setLive] = useState<{ cols: string[]; rows: Cell[][] } | null>(null);
+  const [live, setLive] = useState<{ cols: string[]; rows: Cell[][] } | "aborted" | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
 
   const refresh = async () => setLive(await tableNow(tableName));
@@ -103,9 +103,10 @@ export default function Playground({ lesson, start, exit }: { lesson: SqlLessonD
         <section className="sq-panel">
           <div className="sq-panel__top">
             <h2 className="sq-label">Database · table <code>{tableName}</code> right now</h2>
-            {live && <span className="sq-count">{live.rows.length} rows</span>}
+            {live && live !== "aborted" && <span className="sq-count">{live.rows.length} rows</span>}
           </div>
-          {live ? <Rows label={`Table ${tableName}`} cols={live.cols} rows={live.rows} />
+          {live === "aborted" ? <p className="sq-empty">A transaction stopped at an error, so Postgres won't run anything until it ends. Run ROLLBACK; (or Reset data) to carry on.</p>
+            : live ? <Rows label={`Table ${tableName}`} cols={live.cols} rows={live.rows} />
             : <p className="sq-empty">{state === "loading" ? "Loading…" : `There's no table called ${tableName} now. Reset data brings it back.`}</p>}
         </section>
       </div>

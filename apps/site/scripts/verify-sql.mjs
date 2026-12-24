@@ -5,7 +5,9 @@
  *
  * For each lesson, on a fresh database seeded from data/sql/world.ts:
  *   - steps run in order (a query runs again only when it changes, so an UPDATE shown over several steps runs once);
- *   - the table a step draws must match that table in the database at that moment;
+ *   - the table a step draws must match that table in the database at that moment, or, for a step marked `before`
+ *     or one whose query fails, as it was just before the query ran;
+ *   - a step marked `error` must fail with exactly that message;
  *   - a step's result must match the query's real result: in order when the query has ORDER BY, otherwise as a set
  *     of rows (Postgres promises no order without it); a step still building its result (`read` or `building`
  *     set) must hold only rows of the final result;
@@ -68,30 +70,53 @@ for (const { slug, data: lesson } of readyLessons) {
     return { cols: r.fields.map((f) => f.name), rows: r.rows };
   };
 
+  /** Every table as it was just before the latest query ran (kept as is if the database can't be read). */
+  let snapshot = new Map();
+  const takeSnapshot = async () => {
+    try {
+      const [names] = await db.exec("SELECT tablename FROM pg_tables WHERE schemaname = 'public';", { rowMode: "array" });
+      const next = new Map();
+      for (const [name] of names.rows) next.set(name, await tableNow(name));
+      snapshot = next;
+    } catch { /* inside a failed transaction: nothing has changed since the last snapshot */ }
+  };
+
   let lastQuery = null;
+  let lastError = null; // the message the last query failed with, or null
   let real = null; // { cols, rows } of the last query that returned rows, or null
   for (const [i, s] of lesson.steps.entries()) {
     const at = `step ${i + 1} "${s.title}"`;
 
     if (s.query && s.query !== lastQuery) {
       lastQuery = s.query;
+      await takeSnapshot();
       try {
         const results = await db.exec(s.query, { rowMode: "array" });
         const withRows = [...results].reverse().find((r) => r.fields.length > 0);
         real = withRows ? { cols: withRows.fields.map((f) => f.name), rows: withRows.rows } : null;
+        lastError = null;
         ok();
       } catch (e) {
         real = null;
-        fail(at, `query fails in Postgres: ${e.message} (${oneLine(s.query)})`);
+        lastError = e.message;
+        if (!s.error) fail(at, `query fails in Postgres: ${e.message} (${oneLine(s.query)})`);
       }
+    }
+    if (s.error) {
+      if (!s.query) fail(at, "shows an error but has no query");
+      else if (lastError === null) fail(at, `should fail with "${s.error}", but the query runs fine`);
+      else if (lastError !== s.error) fail(at, `shows the error "${s.error}", but Postgres says "${lastError}"`);
+      else ok();
+      if (s.result) fail(at, "shows both an error and a result");
     }
 
     // The tables on screen are the tables in the database right now.
     for (const shown of [s.table, s.join?.table].filter(Boolean)) {
       try {
-        const t = await tableNow(shown.name);
+        const t = s.before || s.error ? snapshot.get(shown.name) : await tableNow(shown.name);
+        if (!t) throw new Error("it didn't exist before this query");
         if (!same(t.cols, shown.cols)) fail(at, `table ${shown.name} columns are [${shown.cols}], the database has [${t.cols}]`);
-        else if (!same(norm(t.rows), norm(shown.rows))) fail(at, `table ${shown.name} rows differ from the database's (did the lesson copy and edit them?)`);
+        else if (!same(norm(t.rows), norm(shown.rows))) fail(at, `table ${shown.name} rows differ from the database's${s.before || s.error ? " before this query ran" : " (did the lesson edit them wrongly, or should this step draw the table as it was before its query, before: true?)"}`);
         else ok();
       } catch (e) {
         fail(at, `table ${shown.name} isn't in the database: ${e.message}`);
@@ -133,6 +158,9 @@ for (const { slug, data: lesson } of readyLessons) {
     const queryLines = (s.query ?? "").split("\n").length;
     for (const l of s.lines ?? []) if (!(l >= 0 && l < queryLines)) fail(at, `highlighted line ${l} isn't in the query`);
     for (const c of s.show ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `shown column ${c} doesn't exist`);
+    for (const [r, c] of s.changed ?? []) if (!(r >= 0 && r < n && c >= 0 && c < s.table.cols.length)) fail(at, `changed cell [${r}, ${c}] isn't in the table`);
+    for (const r of s.gone ?? []) if (!(r >= 0 && r < n)) fail(at, `deleted row ${r} isn't in the table`);
+    if (s.gone?.length && !s.before) fail(at, "strikes out deleted rows, so it should draw the table as it was before (before: true)");
     for (const c of [...(s.pick ?? []), ...(s.test ?? [])]) if (s.show && !s.show.includes(c)) fail(at, `column ${s.table.cols[c]} is highlighted but not shown`);
     if (s.join) {
       const j = s.join.table;

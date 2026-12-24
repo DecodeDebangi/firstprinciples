@@ -11,8 +11,8 @@ export interface SqlLessonProps {
 
 const text = (v: Cell) => (v === null ? "NULL" : String(v));
 
-function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, show, label }: {
-  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; match?: number[]; fresh?: number; show?: number[]; label: string;
+function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, show, changed, gone, label }: {
+  cols: string[]; rows: Cell[][]; pick?: number[]; test?: number[]; read?: number; done?: number[]; skip?: number[]; match?: number[]; fresh?: number; show?: number[]; changed?: [number, number][]; gone?: number[]; label: string;
 }) {
   const shown = show ?? cols.map((_, j) => j);
   const colClass = (j: number) => [pick?.includes(j) ? "is-pick" : "", test?.includes(j) ? "is-test" : ""].join(" ").trim();
@@ -24,9 +24,9 @@ function Grid({ cols, rows, pick, test, read, done, skip, match, fresh, show, la
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className={[i === read || match?.includes(i) ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", fresh !== undefined && i >= fresh ? "is-fresh" : ""].join(" ").trim() || undefined}>
+            <tr key={i} className={[i === read || match?.includes(i) ? "is-read" : "", done?.includes(i) ? "is-done" : "", skip?.includes(i) ? "is-skip" : "", fresh !== undefined && i >= fresh ? "is-fresh" : "", gone?.includes(i) ? "is-gone" : ""].join(" ").trim() || undefined}>
               {shown.map((j) => r[j]).map((v, k) => (
-                <td key={k} className={[colClass(shown[k]), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : ""].join(" ").trim() || undefined}>{text(v)}</td>
+                <td key={k} className={[colClass(shown[k]), typeof v === "number" ? "is-num" : "", v === null ? "is-null" : "", changed?.some(([ri, ci]) => ri === i && ci === shown[k]) ? "is-changed" : ""].join(" ").trim() || undefined}>{text(v)}</td>
               ))}
             </tr>
           ))}
@@ -74,6 +74,7 @@ function Phone({ step }: { step: SqlStep }) {
           </div>
         ))}
         {a.state === "table" && a.table && <MiniTable r={a.table} />}
+        {a.state === "error" && <div className="sq-alert" role="status"><span aria-hidden="true">!</span> Couldn't save</div>}
         {a.note && <p className="sq-phone__note">{a.note}</p>}
       </div>
     </div>
@@ -192,9 +193,11 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
         <h2 className="sq-label">Result{s.draft && s.result ? " · so far" : ""}</h2>
         {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
       </div>
-      {s.result
+      {s.error
+        ? <p className="sq-fail" key={s.error}><span className="sq-fail__tag">ERROR</span> {s.error}</p>
+        : s.result
         ? <Grid label="Result" cols={s.result.cols} rows={s.result.rows} fresh={s.result.fresh} />
-        : <p className="sq-empty">Nothing yet.</p>}
+        : <p className="sq-empty">{s.query && /^\s*(INSERT|UPDATE|DELETE|ALTER|CREATE|DROP|BEGIN|COMMIT|ROLLBACK)/im.test(s.query) && s.wire === "to-app" ? "Done. The query returned no rows." : "Nothing yet."}</p>}
     </section>
   );
 
@@ -237,7 +240,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                 <h2 className="sq-label">Database · table <code>{s.table.name}</code>{s.as && <> as <code>{s.as}</code></>}</h2>
                 <span className="sq-count">{s.table.rows.length} rows</span>
               </div>
-              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} match={s.lit} show={s.show} />
+              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} match={s.lit} show={s.show} changed={s.changed} gone={s.gone} />
               <Check step={s} />
             </section>
 

@@ -13,7 +13,7 @@ export const every = (n: number) => Array.from({ length: n }, (_, i) => i);
  * The decision on one row: `pass` true keeps it, false or null (unknown) leaves it out. `out` is its result row, or
  * `outs` its result rows when one row makes several (a join with two matches). `match` lights rows of the joined table.
  */
-export interface RowCheck { pass: boolean | null; text: string; verdict?: string; out?: Cell[]; outs?: Cell[][]; match?: number[]; /** Rows of the main table to light, e.g. the window this row sees. */ lit?: number[] }
+export interface RowCheck { pass: boolean | null; text: string; verdict?: string; out?: Cell[]; outs?: Cell[][]; match?: number[]; /** Rows of the main table to light, e.g. the window this row sees. */ lit?: number[]; /** Cells changed so far ([row, column]), for a write. */ changed?: [number, number][]; /** Rows deleted so far, for a write. */ gone?: number[] }
 
 /** Rows of `table` that pass `keep`, as a result with the columns `cols` (indexes into the table). */
 export function where(table: SqlTable, cols: number[], keep: (r: Cell[]) => boolean): { result: SqlResult; skip: number[] } {
@@ -47,6 +47,8 @@ export function scan(o: {
   show?: number[];
   say: (row: Cell[], i: number, c: RowCheck, kept: number, k: number) => string;
   app: AppScreen;
+  /** The query writes: draw the table as it was before it, with each row's `changed` cells or `gone` marked as it is read. */
+  before?: boolean;
 }): { steps: SqlStep[]; result: SqlResult; skip: number[] } {
   const rows: Cell[][] = [];
   const skip: number[] = [];
@@ -66,12 +68,15 @@ export function scan(o: {
       as: o.as,
       show: o.show,
       lit: c.lit,
+      before: o.before,
+      changed: c.changed,
+      gone: c.gone,
       join: o.join && { ...o.join, match: c.match ?? [] },
       pick: o.pick,
       test: o.test,
       read: i,
       done: order.slice(0, k),
-      skip: before,
+      skip: o.before ? undefined : before,
       check: { text: c.text, pass: c.pass, verdict: c.verdict },
       result: { cols: o.cols, rows: [...rows], fresh: rows.length > from ? from : undefined },
       app: o.app,

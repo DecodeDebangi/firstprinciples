@@ -31,6 +31,8 @@ export function engine(): Promise<PGlite> {
 
 export async function resetData(): Promise<void> {
   const d = await engine();
+  // End a transaction the reader left open (or broken by an error) first; outside one, ROLLBACK only warns.
+  await d.exec("ROLLBACK;");
   await d.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}`);
 }
 
@@ -71,8 +73,12 @@ function pointAt(sql: string, pos: number): string | undefined {
   return `${line}\n${" ".repeat(pos - 1 - lineStart)}^`;
 }
 
-/** The current rows of a table, for the live table panel. Null if it no longer exists. */
-export async function tableNow(name: string): Promise<{ cols: string[]; rows: Cell[][] } | null> {
+/**
+ * The current rows of a table, for the live table panel. Null if it no longer exists, "aborted" while a transaction
+ * that hit an error is still open (Postgres refuses every query until ROLLBACK).
+ */
+export async function tableNow(name: string): Promise<{ cols: string[]; rows: Cell[][] } | "aborted" | null> {
   const r = await run(`SELECT * FROM ${name} ORDER BY 1;`);
-  return r.kind === "rows" ? { cols: r.cols, rows: r.rows } : null;
+  if (r.kind === "rows") return { cols: r.cols, rows: r.rows };
+  return r.kind === "error" && r.message.includes("current transaction is aborted") ? "aborted" : null;
 }

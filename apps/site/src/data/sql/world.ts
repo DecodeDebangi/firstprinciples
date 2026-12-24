@@ -61,8 +61,20 @@ export const orders: SqlTable = {
   ],
 };
 
+/** Money customers have added to the app, in rupees, to pay for orders. */
+export const wallets: SqlTable = {
+  name: "wallets",
+  cols: ["id", "customer_id", "balance"],
+  refs: { customer_id: "customers" },
+  rows: [
+    [1, 1, 400],
+    [2, 2, 150],
+    [3, 5, 250],
+  ],
+};
+
 /** In creation order: a table comes after every table its keys point at. */
-export const world: SqlTable[] = [dishes, customers, riders, orders];
+export const world: SqlTable[] = [dishes, customers, riders, orders, wallets];
 
 /** A column's Postgres type, from the values in it (NULLs ignored). */
 function typeOf(values: Cell[]): string {

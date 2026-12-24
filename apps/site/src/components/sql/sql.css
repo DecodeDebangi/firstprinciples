@@ -38,6 +38,12 @@
 .sq-grid td.is-test { box-shadow: inset 2px 0 0 var(--tone-compare-border), inset -2px 0 0 var(--tone-compare-border); }
 .sq-grid tr.is-skip td, .sq-grid tr.is-skip td.is-pick { background: none; color: var(--muted); opacity: .5; text-decoration: line-through; text-decoration-color: var(--border); }
 .sq-grid tr.is-fresh td { animation: sq-fresh .5s ease both; background: var(--tone-found-bg); color: var(--text); }
+.sq-grid td.is-changed { background: var(--tone-active-bg); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--tone-active-border); }
+.sq-grid tr.is-gone td { background: var(--tone-miss-bg); color: var(--muted); text-decoration: line-through; text-decoration-color: var(--tone-miss-border); }
+.sq-fail { margin: 0; padding: 10px 12px; border: 1px solid var(--tone-miss-border); border-radius: 8px; background: var(--tone-miss-bg); color: var(--text); font: 13px/1.5 var(--font-mono); animation: sq-fresh .4s ease both; overflow-wrap: anywhere; }
+.sq-fail__tag { font-weight: 700; margin-right: 4px; }
+.sq-alert { display: flex; align-items: center; gap: 8px; margin: 4px; padding: 10px 12px; border: 1px solid var(--tone-miss-border); border-radius: 10px; background: var(--tone-miss-bg); color: var(--text); font-size: 14px; font-weight: 600; }
+.sq-alert span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--tone-miss-border); font-size: 12px; }
 
 /* The decision on the row being read. */
 .sq-check { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14.5px; animation: sq-in .3s ease both; }

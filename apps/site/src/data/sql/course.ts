@@ -36,6 +36,11 @@ import { lesson as ranks } from "./lessons/row-number-rank-dense-rank";
 import { lesson as topN } from "./lessons/top-n-per-group";
 import { lesson as running } from "./lessons/running-totals";
 import { lesson as lagLead } from "./lessons/lag-and-lead";
+import { lesson as writes } from "./lessons/insert-update-delete";
+import { lesson as constraints } from "./lessons/constraints";
+import { lesson as foreignKeys } from "./lessons/foreign-keys-and-on-delete";
+import { lesson as upsert } from "./lessons/upsert";
+import { lesson as transactions } from "./lessons/transactions";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -60,7 +65,7 @@ export const chapters: SqlChapter[] = [
     ready(windows), ready(partitionBy), ready(ranks), ready(topN), ready(running), ready(lagLead),
   ] },
   { n: 6, title: "Changing data", blurb: "Inserting, updating and deleting safely.", lessons: [
-    soon("INSERT, UPDATE, DELETE"), soon("Constraints"), soon("Foreign keys and ON DELETE"), soon("Upsert"), soon("Transactions"),
+    ready(writes), ready(constraints), ready(foreignKeys), ready(upsert), ready(transactions),
   ] },
   { n: 7, title: "Speed", blurb: "What an index is, and how to read the database's plan.", lessons: [
     soon("Full scan vs index"), soon("Inside a B-tree"), soon("Composite indexes"), soon("What indexes cost on writes"), soon("Reading EXPLAIN"),
