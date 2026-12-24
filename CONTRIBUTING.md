@@ -153,7 +153,9 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    if a lesson needs one. The in-browser Postgres is seeded from the same rows, so never copy a table into a lesson
    and edit it. `refs: { customer_id: "customers" }` makes a real foreign key; list tables after the ones they point at. `types`
    sets a type the values can't show (`placed_at: "timestamptz"`); dates are compared as Postgres's own text, in UTC.
-   Add new columns at the end, so earlier lessons that index columns by position keep working.
+   Add new columns at the end, so earlier lessons that index columns by position keep working. `order_log` is the
+   exception: 20,000 orders made by a formula (`logRow`) for the speed chapter; draw its first rows with `logRows(n)`
+   and set the step's `total`.
 2. Write the lesson in `data/sql/lessons/<slug>.ts`, copying `an-app-asks-for-a-list.ts`. Each step has a `title`, a
    `say` with the real values, the `table` drawn, and optionally `query`, `pick` (columns asked for), `read` (the row
    being read now), `done` (rows already read), `skip` (read rows that were left out), `test` (columns the query
@@ -165,6 +167,10 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    `error` (the exact Postgres error a query should fail with, shown in place of the result; the phone has an `"error"`
    state), `before` (draw the table as it was before the step's query, e.g. while an UPDATE or DELETE reads its rows),
    `changed` (cells a write changes, as `[row, column]`) and `gone` (rows a DELETE removes, drawn with `before`),
+   `index` (an index drawn as its sorted entries, with `read` and `hit` ones) and `btree` (a primary-key B-tree's root
+   and leaf pages, with a lookup's progress). An EXPLAIN result is drawn as the plan's text: build it with `plan(lines,
+   hl)`, and prefix the query with `EXPLAIN_RUN` (EXPLAIN ANALYZE without the numbers that change between runs).
+   A lesson's `claims` state facts about Postgres's insides (pages, levels) as queries and their expected rows.
    `draft` (a work-in-progress result no single query returns, such as running totals; shown as "so far" and not
    compared), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
@@ -181,7 +187,7 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
 `npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres, running the steps' queries in order on one
 database: each step's table must match the database at that step (or, with `before` or `error`, as it was just before
 the query), an `error` step must fail with exactly that message, and the result must match what the query returns (in order only when the query itself has ORDER BY outside any
-brackets, since Postgres promises no order without it and an ORDER BY inside OVER (...) only orders the window; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, every question needs a
+brackets, since Postgres promises no order without it and an ORDER BY inside OVER (...) only orders the window; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, every claim must return what it says (with pageinspect), every question needs a
 valid answer, and no step's query line may pass 54 characters (longer ones wrap in the query panel). A mismatch fails
 the build.
 

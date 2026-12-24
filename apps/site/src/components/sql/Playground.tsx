@@ -88,7 +88,9 @@ export default function Playground({ lesson, start, exit }: { lesson: SqlLessonD
             {out?.kind === "rows" && <span className="sq-count">{out.rows.length}{out.cut ? "+" : ""} {out.rows.length === 1 ? "row" : "rows"} × {out.cols.length} columns</span>}
           </div>
           {!out && <p className="sq-empty">Press Run to see what comes back.</p>}
-          {out?.kind === "rows" && (out.rows.length ? <Rows label="Result" cols={out.cols} rows={out.rows} /> : <p className="sq-empty">The query ran and returned no rows.</p>)}
+          {out?.kind === "rows" && (!out.rows.length ? <p className="sq-empty">The query ran and returned no rows.</p>
+            : out.cols.length === 1 && out.cols[0] === "QUERY PLAN" ? <pre className="sq-plan" aria-label="Query plan">{out.rows.map((r) => String(r[0])).join("\n")}</pre>
+            : <Rows label="Result" cols={out.cols} rows={out.rows} />)}
           {out?.kind === "rows" && out.cut && <p className="sq-empty">Showing the first 200 rows.</p>}
           {out?.kind === "done" && <p className="sq-ok">{done(out)}</p>}
           {out?.kind === "error" && (

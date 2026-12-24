@@ -106,3 +106,12 @@ export function matches(t: SqlTable, col: string, v: Cell): number[] {
 
 /** "a", "a and b", "a, b and c". */
 export const and = (xs: unknown[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/**
+ * EXPLAIN ANALYZE with the numbers that change from run to run (times, cache counts) switched off, so what's left
+ * (the plan, rows found, rows thrown away) is the same on every run and verify can check it. Put a query after it.
+ */
+export const EXPLAIN_RUN = "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF,\n         BUFFERS OFF, SUMMARY OFF)\n";
+
+/** An EXPLAIN result: one plan line per row, as Postgres prints them; `hl` lights lines (0-based). */
+export const plan = (lines: string[], hl?: number[]): SqlResult => ({ cols: ["QUERY PLAN"], rows: lines.map((l) => [l]), hl });

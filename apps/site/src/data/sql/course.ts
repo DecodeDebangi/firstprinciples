@@ -41,6 +41,11 @@ import { lesson as constraints } from "./lessons/constraints";
 import { lesson as foreignKeys } from "./lessons/foreign-keys-and-on-delete";
 import { lesson as upsert } from "./lessons/upsert";
 import { lesson as transactions } from "./lessons/transactions";
+import { lesson as fullScan } from "./lessons/full-scan-vs-index";
+import { lesson as bTree } from "./lessons/inside-a-b-tree";
+import { lesson as composite } from "./lessons/composite-indexes";
+import { lesson as writeCost } from "./lessons/what-indexes-cost-on-writes";
+import { lesson as explain } from "./lessons/reading-explain";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -68,7 +73,7 @@ export const chapters: SqlChapter[] = [
     ready(writes), ready(constraints), ready(foreignKeys), ready(upsert), ready(transactions),
   ] },
   { n: 7, title: "Speed", blurb: "What an index is, and how to read the database's plan.", lessons: [
-    soon("Full scan vs index"), soon("Inside a B-tree"), soon("Composite indexes"), soon("What indexes cost on writes"), soon("Reading EXPLAIN"),
+    ready(fullScan), ready(bTree), ready(composite), ready(writeCost), ready(explain),
   ] },
   { n: 8, title: "SQL inside an app", blurb: "The mistakes that show up only in real apps.", lessons: [
     soon("SQL injection and parameters"), soon("N+1 queries"), soon("Offset vs keyset pagination"),

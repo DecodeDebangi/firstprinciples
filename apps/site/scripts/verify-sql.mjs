@@ -13,6 +13,10 @@
  *     set) must hold only rows of the final result;
  *   - picked columns, the row being read and rows already read must exist; predict questions and the quiz need a
  *     valid answer and no repeated options;
+ *   - a step drawing a big table's first rows (`total`) must match those rows and that count; an index panel's
+ *     entries must be the table's rows sorted by the key;
+ *   - each of the lesson's `claims` (facts about Postgres's insides, e.g. B-tree pages) must return what it says, on
+ *     a fresh database with pageinspect;
  *   - every "Try it" idea must run, except ones marked `fails: true`, which must error: each on its own, and again
  *     all in order on one database, as a reader clicking through them would.
  *
@@ -21,6 +25,7 @@
 import { fileURLToPath } from "node:url";
 import { runnerImport } from "vite";
 import { PGlite, types } from "@electric-sql/pglite";
+import { pageinspect } from "@electric-sql/pglite/contrib/pageinspect";
 
 // Dates and times as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
 /** True when the query's own output is sorted: an ORDER BY outside every bracket (one inside OVER (...) or a subquery only orders that part). */
@@ -32,7 +37,8 @@ function sortsOutput(sql) {
     else if (ch === ")") depth--;
     else if (depth === 0) top += ch;
   }
-  return /\border\s+by\b/i.test(top);
+  // EXPLAIN prints the plan as lines of text, top to bottom.
+  return /^\s*explain\b/i.test(sql) || /\border\s+by\b/i.test(top);
 }
 
 const asText = (v) => v;
@@ -70,13 +76,14 @@ for (const { slug, data: lesson } of readyLessons) {
     return { cols: r.fields.map((f) => f.name), rows: r.rows };
   };
 
-  /** Every table as it was just before the latest query ran (kept as is if the database can't be read). */
+  const drawn = new Set(lesson.steps.flatMap((st) => [st.table.name, st.join?.table.name].filter(Boolean)));
+  /** Every drawn table as it was just before the latest query ran (kept as is if the database can't be read). */
   let snapshot = new Map();
   const takeSnapshot = async () => {
     try {
-      const [names] = await db.exec("SELECT tablename FROM pg_tables WHERE schemaname = 'public';", { rowMode: "array" });
       const next = new Map();
-      for (const [name] of names.rows) next.set(name, await tableNow(name));
+      // A table that can't be read now (not made yet, or a failed transaction) keeps its last picture.
+      for (const name of drawn) next.set(name, await tableNow(name).catch(() => snapshot.get(name)));
       snapshot = next;
     } catch { /* inside a failed transaction: nothing has changed since the last snapshot */ }
   };
@@ -115,11 +122,30 @@ for (const { slug, data: lesson } of readyLessons) {
       try {
         const t = s.before || s.error ? snapshot.get(shown.name) : await tableNow(shown.name);
         if (!t) throw new Error("it didn't exist before this query");
+        const big = shown === s.table && s.total !== undefined;
+        if (big && t.rows.length !== s.total) fail(at, `table ${shown.name} has ${t.rows.length} rows, the step says ${s.total}`);
+        if (big) t.rows = t.rows.slice(0, shown.rows.length);
         if (!same(t.cols, shown.cols)) fail(at, `table ${shown.name} columns are [${shown.cols}], the database has [${t.cols}]`);
         else if (!same(norm(t.rows), norm(shown.rows))) fail(at, `table ${shown.name} rows differ from the database's${s.before || s.error ? " before this query ran" : " (did the lesson edit them wrongly, or should this step draw the table as it was before its query, before: true?)"}`);
         else ok();
       } catch (e) {
         fail(at, `table ${shown.name} isn't in the database: ${e.message}`);
+      }
+    }
+
+    if (s.index) {
+      const keys = s.index.on;
+      const bad = keys.find((c) => !s.table.cols.includes(c));
+      if (bad) fail(at, `index ${s.index.name} is on ${bad}, which isn't a column of ${s.table.name}`);
+      else {
+        const shownRows = s.table.rows; // the drawn table (already checked against the database above)
+        const col = (c) => s.table.cols.indexOf(c);
+        const want = shownRows.map((r) => [...keys.map((c) => r[col(c)]), r[0]])
+          .sort((a, b) => { for (let j = 0; j < a.length; j++) { if (a[j] === b[j]) continue; if (a[j] === null) return 1; if (b[j] === null) return -1; return a[j] < b[j] ? -1 : 1; } return 0; });
+        if (!same(norm(want), norm(s.index.entries))) fail(at, `index ${s.index.name} entries aren't the table's rows sorted by (${keys}): expected ${JSON.stringify(want)}`);
+        else ok();
+        const n = s.index.entries.length;
+        for (const e of [...(s.index.read ?? []), ...(s.index.hit ?? []), ...(s.index.fresh === undefined ? [] : [s.index.fresh])]) if (!(e >= 0 && e < n)) fail(at, `index entry ${e} doesn't exist`);
       }
     }
 
@@ -173,6 +199,20 @@ for (const { slug, data: lesson } of readyLessons) {
     if (s.join?.as && !new RegExp(`\\bAS\\s+${s.join.as}\\b`, "i").test(s.query ?? "")) fail(at, `the joined table is labelled "${s.join.as}" but the query has no AS ${s.join.as}`);
     if (s.ask) checkQuestion(`${at} predict`, s.ask, fail);
     if (s.ask && i === 0) fail(at, "has a predict question, but the first step is never asked (questions come before a step)");
+  }
+
+  // Claims about Postgres's insides, on a fresh database that can inspect index pages.
+  if (lesson.claims?.length) {
+    const pg = await PGlite.create({ ...pgOptions, extensions: { pageinspect } });
+    await pg.exec(`${seedSql()}\nCREATE EXTENSION pageinspect;`);
+    for (const c of lesson.claims) {
+      try {
+        const [r] = await pg.exec(c.sql, { rowMode: "array" });
+        if (!same(norm(r.rows), norm(c.expect))) fail(`claim "${c.what}"`, `Postgres returns ${JSON.stringify(r.rows)}, the lesson says ${JSON.stringify(c.expect)}`);
+        else ok();
+      } catch (e) { fail(`claim "${c.what}"`, `query fails: ${e.message}`); }
+    }
+    await pg.close();
   }
 
   for (const [i, q] of lesson.quiz.entries()) checkQuestion(`quiz ${i + 1}`, q, fail);

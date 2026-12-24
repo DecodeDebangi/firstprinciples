@@ -25,7 +25,37 @@ export interface JoinView {
   show?: number[];
 }
 
-export interface SqlResult { cols: string[]; rows: Cell[][]; /** First row added on this step: it and every row after it slide in. */ fresh?: number }
+export interface SqlResult { cols: string[]; rows: Cell[][]; /** First row added on this step: it and every row after it slide in. */ fresh?: number; /** Rows to highlight, e.g. the plan line being read. */ hl?: number[] }
+
+/**
+ * An index on the main table, drawn as its sorted entries: the key columns, then the row id each points at. verify
+ * checks the entries are exactly the table's rows sorted by the key (then id).
+ */
+export interface IndexView {
+  name: string;
+  /** Key columns, in order. */
+  on: string[];
+  entries: Cell[][];
+  /** Entries looked at so far, e.g. a binary search's probes. */
+  read?: number[];
+  /** Entries that match. */
+  hit?: number[];
+  /** An entry just added (by an INSERT). */
+  fresh?: number;
+}
+
+/**
+ * A primary-key B-tree over ids 1 to `total`, two levels deep: a root page of separator keys over leaf pages of
+ * `perLeaf` ids each. The lesson's `claims` check these numbers against the real index.
+ */
+export interface BTreeView {
+  name: string;
+  total: number;
+  perLeaf: number;
+  /** The id being looked up, and how far the lookup has got. */
+  find?: number;
+  at?: "root" | "leaf" | "row";
+}
 
 /** What the phone screen shows. */
 export interface AppScreen {
@@ -94,6 +124,10 @@ export interface SqlStep {
   changed?: [number, number][];
   /** Rows of the main table this step deletes: struck out (draw them with `before`). */
   gone?: number[];
+  /** The table really has this many rows; only its first `table.rows.length` (by id) are drawn. */
+  total?: number;
+  index?: IndexView;
+  btree?: BTreeView;
   app: AppScreen;
   /** Asked before this step is shown. */
   ask?: { q: string; options: string[]; answer: number };
@@ -109,6 +143,11 @@ export interface SqlLessonData {
   quiz: SqlQuizQuestion[];
   /** The playground: which table the live panel shows, a line of guidance and queries to try. */
   tryIt?: { table: string; say: string; queries: TryIdea[] };
+  /**
+   * Facts the lesson states about Postgres's insides (pages, levels), each a query on a freshly seeded database that
+   * must return exactly `expect`. verify runs them with the pageinspect extension; the browser never does.
+   */
+  claims?: { what: string; sql: string; expect: Cell[][] }[];
 }
 
 /**

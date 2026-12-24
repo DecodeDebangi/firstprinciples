@@ -73,6 +73,35 @@ export const wallets: SqlTable = {
   ],
 };
 
+/**
+ * A year of orders for the speed chapter: 20,000 rows made by a formula, so they are the same on every load and the
+ * planner's choices can be checked. It's far too big to draw: lessons draw its first rows (`logRows`) with a `total`.
+ * customer_id runs over 500 customers (only the first six are in `customers`); order g is placed 13 minutes after
+ * order g - 1, from 2026-01-01 00:13 UTC.
+ */
+export const LOG_ROWS = 20000;
+export const LOG_CUSTOMERS = 500;
+const LOG_START = Date.UTC(2026, 0, 1);
+const LOG_STEP_MIN = 13;
+const pad = (n: number) => String(n).padStart(2, "0");
+/** A UTC moment as Postgres writes a timestamptz: 2026-01-01 00:13:00+00. */
+export function pgTime(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}+00`;
+}
+/** Row g of order_log, exactly as the SQL below makes it. */
+export function logRow(g: number): Cell[] {
+  return [g, (g * 37) % LOG_CUSTOMERS + 1, g % 5 + 1, g % 3 + 1, pgTime(LOG_START + g * LOG_STEP_MIN * 60000)];
+}
+export const logCols = ["id", "customer_id", "dish_id", "qty", "placed_at"];
+/** The first `n` rows of order_log, for drawing. */
+export const logRows = (n: number): SqlTable => ({ name: "order_log", cols: logCols, rows: Array.from({ length: n }, (_, i) => logRow(i + 1)) });
+const logSql = `CREATE TABLE order_log AS
+SELECT g AS id, (g * 37) % ${LOG_CUSTOMERS} + 1 AS customer_id, g % 5 + 1 AS dish_id, g % 3 + 1 AS qty,
+       timestamptz '2026-01-01 00:00:00+00' + g * interval '${LOG_STEP_MIN} minutes' AS placed_at
+FROM generate_series(1, ${LOG_ROWS}) AS g;
+ALTER TABLE order_log ADD PRIMARY KEY (id);`;
+
 /** In creation order: a table comes after every table its keys point at. */
 export const world: SqlTable[] = [dishes, customers, riders, orders, wallets];
 
@@ -94,5 +123,5 @@ export function seedSql(tables: SqlTable[] = world): string {
     const cols = t.cols.map((c, j) => `  ${c} ${t.types?.[c] ?? typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}${t.refs?.[c] ? ` REFERENCES ${t.refs[c]} (id)` : ""}`);
     const rows = t.rows.map((r) => `  (${r.map(literal).join(", ")})`);
     return `CREATE TABLE ${t.name} (\n${cols.join(",\n")}\n);\nINSERT INTO ${t.name} (${t.cols.join(", ")}) VALUES\n${rows.join(",\n")};`;
-  }).join("\n\n");
+  }).join("\n\n") + (tables === world ? `\n\n${logSql}\n\n-- Fresh statistics, so the planner's estimates are the same on every load.\nANALYZE;` : "");
 }

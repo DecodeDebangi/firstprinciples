@@ -180,3 +180,27 @@
   .sq-grid { font-size: 13px; }
   .sq-grid th, .sq-grid td { padding: 5px 7px; }
 }
+
+/* Speed chapter: EXPLAIN plans, index entries and a B-tree. */
+.sq-plan { margin: 0; padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); font: 13px/1.55 var(--font-mono); color: var(--text); white-space: pre; overflow-x: auto; animation: sq-in .35s ease both; }
+.sq-plan .sq-line { opacity: 1; }
+.sq-plan.has-hl .sq-line { opacity: .55; }
+.sq-plan.has-hl .sq-line.is-hl { opacity: 1; }
+.sq-grid--index td, .sq-grid--index th { padding-top: 4px; padding-bottom: 4px; }
+.sq-grid tr.is-hit td { background: var(--tone-found-bg); color: var(--text); font-weight: 600; box-shadow: inset 0 -1px 0 var(--tone-found-border); }
+.sq-btree { display: grid; gap: 12px; font: 12.5px/1.4 var(--font-mono); color: var(--text); }
+.sq-bt-root, .sq-bt-leaves { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.sq-bt-root { padding: 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); align-items: center; justify-content: center; }
+.sq-bt-root.is-on { border-color: var(--tone-compare-border); }
+.sq-bt-cap { display: block; width: 100%; font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.sq-bt-root > .sq-bt-cap { width: 100%; text-align: center; }
+.sq-bt-key { padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+.sq-bt-key.is-hit { border-color: var(--tone-compare-border); background: var(--tone-compare-bg); font-weight: 700; }
+.sq-bt-leaves { justify-content: center; }
+.sq-bt-leaf { display: grid; gap: 2px; min-width: 84px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); text-align: center; transition: background .25s, border-color .25s; }
+.sq-bt-leaf .sq-bt-cap { text-transform: none; letter-spacing: 0; }
+.sq-bt-leaf.is-hit { border-color: var(--tone-found-border); background: var(--tone-found-bg); font-weight: 700; }
+.sq-bt-gap { align-self: center; color: var(--muted); padding: 0 2px; }
+.sq-bt-path { margin: 0; text-align: center; color: var(--text-2); font-size: 13px; }
+.sq-bt-path .is-now { color: var(--text); font-weight: 700; border-bottom: 2px solid var(--accent); }
+.sq-grid.sq-grid--index { width: auto; min-width: 55%; }

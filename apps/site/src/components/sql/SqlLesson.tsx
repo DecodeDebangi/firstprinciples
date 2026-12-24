@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ideaSql, type Cell, type SqlLessonData, type SqlResult, type SqlStep } from "../../data/sql/types";
+import { ideaSql, type BTreeView, type Cell, type IndexView, type SqlLessonData, type SqlResult, type SqlStep } from "../../data/sql/types";
 import Playground from "./Playground.tsx";
 import "./sql.css";
 
@@ -78,6 +78,82 @@ function Phone({ step }: { step: SqlStep }) {
         {a.note && <p className="sq-phone__note">{a.note}</p>}
       </div>
     </div>
+  );
+}
+
+/** An EXPLAIN result: Postgres's plan as the text it prints, one line per row. */
+const isPlan = (r: SqlResult) => r.cols.length === 1 && r.cols[0] === "QUERY PLAN";
+function Plan({ r }: { r: SqlResult }) {
+  return (
+    <pre className={r.hl?.length ? "sq-plan has-hl" : "sq-plan"} aria-label="Query plan">{r.rows.map((row, i) => (
+      <span key={i} className={r.hl?.includes(i) ? "sq-line is-hl" : "sq-line"}>{text(row[0])}{"\n"}</span>
+    ))}</pre>
+  );
+}
+
+function IndexPanel({ ix }: { ix: IndexView }) {
+  const cols = [...ix.on, "→ row"];
+  return (
+    <section className="sq-panel">
+      <div className="sq-panel__top">
+        <h2 className="sq-label">Index <code>{ix.name}</code> on ({ix.on.join(", ")})</h2>
+        <span className="sq-count">{ix.entries.length} entries, sorted</span>
+      </div>
+      <div className="sq-grid-wrap">
+        <table className="sq-grid sq-grid--index" aria-label={`Index ${ix.name}`}>
+          <thead><tr>{cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+          <tbody>{ix.entries.map((e, i) => (
+            <tr key={i} className={[ix.hit?.includes(i) ? "is-hit" : ix.read?.includes(i) ? "is-read" : "", ix.fresh === i ? "is-fresh" : ""].join(" ").trim() || undefined}>
+              {e.map((v, j) => <td key={j} className={typeof v === "number" ? "is-num" : undefined}>{text(v)}</td>)}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Leaf pages to draw: the first two, the one being visited with its neighbours, and the last, with gaps between. */
+function leafPicks(count: number, at?: number): (number | null)[] {
+  const keep = new Set([0, 1, count - 1, ...(at === undefined ? [] : [at - 1, at, at + 1])].filter((k) => k >= 0 && k < count));
+  const out: (number | null)[] = [];
+  [...keep].sort((a, b) => a - b).forEach((k, i, all) => { if (i > 0 && k > all[i - 1] + 1) out.push(null); out.push(k); });
+  return out;
+}
+function BTree({ t }: { t: BTreeView }) {
+  const leaves = Math.ceil(t.total / t.perLeaf);
+  const first = (k: number) => k * t.perLeaf + 1;
+  const last = (k: number) => Math.min((k + 1) * t.perLeaf, t.total);
+  const target = t.find === undefined ? undefined : Math.floor((t.find - 1) / t.perLeaf);
+  const picks = leafPicks(leaves, target);
+  const stage = t.at ?? "root";
+  return (
+    <section className="sq-panel">
+      <div className="sq-panel__top">
+        <h2 className="sq-label">Index <code>{t.name}</code>: a B-tree</h2>
+        <span className="sq-count">1 root + {leaves} leaf pages</span>
+      </div>
+      <div className="sq-btree" aria-label={`B-tree with a root page and ${leaves} leaf pages`}>
+        <div className={t.find !== undefined ? "sq-bt-root is-on" : "sq-bt-root"}>
+          <span className="sq-bt-cap">root page</span>
+          {picks.map((k, i) => k === null ? <span key={i} className="sq-bt-gap">…</span>
+            : <span key={i} className={k === target && t.find !== undefined ? "sq-bt-key is-hit" : "sq-bt-key"}>{k === 0 ? "−∞" : `≥${first(k)}`}</span>)}
+        </div>
+        <div className="sq-bt-leaves">
+          {picks.map((k, i) => k === null ? <span key={i} className="sq-bt-gap">…</span> : (
+            <div key={i} className={k === target && stage !== "root" ? "sq-bt-leaf is-hit" : "sq-bt-leaf"}>
+              <span className="sq-bt-cap">leaf {k + 1}</span>
+              <span>{first(k)}–{last(k)}</span>
+            </div>
+          ))}
+        </div>
+        {t.find !== undefined && (
+          <p className="sq-bt-path">
+            Find {t.find}: <span className={stage === "root" ? "is-now" : ""}>root</span> → <span className={stage === "leaf" ? "is-now" : ""}>leaf {target! + 1}</span> → <span className={stage === "row" ? "is-now" : ""}>the row in the table</span>
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -191,10 +267,13 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
     <section className={`sq-panel ${where}`.trim()}>
       <div className="sq-panel__top">
         <h2 className="sq-label">Result{s.draft && s.result ? " · so far" : ""}</h2>
-        {s.result && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
+        {s.result && !isPlan(s.result) && <span className="sq-count">{s.result.rows.length} {s.result.rows.length === 1 ? "row" : "rows"} × {s.result.cols.length} columns</span>}
+        {s.result && isPlan(s.result) && <span className="sq-count">the plan, read from the most indented line out</span>}
       </div>
       {s.error
         ? <p className="sq-fail" key={s.error}><span className="sq-fail__tag">ERROR</span> {s.error}</p>
+        : s.result && isPlan(s.result)
+        ? <Plan r={s.result} />
         : s.result
         ? <Grid label="Result" cols={s.result.cols} rows={s.result.rows} fresh={s.result.fresh} />
         : <p className="sq-empty">{s.query && /^\s*(INSERT|UPDATE|DELETE|ALTER|CREATE|DROP|BEGIN|COMMIT|ROLLBACK)/im.test(s.query) && s.wire === "to-app" ? "Done. The query returned no rows." : "Nothing yet."}</p>}
@@ -238,11 +317,14 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
             <section className="sq-panel">
               <div className="sq-panel__top">
                 <h2 className="sq-label">Database · table <code>{s.table.name}</code>{s.as && <> as <code>{s.as}</code></>}</h2>
-                <span className="sq-count">{s.table.rows.length} rows</span>
+                <span className="sq-count">{s.total ? `${s.total.toLocaleString("en-US")} rows · first ${s.table.rows.length} shown` : `${s.table.rows.length} rows`}</span>
               </div>
               <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} match={s.lit} show={s.show} changed={s.changed} gone={s.gone} />
               <Check step={s} />
             </section>
+
+            {s.index && <IndexPanel ix={s.index} />}
+            {s.btree && <BTree t={s.btree} />}
 
             {s.join && (
               <section className="sq-panel">
