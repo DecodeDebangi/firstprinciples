@@ -72,10 +72,11 @@ const ring: Approach<P> = {
     if head = none or head.next = none
         return head
     n ← 1
-    tail ← head
-    while tail.next ≠ none
-        tail ← tail.next
+    curr ← head
+    while curr.next ≠ none
+        curr ← curr.next
         n += 1
+    tail ← curr  // the last node
     k ← k % n
     if k = 0 then return head
     tail.next ← head  // close the ring
@@ -90,40 +91,43 @@ const ring: Approach<P> = {
     const n = values.length;
     if (n < 2) { tiny(t, values, k0); return; }
     const order = values.map((_, i) => i);
-    let tail = 0;
-    t.step({ line: 5, array: [], lists: [row(values, order, { head: 0, tail })], vars: { n: 1, k: k0 },
-      message: "Rotating by k really means: the last k nodes move to the front, in the same order. First walk to the tail, counting nodes." });
-    while (tail < n - 1) {
-      t.op(); tail++;
-      t.step({ line: 8, array: [], lists: [row(values, order, { head: 0, tail }, { [tail]: "active" })], vars: { n: tail + 1, k: k0 },
-        message: `tail moves to the ${values[tail]}: n = ${tail + 1}.${tail === n - 1 ? " tail.next is none, so this is the last node." : ""}` });
+    let curr = 0;
+    t.step({ line: 5, array: [], lists: [row(values, order, { head: 0, curr })], vars: { n: 1, k: k0 },
+      message: "Rotating by k really means: the last k nodes move to the front, in the same order. First walk curr to the last node, counting nodes on the way." });
+    while (curr < n - 1) {
+      t.op(); curr++;
+      t.step({ line: 8, array: [], lists: [row(values, order, { head: 0, curr }, { [curr]: "active" })], vars: { n: curr + 1, k: k0 },
+        message: `curr moves to the ${values[curr]}: n = ${curr + 1}.${curr === n - 1 ? " curr.next is none, so the walk stops here." : ""}` });
     }
+    const tail = curr;
+    t.step({ title: "This is the tail", line: 9, array: [], lists: [row(values, order, { head: 0, tail }, { [tail]: "found" })], vars: { n, k: k0 },
+      message: `curr stopped on the ${values[tail]}, the last node. Call it tail: it's the node whose next will close the ring.` });
     const k = k0 % n;
     t.op();
     const wrong = [n - k, k0 + n, k + 1, k + 2].filter((x, i, a) => x !== k && a.indexOf(x) === i).slice(0, 2);
     t.step({ title: `k = ${k}`, ask: { q: `n is ${n} and k is ${k0}. Rotating by ${k0} is the same as rotating by…`, options: [`${k} (${k0} % ${n})`, ...wrong.map(String)], answer: 0 },
-      line: 9, array: [], lists: [row(values, order, { head: 0, tail })], vars: { n, k },
+      line: 10, array: [], lists: [row(values, order, { head: 0, tail })], vars: { n, k },
       message: k0 >= n ? `Rotating by ${n} brings every node back where it started, so only the remainder matters: ${k0} % ${n} = ${k}.` : `${k0} is less than n, so k stays ${k}.` });
     if (k === 0) {
-      t.step({ line: 10, array: [], lists: [row(values, order, { head: 0 }, Object.fromEntries(order.map((i) => [i, "settled" as Tone])))], vars: { n, k }, done: "found",
+      t.step({ line: 11, array: [], lists: [row(values, order, { head: 0 }, Object.fromEntries(order.map((i) => [i, "settled" as Tone])))], vars: { n, k }, done: "found",
         message: `k is 0: the rotation lands exactly where it started. Return head unchanged.` });
       return;
     }
     const ringRow = (pointers: Record<string, number>, tones: Record<number, Tone> = {}) => ({ ...row(values, order, pointers, tones), nodes: order.map((i) => ({ id: `n${i}`, val: values[i] })), arrows: order.slice(1).map(() => "right" as const), skips: [{ from: `n${n - 1}`, to: "n0" }] });
-    t.step({ title: "Close the ring", line: 11, array: [], lists: [ringRow({ head: 0, tail })], vars: { n, k },
+    t.step({ title: "Close the ring", line: 12, array: [], lists: [ringRow({ head: 0, tail })], vars: { n, k },
       message: `Point the tail back at the head, closing the list into a ring. Now "rotating" is just choosing where to cut it: the new head is the ${values[n - k]}, ${k} node${k === 1 ? "" : "s"} from the end.` });
     let nt = 0;
-    t.step({ title: "Find the new tail", line: 12, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 },
+    t.step({ title: "Find the new tail", line: 13, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 },
       message: `The node just before the new head becomes the new tail. It's n − k − 1 = ${n - k - 1} step${n - k - 1 === 1 ? "" : "s"} from the head.` });
     for (let s = 0; s < n - k - 1; s++) {
       t.op(); nt++;
-      t.step({ line: 14, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 }, message: `Step ${s + 1} of ${n - k - 1}: newTail moves to the ${values[nt]}.` });
+      t.step({ line: 15, array: [], lists: [ringRow({ newTail: nt }, { [nt]: "active" })], vars: { n, k, steps: n - k - 1 }, message: `Step ${s + 1} of ${n - k - 1}: newTail moves to the ${values[nt]}.` });
     }
     const nh = nt + 1;
-    t.step({ line: 15, array: [], lists: [ringRow({ newTail: nt, newHead: nh }, { [nt]: "active", [nh]: "found" })], vars: { n, k },
+    t.step({ line: 16, array: [], lists: [ringRow({ newTail: nt, newHead: nh }, { [nt]: "active", [nh]: "found" })], vars: { n, k },
       message: `newHead is the node after it, the ${values[nh]}. Cut the ring between them.` });
     const out = [...order.slice(nh), ...order.slice(0, nh)];
-    t.step({ line: 17, array: [], lists: [row(values, out, { newHead: nh }, Object.fromEntries(out.map((i) => [i, "settled" as Tone])))], vars: { n, k }, done: "found",
+    t.step({ line: 18, array: [], lists: [row(values, out, { newHead: nh }, Object.fromEntries(out.map((i) => [i, "settled" as Tone])))], vars: { n, k }, done: "found",
       message: `newTail.next ← none, and return newHead: ${show(values, out)}. One walk to count, at most one more to the cut: O(n), whatever k is.` });
   },
 };

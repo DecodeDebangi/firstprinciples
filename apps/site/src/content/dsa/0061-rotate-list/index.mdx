@@ -50,7 +50,7 @@ nothing useful. And even those can be done with a single cut.
 
 ## Approach 2: Close it into a ring, cut in the right place (optimal)
 
-1. **Count:** walk to the tail, counting `n` nodes.
+1. **Count:** walk a pointer `curr` to the last node, counting `n` nodes. Where it stops is the `tail`.
 2. **Reduce k:** rotating by `n` changes nothing, so only `k % n` matters. If it's 0, return the list as it is.
 3. **Close the ring:** point the tail at the head. Now the list has no start or end, and rotating is just choosing
    where to cut.
@@ -61,7 +61,7 @@ nothing useful. And even those can be done with a single cut.
 <Complexity time="O(n)" space="O(1)">
 **Time.** One walk of n − 1 steps to count, then fewer than n steps to the cut: **O(n)**, however big `k` is.
 
-**Space.** It keeps the length `n`, `tail`, `newTail` and `newHead`. The nodes are relinked, not copied: **O(1)**.
+**Space.** It keeps the length `n` and four pointers, `curr`, `tail`, `newTail` and `newHead`. The nodes are relinked, not copied: **O(1)**.
 </Complexity>
 
 ## Comparing the approaches
