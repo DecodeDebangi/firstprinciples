@@ -51,6 +51,11 @@ import { lesson as nPlus1 } from "./lessons/n-plus-1-queries";
 import { lesson as paging } from "./lessons/offset-vs-keyset-pagination";
 import { lesson as locks } from "./lessons/two-people-one-row-locks";
 import { lesson as schemaChange } from "./lessons/changing-a-schema-without-downtime";
+import { lesson as normalise } from "./lessons/normalisation-in-plain-words";
+import { lesson as manyToMany } from "./lessons/one-to-many-and-many-to-many";
+import { lesson as keysPick } from "./lessons/picking-keys";
+import { lesson as typesPick } from "./lessons/picking-types";
+import { lesson as denormalise } from "./lessons/when-to-denormalise";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -85,7 +90,7 @@ export const chapters: SqlChapter[] = [
     ready(locks), ready(schemaChange),
   ] },
   { n: 9, title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
-    soon("Normalisation in plain words"), soon("One-to-many and many-to-many"), soon("Picking keys"), soon("Picking types"), soon("When to denormalise"),
+    ready(normalise), ready(manyToMany), ready(keysPick), ready(typesPick), ready(denormalise),
   ] },
 ];
 
