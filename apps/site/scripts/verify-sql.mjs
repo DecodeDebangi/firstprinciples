@@ -27,7 +27,7 @@ import { runnerImport } from "vite";
 import { PGlite, types } from "@electric-sql/pglite";
 import { pageinspect } from "@electric-sql/pglite/contrib/pageinspect";
 
-// Dates and times as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
+// Dates, times and JSON as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
 /** True when the query's own output is sorted: an ORDER BY outside every bracket (one inside OVER (...) or a subquery only orders that part). */
 function sortsOutput(sql) {
   let depth = 0;
@@ -42,7 +42,7 @@ function sortsOutput(sql) {
 }
 
 const asText = (v) => v;
-const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText } };
+const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText, [types.JSON]: asText, [types.JSONB]: asText } };
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const load = async (p) => (await runnerImport(here(p), { configFile: false, logLevel: "error" })).module;

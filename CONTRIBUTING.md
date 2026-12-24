@@ -152,7 +152,7 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
 1. Tables come from `data/sql/world.ts`, the course's one example world (a tiffin delivery app). Add a table there
    if a lesson needs one. The in-browser Postgres is seeded from the same rows, so never copy a table into a lesson
    and edit it. `refs: { customer_id: "customers" }` makes a real foreign key; list tables after the ones they point at. `types`
-   sets a type the values can't show (`placed_at: "timestamptz"`); dates are compared as Postgres's own text, in UTC.
+   sets a type the values can't show (`placed_at: "timestamptz"`); dates (and JSON) are compared as Postgres's own text, dates in UTC.
    Add new columns at the end, so earlier lessons that index columns by position keep working. `order_log` is the
    exception: 20,000 orders made by a formula (`logRow`) for the speed chapter; draw its first rows with `logRows(n)`
    and set the step's `total`.

@@ -56,6 +56,12 @@ import { lesson as manyToMany } from "./lessons/one-to-many-and-many-to-many";
 import { lesson as keysPick } from "./lessons/picking-keys";
 import { lesson as typesPick } from "./lessons/picking-types";
 import { lesson as denormalise } from "./lessons/when-to-denormalise";
+import { lesson as functions } from "./lessons/everyday-functions";
+import { lesson as moreJoins } from "./lessons/more-join-types";
+import { lesson as pivoting } from "./lessons/filter-and-pivoting";
+import { lesson as moreWindows } from "./lessons/more-window-functions";
+import { lesson as isolation } from "./lessons/isolation-levels-and-deadlocks";
+import { lesson as jsonIdx } from "./lessons/json-and-special-indexes";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -91,6 +97,9 @@ export const chapters: SqlChapter[] = [
   ] },
   { n: 9, title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
     ready(normalise), ready(manyToMany), ready(keysPick), ready(typesPick), ready(denormalise),
+  ] },
+  { n: 10, title: "More of the toolbox", blurb: "The functions, joins and features that real queries keep reaching for.", lessons: [
+    ready(functions), ready(moreJoins), ready(pivoting), ready(moreWindows), ready(isolation), ready(jsonIdx),
   ] },
 ];
 

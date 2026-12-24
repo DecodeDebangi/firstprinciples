@@ -20,9 +20,9 @@ let db: Promise<PGlite> | null = null;
 export function engine(): Promise<PGlite> {
   db ??= (async () => {
     const { PGlite, types } = await import("@electric-sql/pglite");
-    // Dates and times come back as Postgres writes them ("2026-12-21 18:45:00+00"), the same text the lessons show.
+    // Dates, times and JSON come back as Postgres writes them ("2026-12-21 18:45:00+00"), the same text the lessons show.
     const asText = (v: string) => v;
-    const d = await PGlite.create({ parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText } });
+    const d = await PGlite.create({ parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText, [types.JSON]: asText, [types.JSONB]: asText } });
     await d.exec(seedSql());
     return d;
   })().catch((e) => { db = null; throw e; });
