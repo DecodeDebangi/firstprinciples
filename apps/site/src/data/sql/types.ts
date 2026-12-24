@@ -61,6 +61,8 @@ export interface SqlStep {
   read?: number;
   /** Rows already read. */
   done?: number[];
+  /** Rows of the main table to light up together, e.g. the rows a recursive query finds in one round. */
+  lit?: number[];
   /** Rows already read and left out (a subset of `done`): they grey out. */
   skip?: number[];
   /** Columns the query looks at to decide (WHERE tests, ORDER BY keys, CASE conditions): outlined, not tinted. */

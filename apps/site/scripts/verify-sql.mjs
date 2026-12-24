@@ -113,6 +113,7 @@ for (const { slug, data: lesson } of readyLessons) {
     for (const r of s.done ?? []) if (!(r >= 0 && r < n)) fail(at, `done row ${r} doesn't exist`);
     if (s.read !== undefined && s.done?.includes(s.read)) fail(at, `row ${s.read} is being read and already done`);
     for (const r of s.skip ?? []) if (!s.done?.includes(r)) fail(at, `left-out row ${r} isn't in done`);
+    for (const r of s.lit ?? []) if (!(r >= 0 && r < n)) fail(at, `lit row ${r} doesn't exist`);
     for (const c of s.test ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `tested column ${c} doesn't exist`);
     if (s.check && s.read === undefined) fail(at, "has a check but no row being read");
     const queryLines = (s.query ?? "").split("\n").length;

@@ -159,8 +159,9 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    being read now), `done` (rows already read), `skip` (read rows that were left out), `test` (columns the query
    looks at to decide), `check` (the decision on the row being read: `pass` true, false or null for unknown),
    `building` (a result still being gathered, e.g. before a sort), `as` and `join` (a second table for joins, with
-   its own `as`, `pick`, `test` and the `match`ing rows; join lessons show the result under the phone), `show`
-   (which columns to draw, on a step or a join), `lines` (query lines to highlight, e.g. the clause running now),
+   its own `as`, `pick`, `test` and the `match`ing rows; join lessons and long queries show the result under the phone), `show`
+   (which columns to draw, on a step or a join), `lit` (rows of the main table to light together, e.g. one round of
+   a recursive query), `lines` (query lines to highlight, e.g. the clause running now),
    `draft` (a work-in-progress result no single query returns, such as running totals; shown as "so far" and not
    compared), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the

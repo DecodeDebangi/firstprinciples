@@ -24,6 +24,12 @@ import { lesson as countStar } from "./lessons/count-star-vs-column";
 import { lesson as fanOut } from "./lessons/join-fan-out";
 import { lesson as dates } from "./lessons/dates-and-time-zones";
 import { lesson as queryOrder } from "./lessons/query-order";
+import { lesson as subqueries } from "./lessons/subqueries";
+import { lesson as correlated } from "./lessons/correlated-subqueries";
+import { lesson as ctes } from "./lessons/ctes";
+import { lesson as recursive } from "./lessons/recursive-ctes";
+import { lesson as setOps } from "./lessons/set-operations";
+import { lesson as views } from "./lessons/views";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -42,7 +48,7 @@ export const chapters: SqlChapter[] = [
     ready(aggregates), ready(groupBy), ready(having), ready(countStar), ready(fanOut), ready(dates), ready(queryOrder),
   ] },
   { n: 4, title: "Building bigger queries", blurb: "Queries inside queries, named steps, trees and set operations.", lessons: [
-    soon("Subqueries"), soon("Correlated subqueries"), soon("CTEs"), soon("Recursive CTEs"), soon("UNION, INTERSECT and EXCEPT"), soon("Views"),
+    ready(subqueries), ready(correlated), ready(ctes), ready(recursive), ready(setOps), ready(views),
   ] },
   { n: 5, title: "Window functions", blurb: "Rankings, running totals and looking at the row before.", lessons: [
     soon("Windows vs GROUP BY"), soon("PARTITION BY"), soon("ROW_NUMBER, RANK, DENSE_RANK"), soon("Top N per group"),

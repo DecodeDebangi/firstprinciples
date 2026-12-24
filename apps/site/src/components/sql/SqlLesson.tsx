@@ -183,8 +183,9 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
   const s = steps[Math.min(k, end - 1)];
   const q = asking !== null ? steps[asking].ask! : null;
 
-  // Join lessons draw a second table, so on wide screens the result moves under the phone to stay in view.
-  const joins = steps.some((st) => st.join);
+  // Join lessons draw a second table and some queries run long, so on wide screens the result moves under the
+  // phone to stay in view.
+  const joins = steps.some((st) => st.join || (st.query?.split("\n").length ?? 0) > 9);
   const resultPanel = (where: string) => (
     <section className={`sq-panel ${where}`.trim()}>
       <div className="sq-panel__top">
@@ -236,7 +237,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
                 <h2 className="sq-label">Database · table <code>{s.table.name}</code>{s.as && <> as <code>{s.as}</code></>}</h2>
                 <span className="sq-count">{s.table.rows.length} rows</span>
               </div>
-              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} show={s.show} />
+              <Grid label={`Table ${s.table.name}`} cols={s.table.cols} rows={s.table.rows} pick={s.pick} test={s.test} read={s.read} done={s.done} skip={s.skip} match={s.lit} show={s.show} />
               <Check step={s} />
             </section>
 
