@@ -20,7 +20,7 @@ interface Props { c: CollectionEntry<"concepts">; topic: RoadmapTopic }
 const { c, topic } = Astro.props;
 const { reads, items } = topicPath(topic, await getCollection("dsa"), await getCollection("concepts"));
 const at = items.findIndex((x) => x.key === `r:${c.id}`);
-const nextItem = items[at + 1] ?? { name: `${topic.name} on the map`, href: `/topics/#${topicSlug(topic.name)}` };
+const nextItem = items[at + 1] ?? { name: `${topic.name} on the map`, href: `/#${topicSlug(topic.name)}` };
 const readNo = reads.findIndex((r) => r.id === c.id) + 1;
 // The topic's "when to reach for it" and template belong to its first read.
 const guide = readNo === 1 ? topicGuides[topic.name] : undefined;

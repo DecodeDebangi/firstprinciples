@@ -1,5 +1,5 @@
 /**
- * The teaching content of each topic page (/topics/<slug>/), keyed by the topic's name in roadmap.ts.
+ * The teaching content of each topic (shown in the topic's first read), keyed by the topic's name in roadmap.ts.
  * Written in our own words. A topic page is generated only once at least one problem practises it.
  */
 export interface TopicGuide {

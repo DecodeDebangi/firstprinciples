@@ -69,7 +69,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
 ---
 <Base title="Cheat sheet" description="Every DSA pattern on one page: when to reach for it, a pseudocode template, Big-O at a glance and the standard library tools in Python, Java, C++ and JavaScript, with links to every problem. Printable.">
   <article class="cs">
-    <a class="back" href="/">← Back to the lessons</a>
+    <a class="back" href="/continue/">← Back to the lessons</a>
     <div class="cs-top">
       <h1>Cheat sheet</h1>
       <div class="cs-actions">
@@ -165,7 +165,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
             </table>
           </>
         )}
-        <p class="cs-more">{reads.map((r) => <><a href={`/concepts/${r.id}/`}>Read: {r.data.title}</a>{" · "}</>)}<a href={`/topics/#${topicSlug(topic.name)}`}>On the map</a></p>
+        <p class="cs-more">{reads.map((r) => <><a href={`/concepts/${r.id}/`}>Read: {r.data.title}</a>{" · "}</>)}<a href={`/#${topicSlug(topic.name)}`}>On the map</a></p>
       </details>
     ))}
 

@@ -64,7 +64,7 @@ export const GET: APIRoute = async () => {
     if (!hasPage) continue;
     const g = topicGuides[t.name];
     items.push({
-      k: "topic", t: t.name, u: `/topics/#${topicSlug(t.name)}`, s: "Topic on the map",
+      k: "topic", t: t.name, u: `/#${topicSlug(t.name)}`, s: "Topic on the map",
       w: `${t.tags.join(" ")} ${ALIASES[t.name] ?? ""}`,
       b: [t.blurb, g?.idea ?? "", ...(g?.signals ?? [])].join(" "),
     });
@@ -83,7 +83,7 @@ export const GET: APIRoute = async () => {
     items.push({ k: "page", t: `${sheet.topic} cheat sheet`, u: `/cheatsheet/${slug}/`, s: `Templates in 5 languages: ${names}`,
       w: `cheat sheet template ${sheet.terms.map((x) => x.term).join(" ")}`, b: names });
   }
-  items.push({ k: "page", t: "Map", u: "/topics/", s: "Every topic in order, with your progress",
+  items.push({ k: "page", t: "Map", u: "/", s: "Every topic in order, with your progress",
     w: "roadmap topics all problems concepts reads", b: "Every topic in the order they build on each other, and your next lesson in each." });
 
   return new Response(JSON.stringify(items), { headers: { "Content-Type": "application/json; charset=utf-8" } });

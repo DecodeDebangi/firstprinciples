@@ -27,10 +27,10 @@ const {
 const fullTitle = title === "firstprinciples" ? title : `${title} · firstprinciples`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-// Which rail button lights up: the map, practice, or (everything else that teaches) the lesson.
+// Which rail button lights up: the map (the home page), practice, SQL, or (everything else that teaches) the lesson.
 const path = Astro.url.pathname;
-const section = path.startsWith("/topics") ? "map" : path.startsWith("/practice") ? "practice" : path.startsWith("/sql") ? "sql"
-  : path === "/" || path.startsWith("/dsa/") || path.startsWith("/concepts/") ? "learn" : "";
+const section = path === "/" ? "map" : path.startsWith("/practice") ? "practice" : path.startsWith("/sql") ? "sql"
+  : path.startsWith("/continue") || path.startsWith("/dsa/") || path.startsWith("/concepts/") ? "learn" : "";
 const here = (s: string) => (section === s ? "page" : undefined);
 ---
 <!doctype html>
@@ -80,12 +80,12 @@ const here = (s: string) => (section === s ? "page" : undefined);
   <body class="has-rail">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="rail" aria-label="Main">
-        <a class="rail__brand" href="/topics/" aria-label="firstprinciples: map of every topic" title="firstprinciples: map of every topic">fp</a>
-        <a class="rail__btn" href="/" aria-current={here("learn")} title="Learn: continue where you left off">
+        <a class="rail__brand" href="/" aria-label="firstprinciples: map of every topic" title="firstprinciples: map of every topic">fp</a>
+        <a class="rail__btn" href="/continue/" aria-current={here("learn")} title="Learn: continue where you left off">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z" /></svg>
           <span class="rail__label">Learn</span>
         </a>
-        <a class="rail__btn" href="/topics/" aria-current={here("map")} title="Map: every topic">
+        <a class="rail__btn" href="/" aria-current={here("map")} title="Map: every topic">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
           <span class="rail__label">Map</span>
         </a>

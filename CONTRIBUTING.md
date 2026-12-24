@@ -83,7 +83,7 @@ first specific tag (generic tags like "Array", "String" and "Math" count only wh
 other topics it practises show it as "Also used in". Put the main technique first in `topics`. If you use a new
 tag, add it to a topic there.
 
-Each roadmap topic gets a card on the map (`/topics/`) once a problem practises it; `/topics/<slug>/` redirects to
+Each roadmap topic gets a card on the map (the home page, `/`) once a problem practises it; `/topics/<slug>/` redirects to
 that card. The topic's idea, "when to reach for it" signals and pseudocode template live in
 `apps/site/src/data/topicGuides.ts` and show as a part of the topic's first read; keep the template short enough to
 fit a phone (lines under about 36 characters, 4-space indents).
@@ -180,10 +180,11 @@ order without it; rows of a result still being built must all be in the final on
 valid answer. A mismatch fails the build.
 
 ## The front door
-There is no landing page: `/` (`pages/index.astro`) goes straight into a lesson. Every problem page saves its slug as
-`firstprinciples:last`, so returning readers land where they left off; new readers start at the first problem of the
-roadmap. The map of every topic lives at `/topics/` (the fp logo and the Map button on the icon rail); its card pictures are set in
-`apps/site/src/data/mapArt.ts`.
+`/` (`pages/index.astro`) is the map: every topic as a card, in roadmap order, with progress bars; its card pictures
+are set in `apps/site/src/data/mapArt.ts`. Each card's id is the topic's slug, so `/#<topic slug>` opens it (old
+`/topics/` and `/topics/<slug>/` links redirect there). The rail's Learn button goes to `/continue/`
+(`pages/continue.astro`), which forwards to the problem saved as `firstprinciples:last` by every problem page, or to
+the first problem of the roadmap for a new reader.
 
 ## Progress and practice
 Readers can mark a problem solved or shaky, and practise on `/practice/`. Everything is stored in the reader's

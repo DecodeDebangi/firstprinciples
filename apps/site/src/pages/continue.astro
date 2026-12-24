@@ -1,0 +1,30 @@
+---
+/**
+ * The rail's Learn button: straight into a lesson. A returning reader lands on the problem they last opened
+ * (`firstprinciples:last`, written by every problem page); a new reader starts at the first problem of the roadmap.
+ * Not a page to index: it only forwards.
+ */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { allTopics, homeTopic, practisedTopics } from "../data/roadmap";
+import { planOrder } from "../lib/plan";
+
+const problems = await getCollection("dsa");
+const first = allTopics
+  .flatMap((t) => planOrder(problems.filter((q) => practisedTopics(q.data.topics).includes(t))).filter((q) => homeTopic(q.data.topics) === t))[0];
+const slugs = problems.map((p) => p.id);
+const start = `/dsa/${first.id}/`;
+---
+<Base title="Continue" noindex description="Learn data structures and algorithms by watching every solution run step by step, from brute force to optimal, with the reasoning behind each time and space complexity.">
+  <script is:inline define:vars={{ start, slugs }}>
+    let to = start;
+    try { const last = localStorage.getItem("firstprinciples:last"); if (last && slugs.includes(last)) to = `/dsa/${last}/`; } catch {}
+    location.replace(to + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0; url=${start}`} /></noscript>
+  <p class="go">Opening your lesson… <a href={start}>Start with {first.data.title} →</a></p>
+</Base>
+
+<style>
+  .go { font-size: 17px; color: var(--text-2); margin: 48px 0; }
+</style>

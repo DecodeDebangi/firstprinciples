@@ -15,7 +15,7 @@ const segs = items;
 const total = items.length;
 const here = items.findIndex((x) => x.key === current) + 1;
 // The topic's card on the map.
-const mapHref = `/topics/#${topicSlug(home.name)}`;
+const mapHref = `/#${topicSlug(home.name)}`;
 ---
   <div class="tbar">
     <a class="tbar__topic" href={mapHref} title={`${home.name} on the map`}>{home.name}</a>
