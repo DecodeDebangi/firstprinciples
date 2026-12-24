@@ -61,6 +61,9 @@ function Phone({ step }: { step: SqlStep }) {
         <div className="sq-chips" aria-label="Filters on">{a.chips.map((c) => <span key={c} className="sq-chip">{c}</span>)}</div>
       )}
       <div className="sq-phone__body">
+        {a.field && (
+          <label className="sq-field"><span className="sq-field__label">{a.field.label}</span><span className="sq-field__value" key={a.field.value}>{a.field.value}</span></label>
+        )}
         {a.state === "empty" && <p className="sq-phone__note">Nothing to show yet.</p>}
         {a.state === "waiting" && (
           <>

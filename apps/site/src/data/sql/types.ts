@@ -66,6 +66,8 @@ export interface AppScreen {
   chips?: string[];
   /** A line under the list, e.g. when the result came back empty. */
   note?: string;
+  /** A text box on the screen and what the user typed in it, e.g. a search. */
+  field?: { label: string; value: string };
   /** For "list": one card per row. */
   items?: { name: string; sub: string }[];
   /** For "table": the rows the screen received. */

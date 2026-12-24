@@ -46,6 +46,11 @@ import { lesson as bTree } from "./lessons/inside-a-b-tree";
 import { lesson as composite } from "./lessons/composite-indexes";
 import { lesson as writeCost } from "./lessons/what-indexes-cost-on-writes";
 import { lesson as explain } from "./lessons/reading-explain";
+import { lesson as injection } from "./lessons/sql-injection-and-parameters";
+import { lesson as nPlus1 } from "./lessons/n-plus-1-queries";
+import { lesson as paging } from "./lessons/offset-vs-keyset-pagination";
+import { lesson as locks } from "./lessons/two-people-one-row-locks";
+import { lesson as schemaChange } from "./lessons/changing-a-schema-without-downtime";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -76,8 +81,8 @@ export const chapters: SqlChapter[] = [
     ready(fullScan), ready(bTree), ready(composite), ready(writeCost), ready(explain),
   ] },
   { n: 8, title: "SQL inside an app", blurb: "The mistakes that show up only in real apps.", lessons: [
-    soon("SQL injection and parameters"), soon("N+1 queries"), soon("Offset vs keyset pagination"),
-    soon("Two people, one row: locks"), soon("Changing a schema without downtime"),
+    ready(injection), ready(nPlus1), ready(paging),
+    ready(locks), ready(schemaChange),
   ] },
   { n: 9, title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
     soon("Normalisation in plain words"), soon("One-to-many and many-to-many"), soon("Picking keys"), soon("Picking types"), soon("When to denormalise"),

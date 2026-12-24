@@ -173,7 +173,7 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    A lesson's `claims` state facts about Postgres's insides (pages, levels) as queries and their expected rows.
    `draft` (a work-in-progress result no single query returns, such as running totals; shown as "so far" and not
    compared), `result`, `app` (the phone screen, with optional
-   filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
+   filter `chips`, a `note` and a typed-in `field`) and `ask` (a predict question, asked before the step). Compute results from the
    table in code instead of typing them: `lessons/build.ts` has `scan` (one step per row, for WHERE, DISTINCT,
    CASE, window functions; `order` reads the rows in another order, e.g. sorted for a window's ORDER BY, and a row's
    `lit` lights the window it sees), `where` (a filtered result for summary steps), `list` (a phone list from a result) and `choose` (a
