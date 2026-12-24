@@ -166,7 +166,8 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    compared), `result`, `app` (the phone screen, with optional
    filter `chips` and a `note`) and `ask` (a predict question, asked before the step). Compute results from the
    table in code instead of typing them: `lessons/build.ts` has `scan` (one step per row, for WHERE, DISTINCT,
-   CASE), `where` (a filtered result for summary steps), `list` (a phone list from a result) and `choose` (a
+   CASE, window functions; `order` reads the rows in another order, e.g. sorted for a window's ORDER BY, and a row's
+   `lit` lights the window it sees), `where` (a filtered result for summary steps), `list` (a phone list from a result) and `choose` (a
    predict question whose answer is looked up by text).
 3. `tryIt` gives the playground's table, a line of guidance and ideas to run. Mark a mistake shown on purpose
    `{ sql, fails: true, because: "foreign key" }`, where `because` is part of the error it should give. Readers click
@@ -175,9 +176,10 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    step titles.
 
 `npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres: each step's table
-and result must match what the query returns (in order only when the query has ORDER BY, since Postgres promises no
-order without it; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, and every question needs a
-valid answer. A mismatch fails the build.
+and result must match what the query returns (in order only when the query itself has ORDER BY outside any
+brackets, since Postgres promises no order without it and an ORDER BY inside OVER (...) only orders the window; rows of a result still being built must all be in the final one), every idea must run (or fail for its `because`, if marked), on its own and in order, every question needs a
+valid answer, and no step's query line may pass 54 characters (longer ones wrap in the query panel). A mismatch fails
+the build.
 
 ## The front door
 `/` (`pages/index.astro`) is the map: every topic as a card, in roadmap order, with progress bars; its card pictures

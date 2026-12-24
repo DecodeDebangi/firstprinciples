@@ -30,6 +30,12 @@ import { lesson as ctes } from "./lessons/ctes";
 import { lesson as recursive } from "./lessons/recursive-ctes";
 import { lesson as setOps } from "./lessons/set-operations";
 import { lesson as views } from "./lessons/views";
+import { lesson as windows } from "./lessons/windows-vs-group-by";
+import { lesson as partitionBy } from "./lessons/partition-by";
+import { lesson as ranks } from "./lessons/row-number-rank-dense-rank";
+import { lesson as topN } from "./lessons/top-n-per-group";
+import { lesson as running } from "./lessons/running-totals";
+import { lesson as lagLead } from "./lessons/lag-and-lead";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -51,8 +57,7 @@ export const chapters: SqlChapter[] = [
     ready(subqueries), ready(correlated), ready(ctes), ready(recursive), ready(setOps), ready(views),
   ] },
   { n: 5, title: "Window functions", blurb: "Rankings, running totals and looking at the row before.", lessons: [
-    soon("Windows vs GROUP BY"), soon("PARTITION BY"), soon("ROW_NUMBER, RANK, DENSE_RANK"), soon("Top N per group"),
-    soon("Running totals"), soon("LAG and LEAD"),
+    ready(windows), ready(partitionBy), ready(ranks), ready(topN), ready(running), ready(lagLead),
   ] },
   { n: 6, title: "Changing data", blurb: "Inserting, updating and deleting safely.", lessons: [
     soon("INSERT, UPDATE, DELETE"), soon("Constraints"), soon("Foreign keys and ON DELETE"), soon("Upsert"), soon("Transactions"),

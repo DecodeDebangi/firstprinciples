@@ -102,7 +102,7 @@ export const lesson: SqlLessonData = {
     {
       title: "Orders per day, in India",
       say: `Group by the Indian date instead and the totals change: ${indiaDays.map((d) => `${d[0]}: ${d[1]}`).join(", ")}. Order ${and(crossers.map((r) => r[0]))} moved to the next day. Same data, different answer: always say whose day you mean.`,
-      query: `SELECT (placed_at AT TIME ZONE '${ZONE}')::date AS day,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY day\nORDER BY day;`,
+      query: `SELECT (placed_at AT TIME ZONE '${ZONE}')::date\n         AS day,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY day\nORDER BY day;`,
       wire: "to-app",
       table: orders,
       show: [0, T],

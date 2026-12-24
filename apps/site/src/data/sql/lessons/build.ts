@@ -13,7 +13,7 @@ export const every = (n: number) => Array.from({ length: n }, (_, i) => i);
  * The decision on one row: `pass` true keeps it, false or null (unknown) leaves it out. `out` is its result row, or
  * `outs` its result rows when one row makes several (a join with two matches). `match` lights rows of the joined table.
  */
-export interface RowCheck { pass: boolean | null; text: string; verdict?: string; out?: Cell[]; outs?: Cell[][]; match?: number[] }
+export interface RowCheck { pass: boolean | null; text: string; verdict?: string; out?: Cell[]; outs?: Cell[][]; match?: number[]; /** Rows of the main table to light, e.g. the window this row sees. */ lit?: number[] }
 
 /** Rows of `table` that pass `keep`, as a result with the columns `cols` (indexes into the table). */
 export function where(table: SqlTable, cols: number[], keep: (r: Cell[]) => boolean): { result: SqlResult; skip: number[] } {
@@ -34,37 +34,43 @@ export function scan(o: {
   cols: string[];
   pick?: number[];
   test?: number[];
-  decide: (row: Cell[], i: number) => RowCheck;
-  title: (row: Cell[], i: number, c: RowCheck) => string;
+  /** Read the rows in this order (indexes into the table), e.g. sorted for a window's ORDER BY. Default: table order. */
+  order?: number[];
+  /** `i` is the row's index in the table, `k` its place in the reading order. */
+  decide: (row: Cell[], i: number, k: number) => RowCheck;
+  title: (row: Cell[], i: number, c: RowCheck, k: number) => string;
   /** The main table's name in the query (AS). */
   as?: string;
   /** The joined table; each step lights the rows `decide` matched. */
   join?: Omit<JoinView, "match">;
   /** Columns of the main table to draw. */
   show?: number[];
-  say: (row: Cell[], i: number, c: RowCheck, kept: number) => string;
+  say: (row: Cell[], i: number, c: RowCheck, kept: number, k: number) => string;
   app: AppScreen;
 }): { steps: SqlStep[]; result: SqlResult; skip: number[] } {
   const rows: Cell[][] = [];
   const skip: number[] = [];
-  const steps = o.table.rows.map((row, i): SqlStep => {
-    const c = o.decide(row, i);
+  const order = o.order ?? every(o.table.rows.length);
+  const steps = order.map((i, k): SqlStep => {
+    const row = o.table.rows[i];
+    const c = o.decide(row, i, k);
     const before = [...skip];
     const from = rows.length;
     if (c.pass === true) rows.push(...(c.outs ?? [c.out ?? (o.pick ?? []).map((j) => row[j])]));
     else skip.push(i);
     return {
-      title: o.title(row, i, c),
-      say: o.say(row, i, c, rows.length),
+      title: o.title(row, i, c, k),
+      say: o.say(row, i, c, rows.length, k),
       query: o.query,
       table: o.table,
       as: o.as,
       show: o.show,
+      lit: c.lit,
       join: o.join && { ...o.join, match: c.match ?? [] },
       pick: o.pick,
       test: o.test,
       read: i,
-      done: every(i),
+      done: order.slice(0, k),
       skip: before,
       check: { text: c.text, pass: c.pass, verdict: c.verdict },
       result: { cols: o.cols, rows: [...rows], fresh: rows.length > from ? from : undefined },

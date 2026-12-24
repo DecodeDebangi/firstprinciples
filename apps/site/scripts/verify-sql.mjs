@@ -21,8 +21,20 @@ import { runnerImport } from "vite";
 import { PGlite, types } from "@electric-sql/pglite";
 
 // Dates and times as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
+/** True when the query's own output is sorted: an ORDER BY outside every bracket (one inside OVER (...) or a subquery only orders that part). */
+function sortsOutput(sql) {
+  let depth = 0;
+  let top = "";
+  for (const ch of sql) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    else if (depth === 0) top += ch;
+  }
+  return /\border\s+by\b/i.test(top);
+}
+
 const asText = (v) => v;
-const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText } };
+const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText } };
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const load = async (p) => (await runnerImport(here(p), { configFile: false, logLevel: "error" })).module;
@@ -97,7 +109,7 @@ for (const { slug, data: lesson } of readyLessons) {
         const want = norm(s.result.rows);
         const got = norm(real.rows);
         const building = s.read !== undefined || s.building;
-        const ordered = /\border\s+by\b/i.test(s.query);
+        const ordered = sortsOutput(s.query);
         const match = building ? within(want, got) : ordered ? same(want, got) : same(sorted(want), sorted(got));
         if (!match) {
           fail(at, `result rows differ from Postgres${building ? " (rows so far must all be in the final result)" : ordered ? "" : " (compared as a set: no ORDER BY)"}`);
@@ -107,6 +119,8 @@ for (const { slug, data: lesson } of readyLessons) {
       if (s.result.fresh !== undefined && !(s.result.fresh >= 0 && s.result.fresh < s.result.rows.length)) fail(at, `fresh row ${s.result.fresh} isn't in the result`);
     }
 
+    // The query panel fits about 54 characters at desktop width; longer lines wrap mid-clause.
+    for (const line of (s.query ?? "").split("\n")) if (line.length > 54) fail(at, `query line is ${line.length} characters (54 fit): "${line.trim()}"`);
     const n = s.table.rows.length;
     for (const c of s.pick ?? []) if (!(c >= 0 && c < s.table.cols.length)) fail(at, `picked column ${c} doesn't exist`);
     if (s.read !== undefined && !(s.read >= 0 && s.read < n)) fail(at, `reading row ${s.read}, but the table has ${n} rows`);
