@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import { runnerImport } from "vite";
 import { PGlite, types } from "@electric-sql/pglite";
 import { pageinspect } from "@electric-sql/pglite/contrib/pageinspect";
+import { pg_walinspect } from "@electric-sql/pglite/contrib/pg_walinspect";
 
 // Dates, times and JSON as Postgres's own text, as in lib/sqlEngine.ts, so they compare with the lessons' strings.
 /** True when the query's own output is sorted: an ORDER BY outside every bracket (one inside OVER (...) or a subquery only orders that part). */
@@ -43,12 +44,29 @@ function sortsOutput(sql) {
 
 const asText = (v) => v;
 const pgOptions = { parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText, [types.JSON]: asText, [types.JSONB]: asText } };
+// pageinspect and pg_walinspect, only for lessons that use them. PGlite hangs after creating a dozen or so databases
+// with extensions in one process, so there is one such database, reset between uses instead of made afresh.
+const extOptions = { ...pgOptions, extensions: { pageinspect, pg_walinspect } };
+let extDb = null;
+/** The shared database with the inspection extensions, emptied and seeded again. */
+async function extFresh(seed) {
+  if (!extDb) extDb = await PGlite.create(extOptions);
+  else {
+    await extDb.exec("ROLLBACK;");
+    await extDb.exec("DISCARD ALL;"); // settings, temp tables, prepared statements, session values
+    await extDb.exec("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
+  }
+  await extDb.exec(seed);
+  return extDb;
+}
+/** Close a database, unless it's the shared one. */
+const release = (d) => (d === extDb ? Promise.resolve() : d.close());
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const load = async (p) => (await runnerImport(here(p), { configFile: false, logLevel: "error" })).module;
 
 const { readyLessons } = await load("../src/data/sql/course.ts");
-const { seedSql, world } = await load("../src/data/sql/world.ts");
+const { seedSql, world, EXTENSIONS_SQL, USES_EXTENSIONS } = await load("../src/data/sql/world.ts");
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Postgres returns numeric as a string ("12.50"); compare every cell as text, keeping NULL apart.
@@ -69,8 +87,16 @@ for (const { slug, data: lesson } of readyLessons) {
   const ok = () => { checks++; };
   console.log(`${slug}`);
 
-  const db = await PGlite.create(pgOptions);
-  await db.exec(seedSql());
+  const sqlOf = (l) => [...l.steps.map((st) => st.query ?? ""), ...(l.tryIt?.queries ?? []).map((q) => (typeof q === "string" ? q : q.sql))].join("\n");
+  const inside = USES_EXTENSIONS.test(sqlOf(lesson));
+  /** A fresh database seeded with the world (and the inspection extensions, if this lesson uses them). */
+  const freshDb = async (ext = inside) => {
+    if (ext) return extFresh(`${seedSql()}\n${EXTENSIONS_SQL}`);
+    const d = await PGlite.create(pgOptions);
+    await d.exec(seedSql());
+    return d;
+  };
+  const db = await freshDb();
   const tableNow = async (name) => {
     const [r] = await db.exec(`SELECT * FROM ${name} ORDER BY 1;`, { rowMode: "array" });
     return { cols: r.fields.map((f) => f.name), rows: r.rows };
@@ -203,8 +229,7 @@ for (const { slug, data: lesson } of readyLessons) {
 
   // Claims about Postgres's insides, on a fresh database that can inspect index pages.
   if (lesson.claims?.length) {
-    const pg = await PGlite.create({ ...pgOptions, extensions: { pageinspect } });
-    await pg.exec(`${seedSql()}\nCREATE EXTENSION pageinspect;`);
+    const pg = await freshDb(true);
     for (const c of lesson.claims) {
       try {
         const [r] = await pg.exec(c.sql, { rowMode: "array" });
@@ -212,7 +237,7 @@ for (const { slug, data: lesson } of readyLessons) {
         else ok();
       } catch (e) { fail(`claim "${c.what}"`, `query fails: ${e.message}`); }
     }
-    await pg.close();
+    await release(pg);
   }
 
   for (const [i, q] of lesson.quiz.entries()) checkQuestion(`quiz ${i + 1}`, q, fail);
@@ -220,9 +245,8 @@ for (const { slug, data: lesson } of readyLessons) {
 
   // Try it: each idea on the seeded data, rolled back afterwards so ideas don't affect each other.
   if (lesson.tryIt) {
-    await db.close();
-    const fresh = await PGlite.create(pgOptions);
-    await fresh.exec(seedSql());
+    await release(db);
+    const fresh = await freshDb();
     if (!world.some((t) => t.name === lesson.tryIt.table)) fail("try it", `table ${lesson.tryIt.table} isn't in world.ts`);
     for (const idea of lesson.tryIt.queries) {
       const sql = typeof idea === "string" ? idea : idea.sql;
@@ -236,7 +260,7 @@ for (const { slug, data: lesson } of readyLessons) {
     }
     // Readers often click the ideas in order on one database, so each must still behave as marked after the ones
     // before it (an INSERT reusing an id the previous idea added would fail for the wrong reason).
-    await fresh.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}`);
+    await fresh.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}${inside ? `\n${EXTENSIONS_SQL}` : ""}`);
     for (const [k, idea] of lesson.tryIt.queries.entries()) {
       const sql = typeof idea === "string" ? idea : idea.sql;
       let err = null;
@@ -245,9 +269,9 @@ for (const { slug, data: lesson } of readyLessons) {
       if (problem) fail("try it, in order", `idea ${k + 1} "${oneLine(sql)}", after the ideas before it, ${problem}`);
       else ok();
     }
-    await fresh.close();
+    await release(fresh);
   } else {
-    await db.close();
+    await release(db);
   }
 }
 
@@ -264,6 +288,8 @@ function checkQuestion(where, q, fail) {
   if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length)) fail(where, `answer ${q.answer} isn't one of the ${q.options.length} options`);
   if (new Set(q.options).size !== q.options.length) fail(where, "has repeated options");
 }
+
+if (extDb) await extDb.close();
 
 if (problems) {
   console.error(`\nverify-sql: ${problems} problem${problems === 1 ? "" : "s"} in ${readyLessons.length} lesson${readyLessons.length === 1 ? "" : "s"}.`);

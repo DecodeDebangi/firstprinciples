@@ -102,6 +102,16 @@ SELECT g AS id, (g * 37) % ${LOG_CUSTOMERS} + 1 AS customer_id, g % 5 + 1 AS dis
 FROM generate_series(1, ${LOG_ROWS}) AS g;
 ALTER TABLE order_log ADD PRIMARY KEY (id);`;
 
+/**
+ * Tools for looking inside Postgres, used by the "Inside the database" chapter: pageinspect reads a table's raw
+ * pages (row versions), pg_walinspect reads the write-ahead log. Run this after seedSql() on a PGlite made with both
+ * in its `extensions` option. The playground always does; verify-sql does only for lessons that use them, because
+ * PGlite hangs after a few dozen databases with extensions in one process.
+ */
+export const EXTENSIONS_SQL = "CREATE EXTENSION IF NOT EXISTS pageinspect;\nCREATE EXTENSION IF NOT EXISTS pg_walinspect;";
+/** Functions from those extensions: a lesson whose SQL mentions one needs them. */
+export const USES_EXTENSIONS = /\b(get_raw_page|heap_page_items|page_header|bt_\w+|pg_get_wal\w*|pg_walinspect)\b/i;
+
 /** In creation order: a table comes after every table its keys point at. */
 export const world: SqlTable[] = [dishes, customers, riders, orders, wallets];
 

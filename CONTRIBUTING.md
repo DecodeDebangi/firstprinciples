@@ -156,6 +156,11 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    Add new columns at the end, so earlier lessons that index columns by position keep working. `order_log` is the
    exception: 20,000 orders made by a formula (`logRow`) for the speed chapter; draw its first rows with `logRows(n)`
    and set the step's `total`.
+   The in-browser Postgres also has `pageinspect` and `pg_walinspect` (`EXTENSIONS_SQL` in `world.ts`), so lessons and
+   readers can read a table's raw pages and the write-ahead log. verify loads them only for lessons whose SQL uses
+   them (`USES_EXTENSIONS`), on one shared database reset between lessons: PGlite hangs after a dozen or so
+   databases with extensions in one process. `VACUUM` and `CHECKPOINT` must be a step's only statement (they can't
+   run inside the transaction a multi-statement query makes).
 2. Write the lesson in `data/sql/lessons/<slug>.ts`, copying `an-app-asks-for-a-list.ts`. Each step has a `title`, a
    `say` with the real values, the `table` drawn, and optionally `query`, `pick` (columns asked for), `read` (the row
    being read now), `done` (rows already read), `skip` (read rows that were left out), `test` (columns the query

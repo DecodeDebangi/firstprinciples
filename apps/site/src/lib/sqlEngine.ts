@@ -5,7 +5,7 @@
  */
 import type { PGlite } from "@electric-sql/pglite";
 import type { Cell } from "../data/sql/types";
-import { seedSql } from "../data/sql/world";
+import { EXTENSIONS_SQL, seedSql } from "../data/sql/world";
 
 export type RunOutcome =
   | { kind: "rows"; cols: string[]; rows: Cell[][]; ms: number; cut: boolean }
@@ -19,11 +19,15 @@ let db: Promise<PGlite> | null = null;
 
 export function engine(): Promise<PGlite> {
   db ??= (async () => {
-    const { PGlite, types } = await import("@electric-sql/pglite");
+    const [{ PGlite, types }, { pageinspect }, { pg_walinspect }] = await Promise.all([
+      import("@electric-sql/pglite"),
+      import("@electric-sql/pglite/contrib/pageinspect"),
+      import("@electric-sql/pglite/contrib/pg_walinspect"),
+    ]);
     // Dates, times and JSON come back as Postgres writes them ("2026-12-21 18:45:00+00"), the same text the lessons show.
     const asText = (v: string) => v;
-    const d = await PGlite.create({ parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText, [types.JSON]: asText, [types.JSONB]: asText } });
-    await d.exec(seedSql());
+    const d = await PGlite.create({ parsers: { [types.TIMESTAMPTZ]: asText, [types.TIMESTAMP]: asText, [types.DATE]: asText, [types.TIME]: asText, [types.INTERVAL]: asText, [types.JSON]: asText, [types.JSONB]: asText }, extensions: { pageinspect, pg_walinspect } });
+    await d.exec(`${seedSql()}\n${EXTENSIONS_SQL}`);
     return d;
   })().catch((e) => { db = null; throw e; });
   return db;
@@ -33,7 +37,7 @@ export async function resetData(): Promise<void> {
   const d = await engine();
   // End a transaction the reader left open (or broken by an error) first; outside one, ROLLBACK only warns.
   await d.exec("ROLLBACK;");
-  await d.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}`);
+  await d.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}\n${EXTENSIONS_SQL}`);
 }
 
 const cell = (v: unknown): Cell =>

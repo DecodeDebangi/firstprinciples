@@ -147,7 +147,7 @@ export interface SqlLessonData {
   tryIt?: { table: string; say: string; queries: TryIdea[] };
   /**
    * Facts the lesson states about Postgres's insides (pages, levels), each a query on a freshly seeded database that
-   * must return exactly `expect`. verify runs them with the pageinspect extension; the browser never does.
+   * must return exactly `expect`. verify runs them with the pageinspect extension; the lesson page doesn't.
    */
   claims?: { what: string; sql: string; expect: Cell[][] }[];
 }

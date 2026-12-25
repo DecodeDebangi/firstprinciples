@@ -62,6 +62,12 @@ import { lesson as pivoting } from "./lessons/filter-and-pivoting";
 import { lesson as moreWindows } from "./lessons/more-window-functions";
 import { lesson as isolation } from "./lessons/isolation-levels-and-deadlocks";
 import { lesson as jsonIdx } from "./lessons/json-and-special-indexes";
+import { lesson as mvcc } from "./lessons/what-an-update-really-does";
+import { lesson as vacuum } from "./lessons/vacuum-and-bloat";
+import { lesson as joinAlgos } from "./lessons/how-joins-are-run";
+import { lesson as stats } from "./lessons/statistics-and-estimates";
+import { lesson as wal } from "./lessons/the-write-ahead-log";
+import { lesson as toast } from "./lessons/where-big-values-go";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
 export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
@@ -100,6 +106,9 @@ export const chapters: SqlChapter[] = [
   ] },
   { n: 10, title: "More of the toolbox", blurb: "The functions, joins and features that real queries keep reaching for.", lessons: [
     ready(functions), ready(moreJoins), ready(pivoting), ready(moreWindows), ready(isolation), ready(jsonIdx),
+  ] },
+  { n: 11, title: "Inside the database", blurb: "What Postgres really does with your rows: versions, clean-up, joins, estimates, the log and big values.", lessons: [
+    ready(mvcc), ready(vacuum), ready(joinAlgos), ready(stats), ready(wal), ready(toast),
   ] },
 ];
 
