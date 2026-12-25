@@ -4,7 +4,7 @@ leetcode: { number: 622, url: "https://leetcode.com/problems/design-circular-que
 difficulty: Medium
 topics: [Linked list, Design, Queue]
 added: 2026-12-06
-summary: "Build a fixed-size queue whose space is reused as items leave. Goes from an array that shifts on every dequeue to a ring buffer with a head index and a count."
+summary: "Build a fixed-size queue whose space is reused as items leave. Goes from an array that shifts on every dequeue to a ring buffer with a head index and a count, then builds the same queue as a linked list with head and tail pointers."
 insight: "Treat a fixed array as a ring: the next free slot is (head + count) mod k. Removing from the front just moves head, so nothing ever shifts."
 reads: [stacks-queues-monotonic, arrays-and-indices]
 best: { time: "O(1) per call", space: "O(k)" }
@@ -12,6 +12,7 @@ brief: "Implement a queue of capacity k: enQueue, deQueue, Front, Rear, isEmpty 
 tabs:
   - { id: shift, name: "Shifting array", time: "O(k) per dequeue", space: "O(k)" }
   - { id: ring, name: "Ring buffer", time: "O(1) per call", space: "O(k)" }
+  - { id: linked, name: "Linked list", time: "O(1) per call", space: "O(k)" }
 ---
 import { growth } from "./steps";
 import { GrowthChart } from "@firstprinciples/ui";
@@ -60,12 +61,41 @@ at most one slot. Nothing is ever shifted, so the size of the queue doesn't matt
 that's **O(k)**.
 </Complexity>
 
+## Approach 3: Linked list with head and tail
+
+No array at all: the queue is a chain of nodes. `head` is the front node and `tail` the back one, and `count` stops
+it at `k` items.
+
+- `enQueue(x)` makes a new node and links it after `tail` (`tail.next ← node`), then moves `tail` to it. If the
+  queue was empty, the node becomes `head` too.
+- `deQueue()` moves `head` to `head.next`. Nothing points at the old front node any more, so it's gone. If that
+  empties the queue, `tail` is set to `none` as well.
+- `Front()` is `head.val` and `Rear()` is `tail.val`. Keeping `tail` is what makes `Rear()` and `enQueue` O(1):
+  without it, both would walk the whole chain to find the end.
+
+Nothing wraps around here, so "circular" only describes the array version. The list just grows at the back and
+shrinks at the front, and `count` enforces the limit.
+
+<Complexity time="O(1) per call" space="O(k)">
+**Time.** Each call does a fixed handful of steps: one comparison of `count`, then at most one new node and two
+pointer moves (`tail.next` and `tail`, or `head`). None of them depends on how many items are queued: **O(1)** per
+call.
+
+**Space.** `count` never passes `k`, so at most `k` nodes are alive at once, each holding a value and one `next`
+pointer: **O(k)**.
+
+**What it wastes:** every `enQueue` makes a new node and every `deQueue` throws one away, and each node carries an
+extra pointer. The ring buffer sets up `k` slots once and reuses them forever, which is why it's the usual answer
+when the size limit is known in advance. The linked list is the natural choice when there's no fixed limit.
+</Complexity>
+
 ## Comparing the approaches
 
 | Approach | Time | Space | Idea |
 |---|---|---|---|
 | Shifting array | O(k) per dequeue | O(k) | Front fixed at index 0 |
 | Ring buffer | **O(1) per call** | O(k) | Front moves, slots wrap |
+| Linked list | **O(1) per call** | O(k) | Link at tail, unlink at head |
 
 <GrowthChart client:visible series={growth} />
 
@@ -74,6 +104,9 @@ that's **O(k)**.
 - **Telling full from empty with head and tail alone.** They meet in both cases; keep a count (or leave one slot
   unused).
 - **Forgetting the wrap.** Every index must be taken `mod k`.
+- **Leaving `tail` on a removed node (linked list).** When `deQueue` removes the last node, set `tail` to `none`
+  too. Otherwise `tail` still points at a node that's no longer in the queue, and any code that tests `tail = none`
+  to spot an empty queue will link the next node onto it.
 
 ## Related problems
 

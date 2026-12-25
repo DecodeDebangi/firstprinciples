@@ -1,4 +1,4 @@
-import { measureGrowth, type Approach, type InputField, type Prepared, type Tone } from "@firstprinciples/ui";
+import { measureGrowth, type Approach, type InputField, type ListRow, type Prepared, type Tone } from "@firstprinciples/ui";
 
 export type Input = { k: number; ops: string };
 export const example: Input = { k: 3, ops: "isempty, enqueue 4, enqueue 8, enqueue 2, isfull, enqueue 6, dequeue, enqueue 6, front, rear, dequeue, isfull" };
@@ -137,10 +137,100 @@ const ring: Approach<Input> = {
   },
 };
 
-export const approaches = { shift: shifting, ring };
+type LN = { id: string; val: number | string; kind?: "null" | "dummy" };
+const NONE: LN = { id: "end", val: "none", kind: "null" };
+/** The queue as one row, head first, ending in none. */
+function qrow(nodes: LN[], pointers: Record<string, string | null>, tones: Record<string, Tone> = {}, label = "queue"): ListRow {
+  const all = [...nodes, NONE];
+  return { label, nodes: all, arrows: all.slice(1).map(() => "right" as const), pointers, tones };
+}
+
+const linked: Approach<Input> = {
+  id: "linked",
+  name: "Linked list with head and tail",
+  code: `class MyCircularQueue
+    head ← none, tail ← none
+    count ← 0, cap ← k
+    function enQueue(x)
+        if count = cap then return false
+        node ← new node(x)
+        if count = 0 then head ← node
+        else tail.next ← node
+        tail ← node, count += 1, return true
+    function deQueue()
+        if count = 0 then return false
+        head ← head.next, count -= 1
+        if count = 0 then tail ← none
+        return true
+    function Front()
+        if count = 0 then return -1
+        return head.val
+    function Rear()
+        if count = 0 then return -1
+        return tail.val
+    function isEmpty()
+        return count = 0
+    function isFull()
+        return count = cap
+`,
+  run({ k, ops: text }, t) {
+    const ops = parse(text) as Op[], q: LN[] = [], out: R[] = [];
+    let made = 0, asked = 0;
+    const ends = (): Record<string, string | null> => (q.length ? { head: q[0].id, tail: q[q.length - 1].id } : {});
+    const vars = (extra: Record<string, string | number> = {}) => ({ count: q.length, cap: k, ...extra });
+    t.step({ title: "Start", line: 2, array: [], lists: [qrow([], {})], vars: vars(),
+      message: `No array: the queue is a chain of nodes. head is the front, tail is the back, and count stops it at ${k} items. Nodes are made on enQueue and dropped on deQueue.` });
+    for (const op of ops) {
+      t.op();
+      if (op.kind === "enqueue") {
+        if (q.length === k) {
+          out.push(false);
+          t.step({ title: opText(op), line: 5, array: [], lists: [qrow(q, ends())], vars: vars({ returned: "false" }), message: `count is ${k}, the capacity: full, so return false. No node is made.` });
+          continue;
+        }
+        const node: LN = { id: `q${made++}`, val: op.x };
+        t.step({ title: `${opText(op)}: new node`, line: 6, array: [], lists: [qrow(q, ends()), qrow([node], { node: node.id }, { [node.id]: "active" }, "new node")], vars: vars(),
+          message: `count is ${q.length} of ${k}, so there's room. Make a new node holding ${op.x}. It isn't linked to anything yet.` });
+        let ask: Ask = {};
+        if (q.length && asked < 2) {
+          asked++;
+          const opts = [`After ${q[q.length - 1].val}, the tail`, `Before ${q[0].val}, the head`], o = asked % 2 ? opts : [...opts].reverse();
+          ask = { ask: { q: `The queue is ${q.map((x) => x.val).join(" → ")}. Where does ${op.x} get linked?`, options: o, answer: o.indexOf(opts[0]) } };
+        }
+        const was = q[q.length - 1];
+        q.push(node);
+        t.step({ ...ask, title: was ? `Link after ${was.val}` : "First node", line: was ? 8 : 7, array: [], lists: [qrow(q, was ? { head: q[0].id, tail: was.id } : { head: node.id }, { [node.id]: "found" })], vars: vars({ count: q.length - 1 }),
+          message: was ? `count isn't 0, so tail.next ← node: ${was.val} now points at ${op.x}. A queue adds at the back, so the new node always goes after the tail.` : `count is 0, so the queue is empty: the new node becomes head.` });
+        out.push(true);
+        t.step({ title: `tail → ${op.x}`, line: 9, array: [], lists: [qrow(q, ends(), { [node.id]: "found" })], vars: vars({ returned: "true" }),
+          message: `tail moves to ${op.x} and count becomes ${q.length}. Return true.${q.length === 1 ? ` With one node, head and tail are the same node.` : ""}` });
+        continue;
+      }
+      if (op.kind === "dequeue") {
+        if (!q.length) { out.push(false); t.step({ title: opText(op), line: 11, array: [], lists: [qrow(q, {})], vars: vars({ returned: "false" }), message: "count is 0: nothing to remove, return false." }); continue; }
+        const old = q.shift()!;
+        out.push(true);
+        t.step({ title: `dequeue ${old.val}`, line: q.length ? 12 : 13, array: [], lists: [qrow([old, ...q], { ...ends() }, { [old.id]: "discard" })], vars: vars({ returned: "true" }),
+          message: q.length ? `head ← head.next: head moves from ${old.val} to ${q[0].val} and count drops to ${q.length}. Nothing points at ${old.val} any more, so that node is gone. Return true.` : `head moves past ${old.val} and count is now 0, so tail is set to none too. Return true.` });
+        continue;
+      }
+      let r: R, msg: string, line: number, tones: Record<string, Tone> = {};
+      if (op.kind === "front") { r = q.length ? (q[0].val as number) : -1; if (q.length) tones[q[0].id] = "found"; msg = q.length ? `Front is head.val: ${r}.` : "count is 0: return -1."; line = q.length ? 17 : 16; }
+      else if (op.kind === "rear") { r = q.length ? (q[q.length - 1].val as number) : -1; if (q.length) tones[q[q.length - 1].id] = "found"; msg = q.length ? `Rear is tail.val: ${r}. Keeping tail means there's no walk to the end.` : "count is 0: return -1."; line = q.length ? 20 : 19; }
+      else if (op.kind === "isempty") { r = q.length === 0; msg = `count is ${q.length}, so isEmpty is ${r}.`; line = 22; }
+      else { r = q.length === k; msg = `count is ${q.length} of ${k}, so isFull is ${r}.`; line = 24; }
+      out.push(r);
+      t.step({ title: opText(op), line, array: [], lists: [qrow(q, ends(), tones)], vars: vars({ returned: String(r) }), message: msg });
+    }
+    t.step({ title: "Answer", line: 1, array: [], lists: [qrow(q, ends())], vars: { answer: JSON.stringify(out) }, done: "found",
+      message: `[${out.join(", ")}]. Every call moves a pointer or two: O(1), with a new node for each enQueue.` });
+  },
+};
+
+export const approaches = { shift: shifting, ring, linked };
 
 export const growth = measureGrowth(
-  [{ approach: shifting, slot: 1 }, { approach: ring, slot: 2 }],
+  [{ approach: shifting, slot: 1 }, { approach: ring, slot: 2 }, { approach: linked, slot: 3 }],
   (n) => ({ k: n, ops: [...Array.from({ length: n }, (_, i) => `enqueue ${i}`), ...Array.from({ length: n }, () => "dequeue")].join(", ") }),
   [8, 16, 32, 64],
 );
