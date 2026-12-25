@@ -37,6 +37,8 @@ export async function resetData(): Promise<void> {
   const d = await engine();
   // End a transaction the reader left open (or broken by an error) first; outside one, ROLLBACK only warns.
   await d.exec("ROLLBACK;");
+  // Back to the owner, in case the reader switched role (SET ROLE), which can't drop the tables.
+  await d.exec("RESET ROLE;");
   await d.exec(`DROP SCHEMA public CASCADE; CREATE SCHEMA public;\n${seedSql()}\n${EXTENSIONS_SQL}`);
 }
 

@@ -19,6 +19,7 @@
  *     a fresh database with pageinspect;
  *   - every "Try it" idea must run, except ones marked `fails: true`, which must error: each on its own, and again
  *     all in order on one database, as a reader clicking through them would.
+ *   - every lesson in data/sql/practice.ts (LeetCode links) must be a live lesson.
  *
  * Usage: npm run verify:sql (from apps/site). TypeScript is loaded through Vite, as the site build does.
  */
@@ -66,6 +67,7 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const load = async (p) => (await runnerImport(here(p), { configFile: false, logLevel: "error" })).module;
 
 const { readyLessons } = await load("../src/data/sql/course.ts");
+const { practice } = await load("../src/data/sql/practice.ts");
 const { seedSql, world, EXTENSIONS_SQL, USES_EXTENSIONS } = await load("../src/data/sql/world.ts");
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -290,6 +292,14 @@ function checkQuestion(where, q, fail) {
 }
 
 if (extDb) await extDb.close();
+
+// LeetCode practice links (data/sql/practice.ts) must belong to a live lesson and point at a problem slug.
+const live = new Set(readyLessons.map((l) => l.slug));
+for (const [slug, list] of Object.entries(practice)) {
+  checks++;
+  if (!live.has(slug)) { problems++; console.error(`  ✗ practice: "${slug}" isn't a live lesson`); }
+  for (const x of list) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.slug)) { problems++; console.error(`  ✗ practice: ${slug} has a bad LeetCode slug "${x.slug}"`); }
+}
 
 if (problems) {
   console.error(`\nverify-sql: ${problems} problem${problems === 1 ? "" : "s"} in ${readyLessons.length} lesson${readyLessons.length === 1 ? "" : "s"}.`);

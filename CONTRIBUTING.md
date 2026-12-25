@@ -188,6 +188,9 @@ gets a page at `/sql/<slug>/`, and the rest show as "soon".
    ideas in order on one database, so an idea mustn't depend on the ones before it not having run.
 4. Everything is in our own words and our own example data. Don't copy another course's lessons, examples or
    step titles.
+5. LeetCode problems to practise a lesson on go in `data/sql/practice.ts`, keyed by the lesson's slug; they show at the
+   end of the lesson. Check each number, title and slug against LeetCode (problems get renamed). A new chapter needs
+   an `added` date in `course.ts`: it puts the chapter in "Recently added" on the map.
 
 `npm run verify:sql` (also run by `npm run build`) checks every live lesson against real Postgres, running the steps' queries in order on one
 database: each step's table must match the database at that step (or, with `before` or `error`, as it was just before

@@ -11,6 +11,7 @@ import { mapArt } from "../data/mapArt";
 import { topicGuides } from "../data/topicGuides";
 import { topicPath } from "../lib/topicPath";
 import { gentle } from "../content/concepts/01-big-o-in-plain-words/curves";
+import { chapters } from "../data/sql/course";
 
 const problems = await getCollection("dsa");
 const concepts = await getCollection("concepts");
@@ -36,10 +37,11 @@ const cards = await Promise.all(allTopics.map(async (t) => {
   return { t, slug: topicSlug(t.name), items, counts, still };
 }));
 
-// The notebook grows every day: the newest problems and reads, newest first.
+// The notebook grows every day: the newest problems, reads and SQL chapters, newest first.
 const recent = [
   ...problems.map((p) => ({ name: p.data.title, href: `/dsa/${p.id}/`, added: p.data.added, kind: "Problem" })),
   ...concepts.map((c) => ({ name: c.data.title.split(":")[0], href: `/concepts/${c.id}/`, added: c.data.added, kind: "Read" })),
+  ...[...chapters].reverse().filter((c) => c.lessons[0]?.data).map((c) => ({ name: c.title, href: `/sql/${c.lessons[0].slug}/`, added: new Date(c.added), kind: `SQL chapter ${c.n}` })),
 ].sort((a, b) => b.added.getTime() - a.added.getTime()).slice(0, 8);
 const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 ---

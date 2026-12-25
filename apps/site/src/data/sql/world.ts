@@ -73,6 +73,21 @@ export const wallets: SqlTable = {
   ],
 };
 
+/** What customers wrote about their dishes, for the full-text search lesson. */
+export const reviews: SqlTable = {
+  name: "reviews",
+  cols: ["id", "dish_id", "body"],
+  refs: { dish_id: "dishes" },
+  rows: [
+    [1, 1, "Rajma was thick and spicy, rice perfectly cooked"],
+    [2, 2, "Too spicy for me, but the chicken was tender"],
+    [3, 3, "Parathas arrived warm with plenty of paneer"],
+    [4, 5, "Simple khichdi, light and comforting"],
+    [5, 3, "The paratha was cold and a little dry"],
+    [6, 4, "Fresh eggs and soft rotis, cooks know their job"],
+  ],
+};
+
 /**
  * A year of orders for the speed chapter: 20,000 rows made by a formula, so they are the same on every load and the
  * planner's choices can be checked. It's far too big to draw: lessons draw its first rows (`logRows`) with a `total`.
@@ -113,7 +128,7 @@ export const EXTENSIONS_SQL = "CREATE EXTENSION IF NOT EXISTS pageinspect;\nCREA
 export const USES_EXTENSIONS = /\b(get_raw_page|heap_page_items|page_header|bt_\w+|pg_get_wal\w*|pg_walinspect)\b/i;
 
 /** In creation order: a table comes after every table its keys point at. */
-export const world: SqlTable[] = [dishes, customers, riders, orders, wallets];
+export const world: SqlTable[] = [dishes, customers, riders, orders, wallets, reviews];
 
 /** A column's Postgres type, from the values in it (NULLs ignored). */
 function typeOf(values: Cell[]): string {
@@ -129,7 +144,8 @@ const literal = (v: Cell) => v === null ? "NULL" : typeof v === "string" ? `'${v
 /** CREATE TABLE + INSERT for every table in the world. A first column called id becomes the primary key; `refs` become foreign keys. */
 export function seedSql(tables: SqlTable[] = world): string {
   // Times are shown in UTC unless a reader changes it with SET TimeZone (Reset runs this again).
-  return "SET TimeZone = 'UTC';\n\n" + tables.map((t) => {
+  // A recreated public schema (Reset) loses the default right for every role to use it; roles made in lessons need it.
+  return "SET TimeZone = 'UTC';\nGRANT USAGE ON SCHEMA public TO PUBLIC;\n\n" + tables.map((t) => {
     const cols = t.cols.map((c, j) => `  ${c} ${t.types?.[c] ?? typeOf(t.rows.map((r) => r[j]))}${j === 0 && c === "id" ? " PRIMARY KEY" : ""}${t.refs?.[c] ? ` REFERENCES ${t.refs[c]} (id)` : ""}`);
     const rows = t.rows.map((r) => `  (${r.map(literal).join(", ")})`);
     return `CREATE TABLE ${t.name} (\n${cols.join(",\n")}\n);\nINSERT INTO ${t.name} (${t.cols.join(", ")}) VALUES\n${rows.join(",\n")};`;

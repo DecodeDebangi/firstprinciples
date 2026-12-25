@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ideaSql, type BTreeView, type Cell, type IndexView, type SqlLessonData, type SqlResult, type SqlStep } from "../../data/sql/types";
+import { leetcodeUrl, type Practice } from "../../data/sql/practice";
 import Playground from "./Playground.tsx";
 import "./sql.css";
 
@@ -7,6 +8,8 @@ export interface SqlLessonProps {
   lesson: SqlLessonData;
   chapter: string;
   next?: { title: string; href?: string };
+  /** LeetCode problems to practise this lesson on (data/sql/practice.ts). */
+  practice?: Practice[];
 }
 
 const text = (v: Cell) => (v === null ? "NULL" : String(v));
@@ -169,7 +172,7 @@ function MiniTable({ r }: { r: SqlResult }) {
   );
 }
 
-function Quiz({ lesson, again, next, tryIt }: { lesson: SqlLessonData; again: () => void; next?: SqlLessonProps["next"]; tryIt: () => void }) {
+function Quiz({ lesson, again, next, tryIt, practice = [] }: { lesson: SqlLessonData; again: () => void; next?: SqlLessonProps["next"]; tryIt: () => void; practice?: Practice[] }) {
   const qs = lesson.quiz;
   const [k, setK] = useState(0);
   const [picked, setPicked] = useState<(number | null)[]>(() => qs.map(() => null));
@@ -185,6 +188,14 @@ function Quiz({ lesson, again, next, tryIt }: { lesson: SqlLessonData; again: ()
           ? <a className="sq-next" href={next.href}><span className="sq-label">Next lesson</span>{next.title} →</a>
           : <div className="sq-next is-soon"><span className="sq-label">Next lesson · soon</span>{next.title}</div>)}
         <button type="button" className="sq-primary" onClick={tryIt}>Try it yourself: run real SQL</button>
+        {practice.length > 0 && (
+          <div className="sq-practice">
+            <p className="sq-label">Practise on LeetCode</p>
+            <ul>
+              {practice.map((x) => <li key={x.n}><a href={leetcodeUrl(x)} target="_blank" rel="noopener">{x.n}. {x.title} ↗</a></li>)}
+            </ul>
+          </div>
+        )}
         <button type="button" className="sq-ghost" onClick={again}>Watch again</button>
       </div>
     );
@@ -209,7 +220,7 @@ function Quiz({ lesson, again, next, tryIt }: { lesson: SqlLessonData; again: ()
   );
 }
 
-export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
+export default function SqlLesson({ lesson, chapter, next, practice }: SqlLessonProps) {
   const steps = lesson.steps;
   const end = steps.length;
   const [k, setK] = useState(0);
@@ -344,7 +355,7 @@ export default function SqlLesson({ lesson, chapter, next }: SqlLessonProps) {
         </div>
 
         <aside className={folded && !done && asking === null ? "sq-card sq-card--folded" : "sq-card"}>
-          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} tryIt={() => setPlay((lesson.tryIt?.queries[0] && ideaSql(lesson.tryIt.queries[0])) ?? "SELECT *\nFROM dishes;")} /> : q ? (
+          {done ? <Quiz lesson={lesson} again={() => go(0)} next={next} practice={practice} tryIt={() => setPlay((lesson.tryIt?.queries[0] && ideaSql(lesson.tryIt.queries[0])) ?? "SELECT *\nFROM dishes;")} /> : q ? (
             <div className="sq-quiz">
               <p className="sq-label">Predict · before step {asking! + 1}</p>
               <h2 className="sq-quiz__q">{q.q}</h2>

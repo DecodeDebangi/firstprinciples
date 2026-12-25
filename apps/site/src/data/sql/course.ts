@@ -68,47 +68,63 @@ import { lesson as joinAlgos } from "./lessons/how-joins-are-run";
 import { lesson as stats } from "./lessons/statistics-and-estimates";
 import { lesson as wal } from "./lessons/the-write-ahead-log";
 import { lesson as toast } from "./lessons/where-big-values-go";
+import { lesson as dbCode } from "./lessons/functions-procedures-and-triggers";
+import { lesson as lateral } from "./lessons/lateral-joins";
+import { lesson as fts } from "./lessons/full-text-search";
+import { lesson as merge } from "./lessons/merge";
+import { lesson as partitions } from "./lessons/partitioning";
+import { lesson as roles } from "./lessons/roles-and-permissions";
 
 export interface SqlLessonRef { slug: string; title: string; data?: SqlLessonData }
-export interface SqlChapter { n: number; title: string; blurb: string; lessons: SqlLessonRef[] }
+export interface SqlChapter {
+  n: number;
+  /** The day the chapter went live (YYYY-MM-DD): it orders "Recently added" on the map. */
+  added: string;
+  title: string;
+  blurb: string;
+  lessons: SqlLessonRef[];
+}
 
 const soon = (title: string): SqlLessonRef => ({ slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), title });
 const ready = (data: SqlLessonData): SqlLessonRef => ({ slug: data.slug, title: data.title, data });
 
 export const chapters: SqlChapter[] = [
-  { n: 1, title: "Reading one table", blurb: "How a screen gets its rows, and how to pick, filter and sort them.", lessons: [
+  { n: 1, added: "2026-12-23", title: "Reading one table", blurb: "How a screen gets its rows, and how to pick, filter and sort them.", lessons: [
     ready(appAsks), ready(whereRows), ready(andOrNot), ready(nulls), ready(orderBy), ready(distinct), ready(caseWhen), ready(likeIn),
   ] },
-  { n: 2, title: "Combining tables", blurb: "Why data is split across tables, and every way to put it back together.", lessons: [
+  { n: 2, added: "2026-12-23", title: "Combining tables", blurb: "Why data is split across tables, and every way to put it back together.", lessons: [
     ready(keys), ready(innerJoin), ready(leftJoin), ready(onVsWhere), ready(selfJoin), ready(exists),
   ] },
-  { n: 3, title: "Summaries", blurb: "Counting, adding and grouping, and the traps that double your totals.", lessons: [
+  { n: 3, added: "2026-12-24", title: "Summaries", blurb: "Counting, adding and grouping, and the traps that double your totals.", lessons: [
     ready(aggregates), ready(groupBy), ready(having), ready(countStar), ready(fanOut), ready(dates), ready(queryOrder),
   ] },
-  { n: 4, title: "Building bigger queries", blurb: "Queries inside queries, named steps, trees and set operations.", lessons: [
+  { n: 4, added: "2026-12-24", title: "Building bigger queries", blurb: "Queries inside queries, named steps, trees and set operations.", lessons: [
     ready(subqueries), ready(correlated), ready(ctes), ready(recursive), ready(setOps), ready(views),
   ] },
-  { n: 5, title: "Window functions", blurb: "Rankings, running totals and looking at the row before.", lessons: [
+  { n: 5, added: "2026-12-24", title: "Window functions", blurb: "Rankings, running totals and looking at the row before.", lessons: [
     ready(windows), ready(partitionBy), ready(ranks), ready(topN), ready(running), ready(lagLead),
   ] },
-  { n: 6, title: "Changing data", blurb: "Inserting, updating and deleting safely.", lessons: [
+  { n: 6, added: "2026-12-25", title: "Changing data", blurb: "Inserting, updating and deleting safely.", lessons: [
     ready(writes), ready(constraints), ready(foreignKeys), ready(upsert), ready(transactions),
   ] },
-  { n: 7, title: "Speed", blurb: "What an index is, and how to read the database's plan.", lessons: [
+  { n: 7, added: "2026-12-25", title: "Speed", blurb: "What an index is, and how to read the database's plan.", lessons: [
     ready(fullScan), ready(bTree), ready(composite), ready(writeCost), ready(explain),
   ] },
-  { n: 8, title: "SQL inside an app", blurb: "The mistakes that show up only in real apps.", lessons: [
+  { n: 8, added: "2026-12-25", title: "SQL inside an app", blurb: "The mistakes that show up only in real apps.", lessons: [
     ready(injection), ready(nPlus1), ready(paging),
     ready(locks), ready(schemaChange),
   ] },
-  { n: 9, title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
+  { n: 9, added: "2026-12-25", title: "Designing tables", blurb: "Splitting data well, and when not to.", lessons: [
     ready(normalise), ready(manyToMany), ready(keysPick), ready(typesPick), ready(denormalise),
   ] },
-  { n: 10, title: "More of the toolbox", blurb: "The functions, joins and features that real queries keep reaching for.", lessons: [
+  { n: 10, added: "2026-12-25", title: "More of the toolbox", blurb: "The functions, joins and features that real queries keep reaching for.", lessons: [
     ready(functions), ready(moreJoins), ready(pivoting), ready(moreWindows), ready(isolation), ready(jsonIdx),
   ] },
-  { n: 11, title: "Inside the database", blurb: "What Postgres really does with your rows: versions, clean-up, joins, estimates, the log and big values.", lessons: [
+  { n: 11, added: "2026-12-25", title: "Inside the database", blurb: "What Postgres really does with your rows: versions, clean-up, joins, estimates, the log and big values.", lessons: [
     ready(mvcc), ready(vacuum), ready(joinAlgos), ready(stats), ready(wal), ready(toast),
+  ] },
+  { n: 12, added: "2026-12-25", title: "Power tools", blurb: "Code inside the database, per-row subqueries, search, syncing, huge tables and who may see what.", lessons: [
+    ready(dbCode), ready(lateral), ready(fts), ready(merge), ready(partitions), ready(roles),
   ] },
 ];
 

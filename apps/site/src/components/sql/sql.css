@@ -118,6 +118,9 @@
 .sq-next { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); text-decoration: none; color: var(--accent); font-weight: 700; }
 .sq-next:hover { border-color: var(--accent); }
 .sq-next.is-soon { color: var(--text-2); }
+.sq-practice ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.sq-practice a { color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.sq-practice a:hover { text-decoration: underline; }
 
 /* Try it: the playground (Playground.tsx). */
 .sq-try { margin-left: auto; min-height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--accent); background: none; color: var(--accent); font: 600 13px var(--font-sans); cursor: pointer; }
