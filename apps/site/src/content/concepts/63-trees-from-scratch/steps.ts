@@ -24,6 +24,7 @@ export const parts: Approach<TreeInput> = {
     val    // the value it holds
     left   // its left child, or none
     right  // its right child, or none
+// a leaf: left and right are both none
 `,
   run({ root: vals }, t) {
     const tr = build(vals), root = tr.root!, r = tr.by.get(root)!, ids = all(tr, root);
@@ -39,18 +40,23 @@ export const parts: Approach<TreeInput> = {
       message: `The node at the top is the root (${r.val}). It's the only node with nothing above it, and a program holds on to a tree by holding its root: every other node is reached by following links down from it.` });
     t.op();
     const rk = kids(r);
-    t.step({ line: 3, array: [], trees: view(tr, { [root]: "active", ...tone(rk, "found") }, { [root]: "parent", ...Object.fromEntries(rk.map((id) => [id, "child"])) }), vars: { parent: r.val, children: names(tr, rk) },
-      message: `The nodes one link below a node are its children, and it's their parent. ${r.val} has ${rk.length === 2 ? `two children, ${names(tr, rk).replace(", ", " and ")}` : rk.length ? `one child, ${names(tr, rk)}` : "no children here, so this tree is just the root"}. Every node except the root has exactly one parent, so there's exactly one way down to each node and no loops.` });
+    const once = "Every node except the root has exactly one parent, so there's exactly one way down to each node and no loops.";
+    // One step per link, so the lit code line (left or right) matches the child shown.
+    for (const [side, id, line] of [["left", r.left, 3], ["right", r.right, 4]] as const) {
+      const first = side === "left";
+      t.step({ line, array: [], trees: view(tr, { [root]: "active", ...(id ? { [id]: "found" } : {}) }, { [root]: "parent", ...(id ? { [id]: `${side} child` } : {}) }), vars: { parent: r.val, [side]: id ? v(tr, id) : "none" },
+        message: `${first ? "The nodes one link below a node are its children, and it's their parent. " : ""}${r.val}'s ${side} link ${id ? `leads to ${v(tr, id)}, its ${side} child` : `is none: it has no ${side} child`}.${first ? "" : ` ${rk.length ? `So ${r.val} has ${rk.length === 2 ? `two children, ${names(tr, rk).replace(", ", " and ")}` : `one child, ${names(tr, rk)}`}.` : "So this tree is just the root."} ${once}`}` });
+    }
     t.op();
-    t.step({ ...(inner.length && names(tr, leaves) !== names(tr, inner) ? { ask: { q: `Which nodes have no children at all?`, options: [names(tr, leaves), names(tr, inner)], answer: 0 } } : {}), line: 4, array: [], trees: view(tr, tone(leaves, "found"), Object.fromEntries(leaves.map((id) => [id, "leaf"]))), vars: { leaves: names(tr, leaves) },
+    t.step({ ...(inner.length && names(tr, leaves) !== names(tr, inner) ? { ask: { q: `Which nodes have no children at all?`, options: [names(tr, leaves), names(tr, inner)], answer: 0 } } : {}), line: 5, array: [], trees: view(tr, tone(leaves, "found"), Object.fromEntries(leaves.map((id) => [id, "leaf"]))), vars: { leaves: names(tr, leaves) },
       message: `Nodes with no children are leaves: ${names(tr, leaves)}. Both their left and right are none. ${inner.length ? `The others (${names(tr, inner)}) are sometimes called internal nodes.` : ""}` });
     t.op();
     const sub = all(tr, deep);
-    t.step({ line: 2, array: [], trees: view(tr, { ...tone(sub, "side-a"), [deep]: "found" }, { [deep]: "subtree root" }, deep), vars: { subtree: names(tr, sub) },
+    t.step({ line: 1, array: [], trees: view(tr, { ...tone(sub, "side-a"), [deep]: "found" }, { [deep]: "subtree root" }, deep), vars: { subtree: names(tr, sub) },
       message: `A node together with everything below it is a subtree. The subtree at ${v(tr, deep)} is ${names(tr, sub)}. It's a whole tree on its own, with ${v(tr, deep)} as its root. That's why tree code can solve a problem for the whole tree by solving it for each subtree.` });
     t.op();
     const up: string[] = []; for (let p = parentOf(tr, deepest); p; p = parentOf(tr, p)) up.push(p);
-    if (up.length) t.step({ line: 2, array: [], trees: view(tr, { ...tone(up, "compare"), [deepest]: "found" }, Object.fromEntries(up.map((id) => [id, "ancestor"]))), vars: { node: v(tr, deepest), ancestors: names(tr, up) },
+    if (up.length) t.step({ line: 1, array: [], trees: view(tr, { ...tone(up, "compare"), [deepest]: "found" }, Object.fromEntries(up.map((id) => [id, "ancestor"]))), vars: { node: v(tr, deepest), ancestors: names(tr, up) },
       message: `Walking up from ${v(tr, deepest)} to the root passes its ancestors: ${names(tr, up)}. In the other direction, everything below a node is its descendants. The path from the root down to a node is always unique.` });
     t.op();
     const lv: Record<string, string> = {}; for (const id of ids) lv[id] = `level ${depthOf(tr, id)}`;
