@@ -79,7 +79,7 @@ export const binarySearch: PatternSheet = {
   return -1;
 }`,
       },
-      problems: ["0704-binary-search", "0374-guess-number-higher-or-lower", "0074-search-a-2d-matrix"],
+      problems: ["0704-binary-search", "0374-guess-number-higher-or-lower"],
     },
     {
       id: "first-true",
@@ -136,7 +136,7 @@ export const binarySearch: PatternSheet = {
   return lo;
 }`,
       },
-      problems: ["0035-search-insert-position", "0278-first-bad-version", "0034-find-first-and-last-position-of-element-in-sorted-array"],
+      problems: ["0035-search-insert-position", "0278-first-bad-version", "0034-find-first-and-last-position-of-element-in-sorted-array", "0540-single-element-in-a-sorted-array", "0658-find-k-closest-elements"],
     },
     {
       id: "rotated",
@@ -192,7 +192,7 @@ export const binarySearch: PatternSheet = {
   return a[lo];
 }`,
       },
-      problems: ["0153-find-minimum-in-rotated-sorted-array", "0033-search-in-rotated-sorted-array", "0162-find-peak-element"],
+      problems: ["0153-find-minimum-in-rotated-sorted-array", "0033-search-in-rotated-sorted-array", "0162-find-peak-element", "0081-search-in-rotated-sorted-array-ii", "0154-find-minimum-in-rotated-sorted-array-ii"],
     },
     {
       id: "on-answer",
@@ -275,7 +275,169 @@ function hoursAt(piles, speed) {
   return total;
 }`,
       },
-      problems: ["0875-koko-eating-bananas", "1011-capacity-to-ship-packages-within-d-days", "0410-split-array-largest-sum"],
+      problems: ["0069-sqrtx", "0875-koko-eating-bananas", "1011-capacity-to-ship-packages-within-d-days", "0410-split-array-largest-sum"],
+    },
+    {
+      id: "matrix",
+      name: "Sorted matrix: start at a corner",
+      clues: "\"search a 2D matrix\", \"rows and columns are sorted\", \"kth smallest in a sorted matrix\", \"count the items ≤ x\" in a grid sorted both ways",
+      how: "With every row and every column sorted, stand at the top-right corner: the rest of its row is smaller, the rest of its column is bigger. One comparison rules out a whole column (too big) or a whole row (too small), so you walk off the matrix within rows + cols steps.",
+      solves: "Is target in a matrix whose rows and columns are each sorted in increasing order?",
+      note: "If the whole matrix reads as one sorted list (each row starts after the previous one ends, 74), binary search it as one list of rows × cols items: position mid is matrix[floor(mid / cols)][mid mod cols]. The same corner walk counts the items ≤ x, which lets you binary search the answer for the kth smallest (378).",
+      cost: "O(rows + cols) time · O(1) space",
+      code: {
+        pseudo: `function searchMatrix(matrix, target)
+    r ← 0, c ← cols - 1  // the top-right corner
+    while r < rows and c ≥ 0
+        v ← matrix[r][c]
+        if v = target
+            return true
+        if v > target
+            c -= 1  // rest of column c is bigger
+        else
+            r += 1  // rest of row r is smaller
+    return false`,
+        py: `def search_matrix(matrix, target):   # rows and columns sorted
+    r, c = 0, len(matrix[0]) - 1      # the top-right corner
+    while r < len(matrix) and c >= 0:
+        v = matrix[r][c]
+        if v == target:
+            return True
+        if v > target:
+            c -= 1                    # the rest of this column is bigger
+        else:
+            r += 1                    # the rest of this row is smaller
+    return False`,
+        java: `boolean searchMatrix(int[][] matrix, int target) {   // rows and columns sorted
+    int r = 0, c = matrix[0].length - 1;         // the top-right corner
+    while (r < matrix.length && c >= 0) {
+        int v = matrix[r][c];
+        if (v == target) return true;
+        if (v > target) c--;                     // the rest of this column is bigger
+        else r++;                                // the rest of this row is smaller
+    }
+    return false;
+}`,
+        cpp: `bool searchMatrix(const vector<vector<int>>& matrix, int target) {  // sorted both ways
+    int r = 0, c = (int)matrix[0].size() - 1;    // the top-right corner
+    while (r < (int)matrix.size() && c >= 0) {
+        int v = matrix[r][c];
+        if (v == target) return true;
+        if (v > target) c--;                     // the rest of this column is bigger
+        else r++;                                // the rest of this row is smaller
+    }
+    return false;
+}`,
+        js: `function searchMatrix(matrix, target) {       // rows and columns sorted
+  let r = 0, c = matrix[0].length - 1;           // the top-right corner
+  while (r < matrix.length && c >= 0) {
+    const v = matrix[r][c];
+    if (v === target) return true;
+    if (v > target) c--;                         // the rest of this column is bigger
+    else r++;                                    // the rest of this row is smaller
+  }
+  return false;
+}`,
+      },
+      problems: ["0074-search-a-2d-matrix", "0240-search-a-2d-matrix-ii", "0378-kth-smallest-element-in-a-sorted-matrix"],
+    },
+    {
+      id: "partition",
+      name: "Binary search a cut (median of two sorted arrays)",
+      clues: "\"median of two sorted arrays\", \"kth smallest of two sorted arrays\", \"O(log (m + n))\", splitting two sorted lists at the same time",
+      how: "Cut both arrays so the left side holds half of all the items. Taking i items from a fixes j = half − i from b. The cut is right when every left item is ≤ every right item, and only the two pairs across the cut need checking. Binary search i over the shorter array: if a's last left item is too big, take fewer from a; otherwise take more.",
+      solves: "The median of two sorted arrays (they aren't both empty).",
+      cost: "O(log(min(m, n))) time · O(1) space",
+      code: {
+        pseudo: `function findMedian(a, b)
+    if length(a) > length(b)
+        swap a and b       // search the shorter
+    m ← length(a), n ← length(b)
+    half ← floor((m + n + 1) / 2)  // left size
+    lo ← 0, hi ← m
+    while lo ≤ hi
+        i ← floor((lo + hi) / 2)  // i from a
+        j ← half - i              // j from b
+        aL ← a[i - 1], or -∞ if i = 0
+        aR ← a[i], or +∞ if i = m
+        bL ← b[j - 1], or -∞ if j = 0
+        bR ← b[j], or +∞ if j = n
+        if aL > bR
+            hi ← i - 1     // too many from a
+        else if bL > aR
+            lo ← i + 1     // too few from a
+        else               // a good cut
+            if (m + n) is odd
+                return max(aL, bL)
+            return (max(aL, bL) + min(aR, bR)) / 2`,
+        py: `def find_median(a, b):               # sorted, not both empty
+    if len(a) > len(b):
+        a, b = b, a                   # binary search the shorter one
+    m, n = len(a), len(b)
+    half = (m + n + 1) // 2           # items on the left of the cut
+    lo, hi = 0, m
+    INF = float("inf")
+    while lo <= hi:
+        i = (lo + hi) // 2            # i items from a, j from b
+        j = half - i
+        a_left = a[i - 1] if i > 0 else -INF
+        a_right = a[i] if i < m else INF
+        b_left = b[j - 1] if j > 0 else -INF
+        b_right = b[j] if j < n else INF
+        if a_left > b_right:
+            hi = i - 1                # too many from a
+        elif b_left > a_right:
+            lo = i + 1                # too few from a
+        elif (m + n) % 2:
+            return float(max(a_left, b_left))
+        else:
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2`,
+        java: `double findMedian(int[] a, int[] b) {            // sorted, not both empty
+    if (a.length > b.length) return findMedian(b, a);   // search the shorter one
+    int m = a.length, n = b.length, half = (m + n + 1) / 2;
+    int lo = 0, hi = m;
+    while (lo <= hi) {
+        int i = (lo + hi) / 2, j = half - i;     // i items from a, j from b
+        long aLeft = i > 0 ? a[i - 1] : Long.MIN_VALUE, aRight = i < m ? a[i] : Long.MAX_VALUE;
+        long bLeft = j > 0 ? b[j - 1] : Long.MIN_VALUE, bRight = j < n ? b[j] : Long.MAX_VALUE;
+        if (aLeft > bRight) hi = i - 1;          // too many from a
+        else if (bLeft > aRight) lo = i + 1;     // too few from a
+        else if ((m + n) % 2 == 1) return Math.max(aLeft, bLeft);
+        else return (Math.max(aLeft, bLeft) + Math.min(aRight, bRight)) / 2.0;
+    }
+    throw new IllegalArgumentException("inputs must be sorted");
+}`,
+        cpp: `double findMedian(const vector<int>& a, const vector<int>& b) {  // sorted
+    if (a.size() > b.size()) return findMedian(b, a);  // search the shorter one
+    int m = a.size(), n = b.size(), half = (m + n + 1) / 2;
+    int lo = 0, hi = m;
+    while (lo <= hi) {
+        int i = (lo + hi) / 2, j = half - i;     // i items from a, j from b
+        long long aLeft = i > 0 ? a[i - 1] : LLONG_MIN, aRight = i < m ? a[i] : LLONG_MAX;
+        long long bLeft = j > 0 ? b[j - 1] : LLONG_MIN, bRight = j < n ? b[j] : LLONG_MAX;
+        if (aLeft > bRight) hi = i - 1;          // too many from a
+        else if (bLeft > aRight) lo = i + 1;     // too few from a
+        else if ((m + n) % 2 == 1) return max(aLeft, bLeft);
+        else return (max(aLeft, bLeft) + min(aRight, bRight)) / 2.0;
+    }
+    return 0;                                    // not reached for sorted input
+}`,
+        js: `function findMedian(a, b) {                    // sorted, not both empty
+  if (a.length > b.length) [a, b] = [b, a];      // search the shorter one
+  const m = a.length, n = b.length, half = (m + n + 1) >> 1;
+  let lo = 0, hi = m;
+  while (lo <= hi) {
+    const i = (lo + hi) >> 1, j = half - i;      // i items from a, j from b
+    const aLeft = i > 0 ? a[i - 1] : -Infinity, aRight = i < m ? a[i] : Infinity;
+    const bLeft = j > 0 ? b[j - 1] : -Infinity, bRight = j < n ? b[j] : Infinity;
+    if (aLeft > bRight) hi = i - 1;              // too many from a
+    else if (bLeft > aRight) lo = i + 1;         // too few from a
+    else if ((m + n) % 2 === 1) return Math.max(aLeft, bLeft);
+    else return (Math.max(aLeft, bLeft) + Math.min(aRight, bRight)) / 2;
+  }
+}`,
+      },
+      problems: ["0004-median-of-two-sorted-arrays"],
     },
   ],
   notFor: [
@@ -289,5 +451,7 @@ function hoursAt(piles, speed) {
     "Overflow: (lo + hi) / 2 can overflow a 32-bit int in Java or C++; use lo + (hi − lo) / 2.",
     "Search on the answer: a range that doesn't contain the answer, such as starting lo at 0 when the answer is at least 1, or hi too small.",
     "Forgetting the \"not found\" case: lower bound can return n.",
+    "Sorted matrix: starting at the top-left corner, where both moves make the value bigger, so a comparison rules nothing out.",
+    "Median of two arrays: searching the longer array, so j = half − i can fall outside b.",
   ],
 };
