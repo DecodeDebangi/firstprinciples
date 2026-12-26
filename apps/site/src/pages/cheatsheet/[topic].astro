@@ -203,8 +203,10 @@ const title = `${sheet.topic} cheat sheet`;
   .ps[data-lang="pseudo"] .code--pseudo, .ps[data-lang="py"] .code--py, .ps[data-lang="java"] .code--java,
   .ps[data-lang="cpp"] .code--cpp, .ps[data-lang="js"] .code--js { display: block; }
   .ps-probs { list-style: none; padding: 0 !important; }
-  .ps-probs li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-  .ps-probs .pill { min-width: 5.2em; text-align: center; }
+  .ps-probs li { display: flex; align-items: baseline; gap: 10px; }
+  .ps-probs .pill { flex: none; min-width: 5.2em; text-align: center; }
+  .ps-probs a { min-width: 0; }
+  .ps-probs .ps-num { flex: none; }
   .ps-probs--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px !important; }
   .ps-mistakes li { font-size: 15.5px; }
   .ps-more { margin: 14px 0 0 !important; font-size: 14.5px; }
