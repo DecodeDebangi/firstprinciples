@@ -297,7 +297,7 @@ export const stack: PatternSheet = {
     {
       id: "min-stack",
       name: "A stack that remembers more",
-      clues: "\"get the minimum in O(1)\", \"design a stack/queue\", \"implement a queue using stacks\"",
+      clues: "\"get the minimum in O(1)\", \"get the maximum in O(1)\", \"design a stack\" that answers a question about everything in it",
       how: "Store extra facts next to each value. For the minimum, push (value, smallest so far): popping an entry automatically brings back the minimum from before it.",
       solves: "Min Stack: push, pop, top and getMin, all O(1).",
       cost: "O(1) per operation · O(n) space",
@@ -365,7 +365,95 @@ public:
   getMin() { return this.items[this.items.length - 1][1]; }
 }`,
       },
-      problems: ["0232-implement-queue-using-stacks", "0155-min-stack"],
+      problems: ["0155-min-stack"],
+    },
+    {
+      id: "two-stacks",
+      name: "A queue from two stacks",
+      clues: "\"implement a queue using stacks\", \"first in, first out with only push and pop\", \"amortized O(1)\"",
+      how: "Push new items onto an in-stack. To take from the front, pour the in-stack into an out-stack, which reverses it so the oldest item lands on top. Only pour when the out-stack is empty: the items already there are older than anything still in the in-stack, so they must leave first.",
+      solves: "A queue with push, pop, peek and empty, using only stack operations.",
+      note: "Each item is pushed and popped at most twice (once per stack), so n operations cost O(n) in total: O(1) each on average, even though one pop can move many items. A queue in a fixed-size array (622) needs no stacks at all: keep a head index and a count, and wrap with (head + count) mod capacity.",
+      cost: "O(1) amortized per operation · O(n) space",
+      code: {
+        pseudo: `class MyQueue
+    inbox ← empty stack   // newest on top
+    outbox ← empty stack  // oldest on top
+    function push(x)
+        inbox.push(x)
+    function shift()  // refill only when empty
+        if outbox is empty
+            while inbox not empty
+                outbox.push(inbox.pop())
+    function pop()
+        shift()
+        return outbox.pop()
+    function peek()
+        shift()
+        return outbox.top()
+    function empty()
+        return inbox is empty and outbox is empty`,
+        py: `class MyQueue:
+    def __init__(self):
+        self.inbox = []               # newest on top
+        self.outbox = []              # oldest on top
+
+    def push(self, x):
+        self.inbox.append(x)
+
+    def _shift(self):                 # refill only when empty
+        if not self.outbox:
+            while self.inbox:
+                self.outbox.append(self.inbox.pop())
+
+    def pop(self):
+        self._shift()
+        return self.outbox.pop()
+
+    def peek(self):
+        self._shift()
+        return self.outbox[-1]
+
+    def empty(self):
+        return not self.inbox and not self.outbox`,
+        java: `class MyQueue {
+    private final Deque<Integer> inbox = new ArrayDeque<>();    // newest on top
+    private final Deque<Integer> outbox = new ArrayDeque<>();   // oldest on top
+
+    void push(int x) { inbox.push(x); }
+    private void shift() {                       // refill only when empty
+        if (outbox.isEmpty())
+            while (!inbox.isEmpty()) outbox.push(inbox.pop());
+    }
+    int pop() { shift(); return outbox.pop(); }
+    int peek() { shift(); return outbox.peek(); }
+    boolean empty() { return inbox.isEmpty() && outbox.isEmpty(); }
+}`,
+        cpp: `class MyQueue {
+    vector<int> inbox, outbox;                   // newest on top, oldest on top
+    void shift() {                               // refill only when empty
+        if (outbox.empty())
+            while (!inbox.empty()) { outbox.push_back(inbox.back()); inbox.pop_back(); }
+    }
+public:
+    void push(int x) { inbox.push_back(x); }
+    int pop() { shift(); int x = outbox.back(); outbox.pop_back(); return x; }
+    int peek() { shift(); return outbox.back(); }
+    bool empty() { return inbox.empty() && outbox.empty(); }
+};`,
+        js: `class MyQueue {
+  constructor() { this.inbox = []; this.outbox = []; }   // newest / oldest on top
+  push(x) { this.inbox.push(x); }
+  shift() {                                    // refill only when empty
+    if (this.outbox.length === 0)
+      while (this.inbox.length) this.outbox.push(this.inbox.pop());
+  }
+  pop() { this.shift(); return this.outbox.pop(); }
+  peek() { this.shift(); return this.outbox[this.outbox.length - 1]; }
+  empty() { return this.inbox.length === 0 && this.outbox.length === 0; }
+}`,
+      },
+      problems: ["0232-implement-queue-using-stacks", "0622-design-circular-queue"],
     },
   ],
   notFor: [
@@ -376,6 +464,7 @@ public:
   mistakes: [
     "Popping an empty stack: check it's not empty first (a closer with no opener).",
     "Forgetting the final check that the stack is empty: \"((\" has no mismatch but isn't valid.",
+    "Queue from two stacks: pouring the in-stack into the out-stack while the out-stack still has items, which puts newer items in front of older ones.",
     "Operand order: for a − b and a ÷ b, the first pop is b, the right-hand side.",
     "Division: Python's // rounds down (−7 // 2 = −4); the problem wants toward zero (−3). Use int(a / b).",
     "Multi-digit counts like 12[a]: build k as k × 10 + digit instead of reading one digit.",
