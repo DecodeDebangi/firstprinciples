@@ -14,13 +14,11 @@ interface Props {
   /** Link preview image path; defaults to the site-wide card. */
   image?: string;
   imageAlt?: string;
-  /** A wider main column, for the map's card grid. */
-  wide?: boolean;
   /** The full window width with a slim margin, for one-screen lesson pages. */
   bleed?: boolean;
 }
 const {
-  title, description, type = "website", noindex = false, wide = false, bleed = false,
+  title, description, type = "website", noindex = false, bleed = false,
   image = "/og.png",
   imageAlt = "firstprinciples: algorithms explained from brute force to optimal, with step-by-step animations",
 } = Astro.props;
@@ -119,16 +117,14 @@ const here = (s: string) => (section === s ? "page" : undefined);
         </button>
       </div>
     </header>
-    <main class:list={["wrap", { "wrap--wide": wide, "wrap--bleed": bleed }]} id="main" tabindex="-1">
+    <main class:list={["wrap", { "wrap--bleed": bleed }]} id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} firstprinciples</span>
+        <span>© {new Date().getFullYear()} decodedebangi</span>
         <span class="footer-right">
-          <a href="/cheatsheet/">Cheat sheet</a>
           <a href="/glossary/">Glossary</a>
-          <span>Made with algorithms and <span role="img" aria-label="love">❤️</span></span>
           <a class="social" href="https://www.instagram.com/decodedebangi/" target="_blank" rel="noopener" aria-label="decodedebangi on Instagram">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="5" />

@@ -132,7 +132,7 @@ export const greedyAndIntervals: PatternSheet = {
     {
       id: "earliest-end",
       name: "Keep the one that ends first",
-      clues: "\"remove the fewest so none overlap\", \"the most meetings you can attend\", \"remove covered intervals\"",
+      clues: "\"remove the fewest so none overlap\", \"the most meetings you can attend\", \"fewest arrows to burst every balloon\"",
       how: "Sort by end. Walk through and keep an interval whenever it starts at or after the end of the last one you kept. Ending earliest leaves the most room for everything after it.",
       solves: "The fewest intervals to remove so the rest don't overlap (touching ends are fine).",
       cost: "O(n log n) time · O(1) extra space",

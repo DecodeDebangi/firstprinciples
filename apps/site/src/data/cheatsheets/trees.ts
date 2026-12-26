@@ -403,6 +403,6 @@ bool isValidBST(TreeNode* root) {
     "Validating a BST by comparing each node with its children only; the whole range from the ancestors matters.",
     "Max path sum: returning the bent path to the parent, or keeping a negative side instead of dropping it with max(0, …).",
     "Level order: reading the queue's length inside the loop while children are being added, mixing two levels.",
-    "Using a Python int or a Java int for bounds that must sit beyond every node value; use ±∞ or long.",
+    "Using a Java or C++ int for bounds that must sit beyond every node value (a node can hold the int limit itself); use long, or ±∞ in Python and JavaScript.",
   ],
 };

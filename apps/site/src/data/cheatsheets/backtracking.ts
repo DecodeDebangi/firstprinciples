@@ -315,7 +315,7 @@ void build(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> r
       how: "Add one character at a time, but only when the rule still allows it: here an opener while fewer than n are used, a closer while it has an opener to match. Branches that would break the rule are never started.",
       solves: "Every string of n pairs of correctly matched parentheses.",
       note: "The string is passed as a new value on each call, so there's nothing to undo.",
-      cost: "O(4ⁿ / √n) results, each built in O(n)",
+      cost: "About 4ⁿ / n^1.5 results (the Catalan number), each built in O(n): O(4ⁿ / √n) time",
       code: {
         pseudo: `function generateParenthesis(n)
     result ← empty list

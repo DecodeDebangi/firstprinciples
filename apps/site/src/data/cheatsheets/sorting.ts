@@ -383,9 +383,9 @@ function partition(a, lo, hi) {
   ],
   mistakes: [
     "JavaScript's default sort compares numbers as text ([10, 9, 1] → [1, 10, 9]). Always pass (a, b) => a − b.",
-    "Comparators that subtract (a − b) can overflow in Java and C++; use Integer.compare.",
+    "Java comparators that subtract (a − b) can overflow for big values; use Integer.compare(a, b).",
     "C++ comparators must be a strict \"less than\": returning true for equal items breaks std::sort.",
-    "Expecting stability from std::sort in C++ or Arrays.sort on Java primitives.",
+    "Expecting stability from C++'s std::sort: equal items may swap places. Use std::stable_sort when the order of ties matters.",
     "Counting pairs during merge sort after merging instead of before (the halves must still be separate).",
   ],
 };

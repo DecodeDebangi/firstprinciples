@@ -259,9 +259,9 @@ export const bitManipulation: PatternSheet = {
     "Negative numbers in Python: ints there have no fixed width, so mask with & 0xFFFFFFFF when you need 32-bit behaviour.",
   ],
   mistakes: [
-    "Precedence: in C++, Java and JavaScript, & binds more loosely than ==, so x & 1 == 0 means x & (1 == 0). Use brackets.",
+    "Precedence: in C++ and JavaScript, & binds more loosely than ==, so x & 1 == 0 means x & (1 == 0); in Java it doesn't even compile. Write (x & 1) == 0.",
     "Using >> on a negative Java or JavaScript int, which copies the sign bit forever; use >>> for unsigned shifts.",
-    "Writing 1 << 31 or 1 << 32 in a 32-bit int: the first is negative, the second is undefined (C++) or wraps (Java, JavaScript).",
+    "Writing 1 << 31 or 1 << 32 in a 32-bit int: the first is negative; the second is undefined in C++, and in Java and JavaScript it's 1, because the shift count is taken mod 32. Use a 64-bit type (1L << 32).",
     "Forgetting to loop exactly 32 times when reversing, so leading zeros are lost.",
     "Hamming distance counted with ≠ on whole numbers instead of the 1 bits of a xor b.",
   ],

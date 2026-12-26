@@ -9,7 +9,7 @@ export const strings: PatternSheet = {
   },
   terms: [
     { term: "Character", meaning: "One letter, digit or symbol. A string is a list of them, so array patterns (counting, two pointers, windows) work on strings too." },
-    { term: "Immutable string", meaning: "In Java, Python and JavaScript a string can't be changed; s += x builds a new copy, so doing it n times is O(n²). Collect pieces in a list or StringBuilder and join once." },
+    { term: "Immutable string", meaning: "In Java, Python and JavaScript a string can't be changed; s += x can copy the whole string each time, so doing it n times can cost O(n²). Java always copies; Python and JavaScript often avoid it, but don't rely on that. Collect pieces in a list or StringBuilder and join once." },
     { term: "Substring", meaning: "A contiguous piece of a string, s[i..j]. A string of length n has about n² / 2 of them." },
     { term: "Subsequence", meaning: "Letters taken in order but not necessarily next to each other. Usually a dynamic programming problem, not a string trick." },
     { term: "Prefix / suffix", meaning: "The start of a string / the end of a string. \"ab\" is a prefix of \"abc\", \"bc\" a suffix." },
@@ -394,7 +394,7 @@ function romanToInt(s) {
     "Many words sharing prefixes (autocomplete, word lists): a trie answers prefix questions faster than comparing strings.",
   ],
   mistakes: [
-    "Building a string with += in a loop in Java, Python or JavaScript: O(n²). Use a list or StringBuilder and join.",
+    "Building a long string with += in a loop: in Java that's O(n²) (and Python and JavaScript can be too). Use a list or StringBuilder and join.",
     "Isomorphic strings with one map only: \"ab\" → \"aa\" passes s → t but breaks t → s.",
     "Palindromes: only trying odd-length centres, which misses \"abba\".",
     "Comparing strings with == in Java (that compares references); use equals.",

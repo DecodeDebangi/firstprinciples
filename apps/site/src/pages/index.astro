@@ -46,7 +46,7 @@ const recent = [
 ].sort((a, b) => b.added.getTime() - a.added.getTime()).slice(0, 8);
 const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 ---
-<Base title="firstprinciples" wide description={`Every DSA topic on firstprinciples in the order they build on each other: ${concepts.length} reads and ${problems.length} problems, each animated step by step.`}>
+<Base title="firstprinciples" description={`Every DSA topic on firstprinciples in the order they build on each other: ${concepts.length} reads and ${problems.length} problems, each animated step by step.`}>
   <h1>Map</h1>
   <p class="lead">Every topic, in the order they build on each other. Each picture is a frame from one of the topic's own animations. Open a topic to carry on from your next lesson in it: reads first, then problems, easiest first. The bars fill as you open reads and mark problems solved, in this browser.</p>
 

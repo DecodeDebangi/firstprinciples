@@ -592,7 +592,7 @@ int findMaximumXOR(const vector<int>& nums) {
   ],
   notFor: [
     "Checking whether whole words exist, with no prefix questions: a hash set is simpler and just as fast.",
-    "Matching a pattern inside one long text (substring search): use KMP or rolling hashes from the strings sheet.",
+    "Matching a pattern inside one long text (substring search): use KMP from the strings sheet.",
     "Memory-tight inputs with long, unrelated words: a trie stores a node per character, so a sorted list with binary search on prefixes may fit better.",
   ],
   mistakes: [
