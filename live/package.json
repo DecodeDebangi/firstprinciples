@@ -1,0 +1,17 @@
+{
+  "name": "@firstprinciples/live",
+  "private": true,
+  "description": "Counts how many people have firstprinciples open right now, for the \"N online\" pill.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "node test/count.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^6.0.0",
+    "undici": "^8.14.1",
+    "wrangler": "^4.177.0"
+  }
+}

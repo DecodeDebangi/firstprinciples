@@ -1,0 +1,14 @@
+# The live counter: one Durable Object for the whole site, holding a WebSocket per open tab.
+# Runs on Cloudflare's free Workers plan, which only offers SQLite-backed Durable Objects.
+name = "firstprinciples-live"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

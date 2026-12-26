@@ -5,3 +5,6 @@ dist/
 
 # Private notes for Claude Code (never pushed)
 CLAUDE.local.md
+
+# Cloudflare dev state for the live counter
+.wrangler/

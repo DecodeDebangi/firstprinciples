@@ -141,6 +141,7 @@ const here = (s: string) => (section === s ? "page" : undefined);
     </footer>
     <TermPopover />
     <script>import "../lib/marks";</script>
+    <script>import "../lib/live";</script>
     <script>
       const btn = document.getElementById("theme-toggle");
       const sync = () => btn?.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
