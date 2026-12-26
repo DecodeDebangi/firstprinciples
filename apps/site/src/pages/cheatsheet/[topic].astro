@@ -217,7 +217,7 @@ const title = `${sheet.topic} cheat sheet`;
   }
   @media print {
     @page { size: A4; margin: 12mm; }
-    :global(.rail), :global(.site-footer), .back, .ps-print, .ps-jump, .ps-langs, :global(.pmark) { display: none !important; }
+    :global(.topbar), :global(.site-footer), .back, .ps-print, .ps-jump, .ps-langs, :global(.pmark) { display: none !important; }
     :global(body) { background: #fff; font-size: 9.5pt; padding-left: 0 !important; }
     .ps-langbar { position: static; margin: 8px 0 4px; padding: 0; background: none; }
     .ps-card { border: 0; border-top: 1.5px solid #bbb; border-radius: 0; background: #fff; padding: 8px 0 4px; margin: 0 0 6px; }

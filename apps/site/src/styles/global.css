@@ -117,37 +117,75 @@ main:focus { outline: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- The icon rail (every page): left on wide screens, a bottom bar on phones ---------- */
-.rail {
-  position: fixed; z-index: 20; left: 14px; top: 14px; bottom: 14px; width: 60px; box-sizing: border-box;
-  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0;
-  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+/* ---------- The top bar (every page). On phones its links become a bottom tab bar ---------- */
+:root { --topbar-h: 56px; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; height: var(--topbar-h); box-sizing: border-box;
+  display: flex; align-items: center; gap: 20px; padding: 0 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
 }
-.rail__brand { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 8px; font: 700 17px var(--font-mono); color: var(--accent); text-decoration: none; }
-.rail a.rail__btn, .rail a.search-btn, .rail button.theme-toggle {
-  width: 44px; height: 44px; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border: 0; border-radius: 12px; background: none; color: var(--muted); text-decoration: none; cursor: pointer;
+.topbar__brand { display: flex; align-items: center; gap: 9px; flex: none; color: var(--text); text-decoration: none; }
+.topbar__mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 700 14px var(--font-mono); }
+.topbar__name { font: 600 17px var(--font-serif); letter-spacing: -.01em; }
+.topbar__nav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.topbar__link {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 11px; border-radius: 9px;
+  color: var(--text-2); font: 500 14px var(--font-sans); text-decoration: none; white-space: nowrap;
 }
-.rail a.rail__btn:hover, .rail a.search-btn:hover, .rail button.theme-toggle:hover { background: var(--surface-2); color: var(--text); }
-.rail a.rail__btn[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-.rail a.rail__coffee:hover { color: var(--accent); }
-.rail .rail__label, .rail a.search-btn .search-btn__label, .rail a.search-btn .search-btn__kbd { display: none; }
-.rail__gap { flex: 1; }
-/* Room for the rail: every page's content centres in what's left of the window. */
-body.has-rail { padding-left: 74px; }
+.topbar__link svg { color: var(--muted); flex: none; }
+.topbar__link:hover { background: var(--surface-2); color: var(--text); }
+.topbar__link:hover svg { color: var(--text); }
+.topbar__link[aria-current="page"] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 9px 9px 0 0; }
+.topbar__link[aria-current="page"] svg { color: var(--accent); }
+.topbar__end { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+.topbar .search-btn { margin-left: 0; height: 36px; min-width: 190px; border-radius: 9px; background: var(--bg); }
+.topbar .search-btn__label { flex: 1; }
+.topbar__coffee {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--accent); font: 500 13.5px var(--font-sans); text-decoration: none; white-space: nowrap;
+}
+.topbar__coffee:hover { background: var(--accent); color: var(--on-accent); }
+.topbar .theme-toggle { width: 36px; height: 36px; border-radius: 9px; }
+/* Narrower desktops: labels give way before anything wraps. */
+@media (max-width: 1180px) { .topbar__coffee-label { display: none; } .topbar__coffee { width: 36px; padding: 0; justify-content: center; } .topbar .search-btn { min-width: 0; } }
+@media (max-width: 960px) { .topbar__name { display: none; } .topbar { gap: 12px; } }
 @media (max-width: 700px) {
-  .rail {
-    top: auto; left: 0; right: 0; bottom: 0; width: auto; flex-direction: row; justify-content: space-around; gap: 0;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0;
+  :root { --topbar-h: 52px; }
+  .topbar { padding: 0 6px 0 12px; gap: 4px; }
+  .topbar__name { display: inline; font-size: 16px; }
+  .topbar__end { gap: 2px; }
+  .topbar .search-btn, .topbar__coffee, .topbar .theme-toggle { width: 44px; height: 44px; min-width: 0; padding: 0; border: 0; border-radius: 10px; background: none; justify-content: center; }
+  .topbar .search-btn { color: var(--text); }
+  .topbar__coffee:hover { background: var(--accent-soft); color: var(--accent); }
+  /* The links: a fixed tab bar along the bottom. */
+  .topbar__nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; justify-content: space-around; gap: 0;
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border);
   }
-  .rail__brand, .rail__gap { display: none; }
-  .rail a.rail__btn, .rail a.search-btn, .rail button.theme-toggle { width: auto; min-width: 56px; height: 48px; }
-  .rail .rail__label, .rail a.search-btn .search-btn__label { display: block; font-size: 11px; font-weight: 500; }
-  body.has-rail { padding-left: 0; }
-  .has-rail main.wrap { padding-bottom: 96px; }
-  .has-rail .site-footer { padding-bottom: 72px; }
+  .topbar__link { flex: 1; min-width: 0; height: 52px; flex-direction: column; justify-content: center; gap: 3px; padding: 0 2px; font-size: 11px; border-radius: 10px; }
+  .topbar__link svg { width: 20px; height: 20px; }
+  .topbar__link[aria-current="page"] { box-shadow: none; background: var(--accent-soft); border-radius: 10px; }
+  .has-topbar main.wrap { padding-bottom: 96px; }
+  .has-topbar .site-footer { padding-bottom: 76px; }
 }
+@media print { .topbar { display: none !important; } }
 
 /* ---------- One-screen lessons (problems and reads): topic bar on top, "In this topic" beside the lesson ---------- */
-.fs { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px 14px; height: calc(100vh - 28px); min-height: 680px; }
+.fs { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px 14px; height: calc(100vh - var(--topbar-h) - 28px); min-height: 680px; }
 @media (max-width: 1100px) { .fs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; gap: 10px; } }
+
+/* ---------- "N online": how many people have the site open (lib/live.ts). In the topic bar on lessons, top right elsewhere ---------- */
+.live-pill { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 4px 10px 4px 8px; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--surface); color: var(--text-2); font: 500 13px var(--font-sans); white-space: nowrap; }
+.live-pill[hidden] { display: none; }
+.live-pill b { color: var(--text); font-weight: 650; }
+.live-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pill-easy-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pill-easy-ink) 22%, transparent); }
+.live-pill--float { position: fixed; z-index: 15; top: 14px; right: 14px; padding: 6px 12px 6px 10px;
+  box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / .12); }
+@media (max-width: 700px) {
+  .live-pill { padding: 3px 8px 3px 7px; font-size: 12px; }
+  .live-pill--float { top: 10px; right: 10px; }
+}
+@media (max-width: 700px) { .live-pill--top { position: fixed; z-index: 15; top: calc(var(--topbar-h) + 8px); right: 10px; box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / .12); } }
+@media print { .live-pill { display: none !important; } }

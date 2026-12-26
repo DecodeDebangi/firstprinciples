@@ -202,7 +202,7 @@ the build.
 ## The front door
 `/` (`pages/index.astro`) is the map: every topic as a card, in roadmap order, with progress bars; its card pictures
 are set in `apps/site/src/data/mapArt.ts`. Each card's id is the topic's slug, so `/#<topic slug>` opens it (old
-`/topics/` and `/topics/<slug>/` links redirect there). The rail's Learn button goes to `/continue/`
+`/topics/` and `/topics/<slug>/` links redirect there). The top bar's Learn link goes to `/continue/`
 (`pages/continue.astro`), which forwards to the problem saved as `firstprinciples:last` by every problem page, or to
 the first problem of the roadmap for a new reader.
 
@@ -233,7 +233,7 @@ When a page uses a word a beginner wouldn't know, add it to the glossary rather 
 words with an everyday meaning ("edge", "leaves"), and check a new term's matches in context before committing.
 
 ## Search
-The search button on the rail (`components/Search.astro`, also opened with `/` or Ctrl/⌘+K) searches `/search.json`, built from
+The search button in the top bar (`components/Search.astro`, also opened with `/` or Ctrl/⌘+K) searches `/search.json`, built from
 every problem, read, topic, glossary term and main page (`pages/search.json.ts`); the ranking lives in
 `lib/search.ts`. New content is indexed automatically. If a topic has a common short form people type ("dp", "bfs"),
 add it to `ALIASES` in `search.json.ts`.
@@ -248,7 +248,7 @@ Two themes, same token names. **Light**: warm cream paper, brown ink, terracotta
 **Dark ("Midnight")**: navy, cool ink, indigo accent, Inter headings, so it reads like a dev tool. Inter body and
 JetBrains Mono code in both. All colours are tokens in `packages/ui/src/tokens.css`; never hard-code a colour in a
 component (use `--on-accent` for text on accent buttons, `color-mix()` on a tone token for glows). The head script in
-`Base.astro` sets `html[data-theme]` from the reader's choice (the rail's theme button, saved as `firstprinciples:theme`) or the
+`Base.astro` sets `html[data-theme]` from the reader's choice (the top bar's theme button, saved as `firstprinciples:theme`) or the
 device setting. Dark is screen-only: printing, the studio and the link preview images stay light. Each theme's chart
 series (light: terracotta, teal, plum; dark: indigo, teal, orange) was validated as a colour-blind-safe set on its
 own surface; re-validate if you change one.
