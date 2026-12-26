@@ -15,6 +15,7 @@ export const unionFind: PatternSheet = {
     { term: "union(a, b)", meaning: "Merge a's group and b's group by hanging one root under the other. It returns false when they were already one group." },
     { term: "Path compression", meaning: "While finding a root, point the nodes passed straight at (or closer to) it, so later finds are short." },
     { term: "Union by size", meaning: "Hang the smaller tree under the bigger one, so trees stay shallow." },
+    { term: "Weighted link", meaning: "A parent link that also stores a number, such as x / parent(x). Combining the numbers along a path gives x's relation to its root." },
     { term: "α(n)", meaning: "The inverse Ackermann function: with both tricks, each operation costs O(α(n)), which is at most 4 for any real input. Treat it as O(1)." },
   ],
   patterns: [
@@ -368,6 +369,158 @@ function countComponents(n, edges) {
       },
       problems: ["1202-smallest-string-with-swaps", "0721-accounts-merge", "0947-most-stones-removed-with-same-row-or-column"],
     },
+    {
+      id: "weighted",
+      name: "Weighted union-find (ratios along the links)",
+      clues: "\"a / b = 2.0, b / c = 3.0, what is a / c?\", \"evaluate division\", relations that multiply or add along a chain, \"is this new fact consistent with the old ones?\"",
+      how: "Store a number on every parent link: scale[x] = x / parent[x]. Multiplying the ratios along the path from x to its root gives x / root, and path compression multiplies them as it shortens the path. Two items in the same group divide out as (x / root) ÷ (y / root). To join a / b = v, hang a's root under b's root with the ratio that keeps a / b = v.",
+      solves: "Given facts a / b = v, answer each query c / d, or -1 when it can't be worked out.",
+      note: "Hanging root ra under root rb: ra / rb = (a / b) × (b / rb) ÷ (a / ra) = v × scale[b] ÷ scale[a], read right after both finds. The same trick with sums instead of products handles \"x is k more than y\" facts. A fact whose two sides are already in one group can be checked instead of joined: compare scale[a] ÷ scale[b] with v.",
+      cost: "O((E + Q) · α(n)) time · O(n) space for E facts, Q queries and n names",
+      code: {
+        pseudo: `function calcEquation(facts, values, queries)
+    parent ← empty map
+    scale ← empty map   // scale[x] = x / parent[x]
+    function find(x)
+        if parent[x] ≠ x
+            p ← parent[x]
+            parent[x] ← find(p)    // compress
+            scale[x] ← scale[x] × scale[p]
+        return parent[x]
+    for each index i, (a, b) in facts
+        for each x in [a, b]
+            if x not in parent
+                parent[x] ← x, scale[x] ← 1
+        v ← values[i], ra ← find(a), rb ← find(b)
+        if ra ≠ rb   // keep a / b = v
+            parent[ra] ← rb
+            scale[ra] ← v × scale[b] / scale[a]
+    out ← []
+    for each (c, d) in queries
+        if c or d not in parent
+            out.push(-1)
+        else if find(c) ≠ find(d)
+            out.push(-1)   // never linked
+        else
+            out.push(scale[c] / scale[d])
+    return out`,
+        py: `def calc_equation(facts, values, queries):
+    parent, scale = {}, {}            # scale[x] = x / parent[x]
+
+    def find(x):
+        if parent[x] != x:
+            p = parent[x]
+            parent[x] = find(p)       # compress; scale[p] is now p / root
+            scale[x] *= scale[p]
+        return parent[x]
+
+    for (a, b), v in zip(facts, values):
+        for x in (a, b):
+            if x not in parent:
+                parent[x], scale[x] = x, 1.0
+        ra, rb = find(a), find(b)
+        if ra != rb:                  # keep a / b = v
+            parent[ra] = rb
+            scale[ra] = v * scale[b] / scale[a]
+    out = []
+    for c, d in queries:
+        if c not in parent or d not in parent or find(c) != find(d):
+            out.append(-1.0)
+        else:
+            out.append(scale[c] / scale[d])
+    return out`,
+        java: `Map<String, String> parent = new HashMap<>();
+Map<String, Double> scale = new HashMap<>();     // scale[x] = x / parent[x]
+
+String find(String x) {
+    String p = parent.get(x);
+    if (!p.equals(x)) {
+        String root = find(p);                   // scale[p] is now p / root
+        scale.put(x, scale.get(x) * scale.get(p));
+        parent.put(x, root);
+    }
+    return parent.get(x);
+}
+
+double[] calcEquation(String[][] facts, double[] values, String[][] queries) {
+    parent.clear(); scale.clear();
+    for (int i = 0; i < facts.length; i++) {
+        String a = facts[i][0], b = facts[i][1];
+        for (String x : new String[] { a, b })
+            if (!parent.containsKey(x)) { parent.put(x, x); scale.put(x, 1.0); }
+        String ra = find(a), rb = find(b);
+        if (!ra.equals(rb)) {                    // keep a / b = values[i]
+            parent.put(ra, rb);
+            scale.put(ra, values[i] * scale.get(b) / scale.get(a));
+        }
+    }
+    double[] out = new double[queries.length];
+    for (int i = 0; i < queries.length; i++) {
+        String c = queries[i][0], d = queries[i][1];
+        if (!parent.containsKey(c) || !parent.containsKey(d) || !find(c).equals(find(d))) out[i] = -1.0;
+        else out[i] = scale.get(c) / scale.get(d);
+    }
+    return out;
+}`,
+        cpp: `unordered_map<string, string> parent;
+unordered_map<string, double> scale;             // scale[x] = x / parent[x]
+
+string find(const string& x) {
+    string p = parent[x];
+    if (p != x) {
+        string root = find(p);                   // scale[p] is now p / root
+        scale[x] *= scale[p];
+        parent[x] = root;
+    }
+    return parent[x];
+}
+
+vector<double> calcEquation(const vector<vector<string>>& facts, const vector<double>& values,
+                            const vector<vector<string>>& queries) {
+    parent.clear(); scale.clear();
+    for (size_t i = 0; i < facts.size(); i++) {
+        const string &a = facts[i][0], &b = facts[i][1];
+        for (const string& x : {a, b})
+            if (!parent.count(x)) { parent[x] = x; scale[x] = 1.0; }
+        string ra = find(a), rb = find(b);
+        if (ra != rb) {                          // keep a / b = values[i]
+            parent[ra] = rb;
+            scale[ra] = values[i] * scale[b] / scale[a];
+        }
+    }
+    vector<double> out;
+    for (auto& q : queries) {
+        const string &c = q[0], &d = q[1];
+        if (!parent.count(c) || !parent.count(d) || find(c) != find(d)) out.push_back(-1.0);
+        else out.push_back(scale[c] / scale[d]);
+    }
+    return out;
+}`,
+        js: `function calcEquation(facts, values, queries) {
+  const parent = new Map(), scale = new Map();   // scale[x] = x / parent[x]
+  const find = (x) => {
+    const p = parent.get(x);
+    if (p !== x) {
+      const root = find(p);                      // scale[p] is now p / root
+      scale.set(x, scale.get(x) * scale.get(p));
+      parent.set(x, root);
+    }
+    return parent.get(x);
+  };
+  facts.forEach(([a, b], i) => {
+    for (const x of [a, b]) if (!parent.has(x)) { parent.set(x, x); scale.set(x, 1); }
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) {                             // keep a / b = values[i]
+      parent.set(ra, rb);
+      scale.set(ra, values[i] * scale.get(b) / scale.get(a));
+    }
+  });
+  return queries.map(([c, d]) =>
+    !parent.has(c) || !parent.has(d) || find(c) !== find(d) ? -1 : scale.get(c) / scale.get(d));
+}`,
+      },
+      problems: ["0399-evaluate-division"],
+    },
   ],
   notFor: [
     "Splitting groups apart or deleting edges: union-find only merges. Process the deletions backwards as additions, or use a graph search.",
@@ -380,5 +533,6 @@ function countComponents(n, edges) {
     "Counting groups as distinct parent values: parents can be stale. Count roots (find(i) = i) or keep a running count.",
     "Off by one with 1-based node labels: make the DSU one bigger and ignore index 0.",
     "Checking the \"must differ\" facts before every \"must equal\" fact has been joined.",
+    "Weighted union-find: setting scale[ra] ← v when joining roots. That's a / b, but the link is between ra and rb: use v × scale[b] ÷ scale[a], read after both finds.",
   ],
 };

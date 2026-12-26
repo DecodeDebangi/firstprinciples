@@ -252,7 +252,7 @@ export const greedyAndIntervals: PatternSheet = {
     {
       id: "kadane",
       name: "Best running total (Kadane)",
-      clues: "\"maximum subarray sum\", \"best contiguous stretch\", \"where to start so the total never drops below 0\"",
+      clues: "\"maximum subarray sum\", \"best contiguous stretch\", \"largest total of consecutive items\"",
       how: "Keep the best total of a stretch ending at the current item. Either extend the previous stretch or start again here, whichever is bigger: a negative running total only drags the future down.",
       solves: "The largest total of any non-empty contiguous stretch.",
       cost: "O(n) time · O(1) space",
@@ -294,7 +294,141 @@ export const greedyAndIntervals: PatternSheet = {
   return best;
 }`,
       },
-      problems: ["0053-maximum-subarray", "0134-gas-station"],
+      problems: ["0053-maximum-subarray"],
+    },
+    {
+      id: "restart",
+      name: "Restart after the low point (gas station)",
+      clues: "\"which station can you start from\", \"go around the circle once\", \"the tank never drops below 0\", a loop where gains and costs alternate",
+      how: "Walk once, adding gas[i] − cost[i] to the tank. If the tank goes below 0 at station i, no start from the current start up to i can work: each of them would arrive at i with even less. So the next try starts at i + 1 with an empty tank. Separately, if the total gain over the whole loop is negative, no start works at all.",
+      solves: "The station to start from to drive the whole circle, or -1 (the answer is unique when it exists).",
+      note: "Why the last start is enough: once the total is ≥ 0, the part after the start covers whatever shortfall the part before it has. This is Kadane's \"a negative running total only drags you down\" idea, used to choose a start instead of a best sum.",
+      cost: "O(n) time · O(1) space",
+      code: {
+        pseudo: `function canCompleteCircuit(gas, cost)
+    total ← 0, tank ← 0, start ← 0
+    for i ← 0 to n - 1
+        gain ← gas[i] - cost[i]
+        total += gain
+        tank += gain
+        if tank < 0        // stuck before i + 1
+            start ← i + 1  // no start up to i works
+            tank ← 0
+    if total < 0
+        return -1      // not enough gas in total
+    return start`,
+        py: `def can_complete_circuit(gas, cost):
+    total = tank = start = 0
+    for i in range(len(gas)):
+        gain = gas[i] - cost[i]
+        total += gain
+        tank += gain
+        if tank < 0:                  # stuck before i + 1
+            start, tank = i + 1, 0    # no start up to i works
+    return start if total >= 0 else -1`,
+        java: `int canCompleteCircuit(int[] gas, int[] cost) {
+    int total = 0, tank = 0, start = 0;
+    for (int i = 0; i < gas.length; i++) {
+        int gain = gas[i] - cost[i];
+        total += gain;
+        tank += gain;
+        if (tank < 0) { start = i + 1; tank = 0; }   // no start up to i works
+    }
+    return total >= 0 ? start : -1;
+}`,
+        cpp: `int canCompleteCircuit(const vector<int>& gas, const vector<int>& cost) {
+    int total = 0, tank = 0, start = 0;
+    for (int i = 0; i < (int)gas.size(); i++) {
+        int gain = gas[i] - cost[i];
+        total += gain;
+        tank += gain;
+        if (tank < 0) { start = i + 1; tank = 0; }   // no start up to i works
+    }
+    return total >= 0 ? start : -1;
+}`,
+        js: `function canCompleteCircuit(gas, cost) {
+  let total = 0, tank = 0, start = 0;
+  for (let i = 0; i < gas.length; i++) {
+    const gain = gas[i] - cost[i];
+    total += gain;
+    tank += gain;
+    if (tank < 0) { start = i + 1; tank = 0; }   // no start up to i works
+  }
+  return total >= 0 ? start : -1;
+}`,
+      },
+      problems: ["0134-gas-station"],
+    },
+    {
+      id: "range",
+      name: "Track the fewest and the most (wildcards)",
+      clues: "\"* can be (, ) or empty\", \"is the string valid\" with a wildcard, a choice at every step that you don't want to branch on",
+      how: "Instead of trying every choice for every *, keep the range of possible open-bracket counts: lo is the fewest, hi is the most. ( raises both, ) lowers both, * lowers lo and raises hi. If hi drops below 0, there are too many ) whatever the choices. lo never needs to go below 0, since a count below 0 is never valid. The string is valid when 0 is still possible at the end, which means lo = 0.",
+      solves: "Can the * characters be chosen so the brackets balance?",
+      note: "Every count between lo and hi is reachable, so two numbers stand for all 3ᵏ choices of the k wildcards.",
+      cost: "O(n) time · O(1) space",
+      code: {
+        pseudo: `function checkValid(s)   // '(', ')' and '*'
+    lo ← 0, hi ← 0   // fewest and most open
+    for each ch in s
+        if ch = '('
+            lo += 1, hi += 1
+        else if ch = ')'
+            lo -= 1, hi -= 1
+        else             // '*' is ')', '' or '('
+            lo -= 1, hi += 1
+        if hi < 0
+            return false  // too many ')'
+        lo ← max(lo, 0)
+    return lo = 0`,
+        py: `def check_valid(s):                  # '(', ')' and '*'
+    lo = hi = 0                       # fewest and most open brackets
+    for ch in s:
+        if ch == "(":
+            lo, hi = lo + 1, hi + 1
+        elif ch == ")":
+            lo, hi = lo - 1, hi - 1
+        else:                         # '*' is ')', '' or '('
+            lo, hi = lo - 1, hi + 1
+        if hi < 0:
+            return False              # too many ')'
+        lo = max(lo, 0)
+    return lo == 0`,
+        java: `boolean checkValid(String s) {               // '(', ')' and '*'
+    int lo = 0, hi = 0;                          // fewest and most open brackets
+    for (char ch : s.toCharArray()) {
+        if (ch == '(') { lo++; hi++; }
+        else if (ch == ')') { lo--; hi--; }
+        else { lo--; hi++; }                     // '*' is ')', '' or '('
+        if (hi < 0) return false;                // too many ')'
+        lo = Math.max(lo, 0);
+    }
+    return lo == 0;
+}`,
+        cpp: `bool checkValid(const string& s) {           // '(', ')' and '*'
+    int lo = 0, hi = 0;                          // fewest and most open brackets
+    for (char ch : s) {
+        if (ch == '(') { lo++; hi++; }
+        else if (ch == ')') { lo--; hi--; }
+        else { lo--; hi++; }                     // '*' is ')', '' or '('
+        if (hi < 0) return false;                // too many ')'
+        lo = max(lo, 0);
+    }
+    return lo == 0;
+}`,
+        js: `function checkValid(s) {                     // '(', ')' and '*'
+  let lo = 0, hi = 0;                          // fewest and most open brackets
+  for (const ch of s) {
+    if (ch === "(") { lo++; hi++; }
+    else if (ch === ")") { lo--; hi--; }
+    else { lo--; hi++; }                       // '*' is ')', '' or '('
+    if (hi < 0) return false;                  // too many ')'
+    lo = Math.max(lo, 0);
+  }
+  return lo === 0;
+}`,
+      },
+      problems: ["0678-valid-parenthesis-string"],
     },
     {
       id: "two-pass",
@@ -365,6 +499,8 @@ export const greedyAndIntervals: PatternSheet = {
     "Treating touching intervals ([1, 2] and [2, 3]) the wrong way: check whether the problem counts them as overlapping.",
     "Kadane: starting best at 0, which gives the wrong answer when every number is negative.",
     "Jump Game II: looping to the last index instead of the one before it, which adds an extra jump.",
+    "Gas station: restarting at i instead of i + 1 after the tank drops below 0, or forgetting the total check that says no start works.",
+    "Wildcard brackets: letting lo go below 0, which makes a valid string look invalid at the end.",
     "Trusting a greedy rule because it works on the examples: check it on small cases with a brute force.",
   ],
 };
