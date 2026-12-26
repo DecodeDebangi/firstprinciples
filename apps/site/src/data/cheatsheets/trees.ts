@@ -17,6 +17,9 @@ export const trees: PatternSheet = {
     { term: "BFS / level order", meaning: "Visit the tree one level at a time with a queue: first the root, then its children, then theirs." },
     { term: "Binary search tree (BST)", meaning: "Every value in a node's left subtree is smaller than it and every value in its right subtree is larger, for every node, not just its children." },
     { term: "Lowest common ancestor (LCA)", meaning: "The deepest node that has both of two given nodes below it (a node counts as below itself)." },
+    { term: "Serialize", meaning: "Write a tree out as a string (or list) that holds enough to rebuild the exact same tree, gaps included." },
+    { term: "Fenwick tree (binary indexed tree)", meaning: "An array where each slot holds the sum of a block of positions, sized by the slot's lowest 1 bit. Prefix sums and updates both take O(log n)." },
+    { term: "Segment tree", meaning: "A tree over an array where each node holds a value (sum, min, max) for a range, split in half at each level. Any range query or update touches O(log n) nodes." },
   ],
   patterns: [
     {
@@ -134,6 +137,74 @@ int down(TreeNode node) {                      // best straight path down
 }`,
       },
       problems: ["0124-binary-tree-maximum-path-sum", "0543-diameter-of-binary-tree", "0687-longest-univalue-path"],
+    },
+    {
+      id: "tree-dp",
+      name: "With or without this node (DP on trees)",
+      clues: "\"house robber III\", \"binary tree cameras\", \"no two chosen nodes are parent and child\", the best answer depends on a choice made at each node",
+      how: "When a node's choice (take it or not, a camera here or not) limits its children's choices, have each subtree return one answer per choice. The parent combines them: taking a node rules out taking its children, so it adds their \"without\" answers.",
+      solves: "House Robber III: the most money from the nodes of a tree if no two chosen nodes are joined by an edge.",
+      note: NODE,
+      cost: "O(n) time · O(h) stack space",
+      code: {
+        pseudo: `function rob(root)
+    function best(node)  // (with node, without it)
+        if node is none
+            return (0, 0)
+        (lw, lo) ← best(node.left)
+        (rw, ro) ← best(node.right)
+        take ← node.val + lo + ro  // kids skipped
+        skip ← max(lw, lo) + max(rw, ro)
+        return (take, skip)
+    return the larger of best(root)`,
+        py: `def rob(root):
+    def best(node):                   # (with this node, without it)
+        if node is None:
+            return 0, 0
+        lw, lo = best(node.left)
+        rw, ro = best(node.right)
+        take = node.val + lo + ro     # its children must be skipped
+        skip = max(lw, lo) + max(rw, ro)
+        return take, skip
+    return max(best(root))`,
+        java: `int rob(TreeNode root) {
+    int[] r = best(root);
+    return Math.max(r[0], r[1]);
+}
+
+int[] best(TreeNode node) {                      // {with this node, without it}
+    if (node == null) return new int[] { 0, 0 };
+    int[] l = best(node.left), r = best(node.right);
+    int take = node.val + l[1] + r[1];           // its children must be skipped
+    int skip = Math.max(l[0], l[1]) + Math.max(r[0], r[1]);
+    return new int[] { take, skip };
+}`,
+        cpp: `pair<int, int> best(TreeNode* node) {           // {with this node, without it}
+    if (!node) return {0, 0};
+    auto [lw, lo] = best(node->left);
+    auto [rw, ro] = best(node->right);
+    int take = node->val + lo + ro;              // its children must be skipped
+    int skip = max(lw, lo) + max(rw, ro);
+    return {take, skip};
+}
+
+int rob(TreeNode* root) {
+    auto [take, skip] = best(root);
+    return max(take, skip);
+}`,
+        js: `function rob(root) {
+  const best = (node) => {                       // [with this node, without it]
+    if (node === null) return [0, 0];
+    const [lw, lo] = best(node.left);
+    const [rw, ro] = best(node.right);
+    const take = node.val + lo + ro;             // its children must be skipped
+    const skip = Math.max(lw, lo) + Math.max(rw, ro);
+    return [take, skip];
+  };
+  return Math.max(...best(root));
+}`,
+      },
+      problems: ["0337-house-robber-iii", "0968-binary-tree-cameras"],
     },
     {
       id: "top-down",
@@ -342,6 +413,70 @@ bool isValidBST(TreeNode* root) {
       problems: ["0098-validate-binary-search-tree", "0230-kth-smallest-element-in-a-bst", "0530-minimum-absolute-difference-in-bst"],
     },
     {
+      id: "inorder",
+      name: "BST in order (a stack walk)",
+      clues: "\"kth smallest in a BST\", \"BST iterator\", \"two nodes were swapped by mistake\", \"minimum difference in a BST\", the BST's values in sorted order",
+      how: "In a BST the in-order walk (left, node, right) meets the values in increasing order. With a stack: go left as far as you can, pop the next node, then turn to its right subtree. You can stop as soon as you have what you need: the kth pop is the kth smallest.",
+      solves: "The kth smallest value in a BST (1 ≤ k ≤ the number of nodes).",
+      note: NODE,
+      cost: "O(h + k) time · O(h) space",
+      code: {
+        pseudo: `function kthSmallest(root, k)
+    stack ← empty stack, node ← root
+    while true
+        while node ≠ none   // go left first
+            stack.push(node)
+            node ← node.left
+        node ← stack.pop()  // the next in order
+        k -= 1
+        if k = 0
+            return node.val
+        node ← node.right`,
+        py: `def kth_smallest(root, k):           # 1 <= k <= number of nodes
+    stack, node = [], root
+    while True:
+        while node:                   # go left as far as possible
+            stack.append(node)
+            node = node.left
+        node = stack.pop()            # the next value in order
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right`,
+        java: `int kthSmallest(TreeNode root, int k) {          // 1 <= k <= n
+    ArrayDeque<TreeNode> stack = new ArrayDeque<>();
+    TreeNode node = root;
+    while (true) {
+        while (node != null) { stack.push(node); node = node.left; }  // go left
+        node = stack.pop();                      // the next value in order
+        if (--k == 0) return node.val;
+        node = node.right;
+    }
+}`,
+        cpp: `int kthSmallest(TreeNode* root, int k) {         // 1 <= k <= n
+    vector<TreeNode*> stack;
+    TreeNode* node = root;
+    while (true) {
+        while (node) { stack.push_back(node); node = node->left; }  // go left
+        node = stack.back(); stack.pop_back();   // the next value in order
+        if (--k == 0) return node->val;
+        node = node->right;
+    }
+}`,
+        js: `function kthSmallest(root, k) {                // 1 <= k <= n
+  const stack = [];
+  let node = root;
+  while (true) {
+    while (node !== null) { stack.push(node); node = node.left; }  // go left
+    node = stack.pop();                          // the next value in order
+    if (--k === 0) return node.val;
+    node = node.right;
+  }
+}`,
+      },
+      problems: ["0094-binary-tree-inorder-traversal", "0230-kth-smallest-element-in-a-bst", "0501-find-mode-in-binary-search-tree", "0173-binary-search-tree-iterator", "0099-recover-binary-search-tree"],
+    },
+    {
       id: "lca",
       name: "Lowest common ancestor",
       clues: "\"lowest common ancestor\", \"the first node both are under\", \"distance between two nodes\"",
@@ -392,6 +527,363 @@ bool isValidBST(TreeNode* root) {
       },
       problems: ["0236-lowest-common-ancestor-of-a-binary-tree", "0235-lowest-common-ancestor-of-a-binary-search-tree"],
     },
+    {
+      id: "build",
+      name: "Rebuild a tree from two traversals",
+      clues: "\"construct from preorder and inorder\", \"from inorder and postorder\", \"from preorder and postorder\", \"build a BST from its preorder\"",
+      how: "Preorder lists each root before its subtrees, so the next preorder value is the root of the part being built. Its position in inorder splits that part: everything to its left is the left subtree, everything to its right the right one. A map from value to inorder position makes each split O(1). Build the left side first, because preorder lists it first.",
+      solves: "Build the tree from its preorder and inorder lists (all values distinct).",
+      note: NODE,
+      cost: "O(n) time · O(n) space",
+      code: {
+        pseudo: `function buildTree(preorder, inorder)
+    where ← map value → its index in inorder
+    next ← 0           // the next root in preorder
+    function build(lo, hi)  // inorder[lo..hi]
+        if lo > hi
+            return none
+        val ← preorder[next]
+        next += 1
+        node ← new node(val)
+        mid ← where[val]
+        node.left ← build(lo, mid - 1)
+        node.right ← build(mid + 1, hi)
+        return node
+    return build(0, n - 1)`,
+        py: `def build_tree(preorder, inorder):    # values are distinct
+    where = {v: i for i, v in enumerate(inorder)}
+    nxt = 0                           # the next root in preorder
+    def build(lo, hi):                # builds inorder[lo..hi]
+        nonlocal nxt
+        if lo > hi:
+            return None
+        val = preorder[nxt]
+        nxt += 1
+        node = TreeNode(val)
+        mid = where[val]
+        node.left = build(lo, mid - 1)
+        node.right = build(mid + 1, hi)
+        return node
+    return build(0, len(inorder) - 1)`,
+        java: `TreeNode buildTree(int[] preorder, int[] inorder) {   // distinct values
+    Map<Integer, Integer> where = new HashMap<>();
+    for (int i = 0; i < inorder.length; i++) where.put(inorder[i], i);
+    return build(preorder, where, new int[] { 0 }, 0, inorder.length - 1);
+}
+
+TreeNode build(int[] preorder, Map<Integer, Integer> where, int[] next, int lo, int hi) {
+    if (lo > hi) return null;                    // builds inorder[lo..hi]
+    int val = preorder[next[0]++];               // the next root in preorder
+    TreeNode node = new TreeNode(val);
+    int mid = where.get(val);
+    node.left = build(preorder, where, next, lo, mid - 1);
+    node.right = build(preorder, where, next, mid + 1, hi);
+    return node;
+}`,
+        cpp: `TreeNode* build(const vector<int>& preorder, unordered_map<int, int>& where,
+                int& next, int lo, int hi) {     // builds inorder[lo..hi]
+    if (lo > hi) return nullptr;
+    int val = preorder[next++];                  // the next root in preorder
+    TreeNode* node = new TreeNode(val);
+    int mid = where[val];
+    node->left = build(preorder, where, next, lo, mid - 1);
+    node->right = build(preorder, where, next, mid + 1, hi);
+    return node;
+}
+
+TreeNode* buildTree(const vector<int>& preorder, const vector<int>& inorder) {
+    unordered_map<int, int> where;               // values are distinct
+    for (int i = 0; i < (int)inorder.size(); i++) where[inorder[i]] = i;
+    int next = 0;
+    return build(preorder, where, next, 0, (int)inorder.size() - 1);
+}`,
+        js: `function buildTree(preorder, inorder) {        // values are distinct
+  const where = new Map(inorder.map((v, i) => [v, i]));
+  let next = 0;                                  // the next root in preorder
+  const build = (lo, hi) => {                    // builds inorder[lo..hi]
+    if (lo > hi) return null;
+    const val = preorder[next++];
+    const node = new TreeNode(val);
+    const mid = where.get(val);
+    node.left = build(lo, mid - 1);
+    node.right = build(mid + 1, hi);
+    return node;
+  };
+  return build(0, inorder.length - 1);
+}`,
+      },
+      problems: ["0105-construct-binary-tree-from-preorder-and-inorder-traversal", "0106-construct-binary-tree-from-inorder-and-postorder-traversal", "1008-construct-binary-search-tree-from-preorder-traversal", "0889-construct-binary-tree-from-preorder-and-postorder-traversal"],
+    },
+    {
+      id: "serialize",
+      name: "Write a tree out and read it back",
+      clues: "\"serialize and deserialize\", \"encode a tree as a string\", \"find duplicate subtrees\", comparing tree shapes by a key",
+      how: "Write the tree in preorder, with a marker (#) for every missing child. The markers pin down the shape exactly, so reading the tokens back in the same order, with the same recursion, rebuilds the same tree. The same strings work as keys for spotting equal subtrees.",
+      solves: "Turn a tree into a string and back into an identical tree.",
+      note: NODE,
+      cost: "O(n) time · O(n) space for each direction",
+      code: {
+        pseudo: `function serialize(root)
+    out ← empty list
+    function walk(node)    // preorder
+        if node is none
+            out.push("#")  // mark the gap
+            return
+        out.push(node.val)
+        walk(node.left)
+        walk(node.right)
+    walk(root)
+    return out joined with ","
+
+function deserialize(data)
+    tokens ← data split on ","
+    i ← 0
+    function read()        // the same preorder
+        t ← tokens[i]
+        i += 1
+        if t = "#"
+            return none
+        node ← new node(t as a number)
+        node.left ← read()
+        node.right ← read()
+        return node
+    return read()`,
+        py: `def serialize(root):
+    out = []
+    def walk(node):                   # preorder, "#" for a gap
+        if node is None:
+            out.append("#")
+            return
+        out.append(str(node.val))
+        walk(node.left)
+        walk(node.right)
+    walk(root)
+    return ",".join(out)
+
+def deserialize(data):
+    tokens = iter(data.split(","))
+    def read():                       # the same preorder
+        t = next(tokens)
+        if t == "#":
+            return None
+        node = TreeNode(int(t))
+        node.left = read()
+        node.right = read()
+        return node
+    return read()`,
+        java: `String serialize(TreeNode root) {
+    StringBuilder out = new StringBuilder();
+    walk(root, out);
+    return out.toString();
+}
+
+void walk(TreeNode node, StringBuilder out) {    // preorder, "#" for a gap
+    if (out.length() > 0) out.append(',');
+    if (node == null) { out.append('#'); return; }
+    out.append(node.val);
+    walk(node.left, out);
+    walk(node.right, out);
+}
+
+TreeNode deserialize(String data) {
+    return read(data.split(","), new int[] { 0 });
+}
+
+TreeNode read(String[] tokens, int[] i) {        // the same preorder
+    String t = tokens[i[0]++];
+    if (t.equals("#")) return null;
+    TreeNode node = new TreeNode(Integer.parseInt(t));
+    node.left = read(tokens, i);
+    node.right = read(tokens, i);
+    return node;
+}`,
+        cpp: `void walk(TreeNode* node, string& out) {         // preorder, "#" for a gap
+    if (!out.empty()) out += ',';
+    if (!node) { out += '#'; return; }
+    out += to_string(node->val);
+    walk(node->left, out);
+    walk(node->right, out);
+}
+
+string serialize(TreeNode* root) {
+    string out;
+    walk(root, out);
+    return out;
+}
+
+TreeNode* readTree(const vector<string>& tokens, size_t& i) {  // same preorder
+    const string& t = tokens[i++];
+    if (t == "#") return nullptr;
+    TreeNode* node = new TreeNode(stoi(t));
+    node->left = readTree(tokens, i);
+    node->right = readTree(tokens, i);
+    return node;
+}
+
+TreeNode* deserialize(const string& data) {
+    vector<string> tokens;
+    stringstream ss(data);
+    for (string t; getline(ss, t, ',');) tokens.push_back(t);
+    size_t i = 0;
+    return readTree(tokens, i);
+}`,
+        js: `function serialize(root) {
+  const out = [];
+  const walk = (node) => {                       // preorder, "#" for a gap
+    if (node === null) { out.push("#"); return; }
+    out.push(node.val);
+    walk(node.left);
+    walk(node.right);
+  };
+  walk(root);
+  return out.join(",");
+}
+
+function deserialize(data) {
+  const tokens = data.split(",");
+  let i = 0;
+  const read = () => {                           // the same preorder
+    const t = tokens[i++];
+    if (t === "#") return null;
+    const node = new TreeNode(Number(t));
+    node.left = read();
+    node.right = read();
+    return node;
+  };
+  return read();
+}`,
+      },
+      problems: ["0297-serialize-and-deserialize-binary-tree", "0449-serialize-and-deserialize-bst"],
+    },
+    {
+      id: "fenwick",
+      name: "Range sums that change (Fenwick tree)",
+      clues: "\"range sum query, mutable\", \"update a value, then ask for a sum\", \"count smaller numbers after self\", \"reverse pairs\", prefix sums that keep changing",
+      how: "tree[j] holds the sum of a block of positions ending at j, as long as j's lowest 1 bit. A prefix sum adds up O(log n) blocks, dropping the lowest bit of j each time; an update fixes the O(log n) blocks that cover a position, adding the lowest bit each time. A segment tree does the same job for minimums, maximums or any value that combines, with about twice the code.",
+      solves: "Range Sum Query, Mutable: set nums[i] to a new value, and ask for the sum of nums[l..r], both many times.",
+      note: "Positions in tree are 1-based: nums[i] lives at i + 1. j & −j is j's lowest 1 bit (see the bit manipulation sheet).",
+      cost: "O(n log n) to build, O(log n) per update or query · O(n) space",
+      code: {
+        pseudo: `class NumArray(nums)
+    tree ← array of n + 1, all 0  // 1-based
+    a ← array of n, all 0         // current values
+    for i ← 0 to n - 1
+        update(i, nums[i])
+
+    function update(i, val)  // nums[i] becomes val
+        delta ← val - a[i]
+        a[i] ← val
+        j ← i + 1
+        while j ≤ n
+            tree[j] += delta
+            j += j & (-j)  // the next block over i
+
+    function prefix(j)       // nums[0..j - 1]
+        total ← 0
+        while j > 0
+            total += tree[j]
+            j -= j & (-j)  // drop the lowest 1 bit
+        return total
+
+    function sumRange(l, r)
+        return prefix(r + 1) - prefix(l)`,
+        py: `class NumArray:
+    def __init__(self, nums):
+        self.n = len(nums)
+        self.tree = [0] * (self.n + 1)    # 1-based blocks
+        self.a = [0] * self.n             # the current values
+        for i, x in enumerate(nums):
+            self.update(i, x)
+
+    def update(self, i, val):         # nums[i] becomes val
+        delta = val - self.a[i]
+        self.a[i] = val
+        j = i + 1
+        while j <= self.n:
+            self.tree[j] += delta
+            j += j & -j               # the next block over i
+
+    def prefix(self, j):              # sum of nums[0..j - 1]
+        total = 0
+        while j > 0:
+            total += self.tree[j]
+            j -= j & -j               # drop the lowest 1 bit
+        return total
+
+    def sum_range(self, l, r):
+        return self.prefix(r + 1) - self.prefix(l)`,
+        java: `class NumArray {
+    private final int n;
+    private final int[] tree, a;                 // 1-based blocks, current values
+
+    NumArray(int[] nums) {
+        n = nums.length;
+        tree = new int[n + 1];
+        a = new int[n];
+        for (int i = 0; i < n; i++) update(i, nums[i]);
+    }
+
+    void update(int i, int val) {                // nums[i] becomes val
+        int delta = val - a[i];
+        a[i] = val;
+        for (int j = i + 1; j <= n; j += j & -j) tree[j] += delta;
+    }
+
+    int prefix(int j) {                          // sum of nums[0..j - 1]
+        int total = 0;
+        for (; j > 0; j -= j & -j) total += tree[j];  // drop the lowest 1 bit
+        return total;
+    }
+
+    int sumRange(int l, int r) { return prefix(r + 1) - prefix(l); }
+}`,
+        cpp: `class NumArray {
+    int n;
+    vector<int> tree, a;                         // 1-based blocks, current values
+public:
+    NumArray(const vector<int>& nums) : n(nums.size()), tree(n + 1, 0), a(n, 0) {
+        for (int i = 0; i < n; i++) update(i, nums[i]);
+    }
+
+    void update(int i, int val) {                // nums[i] becomes val
+        int delta = val - a[i];
+        a[i] = val;
+        for (int j = i + 1; j <= n; j += j & -j) tree[j] += delta;
+    }
+
+    int prefix(int j) {                          // sum of nums[0..j - 1]
+        int total = 0;
+        for (; j > 0; j -= j & -j) total += tree[j];  // drop the lowest 1 bit
+        return total;
+    }
+
+    int sumRange(int l, int r) { return prefix(r + 1) - prefix(l); }
+};`,
+        js: `class NumArray {
+  constructor(nums) {
+    this.n = nums.length;
+    this.tree = new Array(this.n + 1).fill(0);   // 1-based blocks
+    this.a = new Array(this.n).fill(0);          // the current values
+    nums.forEach((x, i) => this.update(i, x));
+  }
+
+  update(i, val) {                               // nums[i] becomes val
+    const delta = val - this.a[i];
+    this.a[i] = val;
+    for (let j = i + 1; j <= this.n; j += j & -j) this.tree[j] += delta;
+  }
+
+  prefix(j) {                                    // sum of nums[0..j - 1]
+    let total = 0;
+    for (; j > 0; j -= j & -j) total += this.tree[j];  // drop the lowest 1 bit
+    return total;
+  }
+
+  sumRange(l, r) { return this.prefix(r + 1) - this.prefix(l); }
+}`,
+      },
+      problems: ["0307-range-sum-query-mutable", "0315-count-of-smaller-numbers-after-self", "0493-reverse-pairs"],
+    },
   ],
   notFor: [
     "Very deep trees (a long chain of 10⁵ nodes) in a language with a small call stack: switch the recursion to an explicit stack or a BFS.",
@@ -403,6 +895,10 @@ bool isValidBST(TreeNode* root) {
     "Validating a BST by comparing each node with its children only; the whole range from the ancestors matters.",
     "Max path sum: returning the bent path to the parent, or keeping a negative side instead of dropping it with max(0, …).",
     "Level order: reading the queue's length inside the loop while children are being added, mixing two levels.",
+    "DP on trees: returning only the best answer from a subtree, when the parent needs to know whether the child itself was taken.",
+    "Rebuilding from traversals: building the right subtree before the left one while reading preorder, or searching inorder for the root each time (O(n²)).",
+    "Serializing without markers for missing children: different trees then give the same string.",
+    "Fenwick tree: starting at index 0 (j & −j is 0, so the loop never moves) instead of the 1-based i + 1.",
     "Using a Java or C++ int for bounds that must sit beyond every node value (a node can hold the int limit itself); use long, or ±∞ in Python and JavaScript.",
   ],
 };
