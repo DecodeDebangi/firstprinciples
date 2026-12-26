@@ -163,6 +163,83 @@ def last_stone(stones):
       problems: ["1046-last-stone-weight", "1962-remove-stones-to-minimize-the-total", "2530-maximal-score-after-applying-k-operations", "0621-task-scheduler"],
     },
     {
+      id: "unlock",
+      name: "Unlock as you go, take the best (sorted list + heap)",
+      clues: "\"IPO\", \"at most k projects\", \"fewest refuelling stops\", \"use ladders for the biggest climbs\", options that become available as you go, where you always want the best one available",
+      how: "Sort the options by when they become available (the capital they need, the distance where they sit). As your budget or position grows, move every option that has just become available into a heap, then take the best. Options you can't reach yet wait in the sorted list, so each one enters the heap once.",
+      solves: "IPO: start with capital w and do at most k projects; project i needs capital[i] to start and adds profits[i]. The most capital you can end with.",
+      note: USES_HEAP,
+      cost: "O(n log n) time · O(n) space",
+      code: {
+        pseudo: `function maxCapital(k, w, profits, capital)
+    projects ← (capital, profit) pairs,
+               sorted by capital
+    heap ← empty max-heap   // affordable profits
+    i ← 0
+    repeat k times
+        while i < n and projects[i].capital ≤ w
+            heap.push(projects[i].profit) // new
+            i += 1
+        if heap is empty
+            break            // nothing affordable
+        w += heap.popMax()
+    return w`,
+        py: `import heapq
+
+def max_capital(k, w, profits, capital):
+    projects = sorted(zip(capital, profits))
+    heap, i = [], 0                   # affordable profits, negated (max-heap)
+    for _ in range(k):
+        while i < len(projects) and projects[i][0] <= w:
+            heapq.heappush(heap, -projects[i][1])   # just unlocked
+            i += 1
+        if not heap:
+            break                     # nothing affordable
+        w -= heapq.heappop(heap)
+    return w`,
+        java: `int maxCapital(int k, int w, int[] profits, int[] capital) {
+    int n = profits.length;
+    Integer[] idx = new Integer[n];
+    for (int i = 0; i < n; i++) idx[i] = i;
+    Arrays.sort(idx, (a, b) -> Integer.compare(capital[a], capital[b]));
+    PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());
+    int i = 0;                                   // heap: affordable profits
+    for (int round = 0; round < k; round++) {
+        while (i < n && capital[idx[i]] <= w) heap.offer(profits[idx[i++]]);  // unlocked
+        if (heap.isEmpty()) break;               // nothing affordable
+        w += heap.poll();
+    }
+    return w;
+}`,
+        cpp: `int maxCapital(int k, int w, const vector<int>& profits, const vector<int>& capital) {
+    vector<pair<int, int>> projects;             // (capital, profit)
+    for (size_t i = 0; i < profits.size(); i++) projects.push_back({capital[i], profits[i]});
+    sort(projects.begin(), projects.end());
+    priority_queue<int> heap;                    // affordable profits, max first
+    size_t i = 0;
+    for (int round = 0; round < k; round++) {
+        while (i < projects.size() && projects[i].first <= w)
+            heap.push(projects[i++].second);     // just unlocked
+        if (heap.empty()) break;                 // nothing affordable
+        w += heap.top(); heap.pop();
+    }
+    return w;
+}`,
+        js: `function maxCapital(k, w, profits, capital) {
+  const projects = capital.map((c, i) => [c, profits[i]]).sort((x, y) => x[0] - y[0]);
+  const heap = new MinHeap((a, b) => a > b);     // affordable profits, max first
+  let i = 0;
+  for (let round = 0; round < k; round++) {
+    while (i < projects.length && projects[i][0] <= w) heap.push(projects[i++][1]);
+    if (!heap.size) break;                       // nothing affordable
+    w += heap.pop();
+  }
+  return w;
+}`,
+      },
+      problems: ["0502-ipo", "1642-furthest-building-you-can-reach", "0871-minimum-number-of-refueling-stops"],
+    },
+    {
       id: "two-heaps",
       name: "Two heaps (running median)",
       clues: "\"median of a stream\", \"median of every window\", splitting values into a smaller and a larger half",
@@ -379,9 +456,72 @@ def min_rooms(meetings):              # [start, end)
       },
       problems: ["1942-the-number-of-the-smallest-unoccupied-chair", "1094-car-pooling", "1834-single-threaded-cpu", "2402-meeting-rooms-iii"],
     },
+    {
+      id: "lazy",
+      name: "Lazy deletion (drop stale tops)",
+      clues: "\"sliding window median\", \"remove an item from the heap\", \"a price that can be corrected later\", items that stop counting while they're still inside the heap",
+      how: "A heap can't remove an item from the middle. Leave stale items in, and check the top whenever you need it: if it has expired (its index left the window, it was replaced), pop it then and look again. Stale items deeper down do no harm until they reach the top.",
+      solves: "The largest value in every window of k consecutive numbers, using a heap.",
+      note: USES_HEAP + " For this exact problem the monotonic deque on the sliding window sheet is O(n); lazy deletion is what lets heaps handle removals in general, as in the two-heap window median (480).",
+      cost: "O(n log n) time · O(n) space (stale items can pile up)",
+      code: {
+        pseudo: `function windowMaxHeap(a, k)
+    heap ← empty max-heap   // (value, index)
+    out ← []
+    for i ← 0 to n - 1
+        heap.push((a[i], i))
+        while heap.top().index ≤ i - k
+            heap.popMax()  // stale: out of window
+        if i ≥ k - 1
+            out.push(heap.top().value)
+    return out`,
+        py: `import heapq
+
+def window_max_heap(a, k):
+    heap, out = [], []                # (-value, index): a max-heap
+    for i, x in enumerate(a):
+        heapq.heappush(heap, (-x, i))
+        while heap[0][1] <= i - k:    # stale: it left the window
+            heapq.heappop(heap)
+        if i >= k - 1:
+            out.append(-heap[0][0])
+    return out`,
+        java: `int[] windowMaxHeap(int[] a, int k) {
+    PriorityQueue<int[]> heap = new PriorityQueue<>((x, y) -> Integer.compare(y[0], x[0]));
+    int[] out = new int[a.length - k + 1];       // heap: {value, index}, max first
+    for (int i = 0; i < a.length; i++) {
+        heap.offer(new int[] { a[i], i });
+        while (heap.peek()[1] <= i - k) heap.poll();   // stale: it left the window
+        if (i >= k - 1) out[i - k + 1] = heap.peek()[0];
+    }
+    return out;
+}`,
+        cpp: `vector<int> windowMaxHeap(const vector<int>& a, int k) {
+    priority_queue<pair<int, int>> heap;         // (value, index), max first
+    vector<int> out;
+    for (int i = 0; i < (int)a.size(); i++) {
+        heap.push({a[i], i});
+        while (heap.top().second <= i - k) heap.pop();  // stale: it left the window
+        if (i >= k - 1) out.push_back(heap.top().first);
+    }
+    return out;
+}`,
+        js: `function windowMaxHeap(a, k) {
+  const heap = new MinHeap((x, y) => x[0] > y[0]);  // [value, index], max first
+  const out = [];
+  for (let i = 0; i < a.length; i++) {
+    heap.push([a[i], i]);
+    while (heap.peek()[1] <= i - k) heap.pop();  // stale: it left the window
+    if (i >= k - 1) out.push(heap.peek()[0]);
+  }
+  return out;
+}`,
+      },
+      problems: ["0239-sliding-window-maximum", "0480-sliding-window-median"],
+    },
   ],
   notFor: [
-    "Finding or removing an arbitrary item: a heap only knows its top, so that's O(n). Use a sorted set, or lazy deletion.",
+    "Finding or removing an arbitrary item: a heap only knows its top, so that's O(n). Use a sorted set, or lazy deletion (above) when the item only needs to stop counting.",
     "Needing everything in order once: just sort, O(n log n), with less code.",
     "Only the single largest or smallest: one pass with a variable is O(n) and O(1) space.",
   ],
@@ -391,5 +531,7 @@ def min_rooms(meetings):              # [start, end)
     "Java comparators written as (a, b) -> a - b can overflow for big values; use Integer.compare(a, b).",
     "Python tuples in a heap compare element by element: add a tie-breaking number before anything that can't be compared.",
     "Reading the top of an empty heap: check its size first.",
+    "Unlock as you go: pushing every option into the heap at the start, including ones you can't afford yet.",
+    "Lazy deletion: checking the top for staleness with if instead of while, so a second stale item underneath is used as the answer.",
   ],
 };
