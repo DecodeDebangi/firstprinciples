@@ -18,6 +18,7 @@ export const linkedLists: PatternSheet = {
     { term: "Fast & slow pointers", meaning: "Two pointers from the head, one moving two steps per turn and one moving one. When fast reaches the end, slow is in the middle; if they ever meet, the list has a cycle." },
     { term: "Cycle", meaning: "Some node's next points back to an earlier node, so walking never reaches none." },
     { term: "Gap", meaning: "Two pointers kept exactly n nodes apart. When the front one reaches the end, the back one is n from the end." },
+    { term: "Doubly linked list", meaning: "Each node also points back to the one before it (prev), so a node can be unhooked in O(1) once you hold it, without walking from the head." },
   ],
   patterns: [
     {
@@ -198,6 +199,79 @@ export const linkedLists: PatternSheet = {
       problems: ["0876-middle-of-the-linked-list", "0141-linked-list-cycle", "0142-linked-list-cycle-ii"],
     },
     {
+      id: "cycle-start",
+      name: "Where the cycle starts (Floyd, phase two)",
+      clues: "\"where does the cycle begin\", \"linked list cycle II\", \"find the duplicate number\" (each value points to the next index), O(1) extra space",
+      how: "Phase one is fast & slow: if there's a loop they meet inside it. Phase two: start a new pointer at the head and move it and slow one step at a time; they meet exactly at the loop's first node. That works because the head is as far from the loop's start as the meeting point is, going forward round the loop (give or take whole laps).",
+      solves: "The node where the list's cycle starts, or none if the list has no cycle.",
+      note: NODE,
+      cost: "O(n) time · O(1) extra space",
+      code: {
+        pseudo: `function cycleStart(head)
+    slow ← head, fast ← head
+    while fast ≠ none and fast.next ≠ none
+        slow ← slow.next
+        fast ← fast.next.next
+        if slow = fast       // they met in the loop
+            p ← head
+            while p ≠ slow   // both at one step
+                p ← p.next
+                slow ← slow.next
+            return p         // the loop's start
+    return none   // fast fell off: no loop`,
+        py: `def cycle_start(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+        if slow is fast:              # they met inside the loop
+            p = head
+            while p is not slow:      # both move one step at a time
+                p, slow = p.next, slow.next
+            return p                  # the loop's first node
+    return None                       # fast fell off: no loop`,
+        java: `ListNode cycleStart(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) {                      // they met inside the loop
+            ListNode p = head;
+            while (p != slow) { p = p.next; slow = slow.next; }  // one step each
+            return p;                            // the loop's first node
+        }
+    }
+    return null;                                 // fast fell off: no loop
+}`,
+        cpp: `ListNode* cycleStart(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {                      // they met inside the loop
+            ListNode* p = head;
+            while (p != slow) { p = p->next; slow = slow->next; }  // one step each
+            return p;                            // the loop's first node
+        }
+    }
+    return nullptr;                              // fast fell off: no loop
+}`,
+        js: `function cycleStart(head) {
+  let slow = head, fast = head;
+  while (fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow === fast) {                         // they met inside the loop
+      let p = head;
+      while (p !== slow) { p = p.next; slow = slow.next; }  // one step each
+      return p;                                  // the loop's first node
+    }
+  }
+  return null;                                   // fast fell off: no loop
+}`,
+      },
+      problems: ["0141-linked-list-cycle", "0142-linked-list-cycle-ii", "0287-find-the-duplicate-number"],
+    },
+    {
       id: "gap",
       name: "Two pointers n apart",
       clues: "\"nth node from the end\", \"kth from the end\", \"rotate by k\", one pass",
@@ -336,6 +410,202 @@ export const linkedLists: PatternSheet = {
       },
       problems: ["0234-palindrome-linked-list", "2130-maximum-twin-sum-of-a-linked-list", "0143-reorder-list"],
     },
+    {
+      id: "lru",
+      name: "Hash map + doubly linked list (LRU cache)",
+      clues: "\"LRU cache\", \"least recently used\", \"evict the oldest\", \"get and put in O(1)\", \"design a linked list\", \"browser history\"",
+      how: "A hash map finds a key's node in O(1); a doubly linked list keeps the nodes in order of use, so any node can be unhooked in O(1) through its prev and next. Dummy nodes at both ends remove every edge case. Each get or put moves its node to the front; past capacity, drop the node just before the tail.",
+      solves: "LRU Cache: get(key) gives the value or −1; put(key, value) adds or updates; past capacity, the least recently used key goes. Both O(1).",
+      note: "Each node also has prev. Python's OrderedDict and JavaScript's Map (which keeps insertion order) offer shortcuts, but interviews usually want this version.",
+      cost: "O(1) per call · O(capacity) space",
+      code: {
+        pseudo: `class LRUCache(capacity)
+    map ← empty map  // key → node
+    head, tail ← two dummy nodes, linked
+    // newest next to head, oldest next to tail
+
+    function remove(node)  // unhook it
+        node.prev.next ← node.next
+        node.next.prev ← node.prev
+
+    function addFront(node)
+        node.prev ← head, node.next ← head.next
+        head.next.prev ← node
+        head.next ← node
+
+    function get(key)
+        if key not in map
+            return -1
+        node ← map[key]
+        remove(node)
+        addFront(node)   // just used
+        return node.value
+
+    function put(key, value)
+        if key in map
+            remove(map[key])
+        node ← new node(key, value)
+        map[key] ← node
+        addFront(node)
+        if size(map) > capacity
+            old ← tail.prev  // least recently used
+            remove(old)
+            delete map[old.key]`,
+        py: `class Node:
+    def __init__(self, key=0, value=0):
+        self.key, self.value = key, value
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.map = {}                     # key -> node
+        self.head, self.tail = Node(), Node()   # newest after head
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def remove(self, node):               # unhook it
+        node.prev.next, node.next.prev = node.next, node.prev
+
+    def add_front(self, node):
+        node.prev, node.next = self.head, self.head.next
+        self.head.next.prev = node
+        self.head.next = node
+
+    def get(self, key):
+        if key not in self.map:
+            return -1
+        node = self.map[key]
+        self.remove(node)
+        self.add_front(node)              # just used
+        return node.value
+
+    def put(self, key, value):
+        if key in self.map:
+            self.remove(self.map[key])
+        node = Node(key, value)
+        self.map[key] = node
+        self.add_front(node)
+        if len(self.map) > self.capacity:
+            old = self.tail.prev          # least recently used
+            self.remove(old)
+            del self.map[old.key]`,
+        java: `class LRUCache {
+    class Node { int key, value; Node prev, next; Node(int k, int v) { key = k; value = v; } }
+    private final int capacity;
+    private final Map<Integer, Node> map = new HashMap<>();          // key -> node
+    private final Node head = new Node(0, 0), tail = new Node(0, 0); // newest after head
+
+    LRUCache(int capacity) {
+        this.capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    void remove(Node node) { node.prev.next = node.next; node.next.prev = node.prev; }
+
+    void addFront(Node node) {
+        node.prev = head; node.next = head.next;
+        head.next.prev = node;
+        head.next = node;
+    }
+
+    int get(int key) {
+        Node node = map.get(key);
+        if (node == null) return -1;
+        remove(node);
+        addFront(node);                          // just used
+        return node.value;
+    }
+
+    void put(int key, int value) {
+        if (map.containsKey(key)) remove(map.get(key));
+        Node node = new Node(key, value);
+        map.put(key, node);
+        addFront(node);
+        if (map.size() > capacity) {
+            Node old = tail.prev;                // least recently used
+            remove(old);
+            map.remove(old.key);
+        }
+    }
+}`,
+        cpp: `class LRUCache {
+    struct Node { int key, value; Node *prev = nullptr, *next = nullptr; };
+    int capacity;
+    unordered_map<int, Node*> map;               // key -> node
+    Node *head = new Node{0, 0}, *tail = new Node{0, 0};  // newest after head
+
+    void remove(Node* node) { node->prev->next = node->next; node->next->prev = node->prev; }
+    void addFront(Node* node) {
+        node->prev = head; node->next = head->next;
+        head->next->prev = node;
+        head->next = node;
+    }
+public:
+    LRUCache(int capacity) : capacity(capacity) { head->next = tail; tail->prev = head; }
+
+    int get(int key) {
+        auto it = map.find(key);
+        if (it == map.end()) return -1;
+        remove(it->second);
+        addFront(it->second);                    // just used
+        return it->second->value;
+    }
+
+    void put(int key, int value) {
+        auto it = map.find(key);
+        if (it != map.end()) { remove(it->second); delete it->second; }
+        Node* node = new Node{key, value};
+        map[key] = node;
+        addFront(node);
+        if ((int)map.size() > capacity) {
+            Node* old = tail->prev;              // least recently used
+            remove(old);
+            map.erase(old->key);
+            delete old;
+        }
+    }
+};`,
+        js: `class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.map = new Map();                        // key -> node
+    this.head = { prev: null, next: null };      // newest after head
+    this.tail = { prev: this.head, next: null };
+    this.head.next = this.tail;
+  }
+
+  remove(node) { node.prev.next = node.next; node.next.prev = node.prev; }
+
+  addFront(node) {
+    node.prev = this.head; node.next = this.head.next;
+    this.head.next.prev = node;
+    this.head.next = node;
+  }
+
+  get(key) {
+    const node = this.map.get(key);
+    if (!node) return -1;
+    this.remove(node);
+    this.addFront(node);                         // just used
+    return node.value;
+  }
+
+  put(key, value) {
+    if (this.map.has(key)) this.remove(this.map.get(key));
+    const node = { key, value, prev: null, next: null };
+    this.map.set(key, node);
+    this.addFront(node);
+    if (this.map.size > this.capacity) {
+      const old = this.tail.prev;                // least recently used
+      this.remove(old);
+      this.map.delete(old.key);
+    }
+  }
+}`,
+      },
+      problems: ["0146-lru-cache", "0707-design-linked-list", "0460-lfu-cache"],
+    },
   ],
   notFor: [
     "Jumping to the ith item: a list has no index, so reaching position i takes i steps. Use an array when you need random access.",
@@ -349,5 +619,7 @@ export const linkedLists: PatternSheet = {
     "Special-casing the head with extra ifs instead of starting from a dummy node.",
     "Gap of n: moving the front pointer n steps instead of n + 1, so the back pointer lands on the node itself instead of the one before it.",
     "Leaving an old next pointer in place after splitting a list, which creates a cycle.",
+    "Cycle start: moving the second pointer from the meeting point two steps at a time; in phase two both move one step.",
+    "LRU cache: updating an existing key without moving it to the front, or evicting before adding the new key's node, which drops the wrong one when the key already exists.",
   ],
 };
