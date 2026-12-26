@@ -474,6 +474,83 @@ def length_of_lis(nums):
       problems: ["0516-longest-palindromic-subsequence", "1039-minimum-score-triangulation-of-polygon", "0312-burst-balloons", "0664-strange-printer"],
     },
     {
+      id: "weighted",
+      name: "Take it or skip it, then jump back (weighted intervals)",
+      clues: "\"maximum profit in job scheduling\", \"attend events for the most value\", \"non-overlapping intervals with weights\", interval choices where greedy fails because each one is worth a different amount",
+      how: "Sort by end time and let dp[i] be the best using only the first i jobs. Job i is either skipped (dp[i − 1]) or taken: then the only jobs allowed before it are those that end by its start, which form a prefix of the sorted list. Binary search finds where that prefix ends.",
+      solves: "Maximum Profit in Job Scheduling: the most profit from jobs that don't overlap (a job may start exactly when another ends).",
+      cost: "O(n log n) time · O(n) space",
+      code: {
+        pseudo: `function jobScheduling(start, end, profit)
+    jobs ← the jobs sorted by end time
+    dp ← array of n + 1, all 0  // first i jobs
+    for i ← 1 to n
+        (s, e, p) ← jobs[i - 1]
+        // binary search the sorted end times
+        k ← how many jobs end at or before s
+        dp[i] ← max(dp[i - 1],  // skip it
+                    dp[k] + p)  // take it
+    return dp[n]`,
+        py: `from bisect import bisect_right
+
+def job_scheduling(start, end, profit):
+    jobs = sorted(zip(end, start, profit))
+    ends = [e for e, _, _ in jobs]
+    dp = [0] * (len(jobs) + 1)        # dp[i]: best from the first i jobs
+    for i, (e, s, p) in enumerate(jobs, 1):
+        k = bisect_right(ends, s, 0, i - 1)   # jobs that end by s
+        dp[i] = max(dp[i - 1], dp[k] + p)     # skip it, or take it
+    return dp[-1]`,
+        java: `int jobScheduling(int[] start, int[] end, int[] profit) {
+    int n = start.length;
+    Integer[] idx = new Integer[n];
+    for (int i = 0; i < n; i++) idx[i] = i;
+    Arrays.sort(idx, (a, b) -> Integer.compare(end[a], end[b]));   // by end time
+    int[] dp = new int[n + 1];                   // dp[i]: best from the first i jobs
+    for (int i = 1; i <= n; i++) {
+        int j = idx[i - 1];
+        int lo = 0, hi = i - 1;                  // how many jobs end by start[j]
+        while (lo < hi) {
+            int mid = (lo + hi) / 2;
+            if (end[idx[mid]] > start[j]) hi = mid; else lo = mid + 1;
+        }
+        dp[i] = Math.max(dp[i - 1], dp[lo] + profit[j]);   // skip it, or take it
+    }
+    return dp[n];
+}`,
+        cpp: `int jobScheduling(const vector<int>& start, const vector<int>& end, const vector<int>& profit) {
+    int n = start.size();
+    vector<int> idx(n);
+    iota(idx.begin(), idx.end(), 0);
+    sort(idx.begin(), idx.end(), [&](int a, int b) { return end[a] < end[b]; });
+    vector<int> ends(n);                         // end times, sorted
+    for (int i = 0; i < n; i++) ends[i] = end[idx[i]];
+    vector<int> dp(n + 1, 0);                    // dp[i]: best from the first i jobs
+    for (int i = 1; i <= n; i++) {
+        int j = idx[i - 1];                      // how many jobs end by start[j]:
+        int k = upper_bound(ends.begin(), ends.begin() + i - 1, start[j]) - ends.begin();
+        dp[i] = max(dp[i - 1], dp[k] + profit[j]);   // skip it, or take it
+    }
+    return dp[n];
+}`,
+        js: `function jobScheduling(start, end, profit) {
+  const jobs = start.map((s, i) => [end[i], s, profit[i]]).sort((x, y) => x[0] - y[0]);
+  const dp = new Array(jobs.length + 1).fill(0);  // dp[i]: best from the first i jobs
+  for (let i = 1; i <= jobs.length; i++) {
+    const [, s, p] = jobs[i - 1];
+    let lo = 0, hi = i - 1;                      // how many jobs end by s
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (jobs[mid][0] > s) hi = mid; else lo = mid + 1;
+    }
+    dp[i] = Math.max(dp[i - 1], dp[lo] + p);     // skip it, or take it
+  }
+  return dp[jobs.length];
+}`,
+      },
+      problems: ["1235-maximum-profit-in-job-scheduling"],
+    },
+    {
       id: "states",
       name: "State machine (a few states per day)",
       clues: "\"buy and sell stock\" with a cooldown, a fee or at most k trades, \"each day you're in one of a few situations\"",
@@ -531,11 +608,105 @@ def length_of_lis(nums):
       },
       problems: ["0122-best-time-to-buy-and-sell-stock-ii", "0309-best-time-to-buy-and-sell-stock-with-cooldown", "0714-best-time-to-buy-and-sell-stock-with-transaction-fee", "0123-best-time-to-buy-and-sell-stock-iii"],
     },
+    {
+      id: "bitmask",
+      name: "Bitmask DP (which items are used)",
+      clues: "n is tiny (up to about 15 or 20), \"partition into k equal groups\", \"visit every node\", \"give each person a different task\", only which items are used matters, not their order",
+      how: "When n is small, the set of items used so far fits in one number's bits, so it can be the DP state: 2ⁿ of them. From each reachable mask, try adding each unused item and move to the mask with its bit set. Here dp[mask] is how full the open group is; a group that reaches the target size closes and the next one starts at 0.",
+      solves: "Partition to K Equal Sum Subsets: can these positive numbers be split into k groups with equal sums?",
+      note: "The bit manipulation sheet explains masks: bit i of mask is (mask >> i) & 1, and mask | (1 << i) sets it.",
+      cost: "O(2ⁿ × n) time · O(2ⁿ) space",
+      code: {
+        pseudo: `function canPartitionK(nums, k)
+    total ← sum of nums
+    if total mod k ≠ 0
+        return false
+    side ← total / k
+    // dp[mask]: how full the open group is after
+    // using the items in mask (-1: impossible)
+    dp ← array of 2ⁿ, all -1
+    dp[0] ← 0
+    for mask ← 0 to 2ⁿ - 1
+        if dp[mask] = -1
+            continue
+        for i ← 0 to n - 1
+            if bit i of mask is 1
+                continue           // used already
+            if dp[mask] + nums[i] > side
+                continue           // overfills
+            next ← mask with bit i set
+            dp[next] ← (dp[mask] + nums[i]) mod side
+    return dp[2ⁿ - 1] = 0`,
+        py: `def can_partition_k(nums, k):        # positive numbers
+    total = sum(nums)
+    if total % k:
+        return False
+    side, n = total // k, len(nums)
+    dp = [-1] * (1 << n)      # how full the open group is; -1: impossible
+    dp[0] = 0
+    for mask in range(1 << n):
+        if dp[mask] == -1:
+            continue
+        for i in range(n):
+            if mask >> i & 1 or dp[mask] + nums[i] > side:
+                continue              # used already, or overfills
+            dp[mask | 1 << i] = (dp[mask] + nums[i]) % side
+    return dp[-1] == 0`,
+        java: `boolean canPartitionK(int[] nums, int k) {      // positive numbers
+    int total = 0, n = nums.length;
+    for (int x : nums) total += x;
+    if (total % k != 0) return false;
+    int side = total / k;
+    int[] dp = new int[1 << n];           // how full the open group is; -1: impossible
+    Arrays.fill(dp, -1);
+    dp[0] = 0;
+    for (int mask = 0; mask < (1 << n); mask++) {
+        if (dp[mask] == -1) continue;
+        for (int i = 0; i < n; i++) {
+            if ((mask >> i & 1) == 1 || dp[mask] + nums[i] > side) continue;
+            dp[mask | 1 << i] = (dp[mask] + nums[i]) % side;
+        }
+    }
+    return dp[(1 << n) - 1] == 0;
+}`,
+        cpp: `bool canPartitionK(const vector<int>& nums, int k) {   // positive numbers
+    int total = accumulate(nums.begin(), nums.end(), 0), n = nums.size();
+    if (total % k != 0) return false;
+    int side = total / k;
+    vector<int> dp(1 << n, -1);           // how full the open group is; -1: impossible
+    dp[0] = 0;
+    for (int mask = 0; mask < (1 << n); mask++) {
+        if (dp[mask] == -1) continue;
+        for (int i = 0; i < n; i++) {
+            if ((mask >> i & 1) || dp[mask] + nums[i] > side) continue;
+            dp[mask | 1 << i] = (dp[mask] + nums[i]) % side;
+        }
+    }
+    return dp[(1 << n) - 1] == 0;
+}`,
+        js: `function canPartitionK(nums, k) {               // positive numbers
+  const total = nums.reduce((a, b) => a + b, 0), n = nums.length;
+  if (total % k !== 0) return false;
+  const side = total / k;
+  const dp = new Array(1 << n).fill(-1);  // how full the open group is; -1: impossible
+  dp[0] = 0;
+  for (let mask = 0; mask < (1 << n); mask++) {
+    if (dp[mask] === -1) continue;
+    for (let i = 0; i < n; i++) {
+      if ((mask >> i & 1) || dp[mask] + nums[i] > side) continue;
+      dp[mask | (1 << i)] = (dp[mask] + nums[i]) % side;
+    }
+  }
+  return dp[(1 << n) - 1] === 0;
+}`,
+      },
+      problems: ["0698-partition-to-k-equal-sum-subsets", "0847-shortest-path-visiting-all-nodes"],
+    },
   ],
   notFor: [
     "Listing every solution (all subsets, all paths): the output itself is exponential, so backtrack instead.",
     "Problems where a local choice is always safe (interval scheduling, jump game): greedy is simpler and faster; prove it by exchange.",
-    "States that depend on the whole history rather than a few numbers: the table would be too big; look for a different state or a graph search.",
+    "States that depend on the whole history rather than a few numbers: the table would be too big. If the history is just which of a few items were used, a bitmask (above) may fit; otherwise look for a different state or a graph search.",
   ],
   mistakes: [
     "Defining the state loosely. Write \"dp[i] = the best answer using the first i items\" in words before any code.",
@@ -543,5 +714,7 @@ def length_of_lis(nums):
     "0/1 knapsack looping sums upwards, which reuses an item; unbounded loops upwards on purpose.",
     "Off by one between dp's size (n + 1, for the empty prefix) and the string's indexes (a[i − 1]).",
     "Using ∞ in a language with fixed-size ints and then adding 1 to it, which overflows; use amount + 1 or MAX / 2.",
+    "Weighted intervals: sorting by start (or not sorting) before the binary search, or counting a job that ends exactly at the start as a clash when the problem allows touching.",
+    "Bitmask DP on n much past 20: 2ⁿ states no longer fit in time or memory; look for a different state.",
   ],
 };
