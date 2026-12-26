@@ -92,7 +92,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
         <span class="cs-sum">
           <h2>Every pattern</h2>
           <span class="cs-count">{patternCount} patterns</span>
-          <svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cs-toggle" aria-hidden="true"><span class="cs-toggle__show">Show</span><span class="cs-toggle__hide">Hide</span><svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
         <p class="cs-idea">Each topic and the patterns inside it. A pattern opens its section of the topic's full sheet, with templates in five languages.</p>
       </summary>
@@ -114,7 +114,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
       <summary>
         <span class="cs-sum">
           <h2>Big-O at a glance</h2>
-          <svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cs-toggle" aria-hidden="true"><span class="cs-toggle__show">Show</span><span class="cs-toggle__hide">Hide</span><svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
         <p class="cs-idea">How the work grows with the input size n, and roughly the biggest n that runs in about a second
           (assuming ~10⁸ simple steps per second; real limits vary).</p>
@@ -131,12 +131,23 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
         <summary>
           <span class="cs-sum">
             <h2>{topic.name}</h2>
+            {sheets[topicSlug(topic.name)] && <a class="cs-sheet-pill" href={`/cheatsheet/${topicSlug(topic.name)}/`}>Full sheet →</a>}
             <span class="cs-count">{problems.length} problem{problems.length === 1 ? "" : "s"}</span>
-            <svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="cs-toggle" aria-hidden="true"><span class="cs-toggle__show">Show</span><span class="cs-toggle__hide">Hide</span><svg class="cs-chev" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </span>
           <p class="cs-idea">{guide.idea}</p>
+          <p class="cs-inside">Inside: when to reach for it · a template{problems.length > 0 ? ` · ${problems.length} problem${problems.length === 1 ? "" : "s"} with their complexity` : ""}</p>
         </summary>
-        {sheets[topicSlug(topic.name)] && <p class="cs-full"><a href={`/cheatsheet/${topicSlug(topic.name)}/`}>Full {topic.name.toLowerCase()} sheet: key terms, every variant with templates in 5 languages, easy to hard problems →</a></p>}
+        {sheets[topicSlug(topic.name)] && (
+          <div class="cs-full">
+            <svg class="cs-full__icon" aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <div class="cs-full__text">
+              <strong>The full {topic.name.toLowerCase()} sheet</strong>
+              <span>Key terms · every variant with a template · Python, Java, C++ and JavaScript · easy to hard problems</span>
+            </div>
+            <a class="cs-full__btn" href={`/cheatsheet/${topicSlug(topic.name)}/`}>Open the sheet</a>
+          </div>
+        )}
         <div class="cs-cols">
           <div>
             <h3>Reach for it when</h3>
@@ -158,7 +169,7 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
                     <td class="cs-num">#{p.data.leetcode.number}</td>
                     <td><a href={`/dsa/${p.id}/`} data-pslug={p.id}>{p.data.title}</a></td>
                     <td class="cs-diff">{p.data.difficulty}</td>
-                    <td class="cs-cx"><code>{p.data.best.time}</code> time · <code>{p.data.best.space}</code> space</td>
+                    <td class="cs-cx"><span class="cs-cx__row"><span>time</span><code>{p.data.best.time}</code></span><span class="cs-cx__row"><span>space</span><code>{p.data.best.space}</code></span></td>
                   </tr>
                 ))}
               </tbody>
@@ -243,7 +254,10 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   .cs-topic > summary .cs-idea { font-size: 15px; }
   .cs-topic > summary::-webkit-details-marker { display: none; }
   .cs-topic > summary:hover .cs-chev, .cs-topic > summary:hover h2 { color: var(--accent); }
-  .cs-topic > :not(summary) { margin-left: 20px; margin-right: 20px; }
+  /* Side margins for everything under the summary. Specific enough to beat .cs-card h3's margins, and the problem
+     table's 100% width leaves room for them, so nothing pokes past the card's edge. */
+  .cs-card.cs-topic > :not(summary) { margin-left: 20px; margin-right: 20px; }
+  .cs-card.cs-topic > .cs-table { width: calc(100% - 40px); }
   .cs-card.cs-topic[open] { padding-bottom: 20px; margin-bottom: 18px; }
   .cs-topic[open] > summary { padding-bottom: 4px; }
   .cs-sum { display: flex; align-items: center; gap: 12px; }
@@ -256,8 +270,22 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   .cs-index dt a:hover { color: var(--accent); }
   .cs-index dd { margin: 0; font-size: 15px; color: var(--muted); }
   @media (max-width: 720px) { .cs-index > div { grid-template-columns: minmax(0, 1fr); } }
-  .cs-chev { color: var(--muted); flex: none; transition: transform .2s; }
+  .cs-chev { flex: none; transition: transform .2s; }
   .cs-topic[open] .cs-chev { transform: rotate(180deg); }
+  /* The open/close control: a labelled pill, so a closed card reads as something to open. */
+  .cs-toggle { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 9px 0 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text); font: 500 13px var(--font-sans); }
+  .cs-toggle__hide, .cs-topic[open] .cs-toggle__show { display: none; }
+  .cs-topic[open] .cs-toggle__hide { display: inline; }
+  .cs-topic > summary:hover .cs-toggle { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .cs-inside { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+  .cs-topic[open] .cs-inside { display: none; }
+  /* A closed card ends in a dashed, shaded strip: there's more below the fold. */
+  .cs-card.cs-topic { overflow: hidden; }
+  .cs-topic:not([open]) > summary { position: relative; padding-bottom: 22px; }
+  .cs-topic:not([open]) > summary::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; border-top: 1px dashed var(--border); background: linear-gradient(var(--surface-2), var(--surface)); }
+  .cs-card.cs-topic[open] { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  .cs-sheet-pill { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 999px; font: 500 13px var(--font-sans); color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .cs-sheet-pill:hover { background: var(--accent); color: var(--on-accent); }
   .cs-topic > summary .cs-idea { margin-top: 4px; }
   .cs-print { font: 600 14px var(--font-sans); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
   .cs-print:hover { background: var(--accent-soft); }
@@ -284,11 +312,26 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
   .cs-table--problems { table-layout: fixed; }
   .cs-num { font: 500 13px var(--font-mono); color: var(--muted); width: 4.5em; }
   .cs-table--problems .cs-diff { width: 5.5em; }
-  .cs-table--problems .cs-cx { width: 17em; color: var(--muted); font-size: 13px; }
+  .cs-table--problems .cs-cx { width: 16em; color: var(--muted); font-size: 12.5px; }
+  .cs-cx__row { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); align-items: start; gap: 4px; }
+  .cs-cx__row + .cs-cx__row { margin-top: 3px; }
+  .cs-table .cs-cx code { white-space: normal; color: var(--text); justify-self: start; }
   .cs-diff { color: var(--muted); font-size: 13px; }
   .cs-more { margin: 12px 0 0; font-size: 14.5px; }
-  .cs-full { margin: 8px 0 0; font-weight: 600; font-size: 15px; }
-  @media print { .cs-full { display: none; } }
+  .cs-full { margin: 12px 0 4px; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); }
+  .cs-full__icon { flex: none; color: var(--accent); }
+  .cs-full__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cs-full__text strong { font-size: 15.5px; }
+  .cs-full__text span { font-size: 13.5px; color: var(--text-2); }
+  .cs-full__btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 600 14px var(--font-sans); text-decoration: none; }
+  .cs-full__btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+  @media (max-width: 560px) {
+    .cs-full { flex-wrap: wrap; } .cs-full__btn { width: 100%; justify-content: center; }
+    /* No room for four things in a phone's header row; the "Inside:" line already gives the problem count. */
+    .cs-topic .cs-sum .cs-count { display: none; }
+    .cs-sum { gap: 8px; }
+  }
+  @media print { .cs-full, .cs-sheet-pill, .cs-toggle, .cs-inside { display: none !important; } .cs-topic:not([open]) > summary::after { display: none; } }
   .cs-tool-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 6px; }
   .cs-tool-head h2 { margin: 0 !important; }
   .cs-langs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -327,7 +370,8 @@ const toolbox: { what: string; cost: string; use: Record<Lang, string> }[] = [
     @page { size: A4; margin: 12mm 12mm 14mm; }
     .cs-chev, .cs-count { display: none; }
     .cs-topic > summary { padding: 0; }
-    .cs-topic > :not(summary) { margin-left: 0; margin-right: 0; }
+    .cs-card.cs-topic > :not(summary) { margin-left: 0; margin-right: 0; }
+    .cs-card.cs-topic > .cs-table { width: 100%; }
     :global(.rail), :global(.site-footer), .back, .cs-print, .cs-jump, :global(.pmark), .cs-langs { display: none !important; }
     :global(body) { background: #fff; font-size: 9.5pt; padding-left: 0 !important; }
     .lead { font-size: 9.5pt; margin: 4px 0 10px; }
