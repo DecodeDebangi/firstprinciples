@@ -172,6 +172,8 @@ main:focus { outline: none; }
 /* ---------- One-screen lessons (problems and reads): topic bar on top, "In this topic" beside the lesson ---------- */
 .fs { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px 14px; height: calc(100vh - var(--topbar-h) - 28px); min-height: 680px; }
 @media (max-width: 1100px) { .fs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; gap: 10px; } }
+/* A short lesson still fills the 680px minimum: the spare height goes to the lesson, not the folded topic list. */
+@media (min-width: 701px) and (max-width: 1100px) { .fs { grid-template-rows: auto auto minmax(0, 1fr); } }
 
 /* ---------- "N online": how many people have the site open (lib/live.ts). In the topic bar on lessons, top right elsewhere ---------- */
 .live-pill { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 4px 10px 4px 8px; border: 1px solid var(--border);

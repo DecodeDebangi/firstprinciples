@@ -32,7 +32,12 @@ const mapHref = `/#${topicSlug(home.name)}`;
   <details class="tree" id="topic-list" open>
     <summary class="tree__sum">
       <span class="tree__title">In this topic</span>
-      <span class="tree__here">{home.name} · {here} of {total}</span>
+      <span class="tree__end">
+        <span class="tree__here">{home.name} · {here} of {total}</span>
+        <span class="tree__toggle" aria-hidden="true"><span class="tree__show">Show list</span><span class="tree__hide">Hide list</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
+      </span>
     </summary>
     <nav class="tree__body" aria-label={`In ${home.name}`}>
       {reads.length > 0 && (
@@ -154,6 +159,18 @@ const mapHref = `/#${topicSlug(home.name)}`;
   .tree__title { font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   @media (max-width: 1100px) { .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); } }
   .tree__here { font-size: 13px; color: var(--muted); }
+  /* Where the list folds into a row, a button on the right says it opens. */
+  .tree__end { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tree__toggle { display: none; align-items: center; gap: 6px; flex: none; padding: 5px 10px 5px 12px; border: 1px solid var(--border); border-radius: 9px;
+    background: var(--surface-2); color: var(--text); font: 500 13px var(--font-sans); line-height: 1.2; }
+  .tree__sum:hover .tree__toggle { border-color: var(--accent); color: var(--accent); }
+  .tree__sum:focus-visible { outline: none; }
+  .tree__sum:focus-visible .tree__toggle { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tree__toggle svg { transition: transform .15s; }
+  .tree__hide, .tree[open] .tree__show { display: none; }
+  .tree[open] .tree__hide { display: inline; }
+  .tree[open] .tree__toggle svg { transform: rotate(180deg); }
+  @media (max-width: 1100px) { .tree__sum { align-items: center; } .tree__toggle { display: inline-flex; } }
   .tree__body { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
   @media (max-width: 1100px) { .tree__body { max-height: 60vh; } }
   .tree__head { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -178,6 +195,7 @@ const mapHref = `/#${topicSlug(home.name)}`;
     .tree[open] { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; max-height: 72vh;
       border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding: 14px 10px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 40px rgb(0 0 0 / .35); }
     .tree__sum { pointer-events: none; }
+    .tree__toggle { display: none; }
     .tree__body { max-height: none; }
     .tree-scrim { position: fixed; inset: 0; z-index: 29; background: rgb(0 0 0 / .45); }
     .tree-scrim[hidden] { display: none; }

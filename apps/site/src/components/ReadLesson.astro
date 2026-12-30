@@ -243,6 +243,8 @@ const indent = (l: string) => Math.floor((l.length - l.trimStart().length) / 4);
     .fs.fs--read .tree { padding: 8px; }
     .fs.fs--read .tree__sum { pointer-events: auto; cursor: pointer; padding: 2px 8px; }
     .fs.fs--read .tree__here { display: inline; }
+    .fs.fs--read .tree__sum { align-items: center; }
+    .fs.fs--read .tree__toggle { display: inline-flex; }
     .fs.fs--read .tree__title { font: 600 15px var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--text); }
     .fs.fs--read .tree__body { max-height: 50vh; }
     /* An open list pushes the lesson down and the page scrolls, so the list never takes the lesson's height. */
