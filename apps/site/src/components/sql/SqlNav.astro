@@ -93,6 +93,8 @@ const ready = allLessons.filter((l) => l.data).length;
   .tree[open] .tree__hide { display: inline; }
   .tree[open] .tree__toggle svg { transform: rotate(180deg); }
   @media (max-width: 1100px) { .tree__sum { align-items: center; } .tree__toggle { display: inline-flex; } }
+  /* Small phones: the lesson count is already in the course bar above, so the row keeps the title and the button. */
+  @media (max-width: 480px) { .tree__title { white-space: nowrap; } .tree__here { display: none; } }
   .tree__body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
   @media (max-width: 1100px) { .tree__body { max-height: 60vh; } }
   .tree__head { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
