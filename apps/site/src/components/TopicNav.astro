@@ -34,7 +34,7 @@ const mapHref = `/#${topicSlug(home.name)}`;
       <span class="tree__title">In this topic</span>
       <span class="tree__end">
         <span class="tree__here">{home.name} · {here} of {total}</span>
-        <span class="tree__toggle" aria-hidden="true"><span class="tree__show">Show list</span><span class="tree__hide">Hide list</span>
+        <span class="tree__toggle" aria-hidden="true"><span class="tree__labels"><span class="tree__show">Show list</span><span class="tree__hide">Hide list</span></span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </span>
       </span>
@@ -167,8 +167,11 @@ const mapHref = `/#${topicSlug(home.name)}`;
   .tree__sum:focus-visible { outline: none; }
   .tree__sum:focus-visible .tree__toggle { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tree__toggle svg { transition: transform .15s; }
-  .tree__hide, .tree[open] .tree__show { display: none; }
-  .tree[open] .tree__hide { display: inline; }
+  /* Both labels share one cell, so the button keeps the width of the longer one and nothing shifts on click. */
+  .tree__labels { display: inline-grid; }
+  .tree__show, .tree__hide { grid-area: 1 / 1; }
+  .tree__hide, .tree[open] .tree__show { visibility: hidden; }
+  .tree[open] .tree__hide { visibility: visible; }
   .tree[open] .tree__toggle svg { transform: rotate(180deg); }
   @media (max-width: 1100px) { .tree__sum { align-items: center; } .tree__toggle { display: inline-flex; } }
   .tree__body { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; position: relative; }
